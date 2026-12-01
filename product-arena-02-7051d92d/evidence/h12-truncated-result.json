@@ -1,0 +1,2182 @@
+{
+  "case_id": "holdout-h12",
+  "skill": {
+    "name": "academic-language-polish",
+    "version": "1.0.0",
+    "method": "guarded span-local rules + terminology normalisation + semantic preservation audit",
+    "deterministic": true,
+    "references_dir": "references"
+  },
+  "generated_at": "2026-12-02T01:00:48+0800",
+  "output_contract_resolution": [
+    {
+      "field": "cleaned_manuscript",
+      "matched_producer": "polished_text",
+      "score": 37.0,
+      "matched_keywords": [
+        "token=manuscript",
+        "name~clean"
+      ],
+      "producer_description": "任务口径要求交付的完整润色文本；必须是可编辑的全文，而不是写作建议或摘要。",
+      "value_kind": "string",
+      "actual_type": "str",
+      "type_matches_declared_kind": true,
+      "non_empty": true
+    },
+    {
+      "field": "edit_ledger",
+      "matched_producer": "edits",
+      "score": 30.0,
+      "matched_keywords": [
+        "token=edits",
+        "token=edit"
+      ],
+      "producer_description": "逐条修改记录：原文、改文、修改类型、修改理由、位置；第三方据此判断该处该不该改。",
+      "value_kind": "list",
+      "actual_type": "list",
+      "type_matches_declared_kind": true,
+      "non_empty": true
+    }
+  ],
+  "rejected_edits": [
+    {
+      "rule_id": "EN_DEGREE_ADVERB_PROPOSAL",
+      "reason": "degree_strength_changed",
+      "detail": {
+        "degree": {
+          "before": 1,
+          "after": 0,
+          "matched_before": [
+            "very"
+          ]
+        }
+      },
+      "orig_span": [
+        71,
+        76
+      ],
+      "matched": "very ",
+      "candidate": "",
+      "propose_only": true,
+      "escalate": true,
+      "human_action": "确认该程度副词是否有数据/引用支撑：有依据则保留原强度（引擎默认保留），无依据且作者同意收缩时才可手改。",
+      "material": "draft.md",
+      "paragraph": 1,
+      "block_index": 1
+    },
+    {
+      "rule_id": "EN_ABSOLUTIST_SOFTEN",
+      "reason": "hedge_added",
+      "detail": {
+        "hedge": {
+          "before": 0,
+          "after": 1
+        }
+      },
+      "orig_span": [
+        50,
+        56
+      ],
+      "matched": "proves",
+      "candidate": "indicates",
+      "propose_only": true,
+      "escalate": true,
+      "human_action": "确认该断言是否有对照实验或统计检验支撑；无支撑时按审稿意见改写，并同步调整结论部分的措辞强度。",
+      "material": "draft.md",
+      "paragraph": 1,
+      "block_index": 1
+    }
+  ],
+  "rejected_edits_note": {
+    "total": 2,
+    "policy": "守门拒绝的候选逐条登记（规则编号 + 拒绝原因 + 原文区间 + 候选改法）。propose_only 规则（程度副词/绝对化/中英混用）产生的候选一律不落地，在此登记的同时进入 needs_human_confirmation，由作者决定是否手动改。",
+    "empty_reason": null
+  },
+  "artifacts": [
+    {
+      "file": "polished_draft.md",
+      "purpose": "润色后的可编辑稿件（逐字可复制回原工程）",
+      "bytes": 158,
+      "sha256": "fb07b99a309abaa7"
+    },
+    {
+      "file": "edits.json",
+      "purpose": "逐条修改记录（原文/改文/类型/理由/位置）",
+      "bytes": 1497,
+      "sha256": "9c71fc06664075be"
+    },
+    {
+      "file": "terminology.json",
+      "purpose": "术语表：登记项/用法计数/定位/判定依据（中文材料亦非空）",
+      "bytes": 983,
+      "sha256": "b8ceefc193aa8989"
+    },
+    {
+      "file": "rejected_edits.json",
+      "purpose": "被守门拒绝的候选修改（保守保留原文的证据；含 propose_only 候选）",
+      "bytes": 1508,
+      "sha256": "ab44a2b6d2803d26"
+    },
+    {
+      "file": "README-EXAMPLE.txt",
+      "purpose": "示例标注",
+      "bytes": 238,
+      "sha256": "f414a43d103fc72d"
+    }
+  ],
+  "EXAMPLE_OUTPUT": true,
+  "EXAMPLE_NOTICE": "示例输出，非正式案例结果（examples/ 下自造样例跑出的结果，用于说明接口与产物形态）。",
+  "cleaned_manuscript": "# 3 Method\n\nWe use a dataset of 1,000 samples and the back bone is frozen. The dataset is shuffled each epoch and our method proves the effect is very strong.",
+  "edit_ledger": [
+    {
+      "rule_id": "TERM_glossary_00",
+      "category": "terminology",
+      "category_zh": "术语一致性",
+      "reason": "全篇统一为「dataset」：原文存在 data set 与 dataset 混用，按出现频次/术语表判定规范形式。",
+      "risk": "low",
+      "confidence": "high",
+      "orig_span": [
+        21,
+        29
+      ],
+      "original": "data set",
+      "revised": "dataset",
+      "material": "draft.md",
+      "paragraph": 1,
+      "block_index": 1,
+      "prose_index": 1,
+      "para_span": [
+        9,
+        17
+      ],
+      "sentence": 1,
+      "sentence_span": [
+        0,
+        63
+      ],
+      "material_lang": "en",
+      "line": 3,
+      "pointer": "draft.md:line 3 / 块 1 / 第 1 段正文 / 句 1 / 字符 21-29",
+      "edit_id": "E0001"
+    },
+    {
+      "rule_id": "TERM_glossary_00",
+      "category": "terminology",
+      "category_zh": "术语一致性",
+      "reason": "全篇统一为「dataset」：原文存在 data set 与 dataset 混用，按出现频次/术语表判定规范形式。",
+      "risk": "low",
+      "confidence": "high",
+      "orig_span": [
+        80,
+        88
+      ],
+      "original": "data set",
+      "revised": "dataset",
+      "material": "draft.md",
+      "paragraph": 1,
+      "block_index": 1,
+      "prose_index": 1,
+      "para_span": [
+        68,
+        76
+      ],
+      "sentence": 2,
+      "sentence_span": [
+        64,
+        148
+      ],
+      "material_lang": "en",
+      "line": 3,
+      "pointer": "draft.md:line 3 / 块 1 / 第 1 段正文 / 句 2 / 字符 80-88",
+      "edit_id": "E0002"
+    }
+  ],
+  "diagnostics": {
+    "polished_text": "# 3 Method\n\nWe use a dataset of 1,000 samples and the back bone is frozen. The dataset is shuffled each epoch and our method proves the effect is very strong.",
+    "edits": [
+      {
+        "rule_id": "TERM_glossary_00",
+        "category": "terminology",
+        "category_zh": "术语一致性",
+        "reason": "全篇统一为「dataset」：原文存在 data set 与 dataset 混用，按出现频次/术语表判定规范形式。",
+        "risk": "low",
+        "confidence": "high",
+        "orig_span": [
+          21,
+          29
+        ],
+        "original": "data set",
+        "revised": "dataset",
+        "material": "draft.md",
+        "paragraph": 1,
+        "block_index": 1,
+        "prose_index": 1,
+        "para_span": [
+          9,
+          17
+        ],
+        "sentence": 1,
+        "sentence_span": [
+          0,
+          63
+        ],
+        "material_lang": "en",
+        "line": 3,
+        "pointer": "draft.md:line 3 / 块 1 / 第 1 段正文 / 句 1 / 字符 21-29",
+        "edit_id": "E0001"
+      },
+      {
+        "rule_id": "TERM_glossary_00",
+        "category": "terminology",
+        "category_zh": "术语一致性",
+        "reason": "全篇统一为「dataset」：原文存在 data set 与 dataset 混用，按出现频次/术语表判定规范形式。",
+        "risk": "low",
+        "confidence": "high",
+        "orig_span": [
+          80,
+          88
+        ],
+        "original": "data set",
+        "revised": "dataset",
+        "material": "draft.md",
+        "paragraph": 1,
+        "block_index": 1,
+        "prose_index": 1,
+        "para_span": [
+          68,
+          76
+        ],
+        "sentence": 2,
+        "sentence_span": [
+          64,
+          148
+        ],
+        "material_lang": "en",
+        "line": 3,
+        "pointer": "draft.md:line 3 / 块 1 / 第 1 段正文 / 句 2 / 字符 80-88",
+        "edit_id": "E0002"
+      }
+    ],
+    "terminology": [
+      {
+        "group_id": "declared_00",
+        "kind": "glossary_declared",
+        "canonical": "dataset",
+        "variants_found": [
+          "data set"
+        ],
+        "occurrences": {
+          "data set": 2,
+          "dataset": 0
+        },
+        "decision": "调用方术语表指定统一为 dataset",
+        "basis": "调用方提供的 glossary 条目（authoritative）",
+        "locations": {
+          "data set": [
+            {
+              "material": "draft.md",
+              "line": 3,
+              "paragraph": 1,
+              "sentence": 1,
+              "char_offset": 21,
+              "pointer": "draft.md:line 3 / paragraph 1 / sentence 1",
+              "paragraph_char_offset": 9
+            },
+            {
+              "material": "draft.md",
+              "line": 3,
+              "paragraph": 1,
+              "sentence": 2,
+              "char_offset": 80,
+              "pointer": "draft.md:line 3 / paragraph 1 / sentence 2",
+              "paragraph_char_offset": 68
+            }
+          ],
+          "dataset": []
+        },
+        "enforced": false,
+        "note": ""
+      }
+    ],
+    "preservation": {
+      "method": "对每一处候选修改做句级守门（指标见 scripts/pl_engine.py Guards.check）：否定、量词、限定词、程度副词、强化词五类计数必须逐项相等（既不许拔高也不许削弱），相关表述不得升级为因果；然后在全文层面复核多重集是否守恒。任何违反的候选修改一律回退，不写入结果，并记录在 rejected_edits 中。",
+      "overall_pass": true,
+      "failure_count": 0,
+      "checks": [
+        {
+          "scope": "draft.md",
+          "check": "protected_token_multiset",
+          "pass": true,
+          "detail": "引用编号/图表指向/DOI/URL/公式/LaTeX 命令的多重集完全一致"
+        },
+        {
+          "scope": "draft.md",
+          "check": "measurements",
+          "pass": true,
+          "detail": "数值+单位对（0 对）逐项一致，空格归一化后比较"
+        },
+        {
+          "scope": "draft.md",
+          "check": "numbers",
+          "pass": true,
+          "detail": "全文数字集合一致（2 个）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "negation",
+          "pass": true,
+          "detail": "否定计数 0 → 0（必须完全一致）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "quantifier",
+          "pass": true,
+          "detail": "量词计数 1 → 1（必须完全一致）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "hedge",
+          "pass": true,
+          "detail": "限定词计数 0 → 0（必须完全一致：增删限定词都会改变结论强度）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "degree",
+          "pass": true,
+          "detail": "程度副词计数 1 → 1（必须完全一致：删「非常」与加「显著」同等视为改坏结论强度）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "booster",
+          "pass": true,
+          "detail": "强化词计数 1 → 1（必须完全一致：强化词只在有依据时才允许动，且需走申报例外）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "causal",
+          "pass": true,
+          "detail": "因果标记未增加（0 → 0）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "correlation",
+          "pass": true,
+          "detail": "相关标记未减少（0 → 0）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "char_count",
+          "pass": true,
+          "detail": "字符数 160 → 158（差异来自规则替换长度，非删改内容）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "structure",
+          "pass": true,
+          "detail": "块结构（blank=1, heading=1, prose=1）保持一致"
+        },
+        {
+          "scope": "draft.md",
+          "check": "word_count",
+          "pass": true,
+          "detail": "词/汉字计数 30 → 28"
+        },
+        {
+          "scope": "draft.md",
+          "check": "span_fidelity",
+          "pass": true,
+          "detail": "所有 2 条修改的原文区间都能按记录回读原文（不一致 0 条）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "non_editable_blocks_verbatim",
+          "pass": true,
+          "detail": "表格/代码/公式块 0 个，逐字未改 0 个（这些块不参与语言改写，见 fidelity_declaration）"
+        },
+        {
+          "scope": "global",
+          "check": "idempotency",
+          "pass": true,
+          "detail": "对已润色文本重复运行同一流水线，新增修改 0 条（0 表示结论不漂移）"
+        },
+        {
+          "scope": "global",
+          "check": "rejected_edits_recorded",
+          "pass": true,
+          "detail": "守门回退 2 条候选修改，全部记录在 rejected_edits 中（可复核是否过严）"
+        }
+      ],
+      "per_material": [
+        {
+          "material": "draft.md",
+          "checks": {
+            "protected_token_multiset": {
+              "pass": true,
+              "detail": "引用编号/图表指向/DOI/URL/公式/LaTeX 命令的多重集完全一致"
+            },
+            "measurements": {
+              "pass": true,
+              "detail": "数值+单位对（0 对）逐项一致，空格归一化后比较"
+            },
+            "numbers": {
+              "pass": true,
+              "detail": "全文数字集合一致（2 个）"
+            },
+            "negation": {
+              "pass": true,
+              "detail": "否定计数 0 → 0（必须完全一致）"
+            },
+            "quantifier": {
+              "pass": true,
+              "detail": "量词计数 1 → 1（必须完全一致）"
+            },
+            "hedge": {
+              "pass": true,
+              "detail": "限定词计数 0 → 0（必须完全一致：增删限定词都会改变结论强度）"
+            },
+            "degree": {
+              "pass": true,
+              "detail": "程度副词计数 1 → 1（必须完全一致：删「非常」与加「显著」同等视为改坏结论强度）"
+            },
+            "booster": {
+              "pass": true,
+              "detail": "强化词计数 1 → 1（必须完全一致：强化词只在有依据时才允许动，且需走申报例外）"
+            },
+            "causal": {
+              "pass": true,
+              "detail": "因果标记未增加（0 → 0）"
+            },
+            "correlation": {
+              "pass": true,
+              "detail": "相关标记未减少（0 → 0）"
+            },
+            "char_count": {
+              "pass": true,
+              "detail": "字符数 160 → 158（差异来自规则替换长度，非删改内容）"
+            },
+            "structure": {
+              "pass": true,
+              "detail": "块结构（blank=1, heading=1, prose=1）保持一致"
+            },
+            "word_count": {
+              "pass": true,
+              "detail": "词/汉字计数 30 → 28"
+            },
+            "span_fidelity": {
+              "pass": true,
+              "detail": "所有 2 条修改的原文区间都能按记录回读原文（不一致 0 条）"
+            },
+            "non_editable_blocks_verbatim": {
+              "pass": true,
+              "detail": "表格/代码/公式块 0 个，逐字未改 0 个（这些块不参与语言改写，见 fidelity_declaration）"
+            }
+          },
+          "hedge_counts_before": {
+            "hedge": 0,
+            "degree": 1,
+            "booster": 1,
+            "negation": 0,
+            "quantifier": 1,
+            "causal": 0,
+            "correlation": 0
+          },
+          "hedge_counts_after": {
+            "hedge": 0,
+            "degree": 1,
+            "booster": 1,
+            "negation": 0,
+            "quantifier": 1,
+            "causal": 0,
+            "correlation": 0
+          }
+        }
+      ],
+      "edit_guard_summary": {
+        "rules_applied": [
+          "TERM_glossary_00"
+        ],
+        "rules_definition_file": [
+          "references/rules_en.json",
+          "references/rules_zh.json",
+          "references/terminology_conventions.json"
+        ],
+        "guards_enforced": [
+          "protected_tokens(equal)",
+          "measurements(equal)",
+          "negation(equal)",
+          "quantifier(equal)",
+          "hedge(equal)",
+          "degree_adverb(equal)",
+          "booster(equal)",
+          "correlation_to_causal_upgrade(forbidden)"
+        ]
+      }
+    },
+    "sources": {
+      "numbers": [
+        {
+          "value": "3",
+          "location": {
+            "material": "draft.md",
+            "line": 1,
+            "paragraph": 0,
+            "sentence": 1,
+            "char_offset": 2,
+            "pointer": "draft.md:line 1 / paragraph 0 / sentence 1",
+            "paragraph_char_offset": 2
+          },
+          "status": "unchanged"
+        },
+        {
+          "value": "1,000",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 1,
+            "char_offset": 33,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 1",
+            "paragraph_char_offset": 21
+          },
+          "status": "unchanged"
+        }
+      ],
+      "citations": [],
+      "figure_refs": [],
+      "units": [],
+      "note": "每一项都给出文件/行/段落/字符区间；status=unchanged 表示该数字/引用/图表指向在润色后逐字未变（由 preservation.protected_token_multiset 与 measurements 两项检查背书；数字口径为全文数字集合相等）。",
+      "counts": {
+        "numbers": 2,
+        "citations": 0,
+        "figure_refs": 0,
+        "units": 0
+      }
+    },
+    "uncertainty": {
+      "policy": "材料缺失、无法判断、运行失败三类分开标注；本字段只记录真实存在的不确定性，不填充模板化免责声明。",
+      "total": 7,
+      "items": [
+        {
+          "item_id": "U001",
+          "kind": "input",
+          "severity": "error",
+          "message": "case.json 不是合法 JSON：Expecting value: line 6 column 17 (char 228)",
+          "location": null,
+          "action_required": "input_check"
+        },
+        {
+          "item_id": "U002",
+          "kind": "input",
+          "severity": "warn",
+          "message": "case.json 未能解析为 JSON，case_id 由原文正则抢救得到：holdout-h12",
+          "location": null,
+          "action_required": "input_check"
+        },
+        {
+          "item_id": "U003",
+          "kind": "input",
+          "severity": "warn",
+          "message": "case.json 未能整体解析，output_contract 由原文抢救得到（2 个字段）。",
+          "location": null,
+          "action_required": "input_check"
+        },
+        {
+          "item_id": "U004",
+          "kind": "register",
+          "severity": "warn",
+          "message": "语域/绝对化：命中「proves」。绝对化/断言化表述超出数据支持范围；注意限定强度（hedging），避免把相关性写成因果或把倾向写成规律。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 2,
+            "char_offset": 127,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 2",
+            "paragraph_char_offset": 115
+          },
+          "action_required": "human_review"
+        },
+        {
+          "item_id": "U005",
+          "kind": "absolutist_claim",
+          "severity": "warn",
+          "message": "结论强度需人工确认：命中「proves、very」的句子没有数字/引用/图表依据。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 2,
+            "char_offset": 127,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 2",
+            "paragraph_char_offset": 115
+          },
+          "action_required": "human_review"
+        },
+        {
+          "item_id": "U006",
+          "kind": "strength_candidate",
+          "severity": "warn",
+          "message": "候选改动未自动落地（EN_DEGREE_ADVERB_PROPOSAL）：very  → ；守门判定 degree_strength_changed。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 1,
+            "char_offset": 71,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 1",
+            "paragraph_char_offset": 59
+          },
+          "action_required": "human_review"
+        },
+        {
+          "item_id": "U007",
+          "kind": "strength_candidate",
+          "severity": "warn",
+          "message": "候选改动未自动落地（EN_ABSOLUTIST_SOFTEN）：proves → indicates；守门判定 hedge_added。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 1,
+            "char_offset": 50,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 1",
+            "paragraph_char_offset": 38
+          },
+          "action_required": "human_review"
+        }
+      ]
+    },
+    "needs_human_confirmation": {
+      "policy": "本字段只收录「不代作者作判断」的条目：材料可疑值、无依据的结论强度、被守门拒绝的候选改动。每条都带定位与一个具体问题；确定性引擎不替作者决定改不改。",
+      "total": 3,
+      "by_kind": {
+        "absolutist_claim": 1,
+        "strength_candidate": 2
+      },
+      "items": [
+        {
+          "item_id": "H001",
+          "kind": "absolutist_claim",
+          "severity": "warn",
+          "message": "结论强度需人工确认：命中「proves、very」的句子没有数字/引用/图表依据。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 2,
+            "char_offset": 127,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 2",
+            "paragraph_char_offset": 115
+          },
+          "confirm_question": "该句含程度副词/强化词，但句内没有数字、引用编号或图表指向：请确认这处强度是否有材料支撑。引擎按结论强度守恒原则保留原文，不增不删。",
+          "engine_action": "保留原文强度，未增删程度副词或强化词。",
+          "action_required": "human_review",
+          "sentence": "The data set is shuffled each epoch and our method proves the effect is very strong."
+        },
+        {
+          "item_id": "H002",
+          "kind": "strength_candidate",
+          "severity": "warn",
+          "message": "候选改动未自动落地（EN_DEGREE_ADVERB_PROPOSAL）：very  → ；守门判定 degree_strength_changed。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 1,
+            "char_offset": 71,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 1",
+            "paragraph_char_offset": 59
+          },
+          "confirm_question": "确认该程度副词是否有数据/引用支撑：有依据则保留原强度（引擎默认保留），无依据且作者同意收缩时才可手改。",
+          "engine_action": "未落地，原文逐字保留；本条仅登记。",
+          "action_required": "human_review",
+          "rule_id": "EN_DEGREE_ADVERB_PROPOSAL",
+          "guard_reason": "degree_strength_changed",
+          "candidate": ""
+        },
+        {
+          "item_id": "H003",
+          "kind": "strength_candidate",
+          "severity": "warn",
+          "message": "候选改动未自动落地（EN_ABSOLUTIST_SOFTEN）：proves → indicates；守门判定 hedge_added。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 1,
+            "char_offset": 50,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 1",
+            "paragraph_char_offset": 38
+          },
+          "confirm_question": "确认该断言是否有对照实验或统计检验支撑；无支撑时按审稿意见改写，并同步调整结论部分的措辞强度。",
+          "engine_action": "未落地，原文逐字保留；本条仅登记。",
+          "action_required": "human_review",
+          "rule_id": "EN_ABSOLUTIST_SOFTEN",
+          "guard_reason": "hedge_added",
+          "candidate": "indicates"
+        }
+      ],
+      "empty_reason": null
+    },
+    "fidelity_declaration": {
+      "policy": "非正文块（table / code / math）一律不参与语言改写，也不做空格、标点、单位层面的归一化；本声明逐块列出位置与逐字核验结果，便于复核「没说改坏」这句话。",
+      "statement": "本稿未检出表格、代码块或公式块（0 个），因此没有保真豁免区块；全部正文都在规则可改写范围内。",
+      "counts": {
+        "table": 0,
+        "code": 0,
+        "math": 0,
+        "total": 0
+      },
+      "all_verbatim": true,
+      "blocks": []
+    },
+    "rejected_edits": [
+      {
+        "rule_id": "EN_DEGREE_ADVERB_PROPOSAL",
+        "reason": "degree_strength_changed",
+        "detail": {
+          "degree": {
+            "before": 1,
+            "after": 0,
+            "matched_before": [
+              "very"
+            ]
+          }
+        },
+        "orig_span": [
+          71,
+          76
+        ],
+        "matched": "very ",
+        "candidate": "",
+        "propose_only": true,
+        "escalate": true,
+        "human_action": "确认该程度副词是否有数据/引用支撑：有依据则保留原强度（引擎默认保留），无依据且作者同意收缩时才可手改。",
+        "material": "draft.md",
+        "paragraph": 1,
+        "block_index": 1
+      },
+      {
+        "rule_id": "EN_ABSOLUTIST_SOFTEN",
+        "reason": "hedge_added",
+        "detail": {
+          "hedge": {
+            "before": 0,
+            "after": 1
+          }
+        },
+        "orig_span": [
+          50,
+          56
+        ],
+        "matched": "proves",
+        "candidate": "indicates",
+        "propose_only": true,
+        "escalate": true,
+        "human_action": "确认该断言是否有对照实验或统计检验支撑；无支撑时按审稿意见改写，并同步调整结论部分的措辞强度。",
+        "material": "draft.md",
+        "paragraph": 1,
+        "block_index": 1
+      }
+    ],
+    "rejected_edits_note": {
+      "total": 2,
+      "policy": "守门拒绝的候选逐条登记（规则编号 + 拒绝原因 + 原文区间 + 候选改法）。propose_only 规则（程度副词/绝对化/中英混用）产生的候选一律不落地，在此登记的同时进入 needs_human_confirmation，由作者决定是否手动改。",
+      "empty_reason": null
+    },
+    "style_report": {
+      "target_profile": "journal",
+      "profile_basis": {
+        "profile": "journal",
+        "basis": "task.md 中的文体关键词计数最高",
+        "evidence": [
+          {
+            "keyword": "manuscript",
+            "count": 1
+          }
+        ],
+        "all_scores": {
+          "journal": 1
+        }
+      },
+      "applied_rules_profile_gate": "仅应用 profiles 包含「journal」或未限定文体的规则",
+      "observations": [
+        {
+          "observation_id": "STY_ABSOLUTIST_EN",
+          "category": "register",
+          "category_zh": "语域/绝对化",
+          "severity": "warn",
+          "matched": "proves",
+          "advice": "绝对化/断言化表述超出数据支持范围；注意限定强度（hedging），避免把相关性写成因果或把倾向写成规律。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 2,
+            "char_offset": 127,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 2",
+            "paragraph_char_offset": 115
+          }
+        }
+      ],
+      "observation_counts": {
+        "语域/绝对化": 1
+      },
+      "long_sentences": [],
+      "acronyms": [],
+      "note": "observations / long_sentences 只报告不改写：这些改动依赖论证结构或需要领域判断，自动改会违反最小编辑原则。"
+    },
+    "requirements": [
+      {
+        "requirement_id": "REQ_GLOSSARY_0",
+        "kind": "terminology_table",
+        "quote": "术语",
+        "source": {
+          "file": "task.md",
+          "char_span": [
+            10,
+            12
+          ],
+          "line": 1
+        },
+        "extra": {},
+        "check": {
+          "machine_checkable": true,
+          "status": "covered",
+          "detail": "术语表输出 1 组（仅在原文出现不一致或调用方给术语表时才有条目）。",
+          "reference": "terminology"
+        }
+      },
+      {
+        "requirement_id": "REQ_EDITS_1",
+        "kind": "edit_log",
+        "quote": "逐句",
+        "source": {
+          "file": "task.md",
+          "char_span": [
+            36,
+            38
+          ],
+          "line": 1
+        },
+        "extra": {},
+        "check": {
+          "machine_checkable": true,
+          "status": "pass",
+          "detail": "逐条修改记录 2 条，含原文/改文/类型/理由/位置。",
+          "reference": "edits"
+        }
+      },
+      {
+        "requirement_id": "REQ_EDITS_2",
+        "kind": "edit_log",
+        "quote": "修改说明",
+        "source": {
+          "file": "task.md",
+          "char_span": [
+            38,
+            42
+          ],
+          "line": 1
+        },
+        "extra": {},
+        "check": {
+          "machine_checkable": true,
+          "status": "pass",
+          "detail": "逐条修改记录 2 条，含原文/改文/类型/理由/位置。",
+          "reference": "edits"
+        }
+      }
+    ],
+    "paragraphs": [
+      {
+        "material": "draft.md",
+        "paragraph": 0,
+        "block_index": 0,
+        "prose_index": null,
+        "kind": "heading",
+        "line_start": 1,
+        "char_span": [
+          0,
+          10
+        ],
+        "original": "# 3 Method",
+        "polished": "# 3 Method",
+        "changed": false,
+        "edit_count": 0,
+        "edit_ids": []
+      },
+      {
+        "material": "draft.md",
+        "paragraph": 1,
+        "block_index": 1,
+        "prose_index": 1,
+        "kind": "prose",
+        "line_start": 3,
+        "char_span": [
+          12,
+          160
+        ],
+        "original": "We use a data set of 1,000 samples and the back bone is frozen. The data set is shuffled each epoch and our method proves the effect is very strong.",
+        "polished": "We use a dataset of 1,000 samples and the back bone is frozen. The dataset is shuffled each epoch and our method proves the effect is very strong.",
+        "changed": true,
+        "edit_count": 2,
+        "edit_ids": [
+          "E0001",
+          "E0002"
+        ]
+      }
+    ],
+    "bilingual": {
+      "status": "not_needed",
+      "reason": "task.md 未要求翻译或双语对照，因此不生成译文、也不列出待翻译段落清单（凭空列出「有 N 段需要翻译」是无依据的断言）。",
+      "languages_present": {
+        "zh_materials": [],
+        "en_materials": [
+          "draft.md"
+        ]
+      },
+      "task_requires": [],
+      "glossary_pairs": 1,
+      "term_alignment": [
+        {
+          "source": "data set",
+          "target": "dataset",
+          "note": ""
+        }
+      ],
+      "translation_queue": []
+    },
+    "metrics": {
+      "runtime_seconds": 0.06,
+      "materials": [
+        {
+          "name": "draft.md",
+          "chars": 160,
+          "language": "en",
+          "blocks": {
+            "heading": 1,
+            "blank": 1,
+            "prose": 1
+          },
+          "paragraphs": 2,
+          "sentences": 3
+        }
+      ],
+      "edits_total": 2,
+      "edits_per_1000_chars": 12.5,
+      "edits_by_category": {
+        "术语一致性": 2
+      },
+      "edits_by_risk": {
+        "low": 2
+      },
+      "rejected_edits_total": 2,
+      "idempotent_recheck_new_edits": 0,
+      "char_count_before": 160,
+      "char_count_after": 158,
+      "word_count_before": 30,
+      "word_count_after": 28
+    }
+  },
+  "canonical_outputs": {
+    "note": "契约字段名之外的规范名镜像：同一份证据，便于按固定键名核验；via_contract_field 里的条目表示该产物已同时出现在 result.json 的该契约字段上。",
+    "via_contract_field": {
+      "polished_text": "cleaned_manuscript",
+      "edits": "edit_ledger"
+    },
+    "terminology": [
+      {
+        "group_id": "declared_00",
+        "kind": "glossary_declared",
+        "canonical": "dataset",
+        "variants_found": [
+          "data set"
+        ],
+        "occurrences": {
+          "data set": 2,
+          "dataset": 0
+        },
+        "decision": "调用方术语表指定统一为 dataset",
+        "basis": "调用方提供的 glossary 条目（authoritative）",
+        "locations": {
+          "data set": [
+            {
+              "material": "draft.md",
+              "line": 3,
+              "paragraph": 1,
+              "sentence": 1,
+              "char_offset": 21,
+              "pointer": "draft.md:line 3 / paragraph 1 / sentence 1",
+              "paragraph_char_offset": 9
+            },
+            {
+              "material": "draft.md",
+              "line": 3,
+              "paragraph": 1,
+              "sentence": 2,
+              "char_offset": 80,
+              "pointer": "draft.md:line 3 / paragraph 1 / sentence 2",
+              "paragraph_char_offset": 68
+            }
+          ],
+          "dataset": []
+        },
+        "enforced": false,
+        "note": ""
+      }
+    ],
+    "preservation": {
+      "method": "对每一处候选修改做句级守门（指标见 scripts/pl_engine.py Guards.check）：否定、量词、限定词、程度副词、强化词五类计数必须逐项相等（既不许拔高也不许削弱），相关表述不得升级为因果；然后在全文层面复核多重集是否守恒。任何违反的候选修改一律回退，不写入结果，并记录在 rejected_edits 中。",
+      "overall_pass": true,
+      "failure_count": 0,
+      "checks": [
+        {
+          "scope": "draft.md",
+          "check": "protected_token_multiset",
+          "pass": true,
+          "detail": "引用编号/图表指向/DOI/URL/公式/LaTeX 命令的多重集完全一致"
+        },
+        {
+          "scope": "draft.md",
+          "check": "measurements",
+          "pass": true,
+          "detail": "数值+单位对（0 对）逐项一致，空格归一化后比较"
+        },
+        {
+          "scope": "draft.md",
+          "check": "numbers",
+          "pass": true,
+          "detail": "全文数字集合一致（2 个）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "negation",
+          "pass": true,
+          "detail": "否定计数 0 → 0（必须完全一致）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "quantifier",
+          "pass": true,
+          "detail": "量词计数 1 → 1（必须完全一致）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "hedge",
+          "pass": true,
+          "detail": "限定词计数 0 → 0（必须完全一致：增删限定词都会改变结论强度）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "degree",
+          "pass": true,
+          "detail": "程度副词计数 1 → 1（必须完全一致：删「非常」与加「显著」同等视为改坏结论强度）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "booster",
+          "pass": true,
+          "detail": "强化词计数 1 → 1（必须完全一致：强化词只在有依据时才允许动，且需走申报例外）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "causal",
+          "pass": true,
+          "detail": "因果标记未增加（0 → 0）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "correlation",
+          "pass": true,
+          "detail": "相关标记未减少（0 → 0）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "char_count",
+          "pass": true,
+          "detail": "字符数 160 → 158（差异来自规则替换长度，非删改内容）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "structure",
+          "pass": true,
+          "detail": "块结构（blank=1, heading=1, prose=1）保持一致"
+        },
+        {
+          "scope": "draft.md",
+          "check": "word_count",
+          "pass": true,
+          "detail": "词/汉字计数 30 → 28"
+        },
+        {
+          "scope": "draft.md",
+          "check": "span_fidelity",
+          "pass": true,
+          "detail": "所有 2 条修改的原文区间都能按记录回读原文（不一致 0 条）"
+        },
+        {
+          "scope": "draft.md",
+          "check": "non_editable_blocks_verbatim",
+          "pass": true,
+          "detail": "表格/代码/公式块 0 个，逐字未改 0 个（这些块不参与语言改写，见 fidelity_declaration）"
+        },
+        {
+          "scope": "global",
+          "check": "idempotency",
+          "pass": true,
+          "detail": "对已润色文本重复运行同一流水线，新增修改 0 条（0 表示结论不漂移）"
+        },
+        {
+          "scope": "global",
+          "check": "rejected_edits_recorded",
+          "pass": true,
+          "detail": "守门回退 2 条候选修改，全部记录在 rejected_edits 中（可复核是否过严）"
+        }
+      ],
+      "per_material": [
+        {
+          "material": "draft.md",
+          "checks": {
+            "protected_token_multiset": {
+              "pass": true,
+              "detail": "引用编号/图表指向/DOI/URL/公式/LaTeX 命令的多重集完全一致"
+            },
+            "measurements": {
+              "pass": true,
+              "detail": "数值+单位对（0 对）逐项一致，空格归一化后比较"
+            },
+            "numbers": {
+              "pass": true,
+              "detail": "全文数字集合一致（2 个）"
+            },
+            "negation": {
+              "pass": true,
+              "detail": "否定计数 0 → 0（必须完全一致）"
+            },
+            "quantifier": {
+              "pass": true,
+              "detail": "量词计数 1 → 1（必须完全一致）"
+            },
+            "hedge": {
+              "pass": true,
+              "detail": "限定词计数 0 → 0（必须完全一致：增删限定词都会改变结论强度）"
+            },
+            "degree": {
+              "pass": true,
+              "detail": "程度副词计数 1 → 1（必须完全一致：删「非常」与加「显著」同等视为改坏结论强度）"
+            },
+            "booster": {
+              "pass": true,
+              "detail": "强化词计数 1 → 1（必须完全一致：强化词只在有依据时才允许动，且需走申报例外）"
+            },
+            "causal": {
+              "pass": true,
+              "detail": "因果标记未增加（0 → 0）"
+            },
+            "correlation": {
+              "pass": true,
+              "detail": "相关标记未减少（0 → 0）"
+            },
+            "char_count": {
+              "pass": true,
+              "detail": "字符数 160 → 158（差异来自规则替换长度，非删改内容）"
+            },
+            "structure": {
+              "pass": true,
+              "detail": "块结构（blank=1, heading=1, prose=1）保持一致"
+            },
+            "word_count": {
+              "pass": true,
+              "detail": "词/汉字计数 30 → 28"
+            },
+            "span_fidelity": {
+              "pass": true,
+              "detail": "所有 2 条修改的原文区间都能按记录回读原文（不一致 0 条）"
+            },
+            "non_editable_blocks_verbatim": {
+              "pass": true,
+              "detail": "表格/代码/公式块 0 个，逐字未改 0 个（这些块不参与语言改写，见 fidelity_declaration）"
+            }
+          },
+          "hedge_counts_before": {
+            "hedge": 0,
+            "degree": 1,
+            "booster": 1,
+            "negation": 0,
+            "quantifier": 1,
+            "causal": 0,
+            "correlation": 0
+          },
+          "hedge_counts_after": {
+            "hedge": 0,
+            "degree": 1,
+            "booster": 1,
+            "negation": 0,
+            "quantifier": 1,
+            "causal": 0,
+            "correlation": 0
+          }
+        }
+      ],
+      "edit_guard_summary": {
+        "rules_applied": [
+          "TERM_glossary_00"
+        ],
+        "rules_definition_file": [
+          "references/rules_en.json",
+          "references/rules_zh.json",
+          "references/terminology_conventions.json"
+        ],
+        "guards_enforced": [
+          "protected_tokens(equal)",
+          "measurements(equal)",
+          "negation(equal)",
+          "quantifier(equal)",
+          "hedge(equal)",
+          "degree_adverb(equal)",
+          "booster(equal)",
+          "correlation_to_causal_upgrade(forbidden)"
+        ]
+      }
+    },
+    "sources": {
+      "numbers": [
+        {
+          "value": "3",
+          "location": {
+            "material": "draft.md",
+            "line": 1,
+            "paragraph": 0,
+            "sentence": 1,
+            "char_offset": 2,
+            "pointer": "draft.md:line 1 / paragraph 0 / sentence 1",
+            "paragraph_char_offset": 2
+          },
+          "status": "unchanged"
+        },
+        {
+          "value": "1,000",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 1,
+            "char_offset": 33,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 1",
+            "paragraph_char_offset": 21
+          },
+          "status": "unchanged"
+        }
+      ],
+      "citations": [],
+      "figure_refs": [],
+      "units": [],
+      "note": "每一项都给出文件/行/段落/字符区间；status=unchanged 表示该数字/引用/图表指向在润色后逐字未变（由 preservation.protected_token_multiset 与 measurements 两项检查背书；数字口径为全文数字集合相等）。",
+      "counts": {
+        "numbers": 2,
+        "citations": 0,
+        "figure_refs": 0,
+        "units": 0
+      }
+    },
+    "uncertainty": {
+      "policy": "材料缺失、无法判断、运行失败三类分开标注；本字段只记录真实存在的不确定性，不填充模板化免责声明。",
+      "total": 7,
+      "items": [
+        {
+          "item_id": "U001",
+          "kind": "input",
+          "severity": "error",
+          "message": "case.json 不是合法 JSON：Expecting value: line 6 column 17 (char 228)",
+          "location": null,
+          "action_required": "input_check"
+        },
+        {
+          "item_id": "U002",
+          "kind": "input",
+          "severity": "warn",
+          "message": "case.json 未能解析为 JSON，case_id 由原文正则抢救得到：holdout-h12",
+          "location": null,
+          "action_required": "input_check"
+        },
+        {
+          "item_id": "U003",
+          "kind": "input",
+          "severity": "warn",
+          "message": "case.json 未能整体解析，output_contract 由原文抢救得到（2 个字段）。",
+          "location": null,
+          "action_required": "input_check"
+        },
+        {
+          "item_id": "U004",
+          "kind": "register",
+          "severity": "warn",
+          "message": "语域/绝对化：命中「proves」。绝对化/断言化表述超出数据支持范围；注意限定强度（hedging），避免把相关性写成因果或把倾向写成规律。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 2,
+            "char_offset": 127,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 2",
+            "paragraph_char_offset": 115
+          },
+          "action_required": "human_review"
+        },
+        {
+          "item_id": "U005",
+          "kind": "absolutist_claim",
+          "severity": "warn",
+          "message": "结论强度需人工确认：命中「proves、very」的句子没有数字/引用/图表依据。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 2,
+            "char_offset": 127,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 2",
+            "paragraph_char_offset": 115
+          },
+          "action_required": "human_review"
+        },
+        {
+          "item_id": "U006",
+          "kind": "strength_candidate",
+          "severity": "warn",
+          "message": "候选改动未自动落地（EN_DEGREE_ADVERB_PROPOSAL）：very  → ；守门判定 degree_strength_changed。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 1,
+            "char_offset": 71,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 1",
+            "paragraph_char_offset": 59
+          },
+          "action_required": "human_review"
+        },
+        {
+          "item_id": "U007",
+          "kind": "strength_candidate",
+          "severity": "warn",
+          "message": "候选改动未自动落地（EN_ABSOLUTIST_SOFTEN）：proves → indicates；守门判定 hedge_added。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 1,
+            "char_offset": 50,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 1",
+            "paragraph_char_offset": 38
+          },
+          "action_required": "human_review"
+        }
+      ]
+    },
+    "needs_human_confirmation": {
+      "policy": "本字段只收录「不代作者作判断」的条目：材料可疑值、无依据的结论强度、被守门拒绝的候选改动。每条都带定位与一个具体问题；确定性引擎不替作者决定改不改。",
+      "total": 3,
+      "by_kind": {
+        "absolutist_claim": 1,
+        "strength_candidate": 2
+      },
+      "items": [
+        {
+          "item_id": "H001",
+          "kind": "absolutist_claim",
+          "severity": "warn",
+          "message": "结论强度需人工确认：命中「proves、very」的句子没有数字/引用/图表依据。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 2,
+            "char_offset": 127,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 2",
+            "paragraph_char_offset": 115
+          },
+          "confirm_question": "该句含程度副词/强化词，但句内没有数字、引用编号或图表指向：请确认这处强度是否有材料支撑。引擎按结论强度守恒原则保留原文，不增不删。",
+          "engine_action": "保留原文强度，未增删程度副词或强化词。",
+          "action_required": "human_review",
+          "sentence": "The data set is shuffled each epoch and our method proves the effect is very strong."
+        },
+        {
+          "item_id": "H002",
+          "kind": "strength_candidate",
+          "severity": "warn",
+          "message": "候选改动未自动落地（EN_DEGREE_ADVERB_PROPOSAL）：very  → ；守门判定 degree_strength_changed。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 1,
+            "char_offset": 71,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 1",
+            "paragraph_char_offset": 59
+          },
+          "confirm_question": "确认该程度副词是否有数据/引用支撑：有依据则保留原强度（引擎默认保留），无依据且作者同意收缩时才可手改。",
+          "engine_action": "未落地，原文逐字保留；本条仅登记。",
+          "action_required": "human_review",
+          "rule_id": "EN_DEGREE_ADVERB_PROPOSAL",
+          "guard_reason": "degree_strength_changed",
+          "candidate": ""
+        },
+        {
+          "item_id": "H003",
+          "kind": "strength_candidate",
+          "severity": "warn",
+          "message": "候选改动未自动落地（EN_ABSOLUTIST_SOFTEN）：proves → indicates；守门判定 hedge_added。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 1,
+            "char_offset": 50,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 1",
+            "paragraph_char_offset": 38
+          },
+          "confirm_question": "确认该断言是否有对照实验或统计检验支撑；无支撑时按审稿意见改写，并同步调整结论部分的措辞强度。",
+          "engine_action": "未落地，原文逐字保留；本条仅登记。",
+          "action_required": "human_review",
+          "rule_id": "EN_ABSOLUTIST_SOFTEN",
+          "guard_reason": "hedge_added",
+          "candidate": "indicates"
+        }
+      ],
+      "empty_reason": null
+    },
+    "fidelity_declaration": {
+      "policy": "非正文块（table / code / math）一律不参与语言改写，也不做空格、标点、单位层面的归一化；本声明逐块列出位置与逐字核验结果，便于复核「没说改坏」这句话。",
+      "statement": "本稿未检出表格、代码块或公式块（0 个），因此没有保真豁免区块；全部正文都在规则可改写范围内。",
+      "counts": {
+        "table": 0,
+        "code": 0,
+        "math": 0,
+        "total": 0
+      },
+      "all_verbatim": true,
+      "blocks": []
+    },
+    "style_report": {
+      "target_profile": "journal",
+      "profile_basis": {
+        "profile": "journal",
+        "basis": "task.md 中的文体关键词计数最高",
+        "evidence": [
+          {
+            "keyword": "manuscript",
+            "count": 1
+          }
+        ],
+        "all_scores": {
+          "journal": 1
+        }
+      },
+      "applied_rules_profile_gate": "仅应用 profiles 包含「journal」或未限定文体的规则",
+      "observations": [
+        {
+          "observation_id": "STY_ABSOLUTIST_EN",
+          "category": "register",
+          "category_zh": "语域/绝对化",
+          "severity": "warn",
+          "matched": "proves",
+          "advice": "绝对化/断言化表述超出数据支持范围；注意限定强度（hedging），避免把相关性写成因果或把倾向写成规律。",
+          "location": {
+            "material": "draft.md",
+            "line": 3,
+            "paragraph": 1,
+            "sentence": 2,
+            "char_offset": 127,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 2",
+            "paragraph_char_offset": 115
+          }
+        }
+      ],
+      "observation_counts": {
+        "语域/绝对化": 1
+      },
+      "long_sentences": [],
+      "acronyms": [],
+      "note": "observations / long_sentences 只报告不改写：这些改动依赖论证结构或需要领域判断，自动改会违反最小编辑原则。"
+    },
+    "requirements": [
+      {
+        "requirement_id": "REQ_GLOSSARY_0",
+        "kind": "terminology_table",
+        "quote": "术语",
+        "source": {
+          "file": "task.md",
+          "char_span": [
+            10,
+            12
+          ],
+          "line": 1
+        },
+        "extra": {},
+        "check": {
+          "machine_checkable": true,
+          "status": "covered",
+          "detail": "术语表输出 1 组（仅在原文出现不一致或调用方给术语表时才有条目）。",
+          "reference": "terminology"
+        }
+      },
+      {
+        "requirement_id": "REQ_EDITS_1",
+        "kind": "edit_log",
+        "quote": "逐句",
+        "source": {
+          "file": "task.md",
+          "char_span": [
+            36,
+            38
+          ],
+          "line": 1
+        },
+        "extra": {},
+        "check": {
+          "machine_checkable": true,
+          "status": "pass",
+          "detail": "逐条修改记录 2 条，含原文/改文/类型/理由/位置。",
+          "reference": "edits"
+        }
+      },
+      {
+        "requirement_id": "REQ_EDITS_2",
+        "kind": "edit_log",
+        "quote": "修改说明",
+        "source": {
+          "file": "task.md",
+          "char_span": [
+            38,
+            42
+          ],
+          "line": 1
+        },
+        "extra": {},
+        "check": {
+          "machine_checkable": true,
+          "status": "pass",
+          "detail": "逐条修改记录 2 条，含原文/改文/类型/理由/位置。",
+          "reference": "edits"
+        }
+      }
+    ],
+    "metrics": {
+      "runtime_seconds": 0.06,
+      "materials": [
+        {
+          "name": "draft.md",
+          "chars": 160,
+          "language": "en",
+          "blocks": {
+            "heading": 1,
+            "blank": 1,
+            "prose": 1
+          },
+          "paragraphs": 2,
+          "sentences": 3
+        }
+      ],
+      "edits_total": 2,
+      "edits_per_1000_chars": 12.5,
+      "edits_by_category": {
+        "术语一致性": 2
+      },
+      "edits_by_risk": {
+        "low": 2
+      },
+      "rejected_edits_total": 2,
+      "idempotent_recheck_new_edits": 0,
+      "char_count_before": 160,
+      "char_count_after": 158,
+      "word_count_before": 30,
+      "word_count_after": 28
+    },
+    "status": {
+      "state": "ok",
+      "detail": "全部保真检查通过",
+      "materials_processed": 1,
+      "edits_applied": 2,
+      "edits_rejected": 2,
+      "idempotency_drift": 0
+    },
+    "summary": "对 1 份材料（160 字符 / 2 段落）做确定性学术润色：应用 2 处修改（术语一致性 2），守门回退 2 条候选修改，保真检查全部通过；对润色结果重复运行同一流水线新增修改 0 条。"
+  },
+  "parse": {
+    "status": "partial",
+    "detail": "稿件的正文可读，但 1 项读取错误需要说明（见 warnings）。",
+    "question": "输入能不能读（与 case_status 相互独立，不可互相替代）",
+    "case_json_present": false,
+    "task_md_present": true,
+    "materials_read": [
+      {
+        "name": "draft.md",
+        "chars": 160,
+        "language": "en",
+        "encoding": "utf-8",
+        "locator": {
+          "material": "draft.md",
+          "char_start": 0,
+          "char_end": 160,
+          "line_start": 1,
+          "line_end": 3
+        }
+      }
+    ],
+    "files_examined": [
+      {
+        "name": "case.json",
+        "bytes": 288,
+        "encoding": "utf-8-sig"
+      },
+      {
+        "name": "task.md",
+        "bytes": 89,
+        "encoding": "utf-8-sig"
+      }
+    ],
+    "warnings": [
+      {
+        "level": "error",
+        "message": "case.json 不是合法 JSON：Expecting value: line 6 column 17 (char 228)"
+      },
+      {
+        "level": "warn",
+        "message": "case.json 未能解析为 JSON，case_id 由原文正则抢救得到：holdout-h12"
+      },
+      {
+        "level": "warn",
+        "message": "case.json 未能整体解析，output_contract 由原文抢救得到（2 个字段）。"
+      }
+    ],
+    "reading_errors": 1,
+    "reading_notes": 2
+  },
+  "parse_status": "partial",
+  "case_status": {
+    "status": "complete",
+    "detail": "全部 2 个必填字段都有值，且每一个都通过了逐字引用与数字溯源校验。",
+    "question": "合同的必填项答没答完（与 parse.status 相互独立）",
+    "rule": "状态由校验决定，不由乐观决定：骨架阶段一律 incomplete；答不出必填项写 missing_information 并记 blocked；只有全部必填字段都有值且通过证据校验才允许 complete。",
+    "required_fields": 2,
+    "answered_fields": 2,
+    "unanswered_fields": [],
+    "evidence_failed_fields": []
+  },
+  "missing_information": [],
+  "answer_evidence": [
+    {
+      "field": "cleaned_manuscript",
+      "declared_description": "润色后的完整正文。",
+      "producer": "polished_text",
+      "value_kind": "string",
+      "answered": true,
+      "unanswered_reason": null,
+      "partial_declared": false,
+      "evidence_mode": "document_scope",
+      "evidence_count": 1,
+      "evidence_truncated": false,
+      "page": null,
+      "page_available": false,
+      "quote": "# 3 Method\n\nWe use a data set of 1,000 samples and the back bone is frozen. The data set is shuffled each epoch and our method proves the effect is very strong.",
+      "quote_verbatim": true,
+      "locator": {
+        "material": "draft.md",
+        "page": null,
+        "page_end": null,
+        "page_available": false,
+        "line_start": 1,
+        "line_end": 3,
+        "paragraph": 0,
+        "sentence": 1,
+        "char_start": 0,
+        "char_end": 160,
+        "pointer": "draft.md:line 1-3 / paragraph 0 / sentence 1 / chars 0-160"
+      },
+      "numbers_in_answer": [
+        "3",
+        "1,000"
+      ],
+      "numbers_untraced": [],
+      "number_basis": "source_document",
+      "verified": true,
+      "verification_reason": "本字段 1 条证据全部通过（document_scope=1）：逐字引用回原文命中 0 条、带定位 0 条、数字 2 个全部可在引用/源稿中找到。",
+      "items": [
+        {
+          "answer": "# 3 Method\n\nWe use a dataset of 1,000 samples and the back bone is frozen. The dataset is shuffled each epoch and our method proves the effect is very strong.",
+          "answer_truncated": false,
+          "evidence_mode": "document_scope",
+          "number_basis": "source_document",
+          "source_ref": "polished_text",
+          "quote": "# 3 Method\n\nWe use a data set of 1,000 samples and the back bone is frozen. The data set is shuffled each epoch and our method proves the effect is very strong.",
+          "quote_verbatim": true,
+          "declared_line": null,
+          "locator": {
+            "material": "draft.md",
+            "page": null,
+            "page_end": null,
+            "page_available": false,
+            "line_start": 1,
+            "line_end": 3,
+            "paragraph": 0,
+            "sentence": 1,
+            "char_start": 0,
+            "char_end": 160,
+            "pointer": "draft.md:line 1-3 / paragraph 0 / sentence 1 / chars 0-160"
+          },
+          "page": null,
+          "page_available": false,
+          "numbers_in_answer": [
+            "3",
+            "1,000"
+          ],
+          "numbers_untraced": [],
+          "verified": true,
+          "reason": null
+        }
+      ],
+      "evidence_mode_counts": {
+        "document_scope": 1
+      }
+    },
+    {
+      "field": "edit_ledger",
+      "declared_description": "逐条修改记录：原文、改文、修改类型、理由。",
+      "producer": "edits",
+      "value_kind": "list",
+      "answered": true,
+      "unanswered_reason": null,
+      "partial_declared": false,
+      "evidence_mode": "verbatim_claim",
+      "evidence_count": 2,
+      "evidence_truncated": false,
+      "page": null,
+      "page_available": false,
+      "quote": "data set",
+      "quote_verbatim": true,
+      "locator": {
+        "material": "draft.md",
+        "page": null,
+        "page_end": null,
+        "page_available": false,
+        "line_start": 3,
+        "line_end": 3,
+        "paragraph": 1,
+        "sentence": 1,
+        "char_start": 21,
+        "char_end": 29,
+        "pointer": "draft.md:line 3 / paragraph 1 / sentence 1 / chars 21-29"
+      },
+      "numbers_in_answer": [],
+      "numbers_untraced": [],
+      "number_basis": "quote",
+      "verified": true,
+      "verification_reason": "本字段 2 条证据全部通过（verbatim_claim=2）：逐字引用回原文命中 2 条、带定位 0 条、数字 0 个全部可在引用/源稿中找到。",
+      "items": [
+        {
+          "answer": "data set",
+          "answer_truncated": false,
+          "evidence_mode": "verbatim_claim",
+          "number_basis": "quote",
+          "source_ref": "TERM_glossary_00",
+          "quote": "data set",
+          "quote_verbatim": true,
+          "declared_line": null,
+          "locator": {
+            "material": "draft.md",
+            "page": null,
+            "page_end": null,
+            "page_available": false,
+            "line_start": 3,
+            "line_end": 3,
+            "paragraph": 1,
+            "sentence": 1,
+            "char_start": 21,
+            "char_end": 29,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 1 / chars 21-29"
+          },
+          "page": null,
+          "page_available": false,
+          "numbers_in_answer": [],
+          "numbers_untraced": [],
+          "verified": true,
+          "reason": null
+        },
+        {
+          "answer": "data set",
+          "answer_truncated": false,
+          "evidence_mode": "verbatim_claim",
+          "number_basis": "quote",
+          "source_ref": "TERM_glossary_00",
+          "quote": "data set",
+          "quote_verbatim": true,
+          "declared_line": null,
+          "locator": {
+            "material": "draft.md",
+            "page": null,
+            "page_end": null,
+            "page_available": false,
+            "line_start": 3,
+            "line_end": 3,
+            "paragraph": 1,
+            "sentence": 2,
+            "char_start": 80,
+            "char_end": 88,
+            "pointer": "draft.md:line 3 / paragraph 1 / sentence 2 / chars 80-88"
+          },
+          "page": null,
+          "page_available": false,
+          "numbers_in_answer": [],
+          "numbers_untraced": [],
+          "verified": true,
+          "reason": null
+        }
+      ],
+      "evidence_mode_counts": {
+        "verbatim_claim": 2
+      }
+    }
+  ],
+  "verification": {
+    "checks": [
+      {
+        "id": "parse.status_derived",
+        "what_was_run": "读输入：case.json / task.md / 稿件文件的编码与可读性，逐项记录",
+        "pass": true,
+        "detail": "parse.status=partial；可读材料 1 份；读取错误 1 项；读取提示 2 项。",
+        "checked": 1
+      },
+      {
+        "id": "parse.blocks_well_formed",
+        "what_was_run": "逐材料复核分块结果本身：每个块的字符区间必须落在材料长度内、单调不减且互不重叠（重叠块会把同一段原文拼两次，直接污染 polished_text）",
+        "pass": true,
+        "detail": "检查 3 个块；越界/重叠 0 个。",
+        "checked": 3,
+        "failed": 0
+      },
+      {
+        "id": "contract.required_fields_non_empty",
+        "what_was_run": "逐个声明字段取值并判断是否有值（not_found / 空集合均记为未作答）",
+        "pass": true,
+        "detail": "声明必填字段 2 个，已有值 2 个，未作答 0 个。",
+        "checked": 2,
+        "failed": 0
+      },
+      {
+        "id": "contract.coverage_recorded",
+        "what_was_run": "核对 output_contract_resolution 是否逐字段记录了匹配依据（producer / 分数 / 关键词）",
+        "pass": true,
+        "detail": "解析记录 2 条，覆盖声明字段 2/2；每条含 field / matched_producer / score / matched_keywords，结果值以 field 为真键落在 result.json 顶层。",
+        "checked": 2,
+        "failed": 0
+      },
+      {
+        "id": "evidence.quote_verbatim_found",
+        "what_was_run": "把每条答案自带的引用回原文做逐字查找（str.find），命中才算通过",
+        "pass": true,
+        "detail": "checked=3 verified=3（3 条答案带自带引用；location_only / structural 两类不计入本项，其模式见 answer_evidence.evidence_mode）。",
+        "checked": 3,
+        "failed": 0
+      },
+      {
+        "id": "evidence.numbers_traced",
+        "what_was_run": "答案里出现的每个数字，必须能在它自己的引用里找到（全文类答案则在源稿数字集合里找）",
+        "pass": true,
+        "detail": "checked=2 traced=2（只统计答案对原文的引用内容 original/revised/canonical/variants/value/token，不统计引擎自述文字与 edit_id/行号/字符偏移等簿记）。",
+        "checked": 2,
+        "failed": 0
+      },
+      {
+        "id": "evidence.locator_landable",
+        "what_was_run": "对只带定位的答案，核对该定位能落到材料内、且声明的行号与由字符偏移算出的行号一致",
+        "pass": true,
+        "detail": "checked=0 matched=0（location_only 型答案 0 条）。",
+        "checked": 0,
+        "failed": 0
+      },
+      {
+        "id": "evidence.every_answer_states_its_mode",
+        "what_was_run": "逐字段检查 answer_evidence 是否声明了证据类型，并统计各类型条数（避免把「无需回查」的答案混进「逐字核验通过」的分母）",
+        "pass": true,
+        "detail": "已作答 2 个字段，类型分布：document_scope=1, verbatim_claim=2；未声明类型的字段 无。library: prose/structural/no_source_occurrence 三类不计入逐字引用与数字溯源。",
+        "checked": 2,
+        "failed": 0
+      },
+      {
+        "id": "status.missing_information_consistent",
+        "what_was_run": "核对 missing_information 与 case_status 的一致性：有缺项必须 blocked，无缺项不得 blocked",
+        "pass": true,
+        "detail": "missing_information 0 条（kind 全部合法=True），case_status=complete；每条含 field / kind / detail / hint 四要素。",
+        "checked": 0
+      },
+      {
+        "id": "status.two_statuses_separate",
+        "what_was_run": "核对 parse.status 与 case_status 是两个独立字段，且 complete 不会被乐观写出",
+        "pass": true,
+        "detail": "parse.status=partial（读得了）/ case_status=complete（答完没）；complete 的充要条件已在 decide_case_status 中逐条判定。"
+      },
+      {
+        "id": "structure.locators_present",
+        "what_was_run": "逐条检查 document_structure 的标题/章节/段落是否有 locator（材料名+行号+段落号+字符区间）",
+        "pass": true,
+        "detail": "材料 1 份，带 locator 的标题/段落条目 3 条，缺 locator 的材料 无。",
+        "checked": 3,
+        "failed": 0
+      },
+      {
+        "id": "structure.pages_not_invented",
+        "what_was_run": "统计分页标记来源；无标记时 page 必须为 null 而不是猜一个页码",
+        "pass": true,
+        "detail": "page_scheme=none；有页可依的字段 0 个；输入没有任何分页标记（无换页符、无 --- page N --- / [page N] / <!-- page N -->），因此 page 一律为 null，位置退化为 行号 / 段落号 / 句号 / 字符区间；不编造页码。",
+        "checked": 2
+      },
+      {
+        "id": "preservation.overall_pass",
+        "what_was_run": "复用引擎的保真核验结果（数字/单位/引用/限定强度/否定/量词守恒）",
+        "pass": true,
+        "detail": "保真检查 failure_count=0，checks=17 条。"
+      }
+    ],
+    "executed": 13,
+    "passed": 13,
+    "failed": 0,
+    "all_pass": true,
+    "how_to_reproduce": "python scripts/polish.py --input <case> --output <dir> 另行复盘；全套断言（含本层）由 python scripts/run_examples.py --outdir <dir> 重跑，退出码 0 表示全部通过。",
+    "counts_note": "每一项的 checked/failed 都是本次运行实测计数；answer_evidence 中 evidence_mode=structural 的字段没有可引用内容，本表不把它算作引用通过，而是单列。"
+  },
+  "document_structure": {
+    "materials": [
+      {
+        "name": "draft.md",
+        "language": "en",
+        "encoding": "utf-8",
+        "page_scheme": "none",
+        "pages_detected": 0,
+        "title": {
+          "text": "# 3 Method",
+          "source": "first_heading",
+          "locator": {
+            "material": "draft.md",
+            "page": null,
+            "page_end": null,
+            "page_available": false,
+            "line_start": 1,
+            "line_end": 1,
+            "paragraph": 0,
+            "sentence": 1,
+            "char_start": 0,
+            "char_end": 10,
+            "pointer": "draft.md:line 1 / paragraph 0 / sentence 1 / chars 0-10"
+          }
+        },
+        "heading_count": 1,
+        "headings": [
+          {
+            "text": "# 3 Method",
+            "level": 1,
+            "locator": {
+              "material": "draft.md",
+              "page": null,
+              "page_end": null,
+              "page_available": false,
+              "line_start": 1,
+              "line_end": 1,
+              "paragraph": 0,
+              "sentence": 1,
+              "char_start": 0,
+              "char_end": 10,
+              "pointer": "draft.md:line 1 / paragraph 0 / sentence 1 / chars 0-10"
+            }
+          }
+        ],
+        "section_tree": [
+          {
+            "index": 1,
+            "heading": "# 3 Method",
+            "level": 1,
+            "locator": {
+              "material": "draft.md",
+              "page": null,
+              "page_end": null,
+              "page_available": false,
+              "line_start": 1,
+              "line_end": 1,
+              "paragraph": 0,
+              "sentence": 1,
+              "char_start": 0,
+              "char_end": 10,
+              "pointer": "draft.md:line 1 / paragraph 0 / sentence 1 / chars 0-10"
+            },
+            "children": []
+          }
+        ],
+        "paragraph_count": 2,
+        "paragraphs": [
+          {
+            "index": 0,
+            "kind": "heading",
+            "sentences": 1,
+            "chars": 10,
+            "preview": "# 3 Method",
+            "locator": {
+              "material": "draft.md",
+              "page": null,
+              "page_end": null,
+              "page_available": false,
+              "line_start": 1,
+              "line_end": 1,
+              "paragraph": 0,
+              "sentence": 1,
+              "char_start": 0,
+              "char_end": 10,
+              "pointer": "draft.md:line 1 / paragraph 0 / sentence 1 / chars 0-10"
+            }
+          },
+          {
+            "index": 1,
+            "kind": "prose",
+            "sentences": 2,
+            "chars": 148,
+            "preview": "We use a data set of 1,000 samples and the back bone is frozen. The data set is shuffled each epoch and our method prove",
+            "locator": {
+              "material": "draft.md",
+              "page": null,
+              "page_end": null,
+              "page_available": false,
+              "line_start": 3,
+              "line_end": 3,
+              "paragraph": 1,
+              "sentence": 1,
+              "char_start": 12,
+              "char_end": 160,
+              "pointer": "draft.md:line 3 / paragraph 1 / sentence 1 / chars 12-160"
+            }
+          }
+        ],
+        "non_prose_blocks": [],
+        "counts": {
+          "headings": 1,
+          "paragraphs": 2,
+          "sentences": 3,
+          "tables": 0,
+          "code_blocks": 0,
+          "math_blocks": 0,
+          "chars": 160,
+          "lines": 3
+        },
+        "locator": {
+          "material": "draft.md",
+          "char_start": 0,
+          "char_end": 160,
+          "line_start": 1,
+          "line_end": 3,
+          "page": null,
+          "page_available": false
+        }
+      }
+    ],
+    "totals": {
+      "materials": 1,
+      "headings": 1,
+      "paragraphs": 2,
+      "sentences": 3,
+      "tables": 0,
+      "code_blocks": 0,
+      "math_blocks": 0,
+      "pages": 0
+    },
+    "page_scheme": [
+      "none"
+    ],
+    "page_note": "输入没有任何分页标记（无换页符、无 --- page N --- / [page N] / <!-- page N -->），因此 page 一律为 null，位置退化为 行号 / 段落号 / 句号 / 字符区间；不编造页码。",
+    "note": "标题 / 章节树 / 段落 / 表格 / 代码 / 公式块逐条给出可定位位置（material + 行号 + 段落号 + 句号 + 字符区间 [+ 页码]）。"
+  },
+  "evidence_stats": {
+    "fields_total": 2,
+    "fields_answered": 2,
+    "fields_verified": 2,
+    "fields_structural": 0,
+    "fields_prose": 0,
+    "items_total": 3,
+    "quote_checked": 3,
+    "quote_verified": 3,
+    "location_checked": 0,
+    "location_matched": 0,
+    "numbers_checked": 2,
+    "numbers_traced": 2,
+    "fields_with_page": 0,
+    "rows_by_mode": {
+      "document_scope": 1,
+      "verbatim_claim": 2
+    },
+    "external_files_read": []
+  },
+  "contract_fields": {
+    "cleaned_manuscript": "# 3 Method\n\nWe use a dataset of 1,000 samples and the back bone is frozen. The dataset is shuffled each epoch and our method proves the effect is very strong.",
+    "edit_ledger": [
+      {
+        "rule_id": "TERM_glossary_00",
+        "category": "terminology",
+        "category_zh": "术语一致性",
+        "reason": "全篇统一为「dataset」：原文存在 data set 与 dataset 混用，按出现频次/术语表判定规范形式。",
+        "risk": "low",
+        "confidence": "high",
+        "orig_span": [
+          21,
+          29
+        ],
+        "original": "data set",
+        "revised": "dataset",
+        "material": "draft.md",
+        "paragraph": 1,
+        "block_index": 1,
+        "prose_index": 1,
+        "para_span": [
+          9,
+          17
+        ],
+        "sentence": 1,
+        "sentence_span": [
+          0,
+          63
+        ],
+        "material_lang": "en",
+        "line": 3,
+        "pointer": "draft.md:line 3 / 块 1 / 第 1 段正文 / 句 1 / 字符 21-29",
+        "edit_id": "E0001"
+      },
+      {
+        "rule_id": "TERM_glossary_00",
+        "category": "terminology",
+        "category_zh": "术语一致性",
+        "reason": "全篇统一为「dataset」：原文存在 data set 与 dataset 混用，按出现频次/术语表判定规范形式。",
+        "risk": "low",
+        "confidence": "high",
+        "orig_span": [
+          80,
+          88
+        ],
+        "original": "data set",
+        "revised": "dataset",
+        "material": "draft.md",
+        "paragraph": 1,
+        "block_index": 1,
+        "prose_index": 1,
+        "para_span": [
+          68,
+          76
+        ],
+        "sentence": 2,
+        "sentence_span": [
+          64,
+          148
+        ],
+        "material_lang": "en",
+        "line": 3,
+        "pointer": "draft.md:line 3 / 块 1 / 第 1 段正文 / 句 2 / 字符 80-88",
+        "edit_id": "E0002"
+      }
+    ]
+  }
+}
