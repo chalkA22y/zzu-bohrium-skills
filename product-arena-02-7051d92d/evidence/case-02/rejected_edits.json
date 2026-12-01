@@ -1,0 +1,32 @@
+{
+  "policy": "只登记被守门拒绝的候选与 propose_only 候选；原文一律逐字保留。空台账也要写明为什么为空，避免出现无法解读的空数组文件。",
+  "total": 1,
+  "items": [
+    {
+      "rule_id": "ZH_DEGREE_ADVERB_PROPOSAL",
+      "reason": "degree_strength_changed",
+      "detail": {
+        "degree": {
+          "before": 1,
+          "after": 0,
+          "matched_before": [
+            "非常"
+          ]
+        }
+      },
+      "orig_span": [
+        64,
+        66
+      ],
+      "matched": "非常",
+      "candidate": "",
+      "propose_only": true,
+      "escalate": true,
+      "human_action": "确认该处程度副词是否有数据/引用支撑：有依据则保留原强度（引擎默认保留），无依据且作者同意收缩时才可手改；引擎不自动删除。",
+      "material": "draft.md",
+      "paragraph": 3,
+      "block_index": 3
+    }
+  ],
+  "empty_reason": null
+}
