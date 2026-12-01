@@ -1,0 +1,75 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1085 >>
+stream
+BT
+/F1 14 Tf
+72 720 Td
+(Glucose Uptake in Cultured Cells: A Synthetic Example) Tj
+ET
+BT
+/F1 12 Tf
+1 0 0 1 72 690 Tm
+(Abstract) Tj
+/F1 11 Tf
+1 0 0 1 72 662 Tm
+(We measured glucose uptake in cultured cells. The transporter GLUT4 was overexpressed in vitro, and uptake increased 2.5-fold at 10 mM glucose [1].) Tj
+/F1 11 Tf
+1 0 0 1 72 634 Tm
+(Table 1. Uptake by treatment group.) Tj
+/F1 11 Tf
+1 0 0 1 72 606 Tm
+(Group  n  Uptake \(nmol/min\)) Tj
+/F1 11 Tf
+1 0 0 1 72 578 Tm
+(Control  6  3.1) Tj
+/F1 11 Tf
+1 0 0 1 72 550 Tm
+(Inhibitor  6  1.9) Tj
+/F1 11 Tf
+1 0 0 1 72 522 Tm
+(Figure 1. Dose-response curve for GLUT4.) Tj
+/F1 11 Tf
+1 0 0 1 72 494 Tm
+(Uptake = Vmax [S] / \(Km + [S]\)    \(1\)) Tj
+/F1 11 Tf
+1 0 0 1 72 466 Tm
+(Results) Tj
+/F1 11 Tf
+1 0 0 1 72 438 Tm
+(Uptake did not differ between groups \(p < 0.05\); however, the inhibitor reduced transport by 40%. This may suggest a potential role for GLUT4. See Fig. 1 and Table 2.) Tj
+/F1 11 Tf
+1 0 0 1 72 410 Tm
+(References) Tj
+/F1 11 Tf
+1 0 0 1 72 382 Tm
+([1] Example A, et al. J Synthetic Biol. 2020;10.0000/example) Tj
+/F1 11 Tf
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001378 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1448
+%%EOF
