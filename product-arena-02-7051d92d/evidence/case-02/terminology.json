@@ -1,0 +1,527 @@
+[
+  {
+    "group_id": "declared_00",
+    "kind": "glossary_declared",
+    "canonical": "卷积神经网络",
+    "variants_found": [],
+    "occurrences": {
+      "卷积神经网络": 1
+    },
+    "decision": "术语表登记：写法已一致",
+    "basis": "调用方提供的 glossary 条目（authoritative）",
+    "locations": {
+      "卷积神经网络": [
+        {
+          "material": "draft.md",
+          "line": 5,
+          "paragraph": 2,
+          "sentence": 1,
+          "char_offset": 37,
+          "pointer": "draft.md:line 5 / paragraph 2 / sentence 1",
+          "paragraph_char_offset": 5
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "首次出现给出缩写 CNN 后可全篇使用 CNN。"
+  },
+  {
+    "group_id": "declared_01",
+    "kind": "glossary_declared",
+    "canonical": "深度学习",
+    "variants_found": [],
+    "occurrences": {
+      "深度学习": 0
+    },
+    "decision": "术语表登记：写法已一致",
+    "basis": "调用方提供的 glossary 条目（authoritative）",
+    "locations": {
+      "深度学习": []
+    },
+    "enforced": false,
+    "note": "统一写法。"
+  },
+  {
+    "group_id": "zh_term_数据集",
+    "kind": "cjk_term",
+    "canonical": "数据集",
+    "variants_found": [],
+    "occurrences": {
+      "数据集": 4
+    },
+    "locations": {
+      "数据集": [
+        {
+          "material": "draft.md",
+          "line": 3,
+          "paragraph": 1,
+          "sentence": 1,
+          "char_offset": 22,
+          "pointer": "draft.md:line 3 / paragraph 1 / sentence 1",
+          "paragraph_char_offset": 7
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "术语约定库登记词。",
+    "decision": "登记为规范写法（共 4 处）",
+    "basis": "命中术语约定库 zh_term_seeds。"
+  },
+  {
+    "group_id": "zh_pair_卷积神经网络_CNN_",
+    "kind": "term_pair",
+    "canonical": "卷积神经网络（CNN）",
+    "variants_found": [
+      "卷积神经网络",
+      "CNN"
+    ],
+    "occurrences": {
+      "卷积神经网络": 1,
+      "CNN": 1
+    },
+    "locations": {
+      "卷积神经网络": [
+        {
+          "material": "draft.md",
+          "line": 5,
+          "paragraph": 2,
+          "sentence": 1,
+          "char_offset": 37,
+          "pointer": "draft.md:line 5 / paragraph 2 / sentence 1",
+          "paragraph_char_offset": 5
+        }
+      ],
+      "CNN": [
+        {
+          "material": "draft.md",
+          "line": 5,
+          "paragraph": 2,
+          "sentence": 1,
+          "char_offset": 37,
+          "pointer": "draft.md:line 5 / paragraph 2 / sentence 1",
+          "paragraph_char_offset": 5
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "中文全称与缩写对照：首次出现给出全称+缩写，其后可直接用缩写。",
+    "decision": "全篇一致：中文全称与缩写成对出现，缩写 卷积神经网络（CNN） 仅在定义处使用",
+    "basis": "扫描「中文全称（ABC）」对照式；对应关系来自原文自身，未外部补造。"
+  },
+  {
+    "group_id": "zh_latin_ResNet_50",
+    "kind": "latin_term",
+    "canonical": "ResNet-50",
+    "variants_found": [],
+    "occurrences": {
+      "ResNet-50": 1
+    },
+    "locations": {
+      "ResNet-50": [
+        {
+          "material": "draft.md",
+          "line": 5,
+          "paragraph": 2,
+          "sentence": 4,
+          "char_offset": 153,
+          "pointer": "draft.md:line 5 / paragraph 2 / sentence 4",
+          "paragraph_char_offset": 121
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "中文材料中的西文术语/型号；全篇写法（大小写、连字符）须一致。",
+    "decision": "保持原写法（共 1 处，大小写与连字符一致）",
+    "basis": "中文正文中的西文术语/型号逐个登记并计数；未做替换（术语表以登记为主）。"
+  },
+  {
+    "group_id": "zh_term_骨干网络",
+    "kind": "cjk_term",
+    "canonical": "骨干网络",
+    "variants_found": [],
+    "occurrences": {
+      "骨干网络": 2
+    },
+    "locations": {
+      "骨干网络": [
+        {
+          "material": "draft.md",
+          "line": 5,
+          "paragraph": 2,
+          "sentence": 4,
+          "char_offset": 165,
+          "pointer": "draft.md:line 5 / paragraph 2 / sentence 4",
+          "paragraph_char_offset": 133
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "术语约定库登记词。",
+    "decision": "登记为规范写法（共 2 处）",
+    "basis": "命中术语约定库 zh_term_seeds。"
+  },
+  {
+    "group_id": "zh_term_批量大小",
+    "kind": "cjk_term",
+    "canonical": "批量大小",
+    "variants_found": [],
+    "occurrences": {
+      "批量大小": 2
+    },
+    "locations": {
+      "批量大小": [
+        {
+          "material": "draft.md",
+          "line": 5,
+          "paragraph": 2,
+          "sentence": 4,
+          "char_offset": 207,
+          "pointer": "draft.md:line 5 / paragraph 2 / sentence 4",
+          "paragraph_char_offset": 175
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "术语约定库登记词。",
+    "decision": "登记为规范写法（共 2 处）",
+    "basis": "命中术语约定库 zh_term_seeds。"
+  },
+  {
+    "group_id": "zh_latin_epoch",
+    "kind": "latin_term",
+    "canonical": "epoch",
+    "variants_found": [],
+    "occurrences": {
+      "epoch": 1
+    },
+    "locations": {
+      "epoch": [
+        {
+          "material": "draft.md",
+          "line": 5,
+          "paragraph": 2,
+          "sentence": 4,
+          "char_offset": 226,
+          "pointer": "draft.md:line 5 / paragraph 2 / sentence 4",
+          "paragraph_char_offset": 194
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "中文材料中的西文术语/型号；全篇写法（大小写、连字符）须一致。",
+    "decision": "保持原写法（共 1 处，大小写与连字符一致）",
+    "basis": "中文正文中的西文术语/型号逐个登记并计数；未做替换（术语表以登记为主）。"
+  },
+  {
+    "group_id": "zh_latin_NVIDIA",
+    "kind": "latin_term",
+    "canonical": "NVIDIA",
+    "variants_found": [],
+    "occurrences": {
+      "NVIDIA": 1
+    },
+    "locations": {
+      "NVIDIA": [
+        {
+          "material": "draft.md",
+          "line": 5,
+          "paragraph": 2,
+          "sentence": 5,
+          "char_offset": 242,
+          "pointer": "draft.md:line 5 / paragraph 2 / sentence 5",
+          "paragraph_char_offset": 210
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "中文材料中的西文术语/型号；全篇写法（大小写、连字符）须一致。",
+    "decision": "保持原写法（共 1 处，大小写与连字符一致）",
+    "basis": "中文正文中的西文术语/型号逐个登记并计数；未做替换（术语表以登记为主）。"
+  },
+  {
+    "group_id": "zh_latin_V100",
+    "kind": "latin_term",
+    "canonical": "V100",
+    "variants_found": [],
+    "occurrences": {
+      "V100": 1
+    },
+    "locations": {
+      "V100": [
+        {
+          "material": "draft.md",
+          "line": 5,
+          "paragraph": 2,
+          "sentence": 5,
+          "char_offset": 249,
+          "pointer": "draft.md:line 5 / paragraph 2 / sentence 5",
+          "paragraph_char_offset": 217
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "中文材料中的西文术语/型号；全篇写法（大小写、连字符）须一致。",
+    "decision": "保持原写法（共 1 处，大小写与连字符一致）",
+    "basis": "中文正文中的西文术语/型号逐个登记并计数；未做替换（术语表以登记为主）。"
+  },
+  {
+    "group_id": "zh_latin_GPU",
+    "kind": "latin_term",
+    "canonical": "GPU",
+    "variants_found": [],
+    "occurrences": {
+      "GPU": 1
+    },
+    "locations": {
+      "GPU": [
+        {
+          "material": "draft.md",
+          "line": 5,
+          "paragraph": 2,
+          "sentence": 5,
+          "char_offset": 254,
+          "pointer": "draft.md:line 5 / paragraph 2 / sentence 5",
+          "paragraph_char_offset": 222
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "中文材料中的西文术语/型号；全篇写法（大小写、连字符）须一致。",
+    "decision": "保持原写法（共 1 处，大小写与连字符一致）",
+    "basis": "中文正文中的西文术语/型号逐个登记并计数；未做替换（术语表以登记为主）。"
+  },
+  {
+    "group_id": "zh_term_学习率衰减",
+    "kind": "cjk_term",
+    "canonical": "学习率衰减",
+    "variants_found": [],
+    "occurrences": {
+      "学习率衰减": 2
+    },
+    "locations": {
+      "学习率衰减": [
+        {
+          "material": "draft.md",
+          "line": 5,
+          "paragraph": 2,
+          "sentence": 5,
+          "char_offset": 289,
+          "pointer": "draft.md:line 5 / paragraph 2 / sentence 5",
+          "paragraph_char_offset": 257
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "术语约定库登记词。",
+    "decision": "登记为规范写法（共 2 处）",
+    "basis": "命中术语约定库 zh_term_seeds。"
+  },
+  {
+    "group_id": "zh_term_余弦退火",
+    "kind": "cjk_term",
+    "canonical": "余弦退火",
+    "variants_found": [],
+    "occurrences": {
+      "余弦退火": 2
+    },
+    "locations": {
+      "余弦退火": [
+        {
+          "material": "draft.md",
+          "line": 5,
+          "paragraph": 2,
+          "sentence": 5,
+          "char_offset": 298,
+          "pointer": "draft.md:line 5 / paragraph 2 / sentence 5",
+          "paragraph_char_offset": 266
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "术语约定库登记词。",
+    "decision": "登记为规范写法（共 2 处）",
+    "basis": "命中术语约定库 zh_term_seeds。"
+  },
+  {
+    "group_id": "zh_term_随机种子",
+    "kind": "cjk_term",
+    "canonical": "随机种子",
+    "variants_found": [],
+    "occurrences": {
+      "随机种子": 2
+    },
+    "locations": {
+      "随机种子": [
+        {
+          "material": "draft.md",
+          "line": 7,
+          "paragraph": 3,
+          "sentence": 1,
+          "char_offset": 324,
+          "pointer": "draft.md:line 7 / paragraph 3 / sentence 1",
+          "paragraph_char_offset": 17
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "术语约定库登记词。",
+    "decision": "登记为规范写法（共 2 处）",
+    "basis": "命中术语约定库 zh_term_seeds。"
+  },
+  {
+    "group_id": "zh_term_准确率",
+    "kind": "cjk_term",
+    "canonical": "准确率",
+    "variants_found": [],
+    "occurrences": {
+      "准确率": 6
+    },
+    "locations": {
+      "准确率": [
+        {
+          "material": "draft.md",
+          "line": 7,
+          "paragraph": 3,
+          "sentence": 2,
+          "char_offset": 380,
+          "pointer": "draft.md:line 7 / paragraph 3 / sentence 2",
+          "paragraph_char_offset": 73
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "术语约定库登记词。",
+    "decision": "登记为规范写法（共 6 处）",
+    "basis": "命中术语约定库 zh_term_seeds。"
+  },
+  {
+    "group_id": "zh_term_训练曲线",
+    "kind": "cjk_term",
+    "canonical": "训练曲线",
+    "variants_found": [],
+    "occurrences": {
+      "训练曲线": 2
+    },
+    "locations": {
+      "训练曲线": [
+        {
+          "material": "draft.md",
+          "line": 7,
+          "paragraph": 3,
+          "sentence": 3,
+          "char_offset": 408,
+          "pointer": "draft.md:line 7 / paragraph 3 / sentence 3",
+          "paragraph_char_offset": 101
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "术语约定库登记词。",
+    "decision": "登记为规范写法（共 2 处）",
+    "basis": "命中术语约定库 zh_term_seeds。"
+  },
+  {
+    "group_id": "zh_term_混淆矩阵",
+    "kind": "cjk_term",
+    "canonical": "混淆矩阵",
+    "variants_found": [],
+    "occurrences": {
+      "混淆矩阵": 2
+    },
+    "locations": {
+      "混淆矩阵": [
+        {
+          "material": "draft.md",
+          "line": 7,
+          "paragraph": 3,
+          "sentence": 3,
+          "char_offset": 418,
+          "pointer": "draft.md:line 7 / paragraph 3 / sentence 3",
+          "paragraph_char_offset": 111
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "术语约定库登记词。",
+    "decision": "登记为规范写法（共 2 处）",
+    "basis": "命中术语约定库 zh_term_seeds。"
+  },
+  {
+    "group_id": "zh_term_基线方法",
+    "kind": "cjk_term",
+    "canonical": "基线方法",
+    "variants_found": [],
+    "occurrences": {
+      "基线方法": 2
+    },
+    "locations": {
+      "基线方法": [
+        {
+          "material": "draft.md",
+          "line": 7,
+          "paragraph": 3,
+          "sentence": 4,
+          "char_offset": 424,
+          "pointer": "draft.md:line 7 / paragraph 3 / sentence 4",
+          "paragraph_char_offset": 117
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "术语约定库登记词。",
+    "decision": "登记为规范写法（共 2 处）",
+    "basis": "命中术语约定库 zh_term_seeds。"
+  },
+  {
+    "group_id": "zh_latin_Top_1",
+    "kind": "latin_term",
+    "canonical": "Top-1",
+    "variants_found": [],
+    "occurrences": {
+      "Top-1": 1
+    },
+    "locations": {
+      "Top-1": [
+        {
+          "material": "draft.md",
+          "line": 7,
+          "paragraph": 3,
+          "sentence": 4,
+          "char_offset": 437,
+          "pointer": "draft.md:line 7 / paragraph 3 / sentence 4",
+          "paragraph_char_offset": 130
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "中文材料中的西文术语/型号；全篇写法（大小写、连字符）须一致。",
+    "decision": "保持原写法（共 1 处，大小写与连字符一致）",
+    "basis": "中文正文中的西文术语/型号逐个登记并计数；未做替换（术语表以登记为主）。"
+  },
+  {
+    "group_id": "zh_latin_Top_5",
+    "kind": "latin_term",
+    "canonical": "Top-5",
+    "variants_found": [],
+    "occurrences": {
+      "Top-5": 1
+    },
+    "locations": {
+      "Top-5": [
+        {
+          "material": "draft.md",
+          "line": 7,
+          "paragraph": 3,
+          "sentence": 4,
+          "char_offset": 462,
+          "pointer": "draft.md:line 7 / paragraph 3 / sentence 4",
+          "paragraph_char_offset": 155
+        }
+      ]
+    },
+    "enforced": false,
+    "note": "中文材料中的西文术语/型号；全篇写法（大小写、连字符）须一致。",
+    "decision": "保持原写法（共 1 处，大小写与连字符一致）",
+    "basis": "中文正文中的西文术语/型号逐个登记并计数；未做替换（术语表以登记为主）。"
+  }
+]
