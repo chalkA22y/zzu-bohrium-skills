@@ -1,0 +1,6 @@
+# long-document stress test — 2026-12-01T06:21:49+00:00
+pages: 40  segments: 240  pages_seen: 40
+ids unique: True  ids sequential: True
+completeness_rate: 1.0
+batches: 4 (cap=3000, <=48: True)
+note: translations are placeholders here; this measures segmentation/completeness/batching, not model quality.
