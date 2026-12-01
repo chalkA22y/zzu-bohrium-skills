@@ -1,0 +1,21 @@
+{
+  "case_id": "example-02-zh-thesis",
+  "example_notice": "自造样例，非平台正式案例。",
+  "task_type": "academic_language_polish",
+  "output_contract": {
+    "polished_text": "润色后的完整章节文本，含段落、表格与代码块（表格与代码块原样保留）。",
+    "edits": "逐条修改记录：原文、改文、类型、理由、位置。",
+    "terminology": "术语一致性表：统一写法、出现次数、位置、判定依据。",
+    "preservation": "语义保真核验结果。",
+    "uncertainty": "不确定项与需人工确认的内容。",
+    "metrics": "运行指标：处理规模、修改条数、运行时长。"
+  },
+  "glossary": [
+    { "source": "卷积神经网络", "target": "卷积神经网络", "note": "首次出现给出缩写 CNN 后可全篇使用 CNN。" },
+    { "source": "深度学习", "target": "深度学习", "note": "统一写法。" }
+  ],
+  "constraints": {
+    "target_register": "学位论文章节",
+    "must_keep": ["数值", "单位", "引用编号", "图表指向", "表格与代码块"]
+  }
+}
