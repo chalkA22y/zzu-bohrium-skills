@@ -1,0 +1,1019 @@
+{
+  "case_id": "example-demo-001",
+  "status": "success",
+  "case_status": "complete",
+  "parse": {
+    "status": "ok",
+    "page_count": 1,
+    "segment_count": 13,
+    "engine": "builtin_flatdecode"
+  },
+  "task": "",
+  "language_pair": "en->zh",
+  "source": {
+    "files": [
+      {
+        "path": "sample.pdf",
+        "backend": "builtin_flatdecode",
+        "ok": true,
+        "pages": 1,
+        "page_method": "page_object_order",
+        "error": null
+      }
+    ],
+    "page_count": 1,
+    "segment_count": 13,
+    "char_count": 622,
+    "pdf_engine": "builtin_flatdecode"
+  },
+  "glossary": {
+    "locked": {
+      "glucose uptake": {
+        "target": "葡萄糖摄取",
+        "occurrences": 2,
+        "paragraphs": [
+          "P0001",
+          "P0003"
+        ],
+        "kinds": [
+          "paragraph",
+          "title"
+        ]
+      },
+      "cultured cells": {
+        "target": "培养细胞",
+        "occurrences": 2,
+        "paragraphs": [
+          "P0001",
+          "P0003"
+        ],
+        "kinds": [
+          "paragraph",
+          "title"
+        ]
+      },
+      "transporter": {
+        "target": "转运蛋白",
+        "occurrences": 1,
+        "paragraphs": [
+          "P0003"
+        ],
+        "kinds": [
+          "paragraph"
+        ]
+      },
+      "overexpressed": {
+        "target": "过表达",
+        "occurrences": 1,
+        "paragraphs": [
+          "P0003"
+        ],
+        "kinds": [
+          "paragraph"
+        ]
+      },
+      "in vitro": {
+        "target": "体外",
+        "occurrences": 1,
+        "paragraphs": [
+          "P0003"
+        ],
+        "kinds": [
+          "paragraph"
+        ]
+      },
+      "inhibitor": {
+        "target": "抑制剂",
+        "occurrences": 2,
+        "paragraphs": [
+          "P0007",
+          "P0011"
+        ],
+        "kinds": [
+          "paragraph",
+          "table_row"
+        ]
+      },
+      "transport": {
+        "target": "转运",
+        "occurrences": 1,
+        "paragraphs": [
+          "P0011"
+        ],
+        "kinds": [
+          "paragraph"
+        ]
+      }
+    },
+    "candidates": [
+      {
+        "term": "Uptake",
+        "count": 4
+      },
+      {
+        "term": "GLUT4",
+        "count": 3
+      }
+    ],
+    "used_user_glossary": true
+  },
+  "paragraphs": [
+    {
+      "id": "P0001",
+      "page": 1,
+      "kind": "title",
+      "source": "Glucose Uptake in Cultured Cells: A Synthetic Example",
+      "source_masked": "Glucose Uptake in Cultured Cells: A Synthetic Example",
+      "translation": "培养细胞中的葡萄糖摄取：一个合成示例",
+      "translation_masked": "培养细胞中的葡萄糖摄取：一个合成示例",
+      "untranslated": false,
+      "evidence": {
+        "page": 1,
+        "char_start": 0,
+        "char_end": 53,
+        "kind": "title",
+        "sentence_spans": [
+          {
+            "start": 0,
+            "end": 53,
+            "text": "Glucose Uptake in Cultured Cells: A Synthetic Example"
+          }
+        ],
+        "translation_basis": [
+          "glossary: glucose uptake -> 葡萄糖摄取",
+          "glossary: cultured cells -> 培养细胞",
+          "alignment: P0001, page 1, chars 0-53"
+        ]
+      }
+    },
+    {
+      "id": "P0002",
+      "page": 1,
+      "kind": "heading",
+      "source": "Abstract",
+      "source_masked": "Abstract",
+      "translation": "摘要",
+      "translation_masked": "摘要",
+      "untranslated": false,
+      "evidence": {
+        "page": 1,
+        "char_start": 54,
+        "char_end": 62,
+        "kind": "heading",
+        "sentence_spans": [
+          {
+            "start": 0,
+            "end": 8,
+            "text": "Abstract"
+          }
+        ],
+        "translation_basis": [
+          "alignment: P0002, page 1, chars 54-62"
+        ]
+      }
+    },
+    {
+      "id": "P0003",
+      "page": 1,
+      "kind": "paragraph",
+      "source": "We measured glucose uptake in cultured cells. The transporter GLUT4 was overexpressed in vitro, and uptake increased 2.5-fold at 10 mM glucose [1].",
+      "source_masked": "We measured glucose uptake in cultured cells. The transporter ⟦T0001⟧ was overexpressed in vitro, and uptake increased ⟦T0002⟧⟦T0003⟧ at ⟦T0004⟧⟦T0005⟧ glucose ⟦T0006⟧.",
+      "translation": "我们测定了培养细胞中的葡萄糖摄取。转运蛋白GLUT4在体外过表达，在10 mM葡萄糖条件下摄取增加了2.5-fold[1]。",
+      "translation_masked": "我们测定了培养细胞中的葡萄糖摄取。转运蛋白⟦T0001⟧在体外过表达，在⟦T0004⟧⟦T0005⟧葡萄糖条件下摄取增加了⟦T0002⟧⟦T0003⟧⟦T0006⟧。",
+      "untranslated": false,
+      "evidence": {
+        "page": 1,
+        "char_start": 63,
+        "char_end": 210,
+        "kind": "paragraph",
+        "sentence_spans": [
+          {
+            "start": 0,
+            "end": 46,
+            "text": "We measured glucose uptake in cultured cells."
+          },
+          {
+            "start": 46,
+            "end": 119,
+            "text": "The transporter GLUT4 was overexpressed in vitro, and uptake increased 2."
+          },
+          {
+            "start": 119,
+            "end": 147,
+            "text": "5-fold at 10 mM glucose [1]."
+          }
+        ],
+        "translation_basis": [
+          "glossary: glucose uptake -> 葡萄糖摄取",
+          "glossary: cultured cells -> 培养细胞",
+          "glossary: transporter -> 转运蛋白",
+          "glossary: overexpressed -> 过表达",
+          "glossary: in vitro -> 体外",
+          "token: T0001=GLUT4",
+          "token: T0002=2.5",
+          "token: T0003=-fold",
+          "token: T0004=10",
+          "token: T0005= mM",
+          "token: T0006=[1]",
+          "alignment: P0003, page 1, chars 63-210"
+        ]
+      }
+    },
+    {
+      "id": "P0004",
+      "page": 1,
+      "kind": "caption",
+      "source": "Table 1. Uptake by treatment group.",
+      "source_masked": "⟦T0007⟧. Uptake by treatment group.",
+      "translation": "Table 1. 各处理组的摄取。",
+      "translation_masked": "⟦T0007⟧. 各处理组的摄取。",
+      "untranslated": false,
+      "evidence": {
+        "page": 1,
+        "char_start": 211,
+        "char_end": 246,
+        "kind": "caption",
+        "sentence_spans": [
+          {
+            "start": 0,
+            "end": 9,
+            "text": "Table 1."
+          },
+          {
+            "start": 9,
+            "end": 35,
+            "text": "Uptake by treatment group."
+          }
+        ],
+        "translation_basis": [
+          "token: T0007=Table 1",
+          "alignment: P0004, page 1, chars 211-246"
+        ]
+      }
+    },
+    {
+      "id": "P0005",
+      "page": 1,
+      "kind": "table_header",
+      "source": "Group  n  Uptake (nmol/min)",
+      "source_masked": "Group  n  Uptake (nmol/min)",
+      "translation": "组别  n  摄取 (nmol/min)",
+      "translation_masked": "组别  n  摄取 (nmol/min)",
+      "untranslated": false,
+      "evidence": {
+        "page": 1,
+        "char_start": 247,
+        "char_end": 274,
+        "kind": "table_header",
+        "sentence_spans": [
+          {
+            "start": 0,
+            "end": 27,
+            "text": "Group  n  Uptake (nmol/min)"
+          }
+        ],
+        "translation_basis": [
+          "alignment: P0005, page 1, chars 247-274"
+        ]
+      },
+      "table": "P0004",
+      "row": "header",
+      "column": [
+        "Group",
+        "n",
+        "Uptake (nmol/min)"
+      ],
+      "value": [
+        "Group",
+        "n",
+        "Uptake (nmol/min)"
+      ]
+    },
+    {
+      "id": "P0006",
+      "page": 1,
+      "kind": "table_row",
+      "source": "Control  6  3.1",
+      "source_masked": "Control  ⟦T0008⟧  ⟦T0009⟧",
+      "translation": "对照组  6  3.1",
+      "translation_masked": "对照组  ⟦T0008⟧  ⟦T0009⟧",
+      "untranslated": false,
+      "evidence": {
+        "page": 1,
+        "char_start": 275,
+        "char_end": 290,
+        "kind": "table_row",
+        "sentence_spans": [
+          {
+            "start": 0,
+            "end": 14,
+            "text": "Control  6  3."
+          },
+          {
+            "start": 14,
+            "end": 15,
+            "text": "1"
+          }
+        ],
+        "translation_basis": [
+          "token: T0008=6",
+          "token: T0009=3.1",
+          "alignment: P0006, page 1, chars 275-290"
+        ]
+      },
+      "table": "P0004",
+      "row": 1,
+      "column": [
+        "Group",
+        "n",
+        "Uptake (nmol/min)"
+      ],
+      "value": [
+        "Control",
+        "6",
+        "3.1"
+      ]
+    },
+    {
+      "id": "P0007",
+      "page": 1,
+      "kind": "table_row",
+      "source": "Inhibitor  6  1.9",
+      "source_masked": "Inhibitor  ⟦T0010⟧  ⟦T0011⟧",
+      "translation": "抑制剂组  6  1.9",
+      "translation_masked": "抑制剂组  ⟦T0010⟧  ⟦T0011⟧",
+      "untranslated": false,
+      "evidence": {
+        "page": 1,
+        "char_start": 291,
+        "char_end": 308,
+        "kind": "table_row",
+        "sentence_spans": [
+          {
+            "start": 0,
+            "end": 16,
+            "text": "Inhibitor  6  1."
+          },
+          {
+            "start": 16,
+            "end": 17,
+            "text": "9"
+          }
+        ],
+        "translation_basis": [
+          "glossary: inhibitor -> 抑制剂",
+          "token: T0010=6",
+          "token: T0011=1.9",
+          "alignment: P0007, page 1, chars 291-308"
+        ]
+      },
+      "table": "P0004",
+      "row": 2,
+      "column": [
+        "Group",
+        "n",
+        "Uptake (nmol/min)"
+      ],
+      "value": [
+        "Inhibitor",
+        "6",
+        "1.9"
+      ]
+    },
+    {
+      "id": "P0008",
+      "page": 1,
+      "kind": "caption",
+      "source": "Figure 1. Dose-response curve for GLUT4.",
+      "source_masked": "⟦T0012⟧. Dose-response curve for ⟦T0013⟧.",
+      "translation": "Figure 1. GLUT4的剂量反应曲线。",
+      "translation_masked": "⟦T0012⟧. ⟦T0013⟧的剂量反应曲线。",
+      "untranslated": false,
+      "evidence": {
+        "page": 1,
+        "char_start": 309,
+        "char_end": 349,
+        "kind": "caption",
+        "sentence_spans": [
+          {
+            "start": 0,
+            "end": 10,
+            "text": "Figure 1."
+          },
+          {
+            "start": 10,
+            "end": 40,
+            "text": "Dose-response curve for GLUT4."
+          }
+        ],
+        "translation_basis": [
+          "token: T0012=Figure 1",
+          "token: T0013=GLUT4",
+          "alignment: P0008, page 1, chars 309-349"
+        ]
+      }
+    },
+    {
+      "id": "P0009",
+      "page": 1,
+      "kind": "equation",
+      "source": "Uptake = Vmax [S] / (Km + [S])    (1)",
+      "source_masked": "Uptake = Vmax [S] / (Km + [S])    ⟦T0014⟧",
+      "translation": "摄取 = Vmax [S] / (Km + [S])    (1)",
+      "translation_masked": "摄取 = Vmax [S] / (Km + [S])    ⟦T0014⟧",
+      "untranslated": false,
+      "evidence": {
+        "page": 1,
+        "char_start": 350,
+        "char_end": 387,
+        "kind": "equation",
+        "sentence_spans": [
+          {
+            "start": 0,
+            "end": 37,
+            "text": "Uptake = Vmax [S] / (Km + [S])    (1)"
+          }
+        ],
+        "translation_basis": [
+          "token: T0014=(1)",
+          "alignment: P0009, page 1, chars 350-387"
+        ]
+      }
+    },
+    {
+      "id": "P0010",
+      "page": 1,
+      "kind": "heading",
+      "source": "Results",
+      "source_masked": "Results",
+      "translation": "结果",
+      "translation_masked": "结果",
+      "untranslated": false,
+      "evidence": {
+        "page": 1,
+        "char_start": 388,
+        "char_end": 395,
+        "kind": "heading",
+        "sentence_spans": [
+          {
+            "start": 0,
+            "end": 7,
+            "text": "Results"
+          }
+        ],
+        "translation_basis": [
+          "alignment: P0010, page 1, chars 388-395"
+        ]
+      }
+    },
+    {
+      "id": "P0011",
+      "page": 1,
+      "kind": "paragraph",
+      "source": "Uptake did not differ between groups (p < 0.05); however, the inhibitor reduced transport by 40%. This may suggest a potential role for GLUT4. See Fig. 1 and Table 2.",
+      "source_masked": "Uptake did not differ between groups (p < ⟦T0015⟧); however, the inhibitor reduced transport by ⟦T0016⟧⟦T0017⟧. This may suggest a potential role for ⟦T0018⟧. See ⟦T0019⟧ and ⟦T0020⟧.",
+      "translation": "组间摄取没有差异（p < 0.05）；然而，抑制剂使转运降低了40%。这可能提示GLUT4具有潜在作用。见Fig. 1和Table 2。",
+      "translation_masked": "组间摄取没有差异（p < ⟦T0015⟧）；然而，抑制剂使转运降低了⟦T0016⟧⟦T0017⟧。这可能提示⟦T0018⟧具有潜在作用。见⟦T0019⟧和⟦T0020⟧。",
+      "untranslated": false,
+      "evidence": {
+        "page": 1,
+        "char_start": 396,
+        "char_end": 562,
+        "kind": "paragraph",
+        "sentence_spans": [
+          {
+            "start": 0,
+            "end": 44,
+            "text": "Uptake did not differ between groups (p < 0."
+          },
+          {
+            "start": 44,
+            "end": 98,
+            "text": "05); however, the inhibitor reduced transport by 40%."
+          },
+          {
+            "start": 98,
+            "end": 143,
+            "text": "This may suggest a potential role for GLUT4."
+          },
+          {
+            "start": 143,
+            "end": 152,
+            "text": "See Fig."
+          },
+          {
+            "start": 152,
+            "end": 166,
+            "text": "1 and Table 2."
+          }
+        ],
+        "translation_basis": [
+          "glossary: inhibitor -> 抑制剂",
+          "glossary: transport -> 转运",
+          "token: T0015=0.05",
+          "token: T0016=40",
+          "token: T0017=%",
+          "token: T0018=GLUT4",
+          "token: T0019=Fig. 1",
+          "token: T0020=Table 2",
+          "alignment: P0011, page 1, chars 396-562"
+        ]
+      }
+    },
+    {
+      "id": "P0012",
+      "page": 1,
+      "kind": "heading",
+      "source": "References",
+      "source_masked": "References",
+      "translation": "参考文献",
+      "translation_masked": "参考文献",
+      "untranslated": false,
+      "evidence": {
+        "page": 1,
+        "char_start": 563,
+        "char_end": 573,
+        "kind": "heading",
+        "sentence_spans": [
+          {
+            "start": 0,
+            "end": 10,
+            "text": "References"
+          }
+        ],
+        "translation_basis": [
+          "alignment: P0012, page 1, chars 563-573"
+        ]
+      }
+    },
+    {
+      "id": "P0013",
+      "page": 1,
+      "kind": "reference",
+      "source": "[1] Example A, et al. J Synthetic Biol. 2020;10.0000/example",
+      "source_masked": "⟦T0021⟧ Example A, et al. J Synthetic Biol. ⟦T0022⟧;⟦T0023⟧",
+      "translation": "[1] Example A, et al. J Synthetic Biol. 2020；10.0000/example",
+      "translation_masked": "⟦T0021⟧ Example A, et al. J Synthetic Biol. ⟦T0022⟧；⟦T0023⟧",
+      "untranslated": false,
+      "evidence": {
+        "page": 1,
+        "char_start": 574,
+        "char_end": 634,
+        "kind": "reference",
+        "sentence_spans": [
+          {
+            "start": 0,
+            "end": 22,
+            "text": "[1] Example A, et al."
+          },
+          {
+            "start": 22,
+            "end": 40,
+            "text": "J Synthetic Biol."
+          },
+          {
+            "start": 40,
+            "end": 48,
+            "text": "2020;10."
+          },
+          {
+            "start": 48,
+            "end": 60,
+            "text": "0000/example"
+          }
+        ],
+        "translation_basis": [
+          "token: T0021=[1]",
+          "token: T0022=2020",
+          "token: T0023=10.0000/example",
+          "alignment: P0013, page 1, chars 574-634"
+        ]
+      }
+    }
+  ],
+  "questions": [],
+  "traceability": {
+    "paragraphs": 13,
+    "traceable_paragraphs": 13,
+    "coverage_rate": 1.0,
+    "definition": "page + char span + sentence spans + translation basis all present"
+  },
+  "efficiency": {
+    "deterministic_model_requests": 0,
+    "locked_term_occurrences": 10,
+    "protected_tokens": 23,
+    "segments": 13,
+    "batches": null,
+    "manual_review_items": 0,
+    "note": "terms and tokens the agent does not have to re-enter by hand; the deterministic layer needs no model request"
+  },
+  "document_structure": {
+    "page_count": 1,
+    "title": [
+      {
+        "id": "P0001",
+        "page": 1,
+        "text": "Glucose Uptake in Cultured Cells: A Synthetic Example"
+      }
+    ],
+    "authors_candidates": [],
+    "abstract": [
+      {
+        "id": "P0002",
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "id": "P0003",
+        "page": 1,
+        "text": "We measured glucose uptake in cultured cells. The transporter GLUT4 was overexpressed in vitro, and uptake increased 2.5-fold at 10 mM glucose [1]."
+      }
+    ],
+    "sections": [
+      {
+        "id": "P0002",
+        "page": 1,
+        "text": "Abstract"
+      },
+      {
+        "id": "P0010",
+        "page": 1,
+        "text": "Results"
+      },
+      {
+        "id": "P0012",
+        "page": 1,
+        "text": "References"
+      }
+    ],
+    "captions": [
+      {
+        "id": "P0004",
+        "page": 1,
+        "text": "Table 1. Uptake by treatment group."
+      },
+      {
+        "id": "P0008",
+        "page": 1,
+        "text": "Figure 1. Dose-response curve for GLUT4."
+      }
+    ],
+    "equations": [
+      {
+        "id": "P0009",
+        "page": 1,
+        "text": "Uptake = Vmax [S] / (Km + [S])    (1)",
+        "number": "1"
+      }
+    ],
+    "references": {
+      "count": 1,
+      "pages": [
+        1
+      ],
+      "entries": [
+        {
+          "id": "P0013",
+          "page": 1,
+          "text": "[1] Example A, et al. J Synthetic Biol. 2020;10.0000/example"
+        }
+      ]
+    },
+    "page_headers_footers": [],
+    "notes": "authors_candidates is the front-matter text between title and Abstract (heuristic, not a claim); page headers/footers are not separately extracted."
+  },
+  "answer_evidence": {
+    "checked": 13,
+    "verified": 13,
+    "quote_failures": [],
+    "numbers_checked": 20,
+    "numbers_verified": 20,
+    "number_failures": [],
+    "table_checked": 3,
+    "table_verified": 3,
+    "table_failures": []
+  },
+  "missing_information": [],
+  "output_contract_resolution": [
+    {
+      "field": "case_id",
+      "semantic": "case_id",
+      "resolved_by": "exact_output_key",
+      "status": "resolved",
+      "has_value": true
+    },
+    {
+      "field": "status",
+      "semantic": "status",
+      "resolved_by": "exact_output_key",
+      "status": "resolved",
+      "has_value": true
+    },
+    {
+      "field": "language_pair",
+      "semantic": "language_pair",
+      "resolved_by": "exact_output_key",
+      "status": "resolved",
+      "has_value": true
+    },
+    {
+      "field": "paragraphs",
+      "semantic": "paragraphs",
+      "resolved_by": "exact_output_key",
+      "status": "resolved",
+      "has_value": true
+    },
+    {
+      "field": "glossary",
+      "semantic": "glossary",
+      "resolved_by": "exact_output_key",
+      "status": "resolved",
+      "has_value": true
+    },
+    {
+      "field": "verification",
+      "semantic": "verification",
+      "resolved_by": "exact_output_key",
+      "status": "resolved",
+      "has_value": true
+    },
+    {
+      "field": "sources",
+      "semantic": "sources",
+      "resolved_by": "exact_output_key",
+      "status": "resolved",
+      "has_value": true
+    },
+    {
+      "field": "uncertainty",
+      "semantic": "uncertainty",
+      "resolved_by": "exact_output_key",
+      "status": "resolved",
+      "has_value": true
+    }
+  ],
+  "protected_tokens": {
+    "T0001": {
+      "original": "GLUT4",
+      "segment": "P0003"
+    },
+    "T0002": {
+      "original": "2.5",
+      "segment": "P0003"
+    },
+    "T0003": {
+      "original": "-fold",
+      "segment": "P0003"
+    },
+    "T0004": {
+      "original": "10",
+      "segment": "P0003"
+    },
+    "T0005": {
+      "original": " mM",
+      "segment": "P0003"
+    },
+    "T0006": {
+      "original": "[1]",
+      "segment": "P0003"
+    },
+    "T0007": {
+      "original": "Table 1",
+      "segment": "P0004"
+    },
+    "T0008": {
+      "original": "6",
+      "segment": "P0006"
+    },
+    "T0009": {
+      "original": "3.1",
+      "segment": "P0006"
+    },
+    "T0010": {
+      "original": "6",
+      "segment": "P0007"
+    },
+    "T0011": {
+      "original": "1.9",
+      "segment": "P0007"
+    },
+    "T0012": {
+      "original": "Figure 1",
+      "segment": "P0008"
+    },
+    "T0013": {
+      "original": "GLUT4",
+      "segment": "P0008"
+    },
+    "T0014": {
+      "original": "(1)",
+      "segment": "P0009"
+    },
+    "T0015": {
+      "original": "0.05",
+      "segment": "P0011"
+    },
+    "T0016": {
+      "original": "40",
+      "segment": "P0011"
+    },
+    "T0017": {
+      "original": "%",
+      "segment": "P0011"
+    },
+    "T0018": {
+      "original": "GLUT4",
+      "segment": "P0011"
+    },
+    "T0019": {
+      "original": "Fig. 1",
+      "segment": "P0011"
+    },
+    "T0020": {
+      "original": "Table 2",
+      "segment": "P0011"
+    },
+    "T0021": {
+      "original": "[1]",
+      "segment": "P0013"
+    },
+    "T0022": {
+      "original": "2020",
+      "segment": "P0013"
+    },
+    "T0023": {
+      "original": "10.0000/example",
+      "segment": "P0013"
+    }
+  },
+  "verification": {
+    "completeness": {
+      "source_segments": 13,
+      "translated_segments": 13,
+      "missing": [],
+      "stray_ids": [],
+      "completeness_rate": 1.0,
+      "segment_kinds": {
+        "title": 1,
+        "heading": 3,
+        "paragraph": 2,
+        "caption": 2,
+        "table_header": 1,
+        "table_row": 2,
+        "equation": 1,
+        "reference": 1
+      },
+      "kind_coverage": {
+        "caption": {
+          "total": 2,
+          "translated": 2
+        },
+        "equation": {
+          "total": 1,
+          "translated": 1
+        },
+        "heading": {
+          "total": 3,
+          "translated": 3
+        },
+        "paragraph": {
+          "total": 2,
+          "translated": 2
+        },
+        "reference": {
+          "total": 1,
+          "translated": 1
+        },
+        "table_header": {
+          "total": 1,
+          "translated": 1
+        },
+        "table_row": {
+          "total": 2,
+          "translated": 2
+        },
+        "title": {
+          "total": 1,
+          "translated": 1
+        }
+      }
+    },
+    "tokens": {
+      "total": 23,
+      "kept": 23,
+      "preservation_rate": 1.0,
+      "violations": []
+    },
+    "numbers": {
+      "total": 20,
+      "kept": 20,
+      "preservation_rate": 1.0,
+      "missing": {},
+      "per_paragraph_missing": {},
+      "extra": {}
+    },
+    "citations": {
+      "total": 2,
+      "kept": 2,
+      "preservation_rate": 1.0,
+      "missing": {},
+      "per_paragraph_missing": {}
+    },
+    "terminology": {
+      "terms_locked": 7,
+      "checks": 10,
+      "consistent": 10,
+      "consistency_rate": 1.0,
+      "violations": {}
+    },
+    "relations": {
+      "negation_paragraphs": 1,
+      "negation_dropped": 0,
+      "hedge_paragraphs": 1,
+      "hedge_dropped": 0,
+      "causal_paragraphs": 0,
+      "causal_dropped": 0,
+      "concession_paragraphs": 1,
+      "concession_dropped": 0,
+      "violations": [],
+      "preservation_rate": 1.0
+    },
+    "untranslated_marked": [],
+    "manual_review": [],
+    "manual_review_count": 0,
+    "overall_pass_rate": 1.0,
+    "checks": [
+      {
+        "check": "required_fields_nonempty",
+        "status": "pass",
+        "detail": "0 missing required field(s)"
+      },
+      {
+        "check": "contract_coverage",
+        "status": "pass",
+        "detail": "unresolved: none"
+      },
+      {
+        "check": "quote_verbatim",
+        "status": "pass",
+        "detail": "13/13 answers have a verbatim source quote"
+      },
+      {
+        "check": "number_grounding",
+        "status": "pass",
+        "detail": "20/20 answer numbers found in the quote"
+      },
+      {
+        "check": "table_consistency",
+        "status": "pass",
+        "detail": "3/3 table rows have table/row/column/value"
+      },
+      {
+        "check": "page_range",
+        "status": "pass",
+        "detail": "all page numbers within 1..1"
+      },
+      {
+        "check": "missing_information_declared",
+        "status": "pass",
+        "detail": "declared 0 missing item(s)"
+      },
+      {
+        "check": "translation_completeness",
+        "status": "pass",
+        "detail": "completeness_rate=1.0"
+      }
+    ],
+    "answer_evidence": {
+      "checked": 13,
+      "verified": 13,
+      "quote_failures": [],
+      "numbers_checked": 20,
+      "numbers_verified": 20,
+      "number_failures": [],
+      "table_checked": 3,
+      "table_verified": 3,
+      "table_failures": []
+    },
+    "all_pass": true
+  },
+  "uncertainty": [],
+  "warnings": [],
+  "sources": [
+    {
+      "path": "sample.pdf",
+      "backend": "builtin_flatdecode",
+      "ok": true,
+      "pages": 1,
+      "page_method": "page_object_order",
+      "error": null
+    }
+  ],
+  "run": {
+    "pipeline": "literature-translation-skill",
+    "version": "1.3.0",
+    "started_at": "2026-12-01T15:10:27+00:00",
+    "mode": "assemble",
+    "batches": null
+  }
+}
