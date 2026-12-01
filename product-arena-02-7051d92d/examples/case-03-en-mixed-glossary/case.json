@@ -1,0 +1,24 @@
+{
+  "case_id": "example-03-en-mixed-glossary",
+  "example_notice": "自造样例，非平台正式案例。",
+  "task_type": "academic_language_polish",
+  "materials": ["main.md", "notes.md"],
+  "glossary": [
+    { "source": "data set", "target": "dataset", "note": "术语表指定写法。" }
+  ],
+  "output_contract": {
+    "polished_manuscript": "全部材料的润色后文本（含第二份中文补充说明；中文材料不做自动翻译）。",
+    "change_log": "逐条修改记录，含原文区间与理由。",
+    "glossary_audit": "术语审计表：统一写法与依据。",
+    "invariants_report": "不变量核验：数字、单位、引用、图表指向、公式、限定强度。",
+    "provenance_map": "数字与引用在原文中的位置清单。",
+    "per_paragraph_results": "逐段结果（原文/改文/修改条数）。",
+    "open_questions": "需人工确认的问题清单。",
+    "run_summary": "运行摘要与状态。",
+    "full_bundle": "完整产物包（供人工复核的合并视图）。"
+  },
+  "constraints": {
+    "target_register": "journal discussion",
+    "bilingual_note": "材料含中文段落；若要求英文交付，须标注需翻译段落并给出术语级对齐。"
+  }
+}

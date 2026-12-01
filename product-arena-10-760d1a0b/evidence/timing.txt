@@ -1,0 +1,6 @@
+case_id=demo-synthetic-001 status=success
+elapsed_seconds=0.1913
+node_count=26 edge_count=11 query_count=7
+result_json_bytes=343562
+model_requests=0
+parse_status=ok case_status=complete

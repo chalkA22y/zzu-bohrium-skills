@@ -1,0 +1,71 @@
+# 结果完整性 elements, all produced — 2026-12-01T06:21:49+00:00
+kind_coverage: {
+ "caption": {
+  "total": 2,
+  "translated": 2
+ },
+ "equation": {
+  "total": 1,
+  "translated": 1
+ },
+ "heading": {
+  "total": 3,
+  "translated": 3
+ },
+ "paragraph": {
+  "total": 2,
+  "translated": 2
+ },
+ "reference": {
+  "total": 1,
+  "translated": 1
+ },
+ "table_header": {
+  "total": 1,
+  "translated": 1
+ },
+ "table_row": {
+  "total": 2,
+  "translated": 2
+ },
+ "title": {
+  "total": 1,
+  "translated": 1
+ }
+}
+
+[P0004] kind=caption page=1
+  EN: Table 1. Uptake by treatment group.
+  ZH: Table 1. 各处理组的摄取。
+  sentence_spans=2 basis=2
+
+[P0005] kind=table_header page=1
+  EN: Group  n  Uptake (nmol/min)
+  ZH: 组别  n  摄取 (nmol/min)
+  sentence_spans=1 basis=1
+
+[P0006] kind=table_row page=1
+  EN: Control  6  3.1
+  ZH: 对照组  6  3.1
+  sentence_spans=2 basis=3
+
+[P0008] kind=caption page=1
+  EN: Figure 1. Dose-response curve for GLUT4.
+  ZH: Figure 1. GLUT4的剂量反应曲线。
+  sentence_spans=2 basis=3
+
+[P0009] kind=equation page=1
+  EN: Uptake = Vmax [S] / (Km + [S])    (1)
+  ZH: 摄取 = Vmax [S] / (Km + [S])    (1)
+  sentence_spans=1 basis=2
+
+[P0013] kind=reference page=1
+  EN: [1] Example A, et al. J Synthetic Biol. 2020;10.0000/example
+  ZH: [1] Example A, et al. J Synthetic Biol. 2020；10.0000/example
+  sentence_spans=4 basis=4
+
+protected equation number: {"T0014": {"original": "(1)", "segment": "P0009"}}
+protected caption xrefs: {"T0007": {"original": "Table 1", "segment": "P0004"}, "T0012": {"original": "Figure 1", "segment": "P0008"}, "T0013": {"original": "GLUT4", "segment": "P0008"}}
+glossary entries produced: 7 locked / 2 candidates
+citation markers: total=2 kept=2 rate=1.0
+overall=1.0 manual_review=0

@@ -1,0 +1,37 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\title{Verified Results Note}
+\author{Example Author}
+\date{2024}
+\begin{document}
+\maketitle
+\begin{abstract}
+We summarize the measurements without introducing facts beyond the source note.
+\end{abstract}
+
+\section{Results}
+The study included 42 samples. Recovery was 87.5\% in the first batch and the
+signal increased by 12.5\% under condition A. A later run suggested 91.2\%
+recovery, which is not stated in the source note and must be confirmed.
+
+\begin{table}[h]
+\centering
+\caption{Reported values.}
+\label{tab:values}
+\begin{tabular}{lc}
+\toprule
+Quantity & Value \\
+\midrule
+Samples & 42 \\
+Recovery & 87.5\% \\
+Signal increase & 12.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The calibration protocol follows \cite{smith2021}. See Table~\ref{tab:values}.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

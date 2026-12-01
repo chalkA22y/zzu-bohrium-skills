@@ -1,0 +1,86 @@
+# '用得上' demonstration: generated notes are searchable, comparable, answer questions and render to Markdown.
+
+== retrieval: search the finished note ==
+[card:methods] p.1 §2 Materials and Methods ¶1 (medium) :: The intervention group used a template with six mandatory fields: research question, data, methods, findings, conclusions, and limitations.
+[card:conclusions] p.1 §Abstract ¶1 (high) :: We conclude that section alignment and anchor requirements substantially improve note completeness, although the study is limited by a short follow-up and a single discipline.
+[card:limitations] p.1 §5 Limitations ¶1 (high) :: This study has several limitations.
+[card:preconditions] p.1 §6 Conclusion ¶1 (medium) :: We conclude that a structured, section-aligned note template with mandatory source anchors substantially improves note completeness and traceability in this setting.
+[outline] 1 Introduction p.1-1 :: Reading primary literature is central to scientific training, yet readers often produce summaries that omit methods and limitations. Prior work has examined generic summarization tools, but these tools rarely preserve the section order of the source article.
+[outline] 3 Results p.1-1 :: The intervention group covered a mean of 4.6 fields (SD = 0.8), whereas the control group covered 2.9 fields (SD = 1.1); the difference was significant (p < 0.001). Notes in the control group frequently omitted limitations and methods, while intervention notes omitted these fields in fewer than 15% of cases.
+[outline] 4 Discussion p.1-1 :: These results support the hypothesis that section-aligned templates improve both field coverage and traceability. The large effect on anchoring suggests that requiring a quoted sentence forces readers to locate evidence rather than paraphrase from memory.
+[outline] 5 Limitations p.1-1 :: This study has several limitations. First, the sample was drawn from a single discipline and a single university, so generalization to other fields is uncertain.
+[outline] 6 Conclusion p.1-1 :: We conclude that a structured, section-aligned note template with mandatory source anchors substantially improves note completeness and traceability in this setting. Future research should test whether the benefit persists across disciplines, over longer periods, and when notes are reused in actual literature reviews.
+-- 9 hit(s) --
+
+== comparison: compare several paper cards side by side ==
+== paper card comparison ==
+
+--- example_run (example-synthetic-001) ---
+  case_id            example-synthetic-001
+  status             success
+  sections           9
+  evidence           19
+  research_question  We investigated whether a structured note-taking intervention improves the completeness and traceability of re
+  data               We conducted a randomized controlled trial with N = 120 participants who read the same open-access article und
+  methods            We recruited 120 graduate students from a single university through departmental mailing lists.
+  findings           The intervention group covered a mean of 4.6 fields (SD = 0.8), whereas the control group covered 2.9 fields (
+  conclusions        We conclude that section alignment and anchor requirements substantially improve note completeness, although t
+  limitations        Finally, we did not measure note reuse in later writing tasks, which remains an open question for future work.
+
+--- realpaper_out (real-arxiv-1706.03762) ---
+  case_id            real-arxiv-1706.03762
+  status             success
+  sections           26
+  evidence           21
+  research_question  We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensin
+  data               We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs.
+  methods            For the base models, we used a single model obtained by averaging the last 5 checkpoints, which were written a
+  findings           We show that the Transformer generalizes well to other tasks by applying it successfully to English constituen
+  conclusions        In this work, we presented the Transformer, the first sequence transduction model based entirely on attention,
+  limitations        We plan to investigate this approach further in future work.
+
+--- zhout (zhcase) ---
+  case_id            zhcase
+  status             success
+  sections           7
+  evidence           13
+  research_question  我们研究了结构化笔记模板能否提高研究生文献笔记的完整性与可追溯性。
+  data               我们招募了 N = 80 名参与者并进行随机分组。
+  methods            我们招募了 N = 80 名参与者并进行随机分组。
+  findings           干预组平均覆盖 4.5 个字段，对照组为 2.8 个字段，差异显著（p < 0.001）。
+  conclusions        我们得出结论：结构化模板在本研究情境下有效，但样本仅来自单一学科，推广需谨慎。
+  limitations        我们得出结论：结构化模板在本研究情境下有效，但样本仅来自单一学科，推广需谨慎。
+
+== question answering: 5 questions in case.json ==
+answers 5
+ Q: What is the research question?
+   -> research_question p1 §Abstract :: We investigated whether a structured note-taking intervention improves the completeness an
+ Q: What data and participants were used?
+   -> data p1 §2 Materials and Methods :: Participants were randomly assigned to the intervention (n = 60) or control (n = 60) condi
+ Q: What were the main findings?
+   -> findings p1 §3 Results :: The intervention group covered a mean of 4.6 fields (SD = 0.8), whereas the control group 
+ Q: What are the limitations?
+   -> limitations p1 §5 Limitations :: First, the sample was drawn from a single discipline and a single university, so generaliz
+ Q: Summarize the paper.
+   -> conclusions p1 §Abstract :: We conclude that section alignment and anchor requirements substantially improve note comp
+unanswered []
+
+== human-readable notes.md (--markdown), first lines ==
+# Effects of a Structured Reading Intervention on Note Quality: A Synthetic Example
+
+Authors: Ada Example and Bo Sample
+
+> Extractive, source-anchored notes. Every bullet is verbatim from the paper; anchors give page / section / paragraph.
+
+## Paper card
+
+...
+7:## Paper card
+61:## Answers
+63:**Q: What is the research question?**
+68:**Q: What data and participants were used?**
+73:**Q: What were the main findings?**
+78:**Q: What are the limitations?**
+83:**Q: Summarize the paper.**
+88:## Section outline
+99:## Verification

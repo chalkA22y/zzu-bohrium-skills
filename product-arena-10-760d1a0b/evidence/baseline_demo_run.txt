@@ -1,0 +1,1 @@
+baseline case_id=demo-synthetic-001 nodes=24 edges=20 queries=1

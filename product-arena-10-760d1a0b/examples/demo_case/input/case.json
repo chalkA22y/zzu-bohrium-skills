@@ -1,0 +1,22 @@
+{
+  "case_id": "demo-synthetic-001",
+  "title": "SYNTHETIC DEMO: two-paper evidence-bound knowledge graph interface test",
+  "note": "This demo corpus is synthetic text written only to exercise the pipeline interfaces. The DOIs, authors and numbers are NOT real scientific data and must not be cited.",
+  "task": "Build one evidence-bound knowledge graph from the two supplied materials, align entities across papers, run at least three queries, and report uncertainty.",
+  "materials": [
+    "corpus-manifest.json",
+    "material.json",
+    "primary-material.json",
+    "secondary-publisher.txt"
+  ],
+  "output_contract": {
+    "case_id": "string",
+    "status": "success|partial|failed",
+    "answer": "reading_result",
+    "graph": "nodes+edges",
+    "queries": "at least 3 executed queries",
+    "evidence": "source_id + paragraph_id + quote",
+    "uncertainty": "list",
+    "change_records": "incremental update log"
+  }
+}

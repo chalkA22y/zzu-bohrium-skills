@@ -1,0 +1,62 @@
+# 运行环境声明（environment/resources.yaml）
+#
+# entry / cli 是评测镜像里真正会用到的那两条路径：镜像把本作品安装到
+# /skills/<name>/ 下，再按 runtime contract 调用 cli 处理 /input/case.json。
+#
+# network: false —— 核心解析全程离线。唯一的网络行为在 scripts/bootstrap.py：
+# 仅当镜像里一个 PDF 后端都没有时，才会尝试从 PyPI 镜像装一个（有超时与失败兜底）。
+# 声明为 false 是保守取值：正常情况下不需要网络。
+
+entry: SKILL.md
+cli: python3 src/reproduce.py
+network: false
+budget_seconds: 900
+
+resources:
+  # 文档：给 Agent 读的规则与边界
+  - path: SKILL.md
+    kind: doc
+  - path: README.md
+    kind: doc
+  - path: RESULTS.md
+    kind: doc
+  - path: references/01-reading-order.md
+    kind: doc
+  - path: references/02-structure-and-tables.md
+    kind: doc
+  - path: references/03-quality-gates.md
+    kind: doc
+
+  # 脚本：真正干活的确定性代码
+  - path: src/reproduce.py
+    kind: script
+  - path: scripts/run_case.py
+    kind: script
+  - path: scripts/extract_pdf.py
+    kind: script
+  - path: scripts/layout.py
+    kind: script
+  - path: scripts/assemble.py
+    kind: script
+  - path: scripts/evaluate.py
+    kind: script
+  - path: scripts/selfcheck.py
+    kind: script
+  - path: scripts/bootstrap.py
+    kind: script
+
+  # 清单与示例
+  - path: requirements.txt
+    kind: schema
+  - path: environment/resources.yaml
+    kind: schema
+  - path: arm_manifest.json
+    kind: schema
+  - path: characterization.json
+    kind: schema
+  - path: examples/input/example-case.json
+    kind: schema
+  - path: examples/output.example.json
+    kind: schema
+  - path: eval/real-papers.json
+    kind: schema

@@ -1,0 +1,16 @@
+# MANDATORY batched translation loop — 2026-12-01T06:21:49+00:00
+$ python3 src/reproduce.py --case examples/case.json --out ... --batches ... --batch-chars 350 --max-batches 8
+wrote /tmp/opencode/rf/b2s.json | case_id=example-demo-001 status=needs_translation segments=13
+exit=0
+batches=2  budget_chars_per_batch=350  effective_chars_per_batch=350  request_budget_ok=True  model_requests_reserved=62
+  batch_01  chars=342  ids=P0001,P0002,P0003,P0004,P0005,P0006,P0007,P0008
+  batch_02  chars=280  ids=P0009,P0010,P0011,P0012,P0013
+
+# step 2: agent writes batch_NN.translations.json (scripted here from the example answer)
+batch_01.translations.json+batch_02.translations.json
+
+# step 3: assemble from the batch answer directory
+$ python3 src/reproduce.py --case examples/case.json --out ... --translations-dir ...
+wrote /tmp/opencode/rf/b2f.json | case_id=example-demo-001 status=success segments=13
+exit=0
+status=success segments=13 completeness=1.0 tokens=1.0 terminology=1.0 overall=1.0 missing=[]

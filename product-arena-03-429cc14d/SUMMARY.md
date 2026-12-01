@@ -39,7 +39,7 @@ Exit codes: `0` success (ok/partial), `1` nothing usable or `--strict` warnings,
 
 `result.json` (structured contract, `missing_fields`, `coverage`,
 `cross_references`, `verification`), an editable `manuscript.edited.md`, a
-formatted reference list, `references.bib`, `references.ris`, `references.enw`,
+formatted reference list, `references.bib`, `references.ris.txt`, `references.enw.txt`,
 `report.md`, and `online_doi.json` when `--online` is used. A minimal
 `status=partial` scaffold is written before the heavy work, so a hard timeout
 never leaves the output empty.

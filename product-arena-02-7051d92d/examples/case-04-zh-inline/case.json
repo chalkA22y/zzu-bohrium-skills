@@ -1,0 +1,14 @@
+{
+  "case_id": "rehearsal-inline-material",
+  "task_type": "academic_language_polish",
+  "output_contract": {
+    "revised_manuscript": "润色后的稿件全文。",
+    "per_sentence_edits": "逐句修改记录，含原文定位。",
+    "human_review_items": "需要人工确认的条目。",
+    "evidence_map": "数字与引用的原文定位。",
+    "requirement_checklist": "任务要求的逐条判定。",
+    "style_observations": "只提示不改的风格问题。",
+    "run_summary": "运行摘要。"
+  },
+  "draft": "本研究对本地区的样本进行了系统的分析。研究结果表明，A 组与 B 组之间存在显著差异(p<0.05)，并且这个结果与之前的研究是一致的。此外，我们还发现了一些有趣的现象，例如，C 指标在两周内上升了大约 12% 左右。综上所述，本研究具有非常重要的理论意义和实践价值。"
+}

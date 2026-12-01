@@ -1,0 +1,85 @@
+{
+  "synthetic_example": true,
+  "note": "Fictional demonstration case. Not real scientific data and not a formal case answer.",
+  "case_id": "example-gnn-molecular",
+  "language": "en",
+  "citation_style": "ieee",
+  "audience": "computational chemistry researchers",
+  "genre": "Introduction and Related Work",
+  "task": "Draft an Introduction and Related Work for a molecular property prediction paper. Use only supplied materials and reference metadata; group related work by method route; derive the gap from cited limitations; align contributions to evidence; flag unsupported items.",
+  "constraints": {"max_words": 900},
+  "materials": [
+    {"id": "M1", "title": "Draft background excerpts", "path": "materials/background.txt", "location": "background.txt"},
+    {"id": "M2", "title": "Method notes", "path": "materials/method.txt", "location": "method.txt"},
+    {"id": "M3", "title": "Results notes", "path": "materials/results.txt", "location": "results.txt"}
+  ],
+  "references": [
+    {
+      "id": "R1", "authors": "A. Rivera, M. Chen", "year": "2021",
+      "title": "Message passing networks for molecular property regression",
+      "venue": "Journal of Example Chemistry", "doi": "10.5555/example.0001",
+      "abstract": "The authors train message passing networks on atom-level graphs and report lower error than descriptor baselines. The evaluation uses random splits and a single benchmark.",
+      "method": "graph neural network / message passing", "tags": ["graph neural network", "message passing"],
+      "problem": "molecular property regression", "data_eval": "random split, one benchmark, MAE",
+      "limitations": "Evaluation uses random splits only, so unseen-scaffold generalization is not tested."
+    },
+    {
+      "id": "R2", "authors": "L. Okafor, S. Patel", "year": "2022",
+      "title": "Scaffold-aware evaluation of graph models for drug discovery",
+      "venue": "Proceedings of the Example ML Conference", "doi": "10.5555/example.0002",
+      "abstract": "This study benchmarks several graph models under scaffold and random splits. It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks.",
+      "method": "empirical benchmark", "tags": ["empirical benchmark", "scaffold split"],
+      "problem": "model evaluation under distribution shift", "data_eval": "scaffold split, multiple benchmarks, classification metrics",
+      "limitations": "The benchmark covers classification only and does not evaluate regression calibration."
+    },
+    {
+      "id": "R3", "authors": "H. Nakamura, J. Silva", "year": "2020",
+      "title": "Uncertainty estimation for molecular property models",
+      "venue": "Example Journal of Cheminformatics", "doi": "10.5555/example.0003",
+      "abstract": "The paper compares Bayesian and ensemble uncertainty estimates on molecular datasets. Ensembles improve calibration but are expensive to train and deploy.",
+      "method": "probabilistic / ensemble uncertainty", "tags": ["uncertainty", "probabilistic"],
+      "problem": "calibration and uncertainty", "data_eval": "random split, calibration error",
+      "limitations": "Ensemble methods increase training and inference cost, limiting deployment at scale."
+    },
+    {
+      "id": "R4", "authors": "T. Berg, R. Ali", "year": "2023",
+      "title": "Contrastive pretraining for molecular representations",
+      "venue": "Example Conference on Representation Learning", "doi": "10.5555/example.0004",
+      "abstract": "Contrastive pretraining improves downstream molecular property prediction when labelled data are scarce. The gains are uneven across benchmarks and depend on augmentation choices.",
+      "method": "self-supervised representation learning", "tags": ["contrastive learning", "pretraining"],
+      "problem": "label scarcity", "data_eval": "random split, three benchmarks, MAE",
+      "limitations": "Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported."
+    },
+    {
+      "id": "R5", "authors": "P. Laurent, K. Ito", "year": "2019",
+      "title": "A survey of molecular descriptors and learned representations",
+      "venue": "Example Reviews in Computational Science", "doi": "10.5555/example.0005",
+      "abstract": "This survey compares descriptor-based and learned representations for molecular tasks. It notes that results are hard to compare because evaluation protocols differ across studies.",
+      "method": "survey / review", "tags": ["survey"],
+      "problem": "representation choice", "data_eval": "qualitative comparison across studies",
+      "limitations": "Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison."
+    }
+  ],
+  "facts": [
+    {"text": "Scaffold splits expose generalization failures that random splits can hide [2].", "citations": ["R2"], "location": "background.txt"},
+    {"text": "Calibration is rarely reported alongside accuracy in molecular benchmarks.", "citations": ["R3"], "location": "synthesis note"}
+  ],
+  "contributions": [
+    "We propose a scaffold-aware graph encoder that combines message passing with a calibration head.",
+    "We evaluate the model under both scaffold and random splits on three public benchmarks.",
+    "We show that removing the calibration head increases expected calibration error in ablation."
+  ],
+  "gaps": [
+    "Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed."
+  ],
+  "figures": [
+    {"label": "Figure 1", "title": "Model architecture", "caption": "Scaffold-aware graph encoder with message passing and a calibration head."}
+  ],
+  "tables": [
+    {"label": "Table 1", "title": "Scaffold-split results", "caption": "MAE and expected calibration error on three benchmarks under scaffold split."}
+  ],
+  "output_contract": {
+    "required": ["case_id", "status", "manuscript", "provenance", "citation_coverage", "uncertainty", "change_log"],
+    "fields": {"draft": "editable manuscript", "fact_source_map": "claim to source map"}
+  }
+}

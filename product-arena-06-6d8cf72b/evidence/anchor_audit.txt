@@ -1,0 +1,86 @@
+# Anchor positional audit: section/page/paragraph ids + char offsets are re-checked,
+# and 6 evenly sampled anchors per case are printed for human position spot-check.
+
+== example ==
+checked=19 verified=19 position_ok=19 failures=0
+SPOT E001 [research_question] p1 §Abstract ¶1
+  block: We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. We conducted a randomized 
+  quote: We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students.
+SPOT E004 [data] p1 §2 Materials and Methods ¶1
+  block: We recruited 120 graduate students from a single university through departmental mailing lists. Participants were randomly assigned to the intervention (n = 60) or control (n = 60)
+  quote: Participants were randomly assigned to the intervention (n = 60) or control (n = 60) condition using a computer-generated sequence.
+SPOT E007 [methods] p1 §2 Materials and Methods ¶1
+  block: We recruited 120 graduate students from a single university through departmental mailing lists. Participants were randomly assigned to the intervention (n = 60) or control (n = 60)
+  quote: Inter-rater agreement was assessed with Cohen's kappa.
+SPOT E010 [findings] p1 §Abstract ¶1
+  block: We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. We conducted a randomized 
+  quote: Notes in the intervention group covered 4.6 of 6 required fields on average, compared with 2.9 in the control group (p < 0.001).
+SPOT E013 [conclusions] p1 §Abstract ¶1
+  block: We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. We conducted a randomized 
+  quote: These findings suggest that structured templates can be a practical aid for literature review, but generalization to other fields remains untested.
+SPOT E016 [limitations] p1 §5 Limitations ¶1
+  block: This study has several limitations. First, the sample was drawn from a single discipline and a single university, so generalization to other fields is uncertain. Second, the follow
+  quote: This study has several limitations.
+
+== pdf ==
+checked=20 verified=20 position_ok=20 failures=0
+SPOT E001 [research_question] p1 §Abstract ¶1
+  block: We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. We conducted a randomized 
+  quote: We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students.
+SPOT E004 [data] p1 §2 Materials and Methods ¶1
+  block: We recruited 120 graduate students from a single university through departmental mailing lists. Participants were randomly assigned to the intervention (n = 60) or control (n = 60)
+  quote: Participants were randomly assigned to the intervention (n = 60) or control (n = 60) condition using a computer-generated sequence.
+SPOT E007 [methods] p1 §2 Materials and Methods ¶1
+  block: We recruited 120 graduate students from a single university through departmental mailing lists. Participants were randomly assigned to the intervention (n = 60) or control (n = 60)
+  quote: Inter-rater agreement was assessed with Cohen's kappa.
+SPOT E010 [findings] p1 §Abstract ¶1
+  block: We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. We conducted a randomized 
+  quote: Notes in the intervention group covered 4.6 of 6 required fields on average, compared with 2.9 in the control group (p < 0.001).
+SPOT E013 [conclusions] p1 §Abstract ¶1
+  block: We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. We conducted a randomized 
+  quote: These findings suggest that structured templates can be a practical aid for literature review, but generalization to other fields remains untested.
+SPOT E016 [limitations] p2 §5 Limitations ¶1
+  block: This study has several limitations. First, the sample was drawn from a single discipline and a single university, so generalization to other fields is uncertain. Second, the follow
+  quote: This study has several limitations.
+
+== twocol ==
+checked=19 verified=19 position_ok=19 failures=0
+SPOT E001 [research_question] p1 §Abstract ¶1
+  block: We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. We conducted a randomized 
+  quote: We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students.
+SPOT E004 [data] p1 §2 Materials and Methods ¶1
+  block: We recruited 120 graduate students from a single university through departmental mailing lists. Participants were randomly assigned to the intervention (n = 60) or control (n = 60)
+  quote: Participants were randomly assigned to the intervention (n = 60) or control (n = 60) condition using a computer-generated sequence.
+SPOT E007 [methods] p1 §2 Materials and Methods ¶1
+  block: We recruited 120 graduate students from a single university through departmental mailing lists. Participants were randomly assigned to the intervention (n = 60) or control (n = 60)
+  quote: Inter-rater agreement was assessed with Cohen's kappa.
+SPOT E010 [findings] p1 §Abstract ¶1
+  block: We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. We conducted a randomized 
+  quote: Notes in the intervention group covered 4.6 of 6 required fields on average, compared with 2.9 in the control group (p < 0.001).
+SPOT E013 [conclusions] p1 §Abstract ¶1
+  block: We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. We conducted a randomized 
+  quote: These findings suggest that structured templates can be a practical aid for literature review, but generalization to other fields remains untested.
+SPOT E016 [limitations] p1 §5 Limitations ¶1
+  block: This study has several limitations. First, the sample was drawn from a single discipline and a single university, so generalization to other fields is uncertain. Second, the follow
+  quote: First, the sample was drawn from a single discipline and a single university, so generalization to other fields is uncertain.
+
+== realpaper ==
+checked=21 verified=21 position_ok=21 failures=0
+SPOT E001 [research_question] p1 §Abstract ¶1
+  block: The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also con
+  quote: We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.
+SPOT E004 [data] p7 §5.1 Training Data and Batching ¶1
+  block: We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared s
+  quote: For English-French, we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [38].
+SPOT E007 [methods] p9 §6.3 English Constituency Parsing ¶1
+  block: To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing. This task presents specific challenges: the output is subject
+  quote: We performed only a small number of experiments to select the dropout, both attention and residual (section 5.4), learning rates and beam size on the Section 22 development set, al
+SPOT E010 [findings] p1 §Abstract ¶1
+  block: The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also con
+  quote: Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train.
+SPOT E013 [limitations] p7 §4 Why Self-Attention ¶3
+  block: length n is smaller than the representation dimensionality d, which is most often the case with sentence representations used by state-of-the-art models in machine translations, su
+  quote: We plan to investigate this approach further in future work.
+SPOT E016 [preconditions] p9 §6.3 English Constituency Parsing ¶1
+  block: To evaluate if the Transformer can generalize to other tasks we performed experiments on English constituency parsing. This task presents specific challenges: the output is subject
+  quote: This task presents specific challenges: the output is subject to strong structural constraints and is significantly longer than the input.

@@ -1,0 +1,368 @@
+{
+  "vocabulary": "nanopub-relations",
+  "version": "1.0.0",
+  "description": "Controlled relation vocabulary. Cue patterns are matched longest-first; ids are stable for downstream use.",
+  "relations": [
+    {
+      "id": "NO_CHANGE",
+      "label": "no significant change / no effect",
+      "category": "effect",
+      "direction": "none",
+      "cues": [
+        "no (?:significant )?(?:difference|change|effect|increase|decrease)",
+        "not (?:significantly )?(?:different|changed|affected)",
+        "did not (?:differ|change|increase|decrease)",
+        "unchanged",
+        "comparable to"
+      ]
+    },
+    {
+      "id": "CAUSES",
+      "label": "causes / leads to",
+      "category": "causal",
+      "direction": "forward",
+      "cues": [
+        "result(?:s|ed)? (?:in|from)",
+        "lead(?:s|ing)? to",
+        "led to",
+        "due to",
+        "driven by",
+        "drives?",
+        "attributable to",
+        "caus(?:e|es|ed|ing)",
+        "induc(?:e|es|ed|ing)",
+        "contribut(?:e|es|ed|ing) to"
+      ]
+    },
+    {
+      "id": "PREDICTS",
+      "label": "predicts / prognostic",
+      "category": "predictive",
+      "direction": "forward",
+      "cues": [
+        "predict(?:s|ed|ive|or)?",
+        "prognostic",
+        "biomarker",
+        "indicator of",
+        "associated with (?:a )?(?:higher|lower|increased|decreased) risk"
+      ]
+    },
+    {
+      "id": "INHIBITS",
+      "label": "inhibits / suppresses",
+      "category": "mechanism",
+      "direction": "negative",
+      "cues": [
+        "inhibit(?:s|ed|ing|ion)?",
+        "suppress(?:es|ed|ing)?",
+        "antagoniz(?:e|es|ed)",
+        "block(?:s|ed|ing)?",
+        "silenc(?:e|es|ed|ing)",
+        "knock(?:ed)? ?down"
+      ]
+    },
+    {
+      "id": "ACTIVATES",
+      "label": "activates / promotes",
+      "category": "mechanism",
+      "direction": "positive",
+      "cues": [
+        "activat(?:e|es|ed|ion)",
+        "stimulat(?:e|es|ed|ion)",
+        "promot(?:e|es|ed|ion)",
+        "enhanc(?:e|es|ed|ement)",
+        "upregulat(?:e|es|ed|ion)"
+      ]
+    },
+    {
+      "id": "BINDS",
+      "label": "binds / interacts with",
+      "category": "molecular",
+      "direction": "bidirectional",
+      "cues": [
+        "bind(?:s|ing|ed)?",
+        "interact(?:s|ed|ion)? with",
+        "target(?:s|ed|ing)?",
+        "ligand (?:of|for)"
+      ]
+    },
+    {
+      "id": "EXPRESSES",
+      "label": "expressed / encoded",
+      "category": "molecular",
+      "direction": "forward",
+      "cues": [
+        "express(?:es|ed|ion)?",
+        "encod(?:e|es|ed)",
+        "transcrib(?:e|es|ed)",
+        "translat(?:e|es|ed)"
+      ]
+    },
+    {
+      "id": "TREATS",
+      "label": "treats / ameliorates",
+      "category": "clinical",
+      "direction": "positive",
+      "cues": [
+        "treat(?:s|ed|ing)?",
+        "treatments? (?:of|with|for)",
+        "therap(?:y|ies|eutic)",
+        "ameliorat(?:e|es|ed)",
+        "rescu(?:e|es|ed)",
+        "protect(?:s|ed|ive)? against"
+      ]
+    },
+    {
+      "id": "ASSOCIATED_WITH",
+      "label": "associated / correlated",
+      "category": "association",
+      "direction": "bidirectional",
+      "cues": [
+        "associat(?:e|es|ed|ion)? with",
+        "correlat(?:e|es|ed|ion)? with",
+        "relat(?:e|es|ed|ion)? to",
+        "link(?:s|ed)? to",
+        "relationship between",
+        "co-?occur(?:s|red|rence)? with"
+      ]
+    },
+    {
+      "id": "COMPARES_HIGHER",
+      "label": "higher / greater than",
+      "category": "comparison",
+      "direction": "positive",
+      "cues": [
+        "(?:higher|greater|larger|more) than",
+        "exceed(?:s|ed)?",
+        "above (?:the )?(?:level|threshold)"
+      ]
+    },
+    {
+      "id": "COMPARES_LOWER",
+      "label": "lower / fewer than",
+      "category": "comparison",
+      "direction": "negative",
+      "cues": [
+        "(?:lower|less|fewer|smaller) than",
+        "below (?:the )?(?:level|threshold)"
+      ]
+    },
+    {
+      "id": "INCREASES",
+      "label": "increases / elevated",
+      "category": "effect",
+      "direction": "positive",
+      "cues": [
+        "increas(?:e|es|ed|ing)",
+        "elevat(?:e|es|ed|ion)",
+        "higher",
+        "greater",
+        "rise|rose|risen",
+        "growth|gain",
+        "improv(?:e|es|ed|ement)",
+        "boost(?:s|ed)?",
+        "enhanc(?:e|es|ed|ement)",
+        "upregulat(?:e|es|ed|ion)"
+      ]
+    },
+    {
+      "id": "DECREASES",
+      "label": "decreases / reduced",
+      "category": "effect",
+      "direction": "negative",
+      "cues": [
+        "decreas(?:e|es|ed|ing)",
+        "reduc(?:e|es|ed|tion)",
+        "lower(?:s|ed|ing)?",
+        "diminish(?:es|ed)?",
+        "declin(?:e|es|ed)",
+        "fall|fell|fallen",
+        "loss of",
+        "impair(?:s|ed|ment)?",
+        "downregulat(?:e|es|ed|ion)"
+      ]
+    },
+    {
+      "id": "MEASURES",
+      "label": "measured / quantified",
+      "category": "measurement",
+      "direction": "forward",
+      "cues": [
+        "measur(?:e|es|ed|ement)",
+        "quantif(?:y|ies|ied)",
+        "detect(?:s|ed|ion)?",
+        "observ(?:e|es|ed|ation)",
+        "found at",
+        "concentration of",
+        "levels? of"
+      ]
+    },
+    {
+      "id": "REPORTS",
+      "label": "reports / shows",
+      "category": "reporting",
+      "direction": "forward",
+      "cues": [
+        "we (?:report|show|find|found|demonstrate|conclude|observed?)",
+        "(?:results?|data|findings?) (?:show|shows|indicate|indicates|suggest|suggests)",
+        "this (?:study|work|paper) (?:shows|demonstrates|reports|presents|describes)",
+        "here we",
+        "we (?:present|describe|propose|introduce)"
+      ]
+    },
+    {
+      "id": "SUPPORTS",
+      "label": "supports / consistent with",
+      "category": "evidence",
+      "direction": "forward",
+      "cues": [
+        "support(?:s|ed)?",
+        "consistent with",
+        "in line with",
+        "confirm(?:s|ed)?",
+        "agree(?:s|ment)? with"
+      ]
+    },
+    {
+      "id": "CONTRADICTS",
+      "label": "contradicts / inconsistent",
+      "category": "evidence",
+      "direction": "negative",
+      "cues": [
+        "contradict(?:s|ed)?",
+        "inconsistent with",
+        "in contrast",
+        "unlike",
+        "contrary to",
+        "differ(?:s|ed)? from"
+      ]
+    },
+    {
+      "id": "HAS_VALUE",
+      "label": "has measured value",
+      "category": "measurement",
+      "direction": "forward",
+      "cues": [
+        "(?:is|are|was|were|reached|reaches|totals?|comprised|accounted for)\\s+(?=[^.]{0,90}\\d)",
+        "(?:has|have|had)\\s+(?:a |an )?(?:total|average|mean|median|value)"
+      ]
+    },
+    {
+      "id": "ENABLES",
+      "label": "enables / allows",
+      "category": "capability",
+      "direction": "positive",
+      "cues": [
+        "enabl(?:e|es|ed|ing)",
+        "allow(?:s|ed|ing)?",
+        "permit(?:s|ted)?",
+        "facilitat(?:e|es|ed)",
+        "make(?:s)? (?:it )?possible"
+      ]
+    },
+    {
+      "id": "PROVIDES",
+      "label": "provides / yields",
+      "category": "capability",
+      "direction": "forward",
+      "cues": [
+        "provid(?:e|es|ed|ing)",
+        "offer(?:s|ed)?",
+        "yield(?:s|ed)?",
+        "giv(?:e|es|en)"
+      ]
+    },
+    {
+      "id": "INCLUDES",
+      "label": "includes / contains",
+      "category": "description",
+      "direction": "forward",
+      "cues": [
+        "includ(?:e|es|ed|ing)",
+        "cover(?:s|ed|ing)?",
+        "embrac(?:e|es|ed)"
+      ]
+    },
+    {
+      "id": "DEVELOPS",
+      "label": "developed / built",
+      "category": "method",
+      "direction": "forward",
+      "cues": [
+        "develop(?:s|ed|ing|ment)?",
+        "built|build(?:s|ing)?",
+        "creat(?:e|es|ed|ion)",
+        "implement(?:s|ed|ation)?",
+        "design(?:s|ed)?",
+        "construct(?:s|ed|ion)?"
+      ]
+    },
+    {
+      "id": "OCCURS",
+      "label": "occurs / takes place",
+      "category": "description",
+      "direction": "forward",
+      "cues": [
+        "occur(?:s|red|rence)?",
+        "take(?:s)? place",
+        "took place",
+        "happen(?:s|ed)?"
+      ]
+    },
+    {
+      "id": "REQUIRES",
+      "label": "requires / depends on",
+      "category": "dependency",
+      "direction": "forward",
+      "cues": [
+        "requir(?:e|es|ed|ement)",
+        "depend(?:s|ed)? on",
+        "rely|relies|relied on",
+        "necessitat(?:e|es|ed)"
+      ]
+    },
+    {
+      "id": "USES",
+      "label": "uses / based on",
+      "category": "method",
+      "direction": "forward",
+      "cues": [
+        "us(?:e|es|ed|ing)",
+        "based on",
+        "employ(?:s|ed)?",
+        "appl(?:y|ies|ied)",
+        "leverag(?:e|es|ed)"
+      ]
+    },
+    {
+      "id": "HAS_PROPERTY",
+      "label": "has property / contains",
+      "category": "description",
+      "direction": "forward",
+      "cues": [
+        "contain(?:s|ed)?",
+        "consist(?:s|ed)? of",
+        "compris(?:e|es|ed)",
+        "characteri[sz]ed by",
+        "feature(?:s|d)?",
+        "exhibit(?:s|ed)?",
+        "has|have|had"
+      ]
+    },
+    {
+      "id": "IS_A",
+      "label": "is a / defined as",
+      "category": "definition",
+      "direction": "forward",
+      "cues": [
+        "is an?",
+        "are an?",
+        "refers? to",
+        "defined as",
+        "known as",
+        "represents?",
+        "constitutes?"
+      ]
+    }
+  ]
+}

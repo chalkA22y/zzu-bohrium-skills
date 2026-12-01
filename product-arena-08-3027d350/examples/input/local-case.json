@@ -1,0 +1,17 @@
+{
+  "_NOTE": "本地可跑示例：paper_path 指向包内自带的 demo/cn-sample.pdf，无需任何外部文件。这条契约里的每一项该样本都能答，因此期望跑出 case_status=complete。想验“答不出”的形态请跑 examples/input/blocked-case.json。",
+  "_example_only": true,
+  "case_id": "local-demo-001",
+  "title": "本地可跑示例：双栏中文三页样本",
+  "paper_path": "demo/cn-sample.pdf",
+  "instructions": "解析所给 PDF，还原阅读顺序与章节结构，并为每条结果保留页码定位。",
+  "constraints": {"preserve_reading_order": true, "strip_running_headers": true, "cite_page_numbers": true},
+  "output_contract": {
+    "parse_result": "解析后的全文（Markdown，保留章节层级与图表题注），并带页码标记",
+    "sections": "章节列表，逐条含层级、标题与起始页码",
+    "tables": "识别到的表格区块及所在页码",
+    "reading_order": "逐页阅读顺序与分栏结果：每页的栏数、栏边界坐标与行数，并说明读序重建方法",
+    "evidence": "解析来源定位：使用的后端、页数、定位方式",
+    "uncertainty": "解析的不确定性、已知缺失与需人工确认的部分"
+  }
+}

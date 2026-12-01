@@ -1,0 +1,167 @@
+{
+  "note": "Fresh-copy validation of the final 50-file package: copied to /tmp/opencode/nanopub_finalcheck19, entry point, verifier (incl. support checks), stricter schema check, run_example.sh, agent_prep, agent_validate, agent export+schema (with derived qualifiers/confidence), and robustness_test (14 cases) run from that copy.",
+  "copied_at": "2026-12-01T06:35:44Z",
+  "entry_exit": 0,
+  "verify_exit": 0,
+  "schema_exit": 0,
+  "run_example_exit": 0,
+  "agent_prep_exit": 0,
+  "agent_validate_exit": 0,
+  "robustness_exit": 0,
+  "agent_export_exit": 0,
+  "agent_schema_exit": 0,
+  "status_equal": true,
+  "metrics_equal": true,
+  "text_hash_equal": true,
+  "assertion_count_original": 124,
+  "assertion_count_fresh": 124,
+  "ids_equal": true,
+  "quotes_equal": true,
+  "fresh_verify": {
+    "verdict": "pass",
+    "assertions": 124,
+    "quote_found": 124,
+    "offset_match": 124,
+    "page_match": 124,
+    "text_hash_match": true
+  },
+  "fresh_verify_support": {
+    "subject_checks": 118,
+    "subject_in_context": 118,
+    "object_checks": 123,
+    "object_in_context": 123,
+    "relation_checks": 124,
+    "relation_consistent": 124,
+    "verdict": "pass"
+  },
+  "fresh_schema": {
+    "verdict": "pass",
+    "assertions": 124,
+    "question_answers": 5,
+    "errors": [],
+    "warnings": []
+  },
+  "fresh_agent_validate_summary": {
+    "submitted": 20,
+    "accepted": 20,
+    "needs_repair": 0,
+    "rejected": 0,
+    "mean_claim_words": 11.0,
+    "single_relation_ratio": 1.0,
+    "verbatim_quote_ratio": 1.0,
+    "minimal_sufficient_ratio": 1.0,
+    "verdict": "pass"
+  },
+  "fresh_agent_workflow": {
+    "phase1_scaffold": true,
+    "phase2_agent_decomposition": false,
+    "required": true,
+    "reason": "Deterministic claims are a fallback; run the Agent decomposition pass for single-statement granularity.",
+    "next_command": "python3 scripts/agent_prep.py --result <this result.json> --out <workdir>/agent_batches.json",
+    "budget_total_model_requests": 64,
+    "note": "Read agent_batches.json, write claims_override.json, run scripts/agent_validate.py, then rerun src/reproduce.py with --overrides."
+  },
+  "fresh_question_answers": [
+    {
+      "question_id": "Q01",
+      "has_assertion_support": true,
+      "supporting_assertion_ids": [
+        "NP-0031"
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "has_assertion_support": true,
+      "supporting_assertion_ids": [
+        "NP-0083",
+        "NP-0122",
+        "NP-0123"
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "has_assertion_support": true,
+      "supporting_assertion_ids": [
+        "NP-0085",
+        "NP-0017",
+        "NP-0021"
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "has_assertion_support": true,
+      "supporting_assertion_ids": [
+        "NP-0088"
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "has_assertion_support": true,
+      "supporting_assertion_ids": [
+        "NP-0105",
+        "NP-0082",
+        "NP-0007"
+      ]
+    }
+  ],
+  "fresh_agent_export": {
+    "assertions": 20,
+    "schema_verdict": "pass",
+    "metrics": {
+      "assertion_count": 20,
+      "mean_claim_words": 11.0,
+      "max_claim_words": 17,
+      "single_relation_ratio": 1.0,
+      "direct_evidence_ratio": 1.0,
+      "verbatim_quote_ratio": 1.0,
+      "minimal_sufficient_ratio": 1.0,
+      "provenance_fields_present": "5/6",
+      "question_coverage": "5/5",
+      "question_answers_with_assertion_support": 5,
+      "evidence_pages": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "override_assertion_count": 20,
+      "override_accepted_total": 20,
+      "pipeline_assertions_replaced": 124
+    },
+    "override_report": {
+      "mode": "replace",
+      "requested_mode": "replace",
+      "effective_mode": "replace",
+      "degraded_reason": null,
+      "submitted": 20,
+      "accepted": 20,
+      "kept": 20,
+      "duplicates_skipped": 0,
+      "rejected": 0,
+      "pipeline_assertions_replaced": 124,
+      "note": "Only verbatim-quote overrides with a resolvable relation are accepted; rejected items are listed, not used. In 'replace' mode the deterministic claims are set aside and the verified Agent claims become the assertion set."
+    },
+    "distinct_confidence_scores": 6,
+    "assertions_with_qualifiers": 7
+  },
+  "fresh_robustness_all_ok": true,
+  "fresh_robustness_cases": 14,
+  "fresh_robustness_case_names": [
+    "repeated_run_identical",
+    "markdown_with_figures",
+    "long_document",
+    "missing_metadata_fields",
+    "journal_style_variants",
+    "unsupported_format",
+    "malformed_case_json",
+    "malformed_override_json",
+    "content_addressed_identity",
+    "duplicate_merge",
+    "replace_degraded_on_rejection",
+    "embedded_text_no_file",
+    "unreachable_url_material",
+    "adversarial_overrides"
+  ],
+  "files_in_package": 50
+}

@@ -1,0 +1,20 @@
+# 第三轮：4 篇未见过真实论文的实跑记录
+# 论文均从 arxiv.org 下载，未参与任何调参；命令：
+#   python scripts/evaluate.py --pdf attention.pdf --pdf resnet.pdf --pdf gpt3.pdf --pdf gpt4.pdf --repeat 2 --json eval/real-papers-round3.json
+
+file                  pages  lines  sect  tables  ref-ln  ref-ent  bridged  sec
+attention.pdf(15p)       15    626    24       3      96       42       16  0.68
+resnet.pdf(12p)          12   1272     7      10     160       64        8  0.67
+gpt3.pdf(75p)            75   4158    53       4     321       20       26  7.51
+gpt4.pdf(100p)          100   4787    40       3     579      252        6  4.59
+determinism: 4/4 IDENTICAL (2 runs each)
+
+桥接行分类（scripts/classify_bridged.py，判据=行内出现 >15 字符的粘连 token）
+file             bridged  real_interleave  suspect
+attention.pdf         16                3        2
+resnet.pdf             8                2        3
+gpt3.pdf              26                4        1
+gpt4.pdf               6                2        3
+
+结论：真交错全部出现在公式密集段与表格单元内，正文段落 0 条。
+真实局限：桥接行指标在标题大字、表格单元、图内标注上会误报，需按粘连 token 分离。

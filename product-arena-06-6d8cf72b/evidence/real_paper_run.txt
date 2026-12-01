@@ -1,0 +1,16 @@
+# summary (real public paper, not redistributed)
+# source: arXiv:1706.03762 "Attention Is All You Need"
+# extractor: pymupdf, pages: 15, blocks: 58
+# status: success, evidence: 21, validate: checked=21 verified=21 position_ok=21 failures=0
+# meta: title=Attention Is All You Need; year=2017 (from arXiv id); 6 authors
+# outline: 26 headings; hierarchy examples: [('S06', '3.1 Encoder and Decoder Stacks', 2, 'S05'), ('S07', '3.2 Attention', 2, 'S05'), ('S08', '3.2.1 Scaled Dot-Product Attention', 3, 'S07'), ('S09', '3.2.2 Multi-Head Attention', 3, 'S07')]
+# figures_tables: [('figure', 'Figure 1'), ('table', 'Table 1'), ('table', 'Table 2'), ('table', 'Table 3'), ('table', 'Table 4')]
+# knowledge_points: 8 (body only, deduped): [('Wall Street Journal', 'WSJ'), ('Transformer', ''), ('Attention', ''), ('Recurrent', ''), ('Scaled Dot-Product', ''), ('Rdmodel', ''), ('Ensemble', ''), ('Pdrop', '')]
+# fields: {'research_question': 2, 'data': 3, 'methods': 3, 'findings': 3, 'conclusions': 1, 'limitations': 3, 'preconditions': 1}
+# metrics: {'sections': 26, 'blocks': 58, 'evidence_items': 21, 'knowledge_points': 8, 'figures_tables': 5, 'missing_figure_table_labels': 4, 'formula_references': 0, 'answers': 0, 'fields_with_evidence': 7}
+# uncertainty: [('missing_figures_tables', '正文引用了但未捕获到题注的图表：Figure 2, Figure 3, Figure 4, Figure 5（可能是图片/PDF 对象或解析丢失）。')]
+# verification.machine_verifiable: 4 items; human_required: 3 items
+# first anchors:
+#   E001 [research_question] p1 §Abstract ¶1 :: We propose a new simple network architecture, the Transformer, based solely on attention mechanisms,
+#   E002 [research_question] p2 §1 Introduction ¶2 :: In this work we propose the Transformer, a model architecture eschewing recurrence and instead relyi
+#   E003 [data] p7 §5.1 Training Data and Batching ¶1 :: We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence 

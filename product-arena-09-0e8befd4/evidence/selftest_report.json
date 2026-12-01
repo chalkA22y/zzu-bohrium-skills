@@ -1,0 +1,40 @@
+{
+  "tmp": "/tmp/nanopub_selftest_kymjura3",
+  "cases": [
+    {
+      "case": "missing_input",
+      "exit": 0,
+      "status": "failed",
+      "has_uncertainties": true,
+      "ok": true
+    },
+    {
+      "case": "empty_text",
+      "exit": 0,
+      "status": "partial",
+      "ok": true
+    },
+    {
+      "case": "scanned_pdf",
+      "exit": 0,
+      "status": "partial",
+      "ocr_flagged": true,
+      "ok": true
+    },
+    {
+      "case": "corrupt_pdf",
+      "exit": 0,
+      "status": "failed",
+      "ok": true
+    },
+    {
+      "case": "override_gate",
+      "exit": 0,
+      "status": "success",
+      "accepted": 1,
+      "rejected": 1,
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

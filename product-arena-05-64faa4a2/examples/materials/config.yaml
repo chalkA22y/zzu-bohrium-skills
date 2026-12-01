@@ -1,0 +1,29 @@
+experiment: cifar10_resnet50_finetune
+model:
+  name: resnet50
+  pretrained: true
+  num_classes: 10
+data:
+  dataset: CIFAR-10
+  version: torchvision-v1
+  image_size: 224
+  num_workers: 8
+  train_ratio: 0.9
+  val_ratio: 0.1
+train:
+  batch_size: 128
+  epochs: 50
+  learning_rate: 0.0003
+  weight_decay: 0.05
+  optimizer: adamw
+  lr_scheduler: cosine
+  warmup_epochs: 5
+  seed: 42
+  precision: fp16
+  gradient_accumulation_steps: 2
+evaluation:
+  batch_size: 256
+  metrics:
+    - accuracy
+    - macro_f1
+  repeats: 3

@@ -1,0 +1,116 @@
+{
+  "name": "weekly-skill",
+  "version": "1.2.0",
+  "kind": "skill",
+  "purpose": "Source-grounded Methods and Experimental Setup section writer with span-level provenance, conflict detection and gap questions.",
+  "entrypoint": "src/reproduce.py",
+  "platform": {
+    "mount": "/skills/weekly-skill",
+    "inputs": [
+      "/input/case.json",
+      "/input/task.md"
+    ],
+    "output_dir": "/app/output",
+    "required_output": "/app/output/result.json"
+  },
+  "interface": {
+    "command": "python3 src/reproduce.py [--in PATH | --case PATH] [--task PATH] [--out DIR|FILE.json] [--format markdown|latex|docx|pptx] [--latex] [--json PATH] [--strict] [--timeout SECONDS] [--self-test] [--version]",
+    "defaults": {
+      "case": "/input/case.json (falls back to examples/case.json when absent)",
+      "task": "/input/task.md (falls back to examples/task.md when absent)",
+      "out": "/app/output when its parent exists, else ./output; WEEKLY_SKILL_OUTPUT_DIR overrides"
+    },
+    "exit_codes": {
+      "0": "usable result.json written (success or honest partial)",
+      "1": "--strict and result has warnings",
+      "2": "usage or input error",
+      "3": "internal error or timeout"
+    }
+  },
+  "runtime": {
+    "engine": "deterministic-python",
+    "model_requests": 0,
+    "network": false,
+    "python": ">=3.9 (tested 3.10.6)",
+    "hard_dependencies": [],
+    "optional_dependencies": [
+      "PyYAML",
+      "pypdf|PyPDF2|pdfminer",
+      "pdftotext",
+      "pdftoppm+tesseract"
+    ]
+  },
+  "outputs": [
+    "result.json",
+    "manuscript.md",
+    "parameter_table.csv",
+    "parameter_table.md",
+    "elements.csv",
+    "source_map.json",
+    "gaps.json",
+    "manuscript.tex (optional)"
+  ],
+  "result_contract_fields": [
+    "case_id",
+    "input_id",
+    "status",
+    "language",
+    "target_artifact",
+    "manuscript",
+    "parameter_table",
+    "datasets",
+    "splits",
+    "baselines",
+    "metrics",
+    "baseline_metrics",
+    "hardware",
+    "software",
+    "seeds",
+    "commands",
+    "steps",
+    "limitations",
+    "source_map",
+    "provenance",
+    "sources",
+    "conflicts",
+    "gaps",
+    "human_confirmation",
+    "coverage",
+    "uncertainty",
+    "change_log",
+    "version_and_boundary",
+    "artifacts",
+    "outputs",
+    "warnings",
+    "runtime",
+    "result",
+    "provenance_check",
+    "repro_checklist",
+    "missing_fields",
+    "value_source_level",
+    "parse",
+    "case_status",
+    "required_fields",
+    "missing_information",
+    "answers",
+    "evidence_check",
+    "document_structure",
+    "verification"
+  ],
+  "verification_scripts": [
+    "verify.sh",
+    "scripts/compare_baselines.py",
+    "scripts/edge_case_tests.py",
+    "scripts/score_result.py"
+  ],
+  "example": "examples/case.json + examples/task.md + examples/materials/",
+  "evidence": "evidence/",
+  "public_repository": "N/A",
+  "round2_changes": [
+    "six-element coverage with subitems/complete/missing_subitems",
+    "rule-triggered gaps: code_version, data_access, repeats, baseline_protocol",
+    "steps carry input/operation/output/decision with citations",
+    "gaps carry element+rule+evidence and are de-duplicated",
+    "SKILL.md mandatory production procedure"
+  ]
+}

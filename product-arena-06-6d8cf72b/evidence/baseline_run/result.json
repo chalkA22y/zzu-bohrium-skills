@@ -1,0 +1,91 @@
+{
+  "case_id": "example-synthetic-001",
+  "baseline": "generic-first-sentences",
+  "status": "success",
+  "status_reason": "flat summary; no section alignment, no field separation, no anchors",
+  "input": {
+    "source_files": [
+      {
+        "path": "paper.md",
+        "backend": "text"
+      }
+    ],
+    "pages": 1,
+    "extractor": "text"
+  },
+  "reading_result": {
+    "paper_meta": {
+      "title": "Effects of a Structured Reading Intervention on Note Quality: A Synthetic Example",
+      "authors": "Ada Example and Bo Sample",
+      "year": "",
+      "doi": "",
+      "venue": ""
+    },
+    "paper_card": {
+      "research_question": [
+        {
+          "text": "This document is a SYNTHETIC example written only to demonstrate the skill interface. It is not a real study and its numbers must not be cited as scientific evidence. Ada Example and Bo Sample We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. We conducted a randomized controlled trial with N = 120 participants who read the same open-access article under two conditions. The intervention group used a section-aligned template with mandatory source anchors, whereas the control group took free-form notes. Notes in the intervention group covered 4.6 of 6 required fields on average, compared with 2.9 in the control group (p < 0.001). We conclude that section alignment and anchor requirements substantially improve note completeness, although the study is limited by a short follow-up and a single discipline. These findings suggest that structured templates can be a practical aid for literature review, but generalization to other fields remains untested.",
+          "confidence": "low",
+          "evidence_id": null,
+          "anchor": null
+        }
+      ],
+      "data": [
+        {
+          "text": "This document is a SYNTHETIC example written only to demonstrate the skill interface. It is not a real study and its numbers must not be cited as scientific evidence. Ada Example and Bo Sample We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. We conducted a randomized controlled trial with N = 120 participants who read the same open-access article under two conditions. The intervention group used a section-aligned template with mandatory source anchors, whereas the control group took free-form notes. Notes in the intervention group covered 4.6 of 6 required fields on average, compared with 2.9 in the control group (p < 0.001). We conclude that section alignment and anchor requirements substantially improve note completeness, although the study is limited by a short follow-up and a single discipline. These findings suggest that structured templates can be a practical aid for literature review, but generalization to other fields remains untested.",
+          "confidence": "low",
+          "evidence_id": null,
+          "anchor": null
+        }
+      ],
+      "methods": [
+        {
+          "text": "This document is a SYNTHETIC example written only to demonstrate the skill interface. It is not a real study and its numbers must not be cited as scientific evidence. Ada Example and Bo Sample We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. We conducted a randomized controlled trial with N = 120 participants who read the same open-access article under two conditions. The intervention group used a section-aligned template with mandatory source anchors, whereas the control group took free-form notes. Notes in the intervention group covered 4.6 of 6 required fields on average, compared with 2.9 in the control group (p < 0.001). We conclude that section alignment and anchor requirements substantially improve note completeness, although the study is limited by a short follow-up and a single discipline. These findings suggest that structured templates can be a practical aid for literature review, but generalization to other fields remains untested.",
+          "confidence": "low",
+          "evidence_id": null,
+          "anchor": null
+        }
+      ],
+      "findings": [
+        {
+          "text": "This document is a SYNTHETIC example written only to demonstrate the skill interface. It is not a real study and its numbers must not be cited as scientific evidence. Ada Example and Bo Sample We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. We conducted a randomized controlled trial with N = 120 participants who read the same open-access article under two conditions. The intervention group used a section-aligned template with mandatory source anchors, whereas the control group took free-form notes. Notes in the intervention group covered 4.6 of 6 required fields on average, compared with 2.9 in the control group (p < 0.001). We conclude that section alignment and anchor requirements substantially improve note completeness, although the study is limited by a short follow-up and a single discipline. These findings suggest that structured templates can be a practical aid for literature review, but generalization to other fields remains untested.",
+          "confidence": "low",
+          "evidence_id": null,
+          "anchor": null
+        }
+      ],
+      "conclusions": [
+        {
+          "text": "This document is a SYNTHETIC example written only to demonstrate the skill interface. It is not a real study and its numbers must not be cited as scientific evidence. Ada Example and Bo Sample We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. We conducted a randomized controlled trial with N = 120 participants who read the same open-access article under two conditions. The intervention group used a section-aligned template with mandatory source anchors, whereas the control group took free-form notes. Notes in the intervention group covered 4.6 of 6 required fields on average, compared with 2.9 in the control group (p < 0.001). We conclude that section alignment and anchor requirements substantially improve note completeness, although the study is limited by a short follow-up and a single discipline. These findings suggest that structured templates can be a practical aid for literature review, but generalization to other fields remains untested.",
+          "confidence": "low",
+          "evidence_id": null,
+          "anchor": null
+        }
+      ],
+      "limitations": [
+        {
+          "text": "This document is a SYNTHETIC example written only to demonstrate the skill interface. It is not a real study and its numbers must not be cited as scientific evidence. Ada Example and Bo Sample We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. We conducted a randomized controlled trial with N = 120 participants who read the same open-access article under two conditions. The intervention group used a section-aligned template with mandatory source anchors, whereas the control group took free-form notes. Notes in the intervention group covered 4.6 of 6 required fields on average, compared with 2.9 in the control group (p < 0.001). We conclude that section alignment and anchor requirements substantially improve note completeness, although the study is limited by a short follow-up and a single discipline. These findings suggest that structured templates can be a practical aid for literature review, but generalization to other fields remains untested.",
+          "confidence": "low",
+          "evidence_id": null,
+          "anchor": null
+        }
+      ]
+    },
+    "outline": [],
+    "knowledge_points": []
+  },
+  "evidence": [],
+  "uncertainty": [],
+  "sources": [
+    {
+      "path": "paper.md",
+      "backend": "text"
+    }
+  ],
+  "change_records": [
+    {
+      "step": "baseline_generic_summary",
+      "note": "first 8 sentences copied to all fields"
+    }
+  ]
+}

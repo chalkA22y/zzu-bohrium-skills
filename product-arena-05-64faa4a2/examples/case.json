@@ -1,0 +1,30 @@
+{
+  "case_id": "example-methods-001",
+  "title": "示例案例：小样本图像分类的方法与实验章节",
+  "task": "请根据 materials/ 下的配置、日志、数据说明与代码，整理一份可执行的《方法与实验》章节。必须覆盖步骤、实验设置、参数、数据集与划分、基线、可复现性与限制；正文中的每个数值都要能追溯到材料位置；材料冲突或缺失要显式标出。",
+  "audience": "计算机视觉方向的论文审稿人",
+  "genre": "methods_and_experiments_section",
+  "language": "zh",
+  "materials": [
+    "materials/config.yaml",
+    "materials/train.txt",
+    "materials/data/README.md",
+    "materials/train.py",
+    "materials/environment.txt",
+    "materials/limitations.md",
+    "materials/run.sh"
+  ],
+  "output_contract": {
+    "fields": [
+      "case_id",
+      "status",
+      "target_artifact",
+      "parameter_table",
+      "source_map",
+      "gaps",
+      "conflicts",
+      "uncertainty",
+      "change_log"
+    ]
+  }
+}

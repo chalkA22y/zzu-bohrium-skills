@@ -1,0 +1,164 @@
+{
+  "name": "intro-related-work",
+  "version": "1.1.0",
+  "kind": "skill",
+  "description": "Deterministic evidence-backed Introduction and Related Work generator with claim-level provenance, method-route grouping, gap derivation, contribution alignment and citation coverage checks.",
+  "entrypoint": "src/reproduce.py",
+  "platform_paths": {
+    "skill_mount": "/skills/weekly-skill",
+    "input_case": "/input/case.json",
+    "input_task": "/input/task.md",
+    "working_dir": "/app/work",
+    "output_result": "/app/output/result.json"
+  },
+  "cli": {
+    "command": "python3 src/reproduce.py --in <case.json> --task <task.md> --out <output_dir>",
+    "aliases": {
+      "input": [
+        "--in",
+        "--case"
+      ]
+    },
+    "options": [
+      "--self-test",
+      "--json FILE",
+      "--strict",
+      "--version",
+      "--help",
+      "--timeout SECONDS",
+      "--no-artifacts"
+    ],
+    "defaults": {
+      "case": "/input/case.json",
+      "task": "/input/task.md",
+      "out": "/app/output"
+    },
+    "exit_codes": {
+      "0": "handled run (ok/partial/failed) with result.json written",
+      "1": "--strict gate: warnings/anomalies or status != ok",
+      "2": "usage error or --json write failure"
+    }
+  },
+  "runtime": {
+    "language": "Python",
+    "tested_version": "3.10.6",
+    "dependencies": "standard library only",
+    "network": false,
+    "gpu": false,
+    "deterministic": true,
+    "model_requests": 0,
+    "observed_elapsed_seconds": 0.089,
+    "observed_peak_child_rss_kb": 16524,
+    "self_test": "SELF-TEST OK 21/21"
+  },
+  "inputs": {
+    "required": [
+      "case.json"
+    ],
+    "optional": [
+      "task.md",
+      "material files (.txt/.md/.tex/.pdf/.docx/.bib)",
+      "reference metadata or BibTeX",
+      "figures/tables/results",
+      "output_contract"
+    ],
+    "schema_reference": "references/case_schema.md"
+  },
+  "outputs": {
+    "result.json": "structured result with all contract fields, provenance, coverage, uncertainty, change log, QA and metrics",
+    "draft.md": "editable Markdown manuscript",
+    "draft.tex": "editable LaTeX skeleton",
+    "provenance.json": "claim to source map",
+    "citation_coverage.json": "per-reference coverage and orphan markers",
+    "qa_report.json": "self-check results",
+    "run_manifest.json": "artifact sizes and SHA-256 hashes",
+    "comparison_matrix.md": "internal comparison matrix, kept out of the submission-ready draft"
+  },
+  "capabilities": [
+    "schema-tolerant case parsing",
+    "PDF text-layer extraction (pdftotext/pypdf/pdfminer/stdlib fallback) and DOCX extraction",
+    "BibTeX parsing from .bib files or bibtex strings",
+    "sentence-level fact provenance",
+    "explicit and lexical claim-citation binding",
+    "method-route grouping with recorded grouping basis and adaptive canonical fallback",
+    "four-dimension related-work comparison across consecutive works, with explicit singleton handling",
+    "concrete background problem-framing from supplied gap/reference text",
+    "gap derivation from cited limitations",
+    "contribution alignment to figure/table/result/method statements",
+    "numeric and author-year citation formatting",
+    "citation coverage and orphan detection",
+    "explicit uncertainty, material gaps, anomalies and human confirmation",
+    "reproducible structural comparison against a naive proxy baseline",
+    "fair comparison harness that can score an external base-Agent result.json with identical metrics",
+    "graceful degradation with exit 0 for missing/invalid/empty/scanned/unknown inputs",
+    "route-level comparison synthesis before pairwise comparisons",
+    "contribution evidence snippets with labels, locations and matched text",
+    "visible author-synthesis marking with an authorial_synthesis list",
+    "citation coverage summary with year span, routes and representative works",
+    "offline reference-metadata quality checks (DOI format, duplicates, year range)",
+    "APA and Chinese output variants with honest source-language mismatch flagging",
+    "schema-tolerant handling of inline long text, documents fields and BibTeX reference strings (cross-discipline tested)",
+    "format compliance: word/char counts and max_words limit with explicit over-limit anomaly",
+    "unknown citation style detection with numeric fallback",
+    "--self-test with exact count (21/21)",
+    "--json machine copy and --strict warning gate",
+    "--version/--help and --in alias",
+    "status=partial placeholder written before processing",
+    "works ledger, citation_map and missing_fields in result.json",
+    "single-line error output on handled failures"
+  ],
+  "scripts": [
+    "src/reproduce.py",
+    "scripts/schema.py",
+    "scripts/textutil.py",
+    "scripts/analysis.py",
+    "scripts/drafting.py",
+    "scripts/pipeline.py",
+    "scripts/metrics.py",
+    "scripts/validate.py",
+    "scripts/baseline.py",
+    "scripts/compare.py"
+  ],
+  "documentation": [
+    "SKILL.md",
+    "README.md",
+    "RESULTS.md",
+    "references/methodology.md",
+    "references/case_schema.md",
+    "references/citation_styles.md",
+    "references/failure_modes.md",
+    "references/quality_metrics.md",
+    "references/checklist.md",
+    "AUDIT.md",
+    "references/benchmark.md",
+    "references/grouping_template.md",
+    "SUMMARY.md",
+    "verify.sh"
+  ],
+  "examples": [
+    "examples/example_case/case.json",
+    "examples/edge_case/case.json"
+  ],
+  "evidence": [
+    "evidence/example_run/result.json",
+    "evidence/example_run/draft.md",
+    "evidence/example_run/stdout.txt",
+    "evidence/example_run/timing.txt",
+    "evidence/edge_run/result.json",
+    "evidence/pdf_run/result.json",
+    "evidence/bad_run/result.json",
+    "evidence/fresh_copy_run.txt",
+    "evidence/fair_mode_smoke.txt",
+    "evidence/variants_run.txt",
+    "evidence/package_check.txt"
+  ],
+  "limitations": [
+    "no external literature search or DOI resolution",
+    "no OCR for scanned PDFs",
+    "no machine translation",
+    "extractive draft requires authorial paraphrasing",
+    "grouping and lexical binding are labelled heuristics"
+  ],
+  "license": "not specified by the author",
+  "github": "N/A"
+}

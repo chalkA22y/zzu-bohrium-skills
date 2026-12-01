@@ -1,0 +1,15 @@
+name,display_name,value,unit,target,source_id,locator,quote,status,notes
+batch_size,batch size,128,,train,S2,$.train.batch_size,batch_size: 128,conflict,冲突值：128@S2:$.train.batch_size; 128@S5:L3; 64@S6:L3; 128@S7:L9
+batch_size,batch size,256,,evaluation,S2,$.evaluation.batch_size,batch_size: 256,verified,
+epochs,epochs,50,,train,S2,$.train.epochs,epochs: 50,verified,
+gradient_accumulation_steps,gradient accumulation steps,2,,train,S2,$.train.gradient_accumulation_steps,gradient_accumulation_steps: 2,verified,
+learning_rate,learning rate,0.0003,,train,S2,$.train.learning_rate,learning_rate: 0.0003,conflict,冲突值：0.0003@S2:$.train.learning_rate; 0.0003@S5:L3; 0.0003@S6:L4; 1e-4@S7:L10
+lr_scheduler,lr scheduler,cosine,,train,S2,$.train.lr_scheduler,lr_scheduler: cosine,verified,
+num_classes,num classes,10,,model,S2,$.model.num_classes,num_classes: 10,verified,
+num_workers,dataloader workers,8,,data,S2,$.data.num_workers,num_workers: 8,verified,
+optimizer,optimizer,adamw,,train,S2,$.train.optimizer,optimizer: adamw,verified,
+precision,precision,fp16,,train,S2,$.train.precision,precision: fp16,verified,
+repeats,repetitions,3,,evaluation,S2,$.evaluation.repeats,repeats: 3,verified,
+seed,random seed,42,,train,S2,$.train.seed,seed: 42,verified,
+warmup_epochs,warmup epochs,5,,train,S2,$.train.warmup_epochs,warmup_epochs: 5,verified,
+weight_decay,weight decay,0.05,,train,S2,$.train.weight_decay,weight_decay: 0.05,verified,

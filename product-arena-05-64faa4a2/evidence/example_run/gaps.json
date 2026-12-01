@@ -1,0 +1,156 @@
+{
+  "gaps": [
+    {
+      "category": "code_version",
+      "question": "未找到代码提交/版本（commit、tag 或 release），请作者补充复现所需代码版本。",
+      "severity": "medium",
+      "evidence": "",
+      "element": "reproducibility_and_limitations",
+      "rule": "no explicit commit/tag/release marker",
+      "requires_author_confirmation": true
+    },
+    {
+      "category": "baseline_version",
+      "question": "基线对象已给出，但未给出其版本/来源，请作者补充以便比较可复核。",
+      "severity": "medium",
+      "evidence": "",
+      "element": "baselines",
+      "rule": "baseline present but no version/release/checkpoint marker",
+      "requires_author_confirmation": true
+    },
+    {
+      "category": "baseline_protocol",
+      "question": "基线已给出，但未说明是否与本文方法同预算/同数据/同评测协议；请作者确认对照是否可比。",
+      "severity": "medium",
+      "evidence": "",
+      "element": "baselines",
+      "rule": "baseline present but no same-budget/data/protocol marker",
+      "requires_author_confirmation": true
+    },
+    {
+      "category": "metric_statistics",
+      "question": "指标已给出，但未说明聚合与统计方式（均值/标准差/显著性检验/置信区间），请作者补充。",
+      "severity": "medium",
+      "evidence": "",
+      "element": "baselines",
+      "rule": "metrics/baselines present but no mean/std/significance marker",
+      "requires_author_confirmation": true
+    },
+    {
+      "category": "conflict",
+      "question": "参数 `batch size` 在不同来源中取值不一致，需作者裁定。",
+      "severity": "high",
+      "evidence": "S2:$.train.batch_size=128; S5:L3=128; S6:L3=64; S7:L9=128",
+      "element": "parameters",
+      "rule": "same canonical parameter + scope has >1 normalised value",
+      "requires_author_confirmation": true
+    },
+    {
+      "category": "conflict",
+      "question": "参数 `learning rate` 在不同来源中取值不一致，需作者裁定。",
+      "severity": "high",
+      "evidence": "S2:$.train.learning_rate=0.0003; S5:L3=0.0003; S6:L4=0.0003; S7:L10=1e-4",
+      "element": "parameters",
+      "rule": "same canonical parameter + scope has >1 normalised value",
+      "requires_author_confirmation": true
+    }
+  ],
+  "conflicts": [
+    {
+      "type": "parameter_conflict",
+      "parameter": "batch_size::train",
+      "display_name": "batch size",
+      "candidates": [
+        {
+          "value": "128",
+          "unit": "",
+          "source": "S2",
+          "locator": "$.train.batch_size",
+          "quote": "batch_size: 128",
+          "source_kind": "config"
+        },
+        {
+          "value": "128",
+          "unit": "",
+          "source": "S5",
+          "locator": "L3",
+          "quote": "--batch_size 128",
+          "source_kind": "code"
+        },
+        {
+          "value": "64",
+          "unit": "",
+          "source": "S6",
+          "locator": "L3",
+          "quote": "batch_size=64",
+          "source_kind": "log"
+        },
+        {
+          "value": "128",
+          "unit": "",
+          "source": "S7",
+          "locator": "L9",
+          "quote": "parser.add_argument('--batch_size', type=int, default=128)",
+          "source_kind": "code"
+        }
+      ],
+      "preferred": {
+        "value": "128",
+        "unit": "",
+        "source": "S2",
+        "locator": "$.train.batch_size",
+        "quote": "batch_size: 128",
+        "source_kind": "config"
+      },
+      "note": "Values disagree across sources; the config value is shown in the manuscript and the discrepancy is flagged for author confirmation."
+    },
+    {
+      "type": "parameter_conflict",
+      "parameter": "learning_rate::train",
+      "display_name": "learning rate",
+      "candidates": [
+        {
+          "value": "0.0003",
+          "unit": "",
+          "source": "S2",
+          "locator": "$.train.learning_rate",
+          "quote": "learning_rate: 0.0003",
+          "source_kind": "config"
+        },
+        {
+          "value": "0.0003",
+          "unit": "",
+          "source": "S5",
+          "locator": "L3",
+          "quote": "--lr 0.0003",
+          "source_kind": "code"
+        },
+        {
+          "value": "0.0003",
+          "unit": "",
+          "source": "S6",
+          "locator": "L4",
+          "quote": "learning_rate=0.0003",
+          "source_kind": "log"
+        },
+        {
+          "value": "1e-4",
+          "unit": "",
+          "source": "S7",
+          "locator": "L10",
+          "quote": "parser.add_argument('--lr', type=float, default=1e-4)",
+          "source_kind": "code"
+        }
+      ],
+      "preferred": {
+        "value": "0.0003",
+        "unit": "",
+        "source": "S2",
+        "locator": "$.train.learning_rate",
+        "quote": "learning_rate: 0.0003",
+        "source_kind": "config"
+      },
+      "note": "Values disagree across sources; the config value is shown in the manuscript and the discrepancy is flagged for author confirmation."
+    }
+  ]
+}

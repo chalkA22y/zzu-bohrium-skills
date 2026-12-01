@@ -1,0 +1,8 @@
+# Same synthetic demo input, plus 3 explicit questions in case.json
+case_id=demo-synthetic-001 status=success nodes=26 edges=11 queries=10
+result=/tmp/task_out/result.json
+total_queries= 10
+case_status= complete parse_status= ok
+Q8 answered matched= 2 evidence= 4 | Which method was used for classification?
+Q9 answered matched= 4 evidence= 15 | What accuracy did DesalNet achieve?
+Q10 no_result matched= 0 evidence= 0 | Is there a paper mentioning quantum annealing?

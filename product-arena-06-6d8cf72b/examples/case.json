@@ -1,0 +1,6 @@
+{
+  "case_id": "example-synthetic-001",
+  "task": "Read the provided paper and produce a section-aligned structured note that records the research question, data, methods, findings, conclusions and limitations, with page/section/paragraph anchors for every key claim.",
+  "material": "paper.md",
+  "note": "SYNTHETIC example for interface demonstration only; not a real study."
+}

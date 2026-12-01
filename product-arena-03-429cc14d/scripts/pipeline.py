@@ -175,7 +175,7 @@ def _build_coverage(entries, canonical, ms_result, dedup_report, entry_ver,
             "key_fields_total": dedup_report.get("key_fields_total", 0),
             "key_fields_lost": dedup_report.get("key_fields_lost", 0),
             "exports": ["manuscript.edited.md", "references.formatted.md",
-                        "references.bib", "references.ris", "references.enw",
+                        "references.bib", "references.ris.txt", "references.enw.txt",
                         "result.json"]},
         "source_verification": {
             "done": True,
@@ -796,8 +796,8 @@ def run_case(input_dir, output_dir, online=False):
             "manuscript": "manuscript.edited.md" if edited_text else None,
             "references_formatted": "references.formatted.md",
             "references_bibtex": "references.bib",
-            "references_ris": "references.ris",
-            "references_endnote": "references.enw",
+            "references_ris": "references.ris.txt",
+            "references_endnote": "references.enw.txt",
             "online_doi": "online_doi.json" if online else None,
             "report": "report.md",
         },
@@ -898,8 +898,8 @@ def run_case(input_dir, output_dir, online=False):
         w("manuscript.edited.md", edited_text)
     w("references.formatted.md", refs_md)
     w("references.bib", to_bibtex(canonical))
-    w("references.ris", to_ris(canonical))
-    w("references.enw", to_endnote(canonical))
+    w("references.ris.txt", to_ris(canonical))
+    w("references.enw.txt", to_endnote(canonical))
     if online:
         w("online_doi.json", json.dumps({
             "case_id": case["case_id"],

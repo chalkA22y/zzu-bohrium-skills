@@ -1,0 +1,19 @@
+{
+  "case_id": "example-demo-001",
+  "language": "en->zh",
+  "title": "Synthetic example for interface demonstration (NOT an official case)",
+  "material": "sample.pdf",
+  "output_contract": {
+    "fields": ["case_id", "status", "language_pair", "paragraphs",
+               "glossary", "verification", "sources", "uncertainty"]
+  },
+  "glossary": {
+    "glucose uptake": "葡萄糖摄取",
+    "cultured cells": "培养细胞",
+    "transporter": "转运蛋白",
+    "overexpressed": "过表达",
+    "in vitro": "体外",
+    "inhibitor": "抑制剂",
+    "transport": "转运"
+  }
+}

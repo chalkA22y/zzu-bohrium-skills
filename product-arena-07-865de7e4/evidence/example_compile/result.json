@@ -1,0 +1,1259 @@
+{
+  "schema_version": "latex-doctor/1.0",
+  "case_id": "example-compile-repair",
+  "input_id": "example-compile-repair",
+  "status": "success",
+  "summary": "案例 example-compile-repair: 主文件 main.tex。 最终编译 通过（引擎 tectonic，修复 3 轮 + 最终编译），错误 0 条。 应用 12 条可追溯修改；未解析引用 0、未解析文献 0；数字溯源匹配率 1.0。 单遍基线错误 2 条、编译成功 False。",
+  "task": "Repair the LaTeX project so it compiles; preserve content, fix cross-references and citations when unambiguous, and record all changes with sources and uncertainty.",
+  "task_interpretation": "在提供的 LaTeX 工程/材料上完成编译修复与可编辑交付，保留来源、修改记录、模板必填项与不确定项；不做无依据的科研数据改写。",
+  "target_artifact": {
+    "main_file": "editable/main.tex",
+    "format": "latex-source",
+    "editable": true,
+    "compiled_pdf": "build/main.pdf",
+    "project_dir": "editable"
+  },
+  "main_result": {
+    "type": "editable_latex_project",
+    "main_file": "editable/main.tex",
+    "compiled_pdf": "build/main.pdf",
+    "compile_success": true,
+    "changes": 12,
+    "unresolved_errors": 0,
+    "drafted_from_material": null
+  },
+  "artifacts": [
+    {
+      "path": "editable/main.tex",
+      "kind": "latex_source",
+      "editable": true
+    },
+    {
+      "path": "build/main.pdf",
+      "kind": "pdf_preview",
+      "editable": false
+    },
+    {
+      "path": "build/compile.txt",
+      "kind": "compile_log"
+    },
+    {
+      "path": "changes.diff",
+      "kind": "diff"
+    },
+    {
+      "path": "change_ledger.json",
+      "kind": "change_record"
+    },
+    {
+      "path": "lint_report.json",
+      "kind": "audit"
+    },
+    {
+      "path": "provenance_report.json",
+      "kind": "provenance"
+    },
+    {
+      "path": "table_value_report.json",
+      "kind": "table_value_audit"
+    },
+    {
+      "path": "source_index.json",
+      "kind": "source_index"
+    }
+  ],
+  "compile": {
+    "engine": "tectonic",
+    "engine_status": "available",
+    "success": true,
+    "pdf_exists": true,
+    "round_count": 1,
+    "commands": [
+      "tectonic -X compile main.tex --outdir /tmp/r2/example_compile/work/build_final --keep-logs --keep-intermediates"
+    ],
+    "seconds": 1.759,
+    "error_count": 0,
+    "warning_count": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "message": "inputenc package ignored with utf8 based engines.",
+        "kind": "warning"
+      }
+    ],
+    "overfull": [],
+    "history": [
+      {
+        "stage": "initial",
+        "error_count": 2,
+        "success": false,
+        "pdf": false,
+        "error_categories": [
+          "missing_dollar"
+        ]
+      },
+      {
+        "stage": "round1",
+        "error_count": 2,
+        "success": false,
+        "pdf": false,
+        "error_categories": [
+          "undefined_control_sequence"
+        ]
+      },
+      {
+        "stage": "round2",
+        "error_count": 1,
+        "success": false,
+        "pdf": false,
+        "error_categories": [
+          "unclosed_environment"
+        ]
+      },
+      {
+        "stage": "round3",
+        "error_count": 0,
+        "success": true,
+        "pdf": true,
+        "error_categories": []
+      },
+      {
+        "stage": "final",
+        "error_count": 0,
+        "success": true,
+        "pdf": true,
+        "error_categories": []
+      }
+    ],
+    "log_file": "build/compile.txt"
+  },
+  "validation": {
+    "tex_source_delivered": true,
+    "compiles": true,
+    "pdf_rendered": true,
+    "unresolved_refs": 0,
+    "unresolved_citations": 0,
+    "duplicate_labels": 0,
+    "table_column_mismatches": 1,
+    "math_issues": 2,
+    "math_errors": 0,
+    "math_issue_kinds": [
+      "numbered_equation_without_label"
+    ],
+    "template_missing_fields": [],
+    "number_match_rate": 1.0,
+    "numbers_unmatched": 0,
+    "table_values_checked": 2,
+    "table_value_match_rate": 1.0,
+    "table_values_unmatched": 0
+  },
+  "deliverable_completeness": {
+    "target_artifact_editable_tex": {
+      "present": true,
+      "detail": "main.tex"
+    },
+    "compiled_pdf_preview": {
+      "present": true,
+      "detail": "build/main.pdf"
+    },
+    "change_ledger": {
+      "present": true,
+      "count": 12,
+      "rejected_rounds": 0
+    },
+    "fact_source_map": {
+      "present": true,
+      "count": 21
+    },
+    "number_provenance": {
+      "present": true,
+      "numbers_found": 3,
+      "match_rate": 1.0
+    },
+    "template_required_fields": {
+      "present": true,
+      "required": [
+        "title",
+        "author"
+      ],
+      "missing": [],
+      "class_version": null
+    },
+    "citation_reference_audit": {
+      "present": true,
+      "unresolved_refs": 0,
+      "unresolved_citations": 0
+    },
+    "table_audit": {
+      "present": true,
+      "tables": 1,
+      "column_mismatches": 1,
+      "values_checked": 2,
+      "value_match_rate": 1.0,
+      "values_unmatched": 0
+    },
+    "math_audit": {
+      "present": true,
+      "issues": 2,
+      "kinds": [
+        "numbered_equation_without_label"
+      ]
+    },
+    "uncertainty_and_manual_review": {
+      "present": true,
+      "uncertainty": 0,
+      "manual_review": 1
+    },
+    "reproducibility_record": {
+      "present": true,
+      "engine": "tectonic",
+      "rounds": 1,
+      "template_version": null,
+      "package_versions_resolver": null
+    },
+    "supporting_files": {
+      "present": true,
+      "artifacts": 9
+    }
+  },
+  "diagnostics": {
+    "errors_before": 2,
+    "errors_after": 0,
+    "errors_fixed": 2,
+    "baseline_stopped_at_first_error": true,
+    "skill_reports_all_errors": true,
+    "unresolved_refs": [],
+    "unresolved_citations": [],
+    "duplicate_labels": [],
+    "math_issues": [
+      {
+        "kind": "numbered_equation_without_label",
+        "file": "sections/methods.tex",
+        "line": 21,
+        "severity": "info",
+        "message": "align is numbered but has no \\label, so it cannot be referenced",
+        "suggestion": "add \\label{eq:...} and cite it with \\eqref"
+      },
+      {
+        "kind": "numbered_equation_without_label",
+        "file": "sections/methods.tex",
+        "line": 33,
+        "severity": "info",
+        "message": "equation is numbered but has no \\label, so it cannot be referenced",
+        "suggestion": "add \\label{eq:...} and cite it with \\eqref"
+      }
+    ],
+    "math_issue_kinds": [
+      "numbered_equation_without_label"
+    ]
+  },
+  "changes": [
+    {
+      "rule": "fix_math_display_delimiters",
+      "category": "math",
+      "file": "sections/methods.tex",
+      "line": 18,
+      "before": "$$ E = m c^2 $$",
+      "after": "\\[...\\]",
+      "evidence": "$$..$$ is deprecated display math; converted to \\[..\\]",
+      "round": 0,
+      "confidence": "high",
+      "safe": true,
+      "id": "C0001"
+    },
+    {
+      "rule": "fix_eqnarray_env",
+      "category": "math",
+      "file": "sections/methods.tex",
+      "line": 21,
+      "before": "\\begin{eqnarray}",
+      "after": "\\begin{align}",
+      "evidence": "eqnarray is deprecated and mis-spaces relations; use align",
+      "round": 0,
+      "confidence": "high",
+      "safe": true,
+      "id": "C0002"
+    },
+    {
+      "rule": "brace_multidigit_script",
+      "category": "math",
+      "file": "sections/methods.tex",
+      "line": 26,
+      "before": "^12",
+      "after": "^{12}",
+      "evidence": "unbraced multi-digit script binds only the first digit",
+      "round": 0,
+      "confidence": "high",
+      "safe": true,
+      "id": "C0003"
+    },
+    {
+      "rule": "remove_misplaced_alignment_tab",
+      "category": "math",
+      "file": "sections/methods.tex",
+      "line": 29,
+      "before": "&",
+      "after": "(removed)",
+      "evidence": "alignment tab & is illegal in equation/gather/multline",
+      "round": 0,
+      "confidence": "high",
+      "safe": true,
+      "id": "C0004"
+    },
+    {
+      "rule": "upright_unit",
+      "category": "math",
+      "file": "sections/methods.tex",
+      "line": 26,
+      "before": "10 kg",
+      "after": "10\\,\\mathrm{kg}",
+      "evidence": "SI units must be upright; variable/unit italic distinction",
+      "round": 0,
+      "confidence": "medium",
+      "safe": true,
+      "id": "C0005"
+    },
+    {
+      "rule": "unicode_to_latex",
+      "category": "encoding",
+      "file": "main.tex",
+      "line": 16,
+      "before": "“",
+      "after": "``",
+      "evidence": "Unicode U+201C x1; engine-safe replacement",
+      "round": 1,
+      "confidence": "high",
+      "safe": true,
+      "id": "C0006"
+    },
+    {
+      "rule": "unicode_to_latex",
+      "category": "encoding",
+      "file": "main.tex",
+      "line": 16,
+      "before": "”",
+      "after": "''",
+      "evidence": "Unicode U+201D x1; engine-safe replacement",
+      "round": 1,
+      "confidence": "high",
+      "safe": true,
+      "id": "C0007"
+    },
+    {
+      "rule": "escape_special_char",
+      "category": "missing_dollar",
+      "file": "main.tex",
+      "line": 15,
+      "before": "The measured variable_x increased by 12.5\\% under condition A, consistent with",
+      "after": "The measured variable\\_x increased by 12.5\\% under condition A, consistent with",
+      "evidence": "compile error at this line: Missing $ inserted.",
+      "round": 1,
+      "confidence": "medium",
+      "safe": true,
+      "id": "C0008"
+    },
+    {
+      "rule": "fuzzy_fix_reference",
+      "category": "undefined_reference",
+      "file": "main.tex",
+      "line": 17,
+      "before": "\\ref{fig:result}",
+      "after": "\\ref{fig:results}",
+      "evidence": "ref key 'fig:result' not defined; closest label 'fig:results'",
+      "round": 1,
+      "confidence": "medium",
+      "safe": true,
+      "id": "C0009"
+    },
+    {
+      "rule": "fuzzy_fix_citation",
+      "category": "undefined_citation",
+      "file": "main.tex",
+      "line": 33,
+      "before": "smith2020",
+      "after": "smith2021",
+      "evidence": "cite key 'smith2020' absent from .bib; closest 'smith2021'",
+      "round": 1,
+      "confidence": "medium",
+      "safe": true,
+      "id": "C0010"
+    },
+    {
+      "rule": "add_package",
+      "category": "undefined_control_sequence",
+      "file": "main.tex",
+      "line": 6,
+      "before": "",
+      "after": "\\usepackage{booktabs}",
+      "evidence": "command requiring package 'booktabs' was undefined; package mapping",
+      "round": 2,
+      "confidence": "high",
+      "safe": true,
+      "id": "C0011"
+    },
+    {
+      "rule": "insert_end_environment",
+      "category": "unclosed_environment",
+      "file": "main.tex",
+      "line": 38,
+      "before": "",
+      "after": "\\end{itemize}",
+      "evidence": "environment 'itemize' unclosed (begin line 3)",
+      "round": 3,
+      "confidence": "medium",
+      "safe": true,
+      "id": "C0012"
+    }
+  ],
+  "change_ledger": "change_ledger.json",
+  "manual_review": [
+    {
+      "category": "undefined_control_sequence",
+      "file": "main.tex",
+      "line": 24,
+      "message": "Undefined control sequence",
+      "reason": "unknown command; no safe mapping",
+      "suggestion": "命令未定义：多为缺宏包、拼写错误或需数学模式；按命令到宏包映射补 \\usepackage。",
+      "kind": "manual_review"
+    }
+  ],
+  "uncertainty": [],
+  "limitations": [
+    "自动修复仅覆盖可解释的安全规则；未知命令、缺宏包、复杂宏错误保留为人工项。"
+  ],
+  "fact_source_map": [
+    {
+      "origin": "change_ledger:C0001",
+      "claim": "fix_math_display_delimiters",
+      "source": "sections/methods.tex#L18",
+      "evidence": "$$..$$ is deprecated display math; converted to \\[..\\]",
+      "confidence": "high"
+    },
+    {
+      "origin": "change_ledger:C0002",
+      "claim": "fix_eqnarray_env",
+      "source": "sections/methods.tex#L21",
+      "evidence": "eqnarray is deprecated and mis-spaces relations; use align",
+      "confidence": "high"
+    },
+    {
+      "origin": "change_ledger:C0003",
+      "claim": "brace_multidigit_script",
+      "source": "sections/methods.tex#L26",
+      "evidence": "unbraced multi-digit script binds only the first digit",
+      "confidence": "high"
+    },
+    {
+      "origin": "change_ledger:C0004",
+      "claim": "remove_misplaced_alignment_tab",
+      "source": "sections/methods.tex#L29",
+      "evidence": "alignment tab & is illegal in equation/gather/multline",
+      "confidence": "high"
+    },
+    {
+      "origin": "change_ledger:C0005",
+      "claim": "upright_unit",
+      "source": "sections/methods.tex#L26",
+      "evidence": "SI units must be upright; variable/unit italic distinction",
+      "confidence": "medium"
+    },
+    {
+      "origin": "change_ledger:C0006",
+      "claim": "unicode_to_latex",
+      "source": "main.tex#L16",
+      "evidence": "Unicode U+201C x1; engine-safe replacement",
+      "confidence": "high"
+    },
+    {
+      "origin": "change_ledger:C0007",
+      "claim": "unicode_to_latex",
+      "source": "main.tex#L16",
+      "evidence": "Unicode U+201D x1; engine-safe replacement",
+      "confidence": "high"
+    },
+    {
+      "origin": "change_ledger:C0008",
+      "claim": "escape_special_char",
+      "source": "main.tex#L15",
+      "evidence": "compile error at this line: Missing $ inserted.",
+      "confidence": "medium"
+    },
+    {
+      "origin": "change_ledger:C0009",
+      "claim": "fuzzy_fix_reference",
+      "source": "main.tex#L17",
+      "evidence": "ref key 'fig:result' not defined; closest label 'fig:results'",
+      "confidence": "medium"
+    },
+    {
+      "origin": "change_ledger:C0010",
+      "claim": "fuzzy_fix_citation",
+      "source": "main.tex#L33",
+      "evidence": "cite key 'smith2020' absent from .bib; closest 'smith2021'",
+      "confidence": "medium"
+    },
+    {
+      "origin": "change_ledger:C0011",
+      "claim": "add_package",
+      "source": "main.tex#L6",
+      "evidence": "command requiring package 'booktabs' was undefined; package mapping",
+      "confidence": "high"
+    },
+    {
+      "origin": "change_ledger:C0012",
+      "claim": "insert_end_environment",
+      "source": "main.tex#L38",
+      "evidence": "environment 'itemize' unclosed (begin line 3)",
+      "confidence": "medium"
+    },
+    {
+      "origin": "numeric_provenance",
+      "claim": "number 12.5\\%",
+      "source": "source_note.md#L4",
+      "location": "main.tex#L16",
+      "kind": "number"
+    },
+    {
+      "origin": "numeric_provenance",
+      "claim": "number 12.5",
+      "source": "source_note.md#L4",
+      "location": "main.tex#L28",
+      "kind": "number"
+    },
+    {
+      "origin": "numeric_provenance",
+      "claim": "number 7",
+      "source": "source_note.md#L8",
+      "location": "main.tex#L29",
+      "kind": "number"
+    },
+    {
+      "origin": "template_audit",
+      "claim": "field:title",
+      "present": true,
+      "location": "main.tex"
+    },
+    {
+      "origin": "template_audit",
+      "claim": "field:author",
+      "present": true,
+      "location": "main.tex"
+    },
+    {
+      "origin": "template_audit",
+      "claim": "field:maketitle",
+      "present": true,
+      "location": "main.tex"
+    },
+    {
+      "origin": "template_audit",
+      "claim": "field:abstract",
+      "present": false,
+      "location": "main.tex"
+    },
+    {
+      "origin": "template_audit",
+      "claim": "field:keywords",
+      "present": false,
+      "location": "main.tex"
+    },
+    {
+      "origin": "template_audit",
+      "claim": "field:date",
+      "present": true,
+      "location": "main.tex"
+    }
+  ],
+  "sources": [
+    {
+      "path": "main.tex",
+      "kind": "text",
+      "chars": 882,
+      "sha256": "28c1f7081661deb7adfdf83131bd1f8f02cb1c6fa3f26f1ad2bda8f768f4faf6",
+      "lines": 38,
+      "extraction": null,
+      "is_scanned_like": null,
+      "excerpt": "\\documentclass[11pt]{article}\\n\\usepackage{amsmath}\\n\\usepackage{amsthm}\\n\\usepackage{graphicx}\\n\\usepackage[utf8]{inputenc}\\n\\newtheorem{theorem}{Theorem}\\n\\title{A Reproducible Example Manuscript}\\n\\author{Example Author}\\n\\date{2024-01-02}\\n\\begin{document}\\n\\maketitle\\n\\input{sections/methods..."
+    },
+    {
+      "path": "refs.bib",
+      "kind": "text",
+      "chars": 326,
+      "sha256": "b64e2255e4eb2d80ed9fd5edad6aa633b4aad1abe2ad7b86708d50183b5f0e2b",
+      "lines": 16,
+      "extraction": null,
+      "is_scanned_like": null,
+      "excerpt": "@article{smith2021,\\n  author = {Smith, Jane and Doe, John},\\n  title = {A reliable calibration protocol},\\n  journal = {Journal of Reproducible Examples},\\n  year = {2021},\\n  volume = {3},\\n  pages = {10--20}\\n}\\n\\n@book{lee2019,\\n  author = {Lee, Kim},\\n  title = {Measurement Notes},\\n  publis..."
+    },
+    {
+      "path": "sections/methods.tex",
+      "kind": "text",
+      "chars": 1191,
+      "sha256": "2d15f6fb6f0349ff88da83d5cab27979dc6b7134b03073ffb43d76709597146e",
+      "lines": 50,
+      "extraction": null,
+      "is_scanned_like": null,
+      "excerpt": "\\section{Methods}\\nWe used the following procedure:\\n\\begin{itemize}\\n\\item Prepare the sample at 25 C.\\n\\item Record three replicates.\\n\\item Compute the mean and standard deviation.\\n\\n\\subsection{Calibration}\\nThe calibration follows the source note. Equation~\\eqref{eq:linear} defines the\\nlin..."
+    },
+    {
+      "path": "source_note.md",
+      "kind": "text",
+      "chars": 400,
+      "sha256": "c86578f7424f5667479e21732f34adce07ee8864d2ce6675401af1646eca86ae",
+      "lines": 9,
+      "extraction": null,
+      "is_scanned_like": null,
+      "excerpt": "# Source note (example material)\\n\\n- Pilot observations were recorded before the main experiment.\\n- Under condition A the measured signal increased by 12.5% relative to the control.\\n- Samples were prepared at 25 C and measured in three replicates.\\n- Calibration protocol: Smith and Doe, Journa..."
+    },
+    {
+      "path": "task.md",
+      "kind": "text",
+      "chars": 353,
+      "sha256": "871160f6d4c3d0cfcffd5c1f53794a6177c671eab0bdfba4025f0d10876f464a",
+      "lines": 7,
+      "extraction": null,
+      "is_scanned_like": null,
+      "excerpt": "# Example task: repair a broken LaTeX manuscript\\n\\nThe provided project does not compile. Fix the source so that it compiles under a\\nstandard TeX distribution, keep the scientific content unchanged, repair broken\\ncross-references and citations when the intended target is unambiguous, and repor..."
+    }
+  ],
+  "source_annotations": [],
+  "reproducibility": {
+    "main_file": "main.tex",
+    "engine": "tectonic",
+    "commands": [
+      "tectonic -X compile main.tex --outdir /tmp/r2/example_compile/work/build_final --keep-logs --keep-intermediates"
+    ],
+    "rounds": 1,
+    "log_file": "build/compile.txt",
+    "pdf": "build/main.pdf",
+    "tex_distribution": "tectonic 0.15.0Tectonic 0.15.0",
+    "template_file": null,
+    "template_version": null,
+    "package_versions_resolver": null,
+    "font_resolver": "fc-match",
+    "notes": "Run the recorded commands with the same TeX distribution; refs/bib use multi-pass."
+  },
+  "environment": {
+    "engine": "tectonic",
+    "engine_status": "available",
+    "engine_available": [
+      "tectonic"
+    ],
+    "engine_hint": "",
+    "versions": {
+      "tectonic": "tectonic 0.15.0Tectonic 0.15.0"
+    },
+    "template": {
+      "class": {
+        "options": "11pt",
+        "class": "article"
+      },
+      "class_file": null,
+      "resolved_class_file": null,
+      "class_version": null,
+      "provides_class": null
+    },
+    "package_versions": {
+      "resolver": null,
+      "packages": {
+        "amsmath": {
+          "resolved": false,
+          "path": null,
+          "version": null,
+          "note": "kpsewhich not available in this image; version unresolved"
+        },
+        "amsthm": {
+          "resolved": false,
+          "path": null,
+          "version": null,
+          "note": "kpsewhich not available in this image; version unresolved"
+        },
+        "booktabs": {
+          "resolved": false,
+          "path": null,
+          "version": null,
+          "note": "kpsewhich not available in this image; version unresolved"
+        },
+        "graphicx": {
+          "resolved": false,
+          "path": null,
+          "version": null,
+          "note": "kpsewhich not available in this image; version unresolved"
+        },
+        "inputenc": {
+          "resolved": false,
+          "path": null,
+          "version": null,
+          "note": "kpsewhich not available in this image; version unresolved"
+        }
+      }
+    },
+    "fonts": {
+      "fontspec": false,
+      "requested": [],
+      "resolver": "fc-match",
+      "matches": {},
+      "note": null
+    },
+    "python": "3.10.6",
+    "cwd_contract": "/app/work",
+    "output_contract_path": "/app/output/result.json",
+    "work_dir": "/tmp/r2/example_compile/work",
+    "work_dir_requested": "/tmp/r2/example_compile/work",
+    "work_dir_fallback": false
+  },
+  "comparison": {
+    "definition": "Deterministic single-pass baseline: same input, same engine, compile once; no repair, no follow-up rounds. Reproducible with scripts/baseline.py.",
+    "baseline": {
+      "success": false,
+      "error_count": 2,
+      "error_count_reported": 1,
+      "pdf_exists": false,
+      "engine": "tectonic",
+      "round_count": 1,
+      "seconds": 0.288,
+      "first_error": {
+        "category": "math",
+        "severity": "error",
+        "message": "Misplaced alignment tab character &.",
+        "detail": "\\label{eq:energy}",
+        "file": "sections/methods.tex",
+        "line": 29,
+        "suggestion": "数学环境内部结构错误（上下标重复、对齐符误用）。",
+        "raw": "! Misplaced alignment tab character &.\\nl.29   E_{\\mathrm{rest}} = m c^2 &\\n                                   \\label{eq:energy}\\nNo pages of output.\\n\\n===== STDOUT =====\\nnote: \"version 2\" Tectonic command-line interface activated\\nnote: Running TeX ...\\nerror: sections/methods:29: Misplaced alignment tab character &\\nnote: Writing `/tmp/r2/example_compile/work/baseline_build/main.log` (4.82 KiB)",
+        "context": [
+          "! Misplaced alignment tab character &.",
+          "l.29   E_{\\mathrm{rest}} = m c^2 &",
+          "                                   \\label{eq:energy}",
+          "No pages of output.",
+          "",
+          "===== STDOUT ====="
+        ]
+      },
+      "definition": "single compilation pass, no repair/no rerun",
+      "lint_summary": {
+        "labels": 5,
+        "refs": 5,
+        "unresolved_refs": 1,
+        "citations": 1,
+        "bib_entries": 2,
+        "unresolved_citations": 1,
+        "duplicate_labels": 0,
+        "tables": 1,
+        "table_column_mismatches": 1,
+        "math_issues": 6,
+        "math_errors": 1,
+        "math_warnings": 5,
+        "math_issue_kinds": [
+          "deprecated_dollar_display",
+          "deprecated_eqnarray",
+          "misplaced_alignment_tab",
+          "numbered_equation_without_label",
+          "script_multidigit_unbraced",
+          "unit_not_upright"
+        ],
+        "structure_issues": 0,
+        "unescaped_specials": 1,
+        "image_issues": 0
+      },
+      "template_missing": [],
+      "duplicate_labels": 0,
+      "unresolved_refs": 1,
+      "unresolved_citations": 1,
+      "overfull_count": 0,
+      "math_issues": 6,
+      "math_issue_kinds": [
+        "deprecated_dollar_display",
+        "deprecated_eqnarray",
+        "misplaced_alignment_tab",
+        "numbered_equation_without_label",
+        "script_multidigit_unbraced",
+        "unit_not_upright"
+      ]
+    },
+    "skill": {
+      "success": true,
+      "error_count": 0,
+      "pdf_exists": true,
+      "rounds": 1,
+      "changes_applied": 12,
+      "unresolved_refs": 0,
+      "unresolved_cites": 0,
+      "seconds": 1.759
+    },
+    "delta": {
+      "errors_fixed": 2,
+      "compile_success_baseline": false,
+      "compile_success_skill": true,
+      "distinct_error_categories_baseline": [
+        "math"
+      ],
+      "distinct_error_categories_skill": [
+        "math_structure",
+        "missing_dollar",
+        "table_column_mismatch",
+        "unclosed_environment",
+        "undefined_control_sequence"
+      ],
+      "extra_multi_error_reporting": true,
+      "changes_applied": 12,
+      "template_missing_baseline": [],
+      "template_missing_skill": [],
+      "template_fields_added": 0,
+      "duplicate_labels_baseline": 0,
+      "duplicate_labels_skill": 0,
+      "overfull_baseline": 0,
+      "overfull_skill": 0,
+      "math_issues_baseline": 6,
+      "math_issues_skill": 2,
+      "math_issue_kinds_baseline": [
+        "deprecated_dollar_display",
+        "deprecated_eqnarray",
+        "misplaced_alignment_tab",
+        "numbered_equation_without_label",
+        "script_multidigit_unbraced",
+        "unit_not_upright"
+      ],
+      "math_issue_kinds_skill": [
+        "numbered_equation_without_label"
+      ]
+    }
+  },
+  "lint_summary": {
+    "labels": 5,
+    "refs": 5,
+    "unresolved_refs": 0,
+    "citations": 1,
+    "bib_entries": 2,
+    "unresolved_citations": 0,
+    "duplicate_labels": 0,
+    "tables": 1,
+    "table_column_mismatches": 1,
+    "math_issues": 2,
+    "math_errors": 0,
+    "math_warnings": 2,
+    "math_issue_kinds": [
+      "numbered_equation_without_label"
+    ],
+    "structure_issues": 0,
+    "unescaped_specials": 0,
+    "image_issues": 0
+  },
+  "lint_report": "lint_report.json",
+  "provenance_report": "provenance_report.json",
+  "table_value_audit": {
+    "tables": 1,
+    "values_found": 2,
+    "matched": 2,
+    "unmatched_count": 0,
+    "match_rate": 1.0,
+    "unmatched": [],
+    "records": [
+      {
+        "file": "main.tex",
+        "table_index": 1,
+        "table_line": 24,
+        "label": null,
+        "row": 2,
+        "column": 2,
+        "value_index": 1,
+        "value": "12.5",
+        "quote": "12.5",
+        "status": "matched",
+        "source": "source_note.md",
+        "source_line": 4,
+        "source_excerpt": "- Under condition A the measured signal increased by 12.5% relative to the control."
+      },
+      {
+        "file": "main.tex",
+        "table_index": 1,
+        "table_line": 24,
+        "label": null,
+        "row": 3,
+        "column": 2,
+        "value_index": 1,
+        "value": "7",
+        "quote": "7",
+        "status": "matched",
+        "source": "source_note.md",
+        "source_line": 8,
+        "source_excerpt": "- The control value for D was 7."
+      }
+    ]
+  },
+  "table_value_report": "table_value_report.json",
+  "diff_file": "changes.diff",
+  "logs": {
+    "pipeline": null,
+    "compile": "build/compile.txt"
+  },
+  "contract": {
+    "required_fields": {
+      "requirement": [
+        "case_id",
+        "status",
+        "main_result",
+        "sources",
+        "changes",
+        "uncertainty",
+        "validation",
+        "compiled_pdf_path",
+        "notes"
+      ]
+    }
+  },
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "status",
+      "main_result",
+      "sources",
+      "changes",
+      "uncertainty",
+      "validation",
+      "compiled_pdf_path",
+      "notes"
+    ]
+  },
+  "parse": {
+    "status": "ok",
+    "main_file": true,
+    "files": 6,
+    "text_chars": 3152,
+    "reason": "LaTeX source found and readable"
+  },
+  "case_status": "complete",
+  "document_structure": {
+    "items": [
+      {
+        "kind": "section",
+        "level": "section",
+        "title": "Results",
+        "label": null,
+        "page": null,
+        "file": "main.tex",
+        "line": 15
+      },
+      {
+        "kind": "table",
+        "caption": "Summary of measurements.",
+        "label": "tab:summary",
+        "page": 2,
+        "file": "main.tex",
+        "line": 20
+      },
+      {
+        "kind": "section",
+        "level": "section",
+        "title": "Methods",
+        "label": null,
+        "page": null,
+        "file": "sections/methods.tex",
+        "line": 1
+      },
+      {
+        "kind": "section",
+        "level": "subsection",
+        "title": "Calibration",
+        "label": null,
+        "page": null,
+        "file": "sections/methods.tex",
+        "line": 8
+      },
+      {
+        "kind": "figure",
+        "caption": "Illustrative result placeholder.",
+        "label": "fig:results",
+        "page": 2,
+        "file": "sections/methods.tex",
+        "line": 44
+      },
+      {
+        "kind": "equation",
+        "env": "equation",
+        "label": "eq:linear",
+        "page": 1,
+        "file": "sections/methods.tex",
+        "line": 12
+      },
+      {
+        "kind": "equation",
+        "env": "align",
+        "label": null,
+        "page": null,
+        "file": "sections/methods.tex",
+        "line": 21
+      },
+      {
+        "kind": "equation",
+        "env": "equation",
+        "label": "eq:energy",
+        "page": 1,
+        "file": "sections/methods.tex",
+        "line": 28
+      },
+      {
+        "kind": "equation",
+        "env": "equation",
+        "label": null,
+        "page": null,
+        "file": "sections/methods.tex",
+        "line": 33
+      },
+      {
+        "kind": "references",
+        "count": 2,
+        "page": null
+      }
+    ],
+    "counts": {
+      "section": 3,
+      "table": 1,
+      "figure": 1,
+      "equation": 4,
+      "references": 1
+    },
+    "pdf_pages": 2
+  },
+  "answers": [
+    {
+      "kind": "table_value",
+      "table": 1,
+      "row": 2,
+      "column": 2,
+      "value_index": 1,
+      "value": "12.5",
+      "quote": "12.5",
+      "page": null,
+      "file": "main.tex",
+      "origin": "project"
+    },
+    {
+      "kind": "table_value",
+      "table": 1,
+      "row": 3,
+      "column": 2,
+      "value_index": 1,
+      "value": "7",
+      "quote": "7",
+      "page": null,
+      "file": "main.tex",
+      "origin": "project"
+    },
+    {
+      "kind": "change",
+      "file": "sections/methods.tex",
+      "line": 18,
+      "quote": "$$ E = m c^2 $$",
+      "value": "\\[...\\]",
+      "page": null,
+      "origin": "snapshot"
+    },
+    {
+      "kind": "change",
+      "file": "sections/methods.tex",
+      "line": 21,
+      "quote": "\\begin{eqnarray}",
+      "value": "\\begin{align}",
+      "page": null,
+      "origin": "snapshot"
+    },
+    {
+      "kind": "change",
+      "file": "sections/methods.tex",
+      "line": 26,
+      "quote": "^12",
+      "value": "^{12}",
+      "page": null,
+      "origin": "snapshot"
+    },
+    {
+      "kind": "change",
+      "file": "sections/methods.tex",
+      "line": 26,
+      "quote": "10 kg",
+      "value": "10\\,\\mathrm{kg}",
+      "page": null,
+      "origin": "snapshot"
+    },
+    {
+      "kind": "change",
+      "file": "main.tex",
+      "line": 15,
+      "quote": "The measured variable_x increased by 12.5\\% under condition A, consistent with",
+      "value": "The measured variable\\_x increased by 12.5\\% under condition A, consistent with",
+      "page": null,
+      "origin": "snapshot"
+    },
+    {
+      "kind": "change",
+      "file": "main.tex",
+      "line": 17,
+      "quote": "\\ref{fig:result}",
+      "value": "\\ref{fig:results}",
+      "page": null,
+      "origin": "snapshot"
+    },
+    {
+      "kind": "change",
+      "file": "main.tex",
+      "line": 33,
+      "quote": "smith2020",
+      "value": "smith2021",
+      "page": null,
+      "origin": "snapshot"
+    }
+  ],
+  "compiled_pdf_path": "build/main.pdf",
+  "notes": "案例 example-compile-repair: 主文件 main.tex。 最终编译 通过（引擎 tectonic，修复 3 轮 + 最终编译），错误 0 条。 应用 12 条可追溯修改；未解析引用 0、未解析文献 0；数字溯源匹配率 1.0。 单遍基线错误 2 条、编译成功 False。 限制：自动修复仅覆盖可解释的安全规则；未知命令、缺宏包、复杂宏错误保留为人工项。",
+  "missing_information": [],
+  "verification": {
+    "checks": [
+      {
+        "name": "required_fields_nonempty",
+        "status": "pass",
+        "checked": 9,
+        "verified": 9,
+        "detail": "each contract field resolved to a non-empty value"
+      },
+      {
+        "name": "contract_coverage",
+        "status": "pass",
+        "checked": 9,
+        "verified": 9,
+        "detail": "every resolved field is mirrored on the result root"
+      },
+      {
+        "name": "verbatim_quote",
+        "status": "pass",
+        "checked": 9,
+        "verified": 9,
+        "detail": "each answer quote found verbatim in its source file"
+      },
+      {
+        "name": "numeric_traceability",
+        "status": "pass",
+        "checked": 2,
+        "verified": 2,
+        "detail": "every number in an answer value appears in its quote"
+      },
+      {
+        "name": "table_coherence",
+        "status": "pass",
+        "checked": 2,
+        "verified": 2,
+        "detail": "table/row/column/value re-parsed and compared"
+      },
+      {
+        "name": "page_range",
+        "status": "pass",
+        "checked": 4,
+        "verified": 4,
+        "detail": "pages within 1..2"
+      },
+      {
+        "name": "missing_declared",
+        "status": "pass",
+        "checked": 0,
+        "verified": 0,
+        "detail": "every unresolved required field has a missing_information entry"
+      },
+      {
+        "name": "compile_or_degrade",
+        "status": "pass",
+        "checked": 1,
+        "verified": 1,
+        "detail": "engine present: reported compile success"
+      }
+    ],
+    "checked": 36,
+    "verified": 36,
+    "pass": 8,
+    "fail": 0
+  },
+  "output_contract_resolution": [
+    {
+      "requested": "case_id",
+      "field": "case_id",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    },
+    {
+      "requested": "status",
+      "field": "status",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    },
+    {
+      "requested": "main_result",
+      "field": "main_result",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    },
+    {
+      "requested": "sources",
+      "field": "sources",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    },
+    {
+      "requested": "changes",
+      "field": "changes",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    },
+    {
+      "requested": "uncertainty",
+      "field": "uncertainty",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    },
+    {
+      "requested": "validation",
+      "field": "validation",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    },
+    {
+      "requested": "compiled_pdf_path",
+      "field": "compiled_pdf_path",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    },
+    {
+      "requested": "notes",
+      "field": "notes",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    }
+  ],
+  "_meta": {
+    "started_unix": 1796138245,
+    "seconds": 4.64,
+    "pipeline_version": "1.0",
+    "log": [
+      "[discover] case_id=example-compile-repair",
+      "[discover] files=6 tex=2 main=main.tex",
+      "[engine] chosen=tectonic available=['tectonic'] versions={'tectonic': 'tectonic 0.15.0Tectonic 0.15.0'}",
+      "[baseline] success=False errors=2 pdf=False",
+      "[compile] initial success=False errors=2 warnings=1 undefined_refs=2 undefined_cites=0",
+      "   ERROR [missing_dollar] main.tex:15 Missing $ inserted.",
+      "   ERROR [missing_dollar] main.tex:15 Missing $ inserted",
+      "[repair] round 1: errors 2 -> 2 success=False pdf=False undefined_refs=3",
+      "[repair] round 2: errors 2 -> 1 success=False pdf=False undefined_refs=3",
+      "[repair] round 3: errors 1 -> 0 success=True pdf=True undefined_refs=0",
+      "[compile] final success=True errors=0 pdf=True rounds=1",
+      "[lint] labels=5 refs_unresolved=0 cites_unresolved=0 table_mismatch=1 math_issues=2",
+      "[provenance] numbers=3 matched=3 unmatched=0 rate=1.0"
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+case_id=demo-synthetic-002 status=success nodes=18 edges=9 queries=7
+result=/tmp/kg_case2/result.json

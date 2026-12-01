@@ -1,0 +1,29 @@
+case: prose material with natural-language parameters
+{
+  "case_id": "nl-test",
+  "status": "partial",
+  "result_json": "/tmp/nltest_out_final/result.json",
+  "artifacts": [
+    "/tmp/nltest_out_final/manuscript.md",
+    "/tmp/nltest_out_final/parameter_table.csv",
+    "/tmp/nltest_out_final/parameter_table.md",
+    "/tmp/nltest_out_final/elements.csv",
+    "/tmp/nltest_out_final/source_map.json",
+    "/tmp/nltest_out_final/gaps.json"
+  ],
+  "parameters": 7,
+  "traced_facts": 7,
+  "gaps": 11,
+  "conflicts": 0,
+  "missing_fields": [],
+  "model_requests": 0,
+  "elapsed_seconds": 0.019
+}
+extracted parameters:
+  batch_size=64 [S2:L1]
+  dropout=0.1 [S2:L2]
+  epochs=100 [S2:L1]
+  learning_rate=3e-4 [S2:L1]
+  num_layers=12 [S2:L2]
+  repeats=3 [S2:L2]
+  weight_decay=0.05 [S2:L2]

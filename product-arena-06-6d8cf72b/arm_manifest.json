@@ -1,0 +1,71 @@
+{
+  "name": "structured-paper-notes",
+  "version": "1.2.0",
+  "kind": "skill",
+  "summary": "Deterministic paper reading: section-aligned, field-structured, source-anchored notes with verifiable quotes.",
+  "entrypoint": "src/reproduce.py",
+  "invocation": {
+    "default": "python3 src/reproduce.py --input /input --output /app/output",
+    "installed_path": "/skills/weekly-skill",
+    "exit_code_zero": "result.json written (status may be success/partial/unable)"
+  },
+  "inputs": {
+    "case": "/input/case.json (schema-agnostic; case_id/task/output_contract read if present)",
+    "task": "/input/task.md",
+    "materials": "recursive scan for .pdf .txt .md .markdown .docx .html",
+    "optional": "/app/output/semantic.json for verbatim-validated enrichment"
+  },
+  "outputs": {
+    "contract": "/app/output/result.json",
+    "audit": "/app/output/extraction.json",
+    "human_readable": "/app/output/notes.md (optional, with --markdown)",
+    "required_result_keys": [
+      "case_id", "skill", "status", "status_reason", "input",
+      "reading_result", "evidence", "uncertainty", "sources",
+      "change_records", "metrics"
+    ],
+    "status_values": ["success", "partial", "unable"],
+    "paper_card_fields": ["research_question", "data", "methods", "findings",
+                          "conclusions", "limitations", "preconditions"],
+    "reading_result_fields": ["paper_meta", "paper_card", "outline",
+                              "knowledge_points", "figures_tables", "answers"],
+    "verification": "machine_verifiable vs human_required, per field"
+  },
+  "scripts": {
+    "src/reproduce.py": "real entry point",
+    "scripts/papertool.py": "core pipeline: extraction, column reflow, sectioning, fields (incl. preconditions), anchors",
+    "scripts/validate.py": "independent verbatim + positional anchor verification and spot-check",
+    "scripts/merge_semantic.py": "optional verbatim-only semantic merge",
+    "scripts/query.py": "search notes (--result) or extracted blocks (--extraction)",
+    "scripts/baseline.py": "deterministic proxy baseline",
+    "scripts/score_notes.py": "objective metrics and multi-paper card comparison (--compare)"
+  },
+  "runtime": {
+    "language": "python3",
+    "min_python": "3.8",
+    "third_party_required": false,
+    "network": false,
+    "model_requests": 0,
+    "optional_pdf_backends": ["pdftotext", "pymupdf", "pdfplumber", "pypdf", "PyPDF2", "builtin"]
+  },
+  "anchors": {
+    "fields": ["block_id", "section", "section_id", "page", "paragraph", "quote", "char_start", "char_end"],
+    "rule": "evidence[].quote must be a verbatim substring of extraction.blocks[block_id].text"
+  },
+  "resources": {
+    "references": ["output_schema.md", "method.md", "robustness.md", "evaluation.md"],
+    "example": ["examples/case.json", "examples/paper.md", "examples/expected_result.example.json"],
+    "evidence": "evidence/"
+  },
+  "maintenance": {
+    "version": "1.2.0",
+    "changelog": ["DONE.md", "AUDIT.md"],
+    "compatibility": "python>=3.8, stdlib only, optional PDF backends",
+    "verification": "scripts/validate.py --result R --extraction E (failures=0)",
+    "stable_cli": ["--in/--input", "--out/--output", "--self-test", "--json", "--strict", "--timeout", "--markdown", "--version", "--help"],
+    "self_test": "SELF-TEST OK 28/28",
+    "exit_codes": {"0": "result written", "1": "strict warning or timeout", "2": "usage/input error", "3": "internal error"}
+  },
+  "license": "not declared",
+  "github": "N/A"
+}

@@ -1,0 +1,19 @@
+# Package self-check (final)
+date_utc=2026-12-01T15:21:14Z
+file_count=50
+total_bytes=689506
+max_file_bytes=343562
+max_file_path=examples/demo_case/output/result.json
+symlink_count=0
+pycache_dirs=0
+pyc_files=0
+top_level_SKILL_md=yes
+top_level_files=10
+--- per-directory file counts (recursive) ---
+.: 10
+environment: 1
+evidence: 12
+examples: 10
+references: 6
+scripts: 10
+src: 1

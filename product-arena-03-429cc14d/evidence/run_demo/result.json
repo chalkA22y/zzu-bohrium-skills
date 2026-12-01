@@ -1496,8 +1496,8 @@
           "manuscript.edited.md",
           "references.formatted.md",
           "references.bib",
-          "references.ris",
-          "references.enw",
+          "references.ris.txt",
+          "references.enw.txt",
           "result.json"
         ]
       },
@@ -2229,8 +2229,8 @@
     "manuscript": "manuscript.edited.md",
     "references_formatted": "references.formatted.md",
     "references_bibtex": "references.bib",
-    "references_ris": "references.ris",
-    "references_endnote": "references.enw",
+    "references_ris": "references.ris.txt",
+    "references_endnote": "references.enw.txt",
     "online_doi": null,
     "report": "report.md"
   },

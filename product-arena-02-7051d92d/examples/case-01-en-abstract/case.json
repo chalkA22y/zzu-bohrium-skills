@@ -1,0 +1,19 @@
+{
+  "case_id": "example-01-en-abstract",
+  "example_notice": "自造样例，非平台正式案例。",
+  "task_type": "academic_language_polish",
+  "output_contract": {
+    "polished_text": "润色后的完整摘要文本，可直接替换原稿；必须是全文，不是写作建议。",
+    "sentence_edits": "逐句修改说明：原文、改文、修改类型、修改理由、位置。",
+    "terminology_table": "术语表：统一写法、出现次数、位置与判定依据。",
+    "preservation_check": "语义保真核验：数字、单位、引用编号、图表指向、限定强度是否保持不变。",
+    "source_locations": "事实与来源映射：每个数字/引用/图表指向对应的原文位置。",
+    "uncertainty_notes": "不确定项与需人工确认的内容。",
+    "run_status": "本次运行状态。"
+  },
+  "constraints": {
+    "target_register": "journal abstract",
+    "max_words": 250,
+    "must_keep": ["numeric values", "units", "citation numbers", "figure pointers", "hedging strength"]
+  }
+}

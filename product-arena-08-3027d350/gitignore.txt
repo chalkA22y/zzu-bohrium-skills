@@ -1,0 +1,7 @@
+# 提交包不应携带字节码与运行时产物
+__pycache__/
+*.pyc
+.pylibs/
+*.log
+analysis.json
+result.json

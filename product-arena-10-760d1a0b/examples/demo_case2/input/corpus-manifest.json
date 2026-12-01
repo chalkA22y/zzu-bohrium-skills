@@ -1,0 +1,7 @@
+{
+  "notice": "SYNTHETIC DEMO CORPUS 2 - not real research.",
+  "papers": [
+    {"doi": "10.9999/synthetic.demo.101", "title": "Synthetic NLP study A: BERT and KGGraph", "authors": ["Demo Author F"], "license": "CC0-1.0 (synthetic demo text)", "file": "primary-publisher.txt", "role": "primary"},
+    {"doi": "10.9999/synthetic.demo.102", "title": "Synthetic NLP study B: entity alignment comparison", "authors": ["Demo Author G"], "license": "CC0-1.0 (synthetic demo text)", "file": "secondary-material.json", "role": "secondary"}
+  ]
+}

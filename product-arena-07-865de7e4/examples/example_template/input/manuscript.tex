@@ -1,0 +1,36 @@
+\documentclass{example}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\begin{document}
+
+\section{Introduction}
+\label{sec:intro}
+This manuscript must be adapted to the Example Journal template. The study
+reports 42 samples and a recovery of 87.5\%.
+
+\section{Methods}
+\label{sec:intro}
+Samples were processed in three batches.
+
+\begin{table}[h]
+\centering
+\caption{A deliberately wide table that overflows the text width in the default layout.}
+\label{tab:wide}
+\begin{tabular}{lllll}
+\toprule
+Batch & Temperature & Duration & Recovery & Operator comment \\
+\midrule
+B1 & 25 C & 30 min & 87.5\% & This deliberately long comment forces an overfull horizontal box \\
+B2 & 25 C & 45 min & 88.1\% & Another deliberately long comment that also overflows the text width \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+\label{sec:results}
+Recovery was 87.5\% for the first batch, consistent with the source note.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

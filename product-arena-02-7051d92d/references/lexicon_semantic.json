@@ -1,0 +1,43 @@
+{
+  "schema": "dsh-academic-polish/semantic-lexicon/v1",
+  "notes": "语义守恒审计用词典。引擎对每一处候选修改做句级守恒检查：否定、量词、限定词、程度副词、强化词五类多重集必须逐项相等（既不许拔高也不许削弱；改动只能走规则里显式申报的 guard_relax，并记入 edits.guard_relax_applied）；相关表述不得升级为因果。违反者一律拒绝并记入 rejected_edits。exceptions_zh 用于消除中文无词边界带来的误计（如\"非常\"中的\"非\"）；程度副词单独成表且不做 exceptions_zh 掩码，否则\"非常\"被删掉也计不出来。",
+  "hedges": {
+    "en": ["may", "might", "could", "can", "would", "should", "possibly", "perhaps", "potentially", "probably", "likely", "unlikely", "appear", "appears", "appeared", "suggest", "suggests", "suggested", "indicate", "indicates", "indicated", "seem", "seems", "tend", "tends", "approximately", "about", "roughly", "nearly", "around", "up to", "at most", "at least", "in part", "partly", "generally", "typically", "often", "sometimes", "may be", "it is possible", "is expected to", "are expected to", "assume", "assumed", "estimate", "estimated", "presumably", "arguably", "to some extent", "relatively"],
+    "zh": ["可能", "或许", "也许", "大概", "约", "约为", "左右", "近似", "倾向于", "似乎", "看来", "推测", "估计", "预计", "初步", "一定程度上", "部分", "通常", "一般", "往往", "多数情况下", "在一定范围内", "据估计", "有望", "尚需", "有待", "初步表明", "提示"]
+  },
+  "boosters": {
+    "en": ["prove", "proves", "proved", "proof", "demonstrate", "demonstrates", "demonstrated", "confirm", "confirms", "confirmed", "establish", "establishes", "undoubtedly", "certainly", "clearly", "obviously", "definitely", "always", "never", "completely", "totally", "entirely", "significantly", "dramatically", "substantially", "greatly", "remarkably", "must", "will"],
+    "zh": ["证明", "证实", "确定", "必然", "一定", "完全", "彻底", "显著", "极大", "大幅", "明显", "无疑", "显然", "总是", "从不", "必须"]
+  },
+  "degree_adverbs": {
+    "en": ["very", "extremely", "highly", "particularly", "quite", "rather", "especially", "fairly"],
+    "zh": ["非常", "十分", "极其", "极为", "相当", "格外", "尤为", "更为", "最为", "稍稍", "略微"]
+  },
+  "negations": {
+    "en": ["not", "no", "none", "neither", "nor", "never", "without", "cannot", "can't", "does not", "do not", "did not", "is not", "are not", "was not", "were not", "fail", "fails", "failed", "absence", "lack"],
+    "zh": ["不", "未", "无", "没有", "并非", "非", "缺乏", "不能", "无法", "尚未", "未发现", "不存在"]
+  },
+  "quantifiers": {
+    "en": ["all", "most", "many", "some", "few", "several", "only", "every", "each", "both", "none", "any", "majority", "minority", "half", "at least", "at most", "up to", "more than", "less than", "exactly"],
+    "zh": ["所有", "全部", "多数", "大部分", "许多", "部分", "少数", "仅", "只有", "每个", "各", "两者", "任何", "至少", "至多", "超过", "不足", "约"]
+  },
+  "causal_markers": {
+    "en": ["cause", "causes", "caused", "lead to", "leads to", "led to", "result in", "results in", "resulted in", "because", "therefore", "thus", "consequently", "due to", "attribute", "attributed", "driven by", "gives rise to", "induces", "induced"],
+    "zh": ["导致", "引起", "造成", "使得", "因此", "因而", "由于", "归因于", "驱动", "带来", "产生"]
+  },
+  "correlation_markers": {
+    "en": ["correlate", "correlates", "correlated", "correlation", "associate", "associated", "association", "related to", "relationship", "co-occur", "accompanies", "linked to"],
+    "zh": ["相关", "相关性", "关联", "伴随", "呈正相关", "呈负相关", "有关联", "同步变化"]
+  },
+  "exceptions_zh": ["不断", "不仅", "不但", "不足", "不只", "不再", "不久", "不少", "不同", "不便", "非常", "非法", "是非"],
+  "policy": {
+    "hedge_preservation": "strict",
+    "degree_preservation": "strict",
+    "booster_preservation": "strict",
+    "negation_preservation": "strict",
+    "quantifier_preservation": "strict",
+    "causal_to_correlation_downgrade": "allowed_and_flagged",
+    "correlation_to_causal_upgrade": "forbidden_and_flagged",
+    "note": "结论强度守恒：限定词、程度副词、强化词三类都要逐项相等——删掉「非常」和加进「显著」一样都是改坏。确实需要动强度的，只有两条合法路径：(1) 规则在 rules_*.json 里显式申报 guard_relax（如「大约……左右」合并为「约……」，句内仍留限定词），放行后记入 edits.guard_relax_applied；(2) 标记 propose_only 的候选改动一律不自动落地，只作为 needs_human_confirmation 条目交作者判断。把因果降级为相关属于更保守的改写，引擎允许但必须在 edits 与 uncertainty 中标出；反向升级一律拒绝。"
+  }
+}

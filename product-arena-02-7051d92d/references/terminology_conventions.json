@@ -1,0 +1,372 @@
+{
+  "schema": "dsh-academic-polish/terminology-conventions/v1",
+  "notes": "术语与格式惯例库。spelling 组按全篇多数票确定正体；lexical 组按同一原则；缩写规则只报告不自动改写（首次出现定义需人工或 Agent 判断）。 zh_term_seeds / zh_latin_known_terms 只服务中文材料的术语清单：中文没有拼写变体可投票，术语表改为「登记 + 计数 + 定位」，因此需要一份种子词表与一份常见小写西文术语表作为锚点。",
+  "spelling_variants": [
+    [
+      "analyze",
+      "analyse"
+    ],
+    [
+      "analyzed",
+      "analysed"
+    ],
+    [
+      "analyzing",
+      "analysing"
+    ],
+    [
+      "behavior",
+      "behaviour"
+    ],
+    [
+      "behaviors",
+      "behaviours"
+    ],
+    [
+      "color",
+      "colour"
+    ],
+    [
+      "colored",
+      "coloured"
+    ],
+    [
+      "center",
+      "centre"
+    ],
+    [
+      "fiber",
+      "fibre"
+    ],
+    [
+      "modeling",
+      "modelling"
+    ],
+    [
+      "modeled",
+      "modelled"
+    ],
+    [
+      "labeled",
+      "labelled"
+    ],
+    [
+      "labeling",
+      "labelling"
+    ],
+    [
+      "utilize",
+      "utilise"
+    ],
+    [
+      "utilized",
+      "utilised"
+    ],
+    [
+      "normalize",
+      "normalise"
+    ],
+    [
+      "normalized",
+      "normalised"
+    ],
+    [
+      "characterize",
+      "characterise"
+    ],
+    [
+      "characterized",
+      "characterised"
+    ],
+    [
+      "optimize",
+      "optimise"
+    ],
+    [
+      "optimized",
+      "optimised"
+    ],
+    [
+      "program",
+      "programme"
+    ],
+    [
+      "liter",
+      "litre"
+    ],
+    [
+      "meter",
+      "metre"
+    ],
+    [
+      "gray",
+      "grey"
+    ],
+    [
+      "defense",
+      "defence"
+    ],
+    [
+      "licence",
+      "license"
+    ],
+    [
+      "judgment",
+      "judgement"
+    ],
+    [
+      "aging",
+      "ageing"
+    ],
+    [
+      "sulfur",
+      "sulphur"
+    ],
+    [
+      "aluminum",
+      "aluminium"
+    ],
+    [
+      "artifact",
+      "artefact"
+    ],
+    [
+      "acknowledgment",
+      "acknowledgement"
+    ]
+  ],
+  "lexical_variants": [
+    {
+      "canonical": "email",
+      "variants": [
+        "e-mail",
+        "E-mail",
+        "Email"
+      ],
+      "note": "同一稿件内统一为 email（多数期刊现行用法）。"
+    },
+    {
+      "canonical": "dataset",
+      "variants": [
+        "data set",
+        "data-set"
+      ],
+      "note": "统一为 dataset。"
+    },
+    {
+      "canonical": "database",
+      "variants": [
+        "data base",
+        "data-base"
+      ],
+      "note": "统一为 database。"
+    },
+    {
+      "canonical": "website",
+      "variants": [
+        "web site",
+        "Web site"
+      ],
+      "note": "统一为 website。"
+    },
+    {
+      "canonical": "in vitro",
+      "variants": [
+        "in-vitro",
+        "inVitro"
+      ],
+      "note": "拉丁短语不连字符、不斜体以外变形。"
+    },
+    {
+      "canonical": "in vivo",
+      "variants": [
+        "in-vivo"
+      ],
+      "note": "同上。"
+    },
+    {
+      "canonical": "per cent",
+      "variants": [
+        "percent",
+        "percentage"
+      ],
+      "note": "percent 与 per cent 择一并全篇统一；percentage 仅用于无具体数值时。"
+    },
+    {
+      "canonical": "de novo",
+      "variants": [
+        "de-novo"
+      ],
+      "note": "拉丁短语不连字符。"
+    },
+    {
+      "canonical": "single-cell",
+      "variants": [
+        "single cell"
+      ],
+      "note": "作定语时连字符，作名词时分开；需按句法判断，引擎只报告。"
+    }
+  ],
+  "units": {
+    "canonical": [
+      "s",
+      "min",
+      "h",
+      "d",
+      "ms",
+      "μs",
+      "L",
+      "mL",
+      "μL",
+      "nL",
+      "g",
+      "mg",
+      "μg",
+      "ng",
+      "kg",
+      "mol",
+      "mmol",
+      "μmol",
+      "nmol",
+      "M",
+      "mM",
+      "μM",
+      "nM",
+      "Da",
+      "kDa",
+      "bp",
+      "kb",
+      "nm",
+      "μm",
+      "mm",
+      "cm",
+      "m",
+      "km",
+      "K",
+      "°C",
+      "°F",
+      "Pa",
+      "kPa",
+      "MPa",
+      "GPa",
+      "bar",
+      "atm",
+      "Hz",
+      "kHz",
+      "MHz",
+      "GHz",
+      "V",
+      "mV",
+      "A",
+      "mA",
+      "W",
+      "kW",
+      "J",
+      "kJ",
+      "cal",
+      "kcal",
+      "N",
+      "rpm",
+      "eV",
+      "keV",
+      "MeV",
+      "T",
+      "B",
+      "kB",
+      "KB",
+      "MB",
+      "GB",
+      "TB",
+      "FLOPS",
+      "pixel",
+      "px",
+      "dpi",
+      "%"
+    ],
+    "spacing_policy": "数值与单位之间留一个空格（% 与 ° 除外，紧跟数值）；引擎只统一空格，不改变数值与单位符号本身。",
+    "forbidden_rewrites": [
+      "数值位数",
+      "小数点",
+      "数量级前缀",
+      "单位符号本身（除 μ/µ 同形字符外）"
+    ]
+  },
+  "abbreviation_rules": {
+    "first_use_definition": "缩写首次出现应给出全称，形式为 Full Name (ABC)；引擎检查首次出现位置之前是否出现全称与括号形式。",
+    "case_consistency": "同一缩写在全文大小写一致（DNA 不写成 Dna）。",
+    "plural_form": "缩写复数不加撇号（PCRs 而非 PCR's）。",
+    "report_only": true
+  },
+  "cjk_latin_spacing": {
+    "enabled": false,
+    "note": "中英文之间加空格属排版偏好，默认不改（避免与目标期刊模板冲突）；需要时用 --cjk-spacing 开启。"
+  },
+  "zh_term_seeds": [
+    "卷积神经网络",
+    "神经网络",
+    "深度学习",
+    "机器学习",
+    "骨干网络",
+    "批量大小",
+    "学习率",
+    "学习率衰减",
+    "余弦退火",
+    "随机种子",
+    "混淆矩阵",
+    "训练曲线",
+    "训练集",
+    "验证集",
+    "测试集",
+    "数据集",
+    "准确率",
+    "精确率",
+    "召回率",
+    "损失函数",
+    "优化器",
+    "过拟合",
+    "泛化能力",
+    "显存",
+    "正则化",
+    "交叉熵",
+    "超参数",
+    "消融实验",
+    "基线方法",
+    "统计显著性",
+    "置信区间",
+    "样本量"
+  ],
+  "zh_latin_known_terms": [
+    "epoch",
+    "batch",
+    "dropout",
+    "transformer",
+    "attention",
+    "embedding",
+    "token",
+    "finetune",
+    "baseline",
+    "resnet"
+  ],
+  "zh_term_blocklist": [
+    "本研究",
+    "本文",
+    "本方法",
+    "该方法",
+    "上述",
+    "如下",
+    "以下",
+    "表中",
+    "如图",
+    "由此可见",
+    "值得注意的是",
+    "综上所述",
+    "总而言之",
+    "一般而言",
+    "实验结果",
+    "研究结果",
+    "之前的研究",
+    "本文方法",
+    "这些问题",
+    "相关工作"
+  ]
+}

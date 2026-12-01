@@ -1,0 +1,42 @@
+# robustness run — 2026-12-01T06:21:48+00:00
+===== missing material file =====
+wrote /tmp/opencode/rf/robustness/m/result.json | case_id=rb-missing status=unable segments=0
+exit=0
+status: unable
+uncertainty: ['no readable text: material file(s) not found: nope.pdf']
+source.files: [('nope.pdf', 'file_not_found')]
+
+===== empty text =====
+wrote /tmp/opencode/rf/robustness/e/result.json | case_id=rb-empty status=unable segments=0
+exit=0
+status: unable
+uncertainty: ['no readable text was extracted: material file missing or empty', 'some pages had an empty text layer (possible scan); those pages were skipped']
+source.files: [('empty.txt', None)]
+
+===== scanned / image-only PDF =====
+wrote /tmp/opencode/rf/robustness/s/result.json | case_id=rb-scanned status=unable segments=0
+exit=0
+status: unable
+uncertainty: ['no text layer recovered from scanned.pdf (possible scanned/image-only PDF); OCR or a text copy is required before translation']
+source.files: [('scanned.pdf', 'all_backends_failed')]
+
+===== no translations supplied =====
+wrote /tmp/opencode/rf/robustness/n/result.json | case_id=rb-notrans status=needs_translation segments=1
+exit=0
+status: needs_translation
+uncertainty: ['translations not supplied yet; this is the scaffold output produced before the model translates']
+source.files: [('<inline case text>', None)]
+
+===== malformed case.json (bad JSON) =====
+wrote /tmp/opencode/rf/robustness/b/result.json | case_id=case status=unable segments=0
+exit=0
+status: unable
+uncertainty: ["case.json could not be parsed: JSONDecodeError('Expecting property name enclosed in double quotes: line 1 column 3 (char 2)')", 'no readable text was extracted: material file missing or empty']
+source.files: []
+
+===== case.json root is a list =====
+wrote /tmp/opencode/rf/robustness/l/result.json | case_id=case status=unable segments=0
+exit=0
+status: unable
+uncertainty: ['case.json root is list, expected a JSON object', 'no readable text was extracted: material file missing or empty']
+source.files: []

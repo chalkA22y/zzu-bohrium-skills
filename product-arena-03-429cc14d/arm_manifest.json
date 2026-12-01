@@ -1,0 +1,133 @@
+{
+  "schema": "citation-manager-arm-manifest/1.0",
+  "name": "citation-manager",
+  "version": "1.3.0",
+  "kind": "skill",
+  "entrypoint": "src/reproduce.py",
+  "platform_mount": "/skills/weekly-skill",
+  "command": "python3 /skills/weekly-skill/src/reproduce.py --input /input --output /app/output",
+  "default_input": "/input",
+  "default_output": "/app/output",
+  "required_output_file": "result.json",
+  "core_modules": [
+    "scripts/caseio.py",
+    "scripts/docio.py",
+    "scripts/parse_bib.py",
+    "scripts/dedupe.py",
+    "scripts/citations.py",
+    "scripts/xrefs.py",
+    "scripts/styles.py",
+    "scripts/export.py",
+    "scripts/verify.py",
+    "scripts/audit.py",
+    "scripts/pipeline.py"
+  ],
+  "support_modules": [
+    "scripts/baseline.py",
+    "scripts/run_eval.py",
+    "scripts/selftest.py",
+    "scripts/check_package.py"
+  ],
+  "dependencies": {
+    "python": ">=3.8",
+    "third_party": [],
+    "network": "optional, only with --online (Crossref DOI lookup)",
+    "note": "standard library only; no pip install required"
+  },
+  "capabilities": [
+    "citation insertion at claim-sentence granularity",
+    "dedup-aware renumbering with in-text/reference-list synchronization",
+    "cross-reference resolution (\\label/\\ref/\\eqref/\\autoref and plain 图/表/公式/附录) with multi-pass convergence",
+    "citation-marker style consistency (inline vs superscript, half/full width)",
+    "explainable bibliography deduplication (DOI, title, author, version, bilingual title) with protection against merging distinct same-author works",
+    "marker resolution for placeholders, numeric and author-year citations",
+    "numeric citations resolved against the manuscript's own reference list (DOI/title) before renumbering",
+    "GB/T 7714-2015, APA 7 and footnote/endnote rendering",
+    "BibTeX, RIS and EndNote .enw export",
+    "BibTeX, RIS, CSL-JSON, EndNote .enw and CNKI-style plain-list parsing",
+    "ambiguous author-year detection",
+    "metadata verification (DOI title+year) and claim-source matching with per-item evidence",
+    "field-completion tracking (which fields were filled from which duplicate) and bibliography snapshot hashing",
+    "itemized six-action / all-sections / all-citation-points / all-entries coverage reporting",
+    "PDF/DOCX text extraction fallback (recovers word gaps from TJ kerning; maps smart quotes/dashes)",
+    "optional Crossref DOI resolution with per-request and total time caps and offline fallback",
+    "CLI contract: --in/--out, --self-test, --json, --strict, --version, --help; exit 0/1/2/3; single-line errors",
+    "pre-work partial result scaffold so a timeout never leaves an empty output"
+  ],
+  "inputs_accepted": {
+    "manuscript": [
+      "inline text",
+      "dict",
+      "list of paragraphs",
+      "md",
+      "txt",
+      "tex",
+      "html",
+      "pdf",
+      "docx"
+    ],
+    "bibliography": [
+      "BibTeX",
+      "RIS",
+      "EndNote .enw",
+      "CSL-JSON",
+      "JSON list/map",
+      "CNKI-style plain reference list"
+    ]
+  },
+  "outputs": [
+    "result.json",
+    "manuscript.edited.md",
+    "references.formatted.md",
+    "references.bib",
+    "references.ris.txt",
+    "references.enw.txt",
+    "report.md"
+  ],
+  "result_fields": [
+    "case_id",
+    "status",
+    "actions_performed",
+    "summary",
+    "manuscript",
+    "manuscript_path",
+    "references",
+    "reference_entries",
+    "sources",
+    "citations",
+    "cross_references",
+    "marker_style",
+    "manuscript_ref_map",
+    "fact_source_map",
+    "numeric_claims",
+    "deduplication",
+    "coverage",
+    "verification",
+    "change_records",
+    "uncertainty",
+    "metrics",
+    "outputs",
+    "evidence",
+    "missing_fields",
+    "main_result"
+  ],
+  "determinism": "deterministic and offline by default; no wall-clock or random values in result.json",
+  "evidence": [
+    "evidence/run_demo/result.json",
+    "evidence/eval_demo/comparison.json",
+    "evidence/run_demo_online/online_doi.json",
+    "evidence/selftest.txt",
+    "evidence/check_package.txt"
+  ],
+  "limits": [
+    "sentence-level citation placement, not clause-level",
+    "lexical/bilingual claim matching may miss some cross-language links",
+    "cross-reference numbering is by definition order (LaTeX) or printed caption (plain); custom \\setcounter resets are not interpreted",
+    "no OCR for scanned PDFs or CID-font reconstruction",
+    "footnote style is endnote layout ([^n] markers + [^n]: list), not per-page typography",
+    "EndNote support is tagged .enw text, not binary .enl libraries",
+    "non-GB/T/APA/footnote styles fall back to GB/T layout",
+    "baseline comparison is this package's naive control, not the platform base agent"
+  ],
+  "public_repository": "N/A"
+}

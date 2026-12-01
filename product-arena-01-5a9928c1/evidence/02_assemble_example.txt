@@ -1,0 +1,101 @@
+# assemble run (with translations) — 2026-12-01T06:21:47+00:00
+wrote examples/expected_output/result.json | case_id=example-demo-001 status=success segments=13
+exit=0
+status: success
+{
+ "completeness": {
+  "source_segments": 13,
+  "translated_segments": 13,
+  "missing": [],
+  "stray_ids": [],
+  "completeness_rate": 1.0,
+  "segment_kinds": {
+   "title": 1,
+   "heading": 3,
+   "paragraph": 2,
+   "caption": 2,
+   "table_header": 1,
+   "table_row": 2,
+   "equation": 1,
+   "reference": 1
+  },
+  "kind_coverage": {
+   "caption": {
+    "total": 2,
+    "translated": 2
+   },
+   "equation": {
+    "total": 1,
+    "translated": 1
+   },
+   "heading": {
+    "total": 3,
+    "translated": 3
+   },
+   "paragraph": {
+    "total": 2,
+    "translated": 2
+   },
+   "reference": {
+    "total": 1,
+    "translated": 1
+   },
+   "table_header": {
+    "total": 1,
+    "translated": 1
+   },
+   "table_row": {
+    "total": 2,
+    "translated": 2
+   },
+   "title": {
+    "total": 1,
+    "translated": 1
+   }
+  }
+ },
+ "tokens": {
+  "total": 23,
+  "kept": 23,
+  "preservation_rate": 1.0,
+  "violations": []
+ },
+ "numbers": {
+  "total": 20,
+  "kept": 20,
+  "preservation_rate": 1.0,
+  "missing": {},
+  "per_paragraph_missing": {},
+  "extra": {}
+ },
+ "citations": {
+  "total": 2,
+  "kept": 2,
+  "preservation_rate": 1.0,
+  "missing": {},
+  "per_paragraph_missing": {}
+ },
+ "terminology": {
+  "terms_locked": 7,
+  "checks": 10,
+  "consistent": 10,
+  "consistency_rate": 1.0,
+  "violations": {}
+ },
+ "relations": {
+  "negation_paragraphs": 1,
+  "negation_dropped": 0,
+  "hedge_paragraphs": 1,
+  "hedge_dropped": 0,
+  "causal_paragraphs": 0,
+  "causal_dropped": 0,
+  "concession_paragraphs": 1,
+  "concession_dropped": 0,
+  "violations": [],
+  "preservation_rate": 1.0
+ },
+ "untranslated_marked": [],
+ "manual_review": [],
+ "manual_review_count": 0,
+ "overall_pass_rate": 1.0
+}

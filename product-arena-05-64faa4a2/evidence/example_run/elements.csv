@@ -1,0 +1,34 @@
+category,name,value,unit,source_id,locator,quote,status
+dataset,dataset,CIFAR-10,,S2,$.data.dataset,dataset: CIFAR-10,verified
+dataset,version,torchvision-v1,,S2,$.data.version,version: torchvision-v1,verified
+dataset,image_size,224,,S2,$.data.image_size,image_size: 224,verified
+dataset,Dataset,CIFAR-10,,S8,L3,"- Dataset: CIFAR-10, loaded through torchvision (version torchvision-v1).",verified
+dataset,Total size,60000 images (50000 train + 10000 test).,,S8,L4,- Total size: 60000 images (50000 train + 10000 test).,verified
+dataset,Preprocessing,resize to 224x224,,S8,L7,"- Preprocessing: resize to 224x224, random horizontal flip for training, normalization with",verified
+split,train_ratio,0.9,,S2,$.data.train_ratio,train_ratio: 0.9,verified
+split,val_ratio,0.1,,S2,$.data.val_ratio,val_ratio: 0.1,verified
+split,split ratio,90/10,,S4,L6,- The 90/10 validation split is random but class-stratified; very small classes could make the validation estimate unstable.,verified
+baseline,baseline,resnet18_from_scratch,,S6,L9,baseline=resnet18_from_scratch,verified
+metric,train_loss,0.301,,S6,L7,train_loss=0.301,verified
+metric,test_accuracy,0.912,,S6,L8,test_accuracy=0.912,verified
+metric,test_macro_f1,0.909,,S6,L8,test_macro_f1=0.909,verified
+hardware,GPU,4 x NVIDIA A100-SXM4-80GB,,S3,L6,GPU: 4 x NVIDIA A100-SXM4-80GB,verified
+hardware,accelerator,4 x A100,,S3,L6,GPU: 4 x NVIDIA A100-SXM4-80GB,verified
+hardware,accelerator,4 x NVIDIA A100,,S3,L6,GPU: 4 x NVIDIA A100-SXM4-80GB,verified
+hardware,accelerator,GPU,,S3,L6,GPU: 4 x NVIDIA A100-SXM4-80GB,verified
+hardware,CPU,AMD EPYC 7763 64-Core,,S3,L7,CPU: AMD EPYC 7763 64-Core,verified
+hardware,accelerator,CPU,,S3,L7,CPU: AMD EPYC 7763 64-Core,verified
+hardware,RAM,512 GB,,S3,L8,RAM: 512 GB,verified
+hardware,accelerator,4 x A100,,S4,L4,"- Only one hardware configuration (4 x A100 80GB) was tested, so throughput on smaller GPUs is unknown.",verified
+hardware,accelerator,4 x A100 80GB,,S4,L4,"- Only one hardware configuration (4 x A100 80GB) was tested, so throughput on smaller GPUs is unknown.",verified
+hardware,accelerator,GPU,,S4,L4,"- Only one hardware configuration (4 x A100 80GB) was tested, so throughput on smaller GPUs is unknown.",verified
+hardware,gpu,"0,1,2,3",,S7,L13,"parser.add_argument('--gpu', default='0,1,2,3')",verified
+hardware,accelerator,GPU,,S7,L13,"parser.add_argument('--gpu', default='0,1,2,3')",verified
+software,python,3.10.12,,S3,L1,python==3.10.12,verified
+software,torch,2.1.0,,S3,L2,torch==2.1.0,verified
+software,torchvision,0.16.0,,S3,L3,torchvision==0.16.0,verified
+software,cuda,12.1,,S3,L4,cuda==12.1,verified
+software,cudnn,8.9.2,,S3,L5,cudnn==8.9.2,verified
+seed,random seed,42,,S6,L1,2026-01-12 09:02:11 INFO starting run id=run7 seed=42,verified
+command,command,python train.py --config config.yaml --batch_size 128 --lr 0.0003 --epochs 50 --seed 42,,S5,L3,python train.py --config config.yaml --batch_size 128 --lr 0.0003 --epochs 50 --seed 42,verified
+command,command,python evaluate.py --checkpoint outputs/best.pt --split test --batch_size 256,,S5,L4,python evaluate.py --checkpoint outputs/best.pt --split test --batch_size 256,verified

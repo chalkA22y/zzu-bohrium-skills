@@ -1,0 +1,8 @@
+python==3.10.12
+torch==2.1.0
+torchvision==0.16.0
+cuda==12.1
+cudnn==8.9.2
+GPU: 4 x NVIDIA A100-SXM4-80GB
+CPU: AMD EPYC 7763 64-Core
+RAM: 512 GB

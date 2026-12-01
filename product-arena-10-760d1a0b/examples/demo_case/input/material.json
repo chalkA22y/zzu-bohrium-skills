@@ -1,0 +1,7 @@
+{
+  "notice": "SYNTHETIC DEMO aggregate paragraph index. Primary and secondary files are authoritative.",
+  "paragraphs": [
+    {"source_id": "10.9999/synthetic.demo.001", "paragraph_id": "demo-p1-001", "text": "Membrane-based desalination is widely studied in this synthetic demonstration. Graphene oxide (GO) and carbon nanotube (CNT) membranes are common materials in the demonstration corpus."},
+    {"source_id": "10.9999/synthetic.demo.002", "paragraph_id": "demo-p2-001", "text": "In this independent synthetic study, carbon nanotube (CNT) membranes are compared with graphene oxide (GO) membranes for water treatment."}
+  ]
+}

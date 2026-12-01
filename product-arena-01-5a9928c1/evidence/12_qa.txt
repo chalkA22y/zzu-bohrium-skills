@@ -1,0 +1,17 @@
+# optional Q&A with source evidence — 2026-12-01T06:21:49+00:00
+wrote /tmp/opencode/rf/qa_out.json | case_id=qa-demo status=success segments=3
+exit=0
+
+[Q001] By how much did glucose uptake increase?
+  answer: 增加了 2.5 倍（[1]）。
+  answered=True  evidence_paragraphs=['P0001']  pages=[1]
+
+[Q002] What did the inhibitor do?
+  answer: 抑制剂使转运降低了 40%。
+  answered=True  evidence_paragraphs=['P0003']  pages=[1]
+
+[Q003] What is the sample size?
+  answer: [UNTRANSLATED] 原文未报告样本量。
+  answered=True  evidence_paragraphs=[]  pages=[]
+
+uncertainty: ['question Q003: no source paragraph matched', 'question Q003: answer marked untranslated']

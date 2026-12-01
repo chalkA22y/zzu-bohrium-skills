@@ -1,0 +1,28 @@
+{
+  "command": "reproduce on 6000-line synthetic log (cap test)",
+  "stdout": "{\n  \"case_id\": \"stress\",\n  \"status\": \"partial\",\n  \"result_json\": \"/tmp/stress_out_r2/result.json\",\n  \"artifacts\": [\n    \"/tmp/stress_out_r2/manuscript.md\",\n    \"/tmp/stress_out_r2/parameter_table.csv\",\n    \"/tmp/stress_out_r2/parameter_table.md\",\n    \"/tmp/stress_out_r2/elements.csv\",\n    \"/tmp/stress_out_r2/source_map.json\",\n    \"/tmp/stress_out_r2/gaps.json\"\n  ],\n  \"parameters\": 2,\n  \"traced_facts\": 450,\n  \"gaps\": 12,\n  \"conflicts\": 0,\n  \"missing_fields\": [],\n  \"model_requests\": 0,\n  \"elapsed_seconds\": 2.062\n}",
+  "exit_code": 0,
+  "result_json_bytes": 608056,
+  "facts": 450,
+  "status": "partial",
+  "case_status": "incomplete",
+  "parse": {
+    "status": "ok",
+    "sources": 3,
+    "readable_materials": 1,
+    "unreadable_materials": [],
+    "pages": 1
+  },
+  "provenance_check": {
+    "facts": 450,
+    "checked": 450,
+    "verified": 450,
+    "failed": 0,
+    "unchecked": 0,
+    "verification_rate": 1.0,
+    "failures": []
+  },
+  "cap_warning": [
+    "fact extraction capped at 450 records; remaining material not indexed"
+  ]
+}

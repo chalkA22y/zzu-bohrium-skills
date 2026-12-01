@@ -1,0 +1,38 @@
+# builtin PDF extraction — 2026-12-01T06:21:48+00:00
+## single page (13 segments incl. table/equation)
+{
+ "ok": true,
+ "backend": "builtin_flatdecode",
+ "page_method": "content_stream_index_estimate",
+ "pages": 1,
+ "has_text_layer": true,
+ "warnings": [],
+ "error": null
+}
+page1 text:
+Glucose Uptake in Cultured Cells: A Synthetic Example
+Abstract
+We measured glucose uptake in cultured cells. The transporter GLUT4 was overexpressed in vitro, and uptake increased 2.5-fold at 10 mM glucose [1].
+Table 1. Uptake by treatment group.
+Group  n  Uptake (nmol/min)
+Control  6  3.1
+Inhibitor  6  1.9
+Figure 1. Dose-response curve for GLUT4.
+Uptake = Vmax [S] / (Km + [S])    (1)
+Results
+Uptake did not differ between groups (p < 0.05); however, the inhibitor reduced transport by 40%. This may suggest a potential role for GLUT4. See Fig. 1 and Table 2.
+References
+[1] Example A, et al. J Synthetic Biol. 2020;10.0000/example
+
+## two pages
+{
+ "ok": true,
+ "backend": "builtin_flatdecode",
+ "page_method": "content_stream_index_estimate",
+ "pages": 2,
+ "has_text_layer": true,
+ "warnings": [],
+ "error": null
+}
+page 1 : Glucose Uptake in Cultured Cells: A Synthetic Example / Introduction / We measured glucose uptake in cultured cells to test the
+page 2 : transporter GLUT4 under in vitro conditions. / Results / Uptake did not differ between groups (p < 0.05).

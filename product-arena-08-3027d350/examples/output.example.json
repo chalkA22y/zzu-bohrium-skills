@@ -1,0 +1,2064 @@
+{
+  "_NOTE": "本文件是 scripts/assemble.py 对 examples/input/local-case.json（demo/cn-sample.pdf）的**真实输出**，由脚本原样写出，只做了两件事：(1) 在开头加了这个 _NOTE 键；(2) 为控制体积截断了样例列表——answer_evidence.items 保留前 6 条、document_structure.references.entries 保留前 5 条、每个表格的 rows/row_texts 保留前 5 行。所有计数（checked/verified/pass_rate/entry_count/entries_stored/row_count 等）与检查结论都保持原值，未作任何改动。要完整复现：python scripts/assemble.py --case examples/input/local-case.json --out result.json",
+  "_example_only": true,
+  "case_id": "local-demo-001",
+  "skill": "pdf-layout-parser",
+  "status": "complete",
+  "parse_result": "<!-- page 1 -->\n\n面向中文学术文献的版面还原方法研究\n张伟\n陈静\n李娜\n赵磊\n王强\n孙浩\n刘洋\n周敏\n郑州大学计算机与人工智能学院　郑州大学信息工程学院　郑州大学数学与统计学院\nzhangwei@zzu.edu.cn　lina@zzu.edu.cn\n（本文件为参赛作品自制的合成测试样本，非真实发表论文，仅用于检验中英文与双栏版式解析）\n摘要：学术文献的版面还原长期依赖通用文本提取工具，其结果在双栏、多栏、图表与公式混排的页面上容易出现阅\n读顺序错乱。本文提出一种基于递归空白切分的版面还原方法：先按投影空白把页面递归切分为互不粘连的文本区块\n，再在区块内部聚合文本行，从而在原理上避免左右栏被粘连。我们在公开的双栏论文与自制中文样本上验证了该方\n法，跨栏错序在主要实验页面上降为零，同时保留了可回溯的页码与区块坐标。关键词：版面还原；阅读顺序；双栏\n文献；PDF解析；可核验性\n### 1　引言\n随着电子文献数量快速增长，如何把一份PDF\n还原成结构清晰、顺序正确、能够回溯到原文位置的\n文本，成为文献阅读、知识抽取与自动问答等下游任\n务的前置条件。现有的通用文本提取工具在单栏页面\n上表现良好，但面对期刊常见的双栏排版时，往往按\n整页自上而下的顺序输出，使左右两栏的句子交替出\n现。\n这种错序在外观上并不显眼，却会让下游模型读到语\n义割裂的段落。本文关注的核心问题是：能否在不依\n赖字体、字号与人工标注的前提下，仅使用词级坐标\n把双栏页面按正确顺序还原，并对每一行文本给出可\n核对的位置。\n### 2　相关工作\n早期方法多基于规则，例如以页面上出现频率最高的\n横线或最大空白带作为切分依据。这类方法实现简单\n、可解释性强，但对跨栏标题、通栏图表等例外情况\n敏感，需要较多人工阈值。\n另一类方法把版面切分建模为序列标注任务，使用版\n面分析模型逐块分类。这类方法在版式复杂时效果较\n好，但通常需要较大的显存与预训练权重，难以在受\n限运行环境中稳定部署。本文选择规则方法，以保证\n在低资源环境下的可复现性。\n### 3　方法\n### 3.1　递归空白切分\n给定一页中所有词的边界框，我们在两个方向上分别\n计算投影空白带：若某一水平坐标上没有任何词覆盖\n，则认为存在一条竖直空白走廊；若某一垂直坐标上\n没有任何词覆盖，则认为存在一条水平空白带。随后\n在空白最宽处把页面切成两个子区域，并对每个子区\n域递归执行同样的判断，直到区域内部不再存在满足\n宽度的空白走廊为止。\n### 3.2　行聚合与栏判定\n切分完成后，只在单个区块内部把纵向重叠度超过六\n成的词聚合成一行，避免跨栏的词被误聚到同一行。\n栏数则通过统计页面中部空白走廊的数量给出，仅用\n于报告，不参与切分决策。\n### 3.3　可核验性\n每一行文本都保留其所在页码、区块序号与原始坐标\n，使得任何一段文字都能被指回原文的位置。对于无\n法识别的区域，方法明确标注为不确定，而不是推测\n填充。\n### 4　实验\n### 4.1　数据集\n我们使用三份样本：一份自制中文双栏样本、两份公\n开英文双栏论文。三份样本均包含通栏标题、多列作\n者信息、双栏正文、至少一处表格与一节参考文献。\n### 4.2　结果\n如表1\n所示，通用提取方法在三份样本上分别出现十八、十\n八与二十四次跨栏错序；本文方法在中文样本与英文\n样本甲上降为零，在英文样本乙上仅剩两次，均出现\n在末页的三列表格区域。平均耗时由0.31秒上升到\n0.72秒，仍处于交互可接受的范围内。\n### 4.3　失败案例\n在英文样本乙的首页，作者名为四列网格排版，本文\n方法因竖向优先切分而把同一行的姓名拆到了不同栏\n，导致姓名与单位错位。这说明在「区域宽而矮」的\n情况下应优先做横向切分，这是后续需要修正的方向\n。\n### 5　结论\n本文提出的递归空白切分方法在双栏文献上显著降低\n了跨栏错序，并保留了完整的页码与坐标回溯能力。\n方法依赖词级坐标，不依赖字体信息，在低资源环境\n下可稳定复现。局限在于多列姓名网格与纯图片扫描\n件的处理仍不完善，前者需要调整切分顺序，后者需\n要引入光学字符识别。\n\n<!-- page 2 -->\n\n### 方法\n通用提取（默认顺序）\n规则切分（本文）\n深度学习版式模型\n中文样本\n18\n0\n1\n**表1　不同方法在双栏样本上的跨栏错序次数**\n英文甲英文乙耗时／秒\n18 24 0.31\n0 2 0.72\n1 3 4.85\n由表1可见，本文方法在保持可接受耗时的前提下把跨栏错序降到接近零。\n\n<!-- page 3 -->\n\n### 参考文献\n[1]李明,王芳.学术文献版面分析方法综述[J].计算机学报,\n2021, 44(3): 512-530.\n[2]陈刚.基于投影切分的双栏文档阅读顺序还原[J].\n中文信息学报, 2020, 34(6): 88-96.\n[3] Smith J, Lee K. Reading order detection for\ntwo-column documents[C]. Proc. of ICDAR, 2019:\n221-228.\n[4]赵敏,刘强.\n面向扫描件的版面还原与字符识别联合方法[J].\n自动化学报, 2022, 48(9): 2201-2215.\n[5] Wang L, Chen H. Layout parsing with recursive\nwhitespace cuts[J]. Pattern Recognition, 2021, 112:\n107-121.\n[6]孙浩.中文科技文献表格结构识别研究[D].郑州:\n郑州大学, 2023.",
+  "sections": {
+    "count": 14,
+    "items": [
+      {
+        "level": 0,
+        "title": "",
+        "line_count": 17,
+        "char_count": 365,
+        "page": 1,
+        "ordinal": 0,
+        "bbox": [
+          153.0,
+          54.0,
+          442.0,
+          76.44
+        ],
+        "pages": [
+          1
+        ]
+      },
+      {
+        "level": 1,
+        "title": "1　引言",
+        "line_count": 13,
+        "char_count": 240,
+        "page": 1,
+        "ordinal": 17,
+        "bbox": [
+          54.0,
+          251.18,
+          89.86,
+          264.38
+        ],
+        "pages": [
+          1
+        ]
+      },
+      {
+        "level": 1,
+        "title": "2　相关工作",
+        "line_count": 10,
+        "char_count": 192,
+        "page": 1,
+        "ordinal": 30,
+        "bbox": [
+          54.0,
+          433.37,
+          109.86,
+          446.57
+        ],
+        "pages": [
+          1
+        ]
+      },
+      {
+        "level": 1,
+        "title": "3　方法",
+        "line_count": 1,
+        "char_count": 4,
+        "page": 1,
+        "ordinal": 40,
+        "bbox": [
+          54.0,
+          575.97,
+          89.86,
+          589.17
+        ],
+        "pages": [
+          1
+        ]
+      },
+      {
+        "level": 2,
+        "title": "3.1　递归空白切分",
+        "line_count": 8,
+        "char_count": 158,
+        "page": 1,
+        "ordinal": 41,
+        "bbox": [
+          54.0,
+          599.79,
+          138.12,
+          612.99
+        ],
+        "pages": [
+          1
+        ]
+      },
+      {
+        "level": 2,
+        "title": "3.2　行聚合与栏判定",
+        "line_count": 5,
+        "char_count": 92,
+        "page": 1,
+        "ordinal": 49,
+        "bbox": [
+          54.0,
+          715.99,
+          148.12,
+          729.19
+        ],
+        "pages": [
+          1
+        ]
+      },
+      {
+        "level": 2,
+        "title": "3.3　可核验性",
+        "line_count": 5,
+        "char_count": 80,
+        "page": 1,
+        "ordinal": 54,
+        "bbox": [
+          308.5,
+          251.18,
+          372.62,
+          264.38
+        ],
+        "pages": [
+          1
+        ]
+      },
+      {
+        "level": 1,
+        "title": "4　实验",
+        "line_count": 1,
+        "char_count": 4,
+        "page": 1,
+        "ordinal": 59,
+        "bbox": [
+          308.5,
+          327.79,
+          344.36,
+          340.98
+        ],
+        "pages": [
+          1
+        ]
+      },
+      {
+        "level": 2,
+        "title": "4.1　数据集",
+        "line_count": 4,
+        "char_count": 76,
+        "page": 1,
+        "ordinal": 60,
+        "bbox": [
+          308.5,
+          351.6,
+          362.62,
+          364.8
+        ],
+        "pages": [
+          1
+        ]
+      },
+      {
+        "level": 2,
+        "title": "4.2　结果",
+        "line_count": 7,
+        "char_count": 121,
+        "page": 1,
+        "ordinal": 64,
+        "bbox": [
+          308.5,
+          415.01,
+          352.62,
+          428.21
+        ],
+        "pages": [
+          1
+        ]
+      },
+      {
+        "level": 2,
+        "title": "4.3　失败案例",
+        "line_count": 6,
+        "char_count": 101,
+        "page": 1,
+        "ordinal": 71,
+        "bbox": [
+          308.5,
+          518.02,
+          372.62,
+          531.22
+        ],
+        "pages": [
+          1
+        ]
+      },
+      {
+        "level": 1,
+        "title": "5　结论",
+        "line_count": 7,
+        "char_count": 129,
+        "page": 1,
+        "ordinal": 77,
+        "bbox": [
+          308.5,
+          607.82,
+          344.36,
+          621.02
+        ],
+        "pages": [
+          1
+        ]
+      },
+      {
+        "level": 1,
+        "title": "方法",
+        "line_count": 14,
+        "char_count": 125,
+        "page": 2,
+        "ordinal": 0,
+        "bbox": [
+          54.0,
+          76.0,
+          71.0,
+          87.22
+        ],
+        "pages": [
+          2
+        ]
+      },
+      {
+        "level": 1,
+        "title": "参考文献",
+        "line_count": 16,
+        "char_count": 419,
+        "page": 3,
+        "ordinal": 0,
+        "bbox": [
+          54.0,
+          54.0,
+          90.0,
+          65.88
+        ],
+        "pages": [
+          3
+        ]
+      }
+    ],
+    "status": "ok",
+    "note": "每个章节给出层级、标题、跨页范围与起始块坐标。"
+  },
+  "tables": {
+    "count": 1,
+    "items": [
+      {
+        "table_index": 0,
+        "page": 2,
+        "bbox": [
+          54.0,
+          76.0,
+          414.0,
+          127.0
+        ],
+        "row_count": 4,
+        "n_cols": 5,
+        "column_boundaries": [
+          275.3,
+          284.8,
+          347.3,
+          356.8
+        ],
+        "cells": [
+          [
+            "英文甲",
+            "",
+            "英文乙",
+            "",
+            "耗时／秒"
+          ],
+          [
+            "18",
+            "",
+            "24",
+            "",
+            "0.31"
+          ],
+          [
+            "0",
+            "",
+            "2",
+            "",
+            "0.72"
+          ],
+          [
+            "1",
+            "",
+            "3",
+            "",
+            "4.85"
+          ]
+        ],
+        "rows_text": [
+          "方法",
+          "通用提取（默认顺序）",
+          "规则切分（本文）",
+          "深度学习版式模型",
+          "中文样本",
+          "18",
+          "0",
+          "1",
+          "英文甲英文乙耗时／秒",
+          "18 24 0.31",
+          "0 2 0.72",
+          "1 3 4.85"
+        ]
+      }
+    ],
+    "status": "ok",
+    "note": "按「一行内出现 ≥2 处 ≥12pt 的横向空隙、且相邻行空隙对齐」判定表格候选，共 1 个；给出页码、块坐标、列数、列边界 x 坐标，以及按列切分后的单元格网格 cells（行列文本）。列边界要求跨行对齐，未做合并单元格还原。"
+  },
+  "reading_order": {
+    "count": 3,
+    "items": [
+      {
+        "page": 1,
+        "columns": 3,
+        "column_edges": [
+          [
+            54.0,
+            239.0
+          ],
+          [
+            239.0,
+            438.0
+          ],
+          [
+            438.0,
+            538.5
+          ]
+        ],
+        "line_count": 84
+      },
+      {
+        "page": 2,
+        "columns": 1,
+        "column_edges": [
+          [
+            0.0,
+            595.0
+          ]
+        ],
+        "line_count": 14
+      },
+      {
+        "page": 3,
+        "columns": 2,
+        "column_edges": [
+          [
+            54.0,
+            181.0
+          ],
+          [
+            181.0,
+            445.0
+          ]
+        ],
+        "line_count": 16
+      }
+    ],
+    "status": "ok",
+    "note": "逐页给出检出的栏数与栏边界 x 坐标。阅读顺序由递归 XY-cut 重建：先按空白走廊切块，再在单栏块内聚行，因此跨栏内容不会被桥接到同一行。"
+  },
+  "evidence": {
+    "input": "cn-sample.pdf",
+    "backend": "pymupdf",
+    "degraded": false,
+    "layout": "column-aware",
+    "reading_order_method": "递归 XY-cut：先按整页空白走廊切块，聚行只发生在单栏块内部（避免跨栏桥接）",
+    "columns_by_page": [
+      3,
+      1,
+      2
+    ],
+    "pages": 3,
+    "lines": 114,
+    "body_size": 9.25,
+    "locator_scheme": "每条结果都带 page（PDF 页码）+ ordinal（该页阅读顺序中的第几行）+ bbox（[x0,y0,x1,y1]，左上原点，单位 pt），可据此在原文定位到具体行块",
+    "bbox_convention": "top-left origin, [x0, y0, x1, y1], PDF points",
+    "headers_footers_removed": 0,
+    "table_candidates": 1
+  },
+  "uncertainty": "分栏顺序已按版面重建；表格为启发式候选，公式未做上下标语义归一。",
+  "fields": {
+    "parse_result": "<!-- page 1 -->\n\n面向中文学术文献的版面还原方法研究\n张伟\n陈静\n李娜\n赵磊\n王强\n孙浩\n刘洋\n周敏\n郑州大学计算机与人工智能学院　郑州大学信息工程学院　郑州大学数学与统计学院\nzhangwei@zzu.edu.cn　lina@zzu.edu.cn\n（本文件为参赛作品自制的合成测试样本，非真实发表论文，仅用于检验中英文与双栏版式解析）\n摘要：学术文献的版面还原长期依赖通用文本提取工具，其结果在双栏、多栏、图表与公式混排的页面上容易出现阅\n读顺序错乱。本文提出一种基于递归空白切分的版面还原方法：先按投影空白把页面递归切分为互不粘连的文本区块\n，再在区块内部聚合文本行，从而在原理上避免左右栏被粘连。我们在公开的双栏论文与自制中文样本上验证了该方\n法，跨栏错序在主要实验页面上降为零，同时保留了可回溯的页码与区块坐标。关键词：版面还原；阅读顺序；双栏\n文献；PDF解析；可核验性\n### 1　引言\n随着电子文献数量快速增长，如何把一份PDF\n还原成结构清晰、顺序正确、能够回溯到原文位置的\n文本，成为文献阅读、知识抽取与自动问答等下游任\n务的前置条件。现有的通用文本提取工具在单栏页面\n上表现良好，但面对期刊常见的双栏排版时，往往按\n整页自上而下的顺序输出，使左右两栏的句子交替出\n现。\n这种错序在外观上并不显眼，却会让下游模型读到语\n义割裂的段落。本文关注的核心问题是：能否在不依\n赖字体、字号与人工标注的前提下，仅使用词级坐标\n把双栏页面按正确顺序还原，并对每一行文本给出可\n核对的位置。\n### 2　相关工作\n早期方法多基于规则，例如以页面上出现频率最高的\n横线或最大空白带作为切分依据。这类方法实现简单\n、可解释性强，但对跨栏标题、通栏图表等例外情况\n敏感，需要较多人工阈值。\n另一类方法把版面切分建模为序列标注任务，使用版\n面分析模型逐块分类。这类方法在版式复杂时效果较\n好，但通常需要较大的显存与预训练权重，难以在受\n限运行环境中稳定部署。本文选择规则方法，以保证\n在低资源环境下的可复现性。\n### 3　方法\n### 3.1　递归空白切分\n给定一页中所有词的边界框，我们在两个方向上分别\n计算投影空白带：若某一水平坐标上没有任何词覆盖\n，则认为存在一条竖直空白走廊；若某一垂直坐标上\n没有任何词覆盖，则认为存在一条水平空白带。随后\n在空白最宽处把页面切成两个子区域，并对每个子区\n域递归执行同样的判断，直到区域内部不再存在满足\n宽度的空白走廊为止。\n### 3.2　行聚合与栏判定\n切分完成后，只在单个区块内部把纵向重叠度超过六\n成的词聚合成一行，避免跨栏的词被误聚到同一行。\n栏数则通过统计页面中部空白走廊的数量给出，仅用\n于报告，不参与切分决策。\n### 3.3　可核验性\n每一行文本都保留其所在页码、区块序号与原始坐标\n，使得任何一段文字都能被指回原文的位置。对于无\n法识别的区域，方法明确标注为不确定，而不是推测\n填充。\n### 4　实验\n### 4.1　数据集\n我们使用三份样本：一份自制中文双栏样本、两份公\n开英文双栏论文。三份样本均包含通栏标题、多列作\n者信息、双栏正文、至少一处表格与一节参考文献。\n### 4.2　结果\n如表1\n所示，通用提取方法在三份样本上分别出现十八、十\n八与二十四次跨栏错序；本文方法在中文样本与英文\n样本甲上降为零，在英文样本乙上仅剩两次，均出现\n在末页的三列表格区域。平均耗时由0.31秒上升到\n0.72秒，仍处于交互可接受的范围内。\n### 4.3　失败案例\n在英文样本乙的首页，作者名为四列网格排版，本文\n方法因竖向优先切分而把同一行的姓名拆到了不同栏\n，导致姓名与单位错位。这说明在「区域宽而矮」的\n情况下应优先做横向切分，这是后续需要修正的方向\n。\n### 5　结论\n本文提出的递归空白切分方法在双栏文献上显著降低\n了跨栏错序，并保留了完整的页码与坐标回溯能力。\n方法依赖词级坐标，不依赖字体信息，在低资源环境\n下可稳定复现。局限在于多列姓名网格与纯图片扫描\n件的处理仍不完善，前者需要调整切分顺序，后者需\n要引入光学字符识别。\n\n<!-- page 2 -->\n\n### 方法\n通用提取（默认顺序）\n规则切分（本文）\n深度学习版式模型\n中文样本\n18\n0\n1\n**表1　不同方法在双栏样本上的跨栏错序次数**\n英文甲英文乙耗时／秒\n18 24 0.31\n0 2 0.72\n1 3 4.85\n由表1可见，本文方法在保持可接受耗时的前提下把跨栏错序降到接近零。\n\n<!-- page 3 -->\n\n### 参考文献\n[1]李明,王芳.学术文献版面分析方法综述[J].计算机学报,\n2021, 44(3): 512-530.\n[2]陈刚.基于投影切分的双栏文档阅读顺序还原[J].\n中文信息学报, 2020, 34(6): 88-96.\n[3] Smith J, Lee K. Reading order detection for\ntwo-column documents[C]. Proc. of ICDAR, 2019:\n221-228.\n[4]赵敏,刘强.\n面向扫描件的版面还原与字符识别联合方法[J].\n自动化学报, 2022, 48(9): 2201-2215.\n[5] Wang L, Chen H. Layout parsing with recursive\nwhitespace cuts[J]. Pattern Recognition, 2021, 112:\n107-121.\n[6]孙浩.中文科技文献表格结构识别研究[D].郑州:\n郑州大学, 2023.",
+    "sections": {
+      "count": 14,
+      "items": [
+        {
+          "level": 0,
+          "title": "",
+          "line_count": 17,
+          "char_count": 365,
+          "page": 1,
+          "ordinal": 0,
+          "bbox": [
+            153.0,
+            54.0,
+            442.0,
+            76.44
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "title": "1　引言",
+          "line_count": 13,
+          "char_count": 240,
+          "page": 1,
+          "ordinal": 17,
+          "bbox": [
+            54.0,
+            251.18,
+            89.86,
+            264.38
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "title": "2　相关工作",
+          "line_count": 10,
+          "char_count": 192,
+          "page": 1,
+          "ordinal": 30,
+          "bbox": [
+            54.0,
+            433.37,
+            109.86,
+            446.57
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "title": "3　方法",
+          "line_count": 1,
+          "char_count": 4,
+          "page": 1,
+          "ordinal": 40,
+          "bbox": [
+            54.0,
+            575.97,
+            89.86,
+            589.17
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "title": "3.1　递归空白切分",
+          "line_count": 8,
+          "char_count": 158,
+          "page": 1,
+          "ordinal": 41,
+          "bbox": [
+            54.0,
+            599.79,
+            138.12,
+            612.99
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "title": "3.2　行聚合与栏判定",
+          "line_count": 5,
+          "char_count": 92,
+          "page": 1,
+          "ordinal": 49,
+          "bbox": [
+            54.0,
+            715.99,
+            148.12,
+            729.19
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "title": "3.3　可核验性",
+          "line_count": 5,
+          "char_count": 80,
+          "page": 1,
+          "ordinal": 54,
+          "bbox": [
+            308.5,
+            251.18,
+            372.62,
+            264.38
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "title": "4　实验",
+          "line_count": 1,
+          "char_count": 4,
+          "page": 1,
+          "ordinal": 59,
+          "bbox": [
+            308.5,
+            327.79,
+            344.36,
+            340.98
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "title": "4.1　数据集",
+          "line_count": 4,
+          "char_count": 76,
+          "page": 1,
+          "ordinal": 60,
+          "bbox": [
+            308.5,
+            351.6,
+            362.62,
+            364.8
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "title": "4.2　结果",
+          "line_count": 7,
+          "char_count": 121,
+          "page": 1,
+          "ordinal": 64,
+          "bbox": [
+            308.5,
+            415.01,
+            352.62,
+            428.21
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "level": 2,
+          "title": "4.3　失败案例",
+          "line_count": 6,
+          "char_count": 101,
+          "page": 1,
+          "ordinal": 71,
+          "bbox": [
+            308.5,
+            518.02,
+            372.62,
+            531.22
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "title": "5　结论",
+          "line_count": 7,
+          "char_count": 129,
+          "page": 1,
+          "ordinal": 77,
+          "bbox": [
+            308.5,
+            607.82,
+            344.36,
+            621.02
+          ],
+          "pages": [
+            1
+          ]
+        },
+        {
+          "level": 1,
+          "title": "方法",
+          "line_count": 14,
+          "char_count": 125,
+          "page": 2,
+          "ordinal": 0,
+          "bbox": [
+            54.0,
+            76.0,
+            71.0,
+            87.22
+          ],
+          "pages": [
+            2
+          ]
+        },
+        {
+          "level": 1,
+          "title": "参考文献",
+          "line_count": 16,
+          "char_count": 419,
+          "page": 3,
+          "ordinal": 0,
+          "bbox": [
+            54.0,
+            54.0,
+            90.0,
+            65.88
+          ],
+          "pages": [
+            3
+          ]
+        }
+      ],
+      "status": "ok",
+      "note": "每个章节给出层级、标题、跨页范围与起始块坐标。"
+    },
+    "tables": {
+      "count": 1,
+      "items": [
+        {
+          "table_index": 0,
+          "page": 2,
+          "bbox": [
+            54.0,
+            76.0,
+            414.0,
+            127.0
+          ],
+          "row_count": 4,
+          "n_cols": 5,
+          "column_boundaries": [
+            275.3,
+            284.8,
+            347.3,
+            356.8
+          ],
+          "cells": [
+            [
+              "英文甲",
+              "",
+              "英文乙",
+              "",
+              "耗时／秒"
+            ],
+            [
+              "18",
+              "",
+              "24",
+              "",
+              "0.31"
+            ],
+            [
+              "0",
+              "",
+              "2",
+              "",
+              "0.72"
+            ],
+            [
+              "1",
+              "",
+              "3",
+              "",
+              "4.85"
+            ]
+          ],
+          "rows_text": [
+            "方法",
+            "通用提取（默认顺序）",
+            "规则切分（本文）",
+            "深度学习版式模型",
+            "中文样本",
+            "18",
+            "0",
+            "1",
+            "英文甲英文乙耗时／秒",
+            "18 24 0.31",
+            "0 2 0.72",
+            "1 3 4.85"
+          ]
+        }
+      ],
+      "status": "ok",
+      "note": "按「一行内出现 ≥2 处 ≥12pt 的横向空隙、且相邻行空隙对齐」判定表格候选，共 1 个；给出页码、块坐标、列数、列边界 x 坐标，以及按列切分后的单元格网格 cells（行列文本）。列边界要求跨行对齐，未做合并单元格还原。"
+    },
+    "reading_order": {
+      "count": 3,
+      "items": [
+        {
+          "page": 1,
+          "columns": 3,
+          "column_edges": [
+            [
+              54.0,
+              239.0
+            ],
+            [
+              239.0,
+              438.0
+            ],
+            [
+              438.0,
+              538.5
+            ]
+          ],
+          "line_count": 84
+        },
+        {
+          "page": 2,
+          "columns": 1,
+          "column_edges": [
+            [
+              0.0,
+              595.0
+            ]
+          ],
+          "line_count": 14
+        },
+        {
+          "page": 3,
+          "columns": 2,
+          "column_edges": [
+            [
+              54.0,
+              181.0
+            ],
+            [
+              181.0,
+              445.0
+            ]
+          ],
+          "line_count": 16
+        }
+      ],
+      "status": "ok",
+      "note": "逐页给出检出的栏数与栏边界 x 坐标。阅读顺序由递归 XY-cut 重建：先按空白走廊切块，再在单栏块内聚行，因此跨栏内容不会被桥接到同一行。"
+    },
+    "evidence": {
+      "input": "cn-sample.pdf",
+      "backend": "pymupdf",
+      "degraded": false,
+      "layout": "column-aware",
+      "reading_order_method": "递归 XY-cut：先按整页空白走廊切块，聚行只发生在单栏块内部（避免跨栏桥接）",
+      "columns_by_page": [
+        3,
+        1,
+        2
+      ],
+      "pages": 3,
+      "lines": 114,
+      "body_size": 9.25,
+      "locator_scheme": "每条结果都带 page（PDF 页码）+ ordinal（该页阅读顺序中的第几行）+ bbox（[x0,y0,x1,y1]，左上原点，单位 pt），可据此在原文定位到具体行块",
+      "bbox_convention": "top-left origin, [x0, y0, x1, y1], PDF points",
+      "headers_footers_removed": 0,
+      "table_candidates": 1
+    },
+    "uncertainty": "分栏顺序已按版面重建；表格为启发式候选，公式未做上下标语义归一。"
+  },
+  "missing_fields": [],
+  "skill_result": {
+    "skill_result": {
+      "backend": "pymupdf",
+      "degraded": false,
+      "stats": {
+        "pages": 3,
+        "lines": 114,
+        "sections": 14,
+        "table_candidates": 1,
+        "columns_by_page": [
+          3,
+          1,
+          2
+        ],
+        "reference_lines": 15,
+        "reference_entries": 6,
+        "body_size": 9.25,
+        "bbox_convention": "top-left origin, [x0, y0, x1, y1], PDF points"
+      },
+      "how_found": "case.json:paper_path(rel-root)",
+      "unmapped_fields": []
+    }
+  },
+  "parse": {
+    "status": "ok",
+    "pages": 3,
+    "lines": 114,
+    "backend": "pymupdf",
+    "degraded": false,
+    "reason": "多栏阅读顺序已按版面重建，全部页面读出文本层。"
+  },
+  "case_status": "complete",
+  "case_status_reason": "每个必填字段都有实质内容，且 26 条答案全部通过逐字引用校验。",
+  "missing_information": [],
+  "document_structure": {
+    "source": {
+      "file": "cn-sample.pdf",
+      "backend": "pymupdf",
+      "degraded": false,
+      "pages": 3,
+      "lines": 114,
+      "bbox_convention": "top-left origin, [x0, y0, x1, y1], PDF points",
+      "parsed": true
+    },
+    "title": {
+      "page": 1,
+      "text": "面向中文学术文献的版面还原方法研究",
+      "bbox": [
+        153.0,
+        54.0,
+        442.0,
+        76.44
+      ],
+      "line_count": 1
+    },
+    "authors": {
+      "count": 8,
+      "text": "张伟; 陈静; 李娜; 赵磊; 王强; 孙浩; 刘洋; 周敏",
+      "items": [
+        {
+          "page": 1,
+          "ordinal": 1,
+          "bbox": [
+            104.38,
+            92.0,
+            125.38,
+            105.86
+          ],
+          "text": "张伟"
+        },
+        {
+          "page": 1,
+          "ordinal": 2,
+          "bbox": [
+            104.38,
+            106.66,
+            125.38,
+            120.52
+          ],
+          "text": "陈静"
+        },
+        {
+          "page": 1,
+          "ordinal": 3,
+          "bbox": [
+            226.12,
+            92.0,
+            247.12,
+            105.86
+          ],
+          "text": "李娜"
+        },
+        {
+          "page": 1,
+          "ordinal": 4,
+          "bbox": [
+            226.12,
+            106.66,
+            247.12,
+            120.52
+          ],
+          "text": "赵磊"
+        },
+        {
+          "page": 1,
+          "ordinal": 5,
+          "bbox": [
+            347.88,
+            92.0,
+            368.88,
+            105.86
+          ],
+          "text": "王强"
+        },
+        {
+          "page": 1,
+          "ordinal": 6,
+          "bbox": [
+            347.88,
+            106.66,
+            368.88,
+            120.52
+          ],
+          "text": "孙浩"
+        },
+        {
+          "page": 1,
+          "ordinal": 7,
+          "bbox": [
+            469.62,
+            92.0,
+            490.62,
+            105.86
+          ],
+          "text": "刘洋"
+        },
+        {
+          "page": 1,
+          "ordinal": 8,
+          "bbox": [
+            469.62,
+            106.66,
+            490.62,
+            120.52
+          ],
+          "text": "周敏"
+        }
+      ]
+    },
+    "affiliations": {
+      "count": 2,
+      "text": "郑州大学计算机与人工智能学院 郑州大学信息工程学院 郑州大学数学与统计学院; zhangwei@zzu.edu.cn lina@zzu.edu.cn",
+      "items": [
+        {
+          "page": 1,
+          "ordinal": 9,
+          "bbox": [
+            131.0,
+            130.0,
+            464.0,
+            141.88
+          ],
+          "text": "郑州大学计算机与人工智能学院　郑州大学信息工程学院　郑州大学数学与统计学院"
+        },
+        {
+          "page": 1,
+          "ordinal": 10,
+          "bbox": [
+            210.44,
+            144.0,
+            384.42,
+            155.88
+          ],
+          "text": "zhangwei@zzu.edu.cn　lina@zzu.edu.cn"
+        }
+      ]
+    },
+    "abstract": {
+      "page": 1,
+      "line_count": 5,
+      "text": "学术文献的版面还原长期依赖通用文本提取工具，其结果在双栏、多栏、图表与公式混排的页面上容易出现阅 读顺序错乱。本文提出一种基于递归空白切分的版面还原方法：先按投影空白把页面递归切分为互不粘连的文本区块 ，再在区块内部聚合文本行，从而在原理上避免左右栏被粘连。我们在公开的双栏论文与自制中文样本上验证了该方 法，跨栏错序在主要实验页面上降为零，同时保留了可回溯的页码与区块坐标。关键词：版面还原；阅读顺序；双栏 文献；PDF解析；可核验性",
+      "status": "ok"
+    },
+    "section_tree": [
+      {
+        "level": 0,
+        "title": "",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "line_count": 17,
+        "children": [
+          {
+            "level": 1,
+            "title": "1　引言",
+            "page": 1,
+            "pages": [
+              1
+            ],
+            "line_count": 13,
+            "children": []
+          },
+          {
+            "level": 1,
+            "title": "2　相关工作",
+            "page": 1,
+            "pages": [
+              1
+            ],
+            "line_count": 10,
+            "children": []
+          },
+          {
+            "level": 1,
+            "title": "3　方法",
+            "page": 1,
+            "pages": [
+              1
+            ],
+            "line_count": 1,
+            "children": [
+              {
+                "level": 2,
+                "title": "3.1　递归空白切分",
+                "page": 1,
+                "pages": [
+                  1
+                ],
+                "line_count": 8,
+                "children": []
+              },
+              {
+                "level": 2,
+                "title": "3.2　行聚合与栏判定",
+                "page": 1,
+                "pages": [
+                  1
+                ],
+                "line_count": 5,
+                "children": []
+              },
+              {
+                "level": 2,
+                "title": "3.3　可核验性",
+                "page": 1,
+                "pages": [
+                  1
+                ],
+                "line_count": 5,
+                "children": []
+              }
+            ]
+          },
+          {
+            "level": 1,
+            "title": "4　实验",
+            "page": 1,
+            "pages": [
+              1
+            ],
+            "line_count": 1,
+            "children": [
+              {
+                "level": 2,
+                "title": "4.1　数据集",
+                "page": 1,
+                "pages": [
+                  1
+                ],
+                "line_count": 4,
+                "children": []
+              },
+              {
+                "level": 2,
+                "title": "4.2　结果",
+                "page": 1,
+                "pages": [
+                  1
+                ],
+                "line_count": 7,
+                "children": []
+              },
+              {
+                "level": 2,
+                "title": "4.3　失败案例",
+                "page": 1,
+                "pages": [
+                  1
+                ],
+                "line_count": 6,
+                "children": []
+              }
+            ]
+          },
+          {
+            "level": 1,
+            "title": "5　结论",
+            "page": 1,
+            "pages": [
+              1
+            ],
+            "line_count": 7,
+            "children": []
+          },
+          {
+            "level": 1,
+            "title": "方法",
+            "page": 2,
+            "pages": [
+              2
+            ],
+            "line_count": 14,
+            "children": []
+          },
+          {
+            "level": 1,
+            "title": "参考文献",
+            "page": 3,
+            "pages": [
+              3
+            ],
+            "line_count": 16,
+            "children": []
+          }
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "level": 0,
+        "title": "",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "line_count": 17,
+        "char_count": 365,
+        "bbox": [
+          153.0,
+          54.0,
+          442.0,
+          76.44
+        ]
+      },
+      {
+        "level": 1,
+        "title": "1　引言",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "line_count": 13,
+        "char_count": 240,
+        "bbox": [
+          54.0,
+          251.18,
+          89.86,
+          264.38
+        ]
+      },
+      {
+        "level": 1,
+        "title": "2　相关工作",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "line_count": 10,
+        "char_count": 192,
+        "bbox": [
+          54.0,
+          433.37,
+          109.86,
+          446.57
+        ]
+      },
+      {
+        "level": 1,
+        "title": "3　方法",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "line_count": 1,
+        "char_count": 4,
+        "bbox": [
+          54.0,
+          575.97,
+          89.86,
+          589.17
+        ]
+      },
+      {
+        "level": 2,
+        "title": "3.1　递归空白切分",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "line_count": 8,
+        "char_count": 158,
+        "bbox": [
+          54.0,
+          599.79,
+          138.12,
+          612.99
+        ]
+      },
+      {
+        "level": 2,
+        "title": "3.2　行聚合与栏判定",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "line_count": 5,
+        "char_count": 92,
+        "bbox": [
+          54.0,
+          715.99,
+          148.12,
+          729.19
+        ]
+      },
+      {
+        "level": 2,
+        "title": "3.3　可核验性",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "line_count": 5,
+        "char_count": 80,
+        "bbox": [
+          308.5,
+          251.18,
+          372.62,
+          264.38
+        ]
+      },
+      {
+        "level": 1,
+        "title": "4　实验",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "line_count": 1,
+        "char_count": 4,
+        "bbox": [
+          308.5,
+          327.79,
+          344.36,
+          340.98
+        ]
+      },
+      {
+        "level": 2,
+        "title": "4.1　数据集",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "line_count": 4,
+        "char_count": 76,
+        "bbox": [
+          308.5,
+          351.6,
+          362.62,
+          364.8
+        ]
+      },
+      {
+        "level": 2,
+        "title": "4.2　结果",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "line_count": 7,
+        "char_count": 121,
+        "bbox": [
+          308.5,
+          415.01,
+          352.62,
+          428.21
+        ]
+      },
+      {
+        "level": 2,
+        "title": "4.3　失败案例",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "line_count": 6,
+        "char_count": 101,
+        "bbox": [
+          308.5,
+          518.02,
+          372.62,
+          531.22
+        ]
+      },
+      {
+        "level": 1,
+        "title": "5　结论",
+        "page": 1,
+        "pages": [
+          1
+        ],
+        "line_count": 7,
+        "char_count": 129,
+        "bbox": [
+          308.5,
+          607.82,
+          344.36,
+          621.02
+        ]
+      },
+      {
+        "level": 1,
+        "title": "方法",
+        "page": 2,
+        "pages": [
+          2
+        ],
+        "line_count": 14,
+        "char_count": 125,
+        "bbox": [
+          54.0,
+          76.0,
+          71.0,
+          87.22
+        ]
+      },
+      {
+        "level": 1,
+        "title": "参考文献",
+        "page": 3,
+        "pages": [
+          3
+        ],
+        "line_count": 16,
+        "char_count": 419,
+        "bbox": [
+          54.0,
+          54.0,
+          90.0,
+          65.88
+        ]
+      }
+    ],
+    "captions": {
+      "figure_count": 0,
+      "table_count": 1,
+      "figures": [],
+      "tables": [
+        {
+          "page": 2,
+          "ordinal": 8,
+          "bbox": [
+            203.06,
+            54.0,
+            391.93,
+            66.54
+          ],
+          "text": "表1　不同方法在双栏样本上的跨栏错序次数",
+          "number": "1",
+          "label": "表"
+        }
+      ]
+    },
+    "tables": [
+      {
+        "table_index": 0,
+        "page": 2,
+        "page_span": [
+          2,
+          2
+        ],
+        "may_continue_on_next_page": false,
+        "bbox": [
+          54.0,
+          76.0,
+          414.0,
+          127.0
+        ],
+        "n_cols": 5,
+        "row_count": 4,
+        "header": [
+          "英文甲",
+          "",
+          "英文乙",
+          "",
+          "耗时／秒"
+        ],
+        "row_count_in_cells": 4,
+        "rows": [
+          {
+            "row": 0,
+            "page": 2,
+            "cells": [
+              "英文甲",
+              "",
+              "英文乙",
+              "",
+              "耗时／秒"
+            ]
+          },
+          {
+            "row": 1,
+            "page": 2,
+            "cells": [
+              "18",
+              "",
+              "24",
+              "",
+              "0.31"
+            ]
+          },
+          {
+            "row": 2,
+            "page": 2,
+            "cells": [
+              "0",
+              "",
+              "2",
+              "",
+              "0.72"
+            ]
+          },
+          {
+            "row": 3,
+            "page": 2,
+            "cells": [
+              "1",
+              "",
+              "3",
+              "",
+              "4.85"
+            ]
+          }
+        ],
+        "row_texts": [
+          "方法",
+          "通用提取（默认顺序）",
+          "规则切分（本文）",
+          "深度学习版式模型",
+          "中文样本"
+        ]
+      }
+    ],
+    "equations": {
+      "count": 0,
+      "numbered_count": 0,
+      "equation_numbers": [],
+      "items": []
+    },
+    "references": {
+      "entry_count": 6,
+      "line_count": 15,
+      "entries_stored": 6,
+      "truncated": false,
+      "merge_rule": "条目 = 上一行以句读收尾且本行以大写/编号开头则起新条（与 structure.references 同一判据）",
+      "entries": [
+        {
+          "page": 3,
+          "ordinal": 1,
+          "text": "[1]李明,王芳.学术文献版面分析方法综述[J].计算机学报, 2021, 44(3): 512-530. [2]陈刚.基于投影切分的双栏文档阅读顺序还原[J]."
+        },
+        {
+          "page": 3,
+          "ordinal": 4,
+          "text": "中文信息学报, 2020, 34(6): 88-96."
+        },
+        {
+          "page": 3,
+          "ordinal": 5,
+          "text": "[3] Smith J, Lee K. Reading order detection for two-column documents[C]. Proc. of ICDAR, 2019: 221-228. [4]赵敏,刘强."
+        },
+        {
+          "page": 3,
+          "ordinal": 9,
+          "text": "面向扫描件的版面还原与字符识别联合方法[J]."
+        },
+        {
+          "page": 3,
+          "ordinal": 10,
+          "text": "自动化学报, 2022, 48(9): 2201-2215."
+        }
+      ]
+    },
+    "headers_footers": {
+      "removed_count": 0,
+      "page_number_count": 3,
+      "page_numbers": [
+        {
+          "page": 2,
+          "ordinal": 5,
+          "bbox": [
+            154.0,
+            93.0,
+            163.97,
+            104.22
+          ],
+          "text": "18",
+          "value": "18"
+        },
+        {
+          "page": 2,
+          "ordinal": 6,
+          "bbox": [
+            154.0,
+            110.0,
+            158.98,
+            121.22
+          ],
+          "text": "0",
+          "value": "0"
+        },
+        {
+          "page": 2,
+          "ordinal": 7,
+          "bbox": [
+            154.0,
+            127.0,
+            158.98,
+            138.22
+          ],
+          "text": "1",
+          "value": "1"
+        }
+      ],
+      "removed": [],
+      "criteria": "同一文字跨页重复（数字归一后）+ 位于页面顶部/底部 10% 区域，两者同时满足才剔除"
+    },
+    "footnotes": {
+      "count": 0,
+      "items": []
+    },
+    "cross_page": {
+      "count": 0,
+      "items": []
+    },
+    "page_index": [
+      {
+        "page": 1,
+        "line_count": 84,
+        "columns": 3
+      },
+      {
+        "page": 2,
+        "line_count": 14,
+        "columns": 1
+      },
+      {
+        "page": 3,
+        "line_count": 16,
+        "columns": 2
+      }
+    ],
+    "note": "每一项都带 page（PDF 页码）。表格给出表头、行数、行列网格与 may_continue_on_next_page（块底位于页面 75% 以下时可能续到下一页）；本实现按页检测，跨页表格会拆成两个块，不做合并还原。"
+  },
+  "answer_evidence": {
+    "definition": "每条答案带 {page, quote}；脚本回原文按「折叠空白 + 去软连字符」归一化后**逐字**查找该 quote，命中才算 verified。宽松匹配（连空白一起去掉）只作证据，不计入 verified。",
+    "checked": 26,
+    "verified": 26,
+    "pass_rate": 1.0,
+    "verified_on_other_page": 0,
+    "relaxed_only": 0,
+    "unverified": 0,
+    "claims_truncated": false,
+    "claim_cap": 800,
+    "page_hint_checked": 26,
+    "page_hint_correct": 26,
+    "digits_checked": 57,
+    "digits_traced": 57,
+    "table_cell_checks": {
+      "checked": 12,
+      "passed": 12,
+      "items": [
+        {
+          "field": "tables",
+          "table": 0,
+          "row": 0,
+          "column": 0,
+          "value": "英文甲",
+          "page": 2,
+          "value_found_on_page": true,
+          "row_text_found_on_page": false,
+          "pass": true
+        },
+        {
+          "field": "tables",
+          "table": 0,
+          "row": 0,
+          "column": 2,
+          "value": "英文乙",
+          "page": 2,
+          "value_found_on_page": true,
+          "row_text_found_on_page": false,
+          "pass": true
+        },
+        {
+          "field": "tables",
+          "table": 0,
+          "row": 0,
+          "column": 4,
+          "value": "耗时／秒",
+          "page": 2,
+          "value_found_on_page": true,
+          "row_text_found_on_page": false,
+          "pass": true
+        },
+        {
+          "field": "tables",
+          "table": 0,
+          "row": 1,
+          "column": 0,
+          "value": "18",
+          "page": 2,
+          "value_found_on_page": true,
+          "row_text_found_on_page": false,
+          "pass": true
+        },
+        {
+          "field": "tables",
+          "table": 0,
+          "row": 1,
+          "column": 2,
+          "value": "24",
+          "page": 2,
+          "value_found_on_page": true,
+          "row_text_found_on_page": false,
+          "pass": true
+        },
+        {
+          "field": "tables",
+          "table": 0,
+          "row": 1,
+          "column": 4,
+          "value": "0.31",
+          "page": 2,
+          "value_found_on_page": true,
+          "row_text_found_on_page": false,
+          "pass": true
+        },
+        {
+          "field": "tables",
+          "table": 0,
+          "row": 2,
+          "column": 0,
+          "value": "0",
+          "page": 2,
+          "value_found_on_page": true,
+          "row_text_found_on_page": false,
+          "pass": true
+        },
+        {
+          "field": "tables",
+          "table": 0,
+          "row": 2,
+          "column": 2,
+          "value": "2",
+          "page": 2,
+          "value_found_on_page": true,
+          "row_text_found_on_page": false,
+          "pass": true
+        },
+        {
+          "field": "tables",
+          "table": 0,
+          "row": 2,
+          "column": 4,
+          "value": "0.72",
+          "page": 2,
+          "value_found_on_page": true,
+          "row_text_found_on_page": false,
+          "pass": true
+        },
+        {
+          "field": "tables",
+          "table": 0,
+          "row": 3,
+          "column": 0,
+          "value": "1",
+          "page": 2,
+          "value_found_on_page": true,
+          "row_text_found_on_page": false,
+          "pass": true
+        },
+        {
+          "field": "tables",
+          "table": 0,
+          "row": 3,
+          "column": 2,
+          "value": "3",
+          "page": 2,
+          "value_found_on_page": true,
+          "row_text_found_on_page": false,
+          "pass": true
+        },
+        {
+          "field": "tables",
+          "table": 0,
+          "row": 3,
+          "column": 4,
+          "value": "4.85",
+          "page": 2,
+          "value_found_on_page": true,
+          "row_text_found_on_page": false,
+          "pass": true
+        }
+      ]
+    },
+    "table_grid_alignment": {
+      "checked": 4,
+      "aligned": 0,
+      "items": [
+        {
+          "table_index": 0,
+          "row": 0,
+          "grid_first_cell": "英文甲",
+          "row_text": "方法",
+          "aligned": false
+        },
+        {
+          "table_index": 0,
+          "row": 1,
+          "grid_first_cell": "18",
+          "row_text": "通用提取（默认顺序）",
+          "aligned": false
+        },
+        {
+          "table_index": 0,
+          "row": 2,
+          "grid_first_cell": "0",
+          "row_text": "规则切分（本文）",
+          "aligned": false
+        },
+        {
+          "table_index": 0,
+          "row": 3,
+          "grid_first_cell": "1",
+          "row_text": "深度学习版式模型",
+          "aligned": false
+        }
+      ]
+    },
+    "recompute_checks": {
+      "checked": 6,
+      "passed": 6,
+      "items": [
+        {
+          "field": "reading_order",
+          "check": "page_index.line_count",
+          "page": 1,
+          "claimed": 84,
+          "recomputed": 84,
+          "pass": true
+        },
+        {
+          "field": "reading_order",
+          "check": "page_index.line_count",
+          "page": 2,
+          "claimed": 14,
+          "recomputed": 14,
+          "pass": true
+        },
+        {
+          "field": "reading_order",
+          "check": "page_index.line_count",
+          "page": 3,
+          "claimed": 16,
+          "recomputed": 16,
+          "pass": true
+        },
+        {
+          "field": "document_structure.page_index",
+          "check": "page_index.line_count",
+          "page": 1,
+          "claimed": 84,
+          "recomputed": 84,
+          "pass": true
+        },
+        {
+          "field": "document_structure.page_index",
+          "check": "page_index.line_count",
+          "page": 2,
+          "claimed": 14,
+          "recomputed": 14,
+          "pass": true
+        },
+        {
+          "field": "document_structure.page_index",
+          "check": "page_index.line_count",
+          "page": 3,
+          "claimed": 16,
+          "recomputed": 16,
+          "pass": true
+        }
+      ]
+    },
+    "items": [
+      {
+        "field": "parse_result",
+        "page": 1,
+        "quote": "面向中文学术文献的版面还原方法研究 张伟 陈静 李娜 赵磊 王强 孙浩 刘洋 周敏 郑州大学计算机与人工智能学院 郑州大学信息工程学院 郑州大学数学与统计学院 zhangwei@zzu.edu.cn lina@zzu.edu.cn （本文件为参赛作品自制的合成测试样本，非真实发表论文，仅用于检验中英文与双栏版式解析） 摘要：学术文献的版面还原长期依赖通用文本提取工具，其结果在双栏、多栏、图表与公式混排的页面上容易出现阅 读顺序错乱。本文提出一种基于递归空白切分的版面还原方法：先按投影空白把页面递归切分为互不粘连的文本区块 ，再在区块内部聚合文本行，从而在原理上避免左右栏被粘连。我们在公开的双栏",
+        "claim_type": "page_block",
+        "found_page": 1,
+        "method": "verbatim_on_hinted_page",
+        "verified": true,
+        "digits": [],
+        "digits_missing_in_quote": []
+      },
+      {
+        "field": "parse_result",
+        "page": 2,
+        "quote": "方法 通用提取（默认顺序） 规则切分（本文） 深度学习版式模型 中文样本 18 0 1 表1 不同方法在双栏样本上的跨栏错序次数 英文甲英文乙耗时／秒 18 24 0.31 0 2 0.72 1 3 4.85 由表1可见，本文方法在保持可接受耗时的前提下把跨栏错序降到接近零。",
+        "claim_type": "page_block",
+        "found_page": 2,
+        "method": "verbatim_on_hinted_page",
+        "verified": true,
+        "digits": [
+          "18",
+          "0",
+          "1",
+          "1",
+          "18",
+          "24",
+          "0.31",
+          "0",
+          "2",
+          "0.72",
+          "1",
+          "3"
+        ],
+        "digits_missing_in_quote": []
+      },
+      {
+        "field": "parse_result",
+        "page": 3,
+        "quote": "参考文献 [1]李明,王芳.学术文献版面分析方法综述[J].计算机学报, 2021, 44(3): 512-530. [2]陈刚.基于投影切分的双栏文档阅读顺序还原[J]. 中文信息学报, 2020, 34(6): 88-96. [3] Smith J, Lee K. Reading order detection for two-column documents[C]. Proc. of ICDAR, 2019: 221-228. [4]赵敏,刘强. 面向扫描件的版面还原与字符识别联合方法[J]. 自动化学报, 2022, 48(9): 2201-2215. [5] Wang L, Chen",
+        "claim_type": "page_block",
+        "found_page": 3,
+        "method": "verbatim_on_hinted_page",
+        "verified": true,
+        "digits": [
+          "1",
+          "2021",
+          "44",
+          "3",
+          "512",
+          "530",
+          "2",
+          "2020",
+          "34",
+          "6",
+          "88",
+          "96"
+        ],
+        "digits_missing_in_quote": []
+      },
+      {
+        "field": "sections",
+        "page": 1,
+        "quote": "1　引言",
+        "claim_type": "source_text",
+        "found_page": 1,
+        "method": "verbatim_on_hinted_page",
+        "verified": true,
+        "digits": [
+          "1"
+        ],
+        "digits_missing_in_quote": []
+      },
+      {
+        "field": "sections",
+        "page": 1,
+        "quote": "2　相关工作",
+        "claim_type": "source_text",
+        "found_page": 1,
+        "method": "verbatim_on_hinted_page",
+        "verified": true,
+        "digits": [
+          "2"
+        ],
+        "digits_missing_in_quote": []
+      },
+      {
+        "field": "sections",
+        "page": 1,
+        "quote": "3　方法",
+        "claim_type": "source_text",
+        "found_page": 1,
+        "method": "verbatim_on_hinted_page",
+        "verified": true,
+        "digits": [
+          "3"
+        ],
+        "digits_missing_in_quote": []
+      }
+    ],
+    "unverified_items": [],
+    "note": "数字溯源：对每条答案文本抽取数字 token，逐一到其引用片段里查找；表格单元格答案的引用是整行文本，是这一项的判别样本。派生结构（逐页行数、表格行数）不适用引用核验，改由 recompute_checks 重算核对。"
+  },
+  "verification": {
+    "checks": [
+      {
+        "name": "contract_coverage",
+        "check": "output_contract 的每个必填字段都有实质内容（空盒子不算答了）",
+        "target": 6,
+        "result": "pass",
+        "detail": "必填 6 个，已答 6 个，未答 0 个。"
+      },
+      {
+        "name": "page_number_range",
+        "check": "结构元素与答案条里的 page 都是 1..总页数 的整数",
+        "target": 3,
+        "result": "pass",
+        "detail": "全部页码落在 [1, 3] 内。"
+      },
+      {
+        "name": "quote_verbatim",
+        "check": "答案引用回原文逐字命中（checked/verified 为真实统计）",
+        "target": 26,
+        "result": "pass",
+        "detail": "checked=26 verified=26 relaxed_only=0 unverified=0 pass_rate=1.0"
+      },
+      {
+        "name": "page_hint_correct",
+        "check": "带页码提示的答案条，其引用确实在该页命中",
+        "target": 26,
+        "result": "pass",
+        "detail": "带页码提示 26 条，页码正确 26 条。"
+      },
+      {
+        "name": "number_traceable",
+        "check": "答案文本中的数字都能在其引用片段里找到",
+        "target": 57,
+        "result": "pass",
+        "detail": "数字 token 57 个，可溯源 57 个。"
+      },
+      {
+        "name": "table_cell_consistency",
+        "check": "表格答案的 table/row/column/value 一致且值能在该页找到",
+        "target": 12,
+        "result": "pass",
+        "detail": "单元格答案 12 条，通过 12 条。"
+      },
+      {
+        "name": "table_grid_alignment",
+        "check": "表格单元格网格与该块的行文本一行对一行",
+        "target": 4,
+        "result": "fail",
+        "detail": "表格行 4 条，网格与行文本对齐 0 条；对不上的那些行，row/column 只对网格有效、不对源文件行号有效"
+      },
+      {
+        "name": "derived_number_recompute",
+        "check": "派生数字（逐页行数、表格行数）由脚本重算复核",
+        "target": 6,
+        "result": "pass",
+        "detail": "重算项 6 个，一致 6 个。"
+      },
+      {
+        "name": "missing_declaration_consistency",
+        "check": "missing_information 与 missing_fields 指向同一批字段",
+        "target": 0,
+        "result": "pass",
+        "detail": "missing_information 声明 0 个字段：（无）。"
+      },
+      {
+        "name": "reading_order_no_cross_column_jump",
+        "check": "读序中不存在「同一行内跨栏跳转」（左右栏交错的直接症状）",
+        "target": 0,
+        "result": "pass",
+        "detail": "跨栏跳转 0 次（读序中相邻词 |Δy0|<3pt 且跨页面中线、横向距离>20pt 记一次）。"
+      },
+      {
+        "name": "platform_contract_fields",
+        "check": "CONTRACT.md 第 3 节要求的根字段逐个存在且非空",
+        "target": [
+          "case_id",
+          "skill",
+          "status",
+          "fields",
+          "missing_fields",
+          "evidence",
+          "uncertainty"
+        ],
+        "result": "pass",
+        "detail": "CONTRACT.md 第 3 节的 7 个通用根字段全部存在且非空。"
+      }
+    ],
+    "verdict": {
+      "checks": 11,
+      "passed": 10,
+      "failed": 1,
+      "cross_column_jumps": 0
+    },
+    "note": "逐条列出本次运行**实际执行**的检查与结果；不是承诺。"
+  },
+  "output_contract_resolution": [
+    {
+      "field": "parse_result",
+      "matched_producer": "markdown",
+      "score": 1.0,
+      "matched_keywords": [
+        "parse",
+        "result"
+      ],
+      "required": true,
+      "answered": true,
+      "value_type": "str",
+      "empty_kind": null
+    },
+    {
+      "field": "sections",
+      "matched_producer": "sections",
+      "score": 1.0,
+      "matched_keywords": [
+        "section"
+      ],
+      "required": true,
+      "answered": true,
+      "value_type": "dict",
+      "empty_kind": null
+    },
+    {
+      "field": "tables",
+      "matched_producer": "tables",
+      "score": 1.0,
+      "matched_keywords": [
+        "table"
+      ],
+      "required": true,
+      "answered": true,
+      "value_type": "dict",
+      "empty_kind": null
+    },
+    {
+      "field": "reading_order",
+      "matched_producer": "reading_order",
+      "score": 1.0,
+      "matched_keywords": [
+        "order",
+        "reading"
+      ],
+      "required": true,
+      "answered": true,
+      "value_type": "dict",
+      "empty_kind": null
+    },
+    {
+      "field": "evidence",
+      "matched_producer": "evidence",
+      "score": 1.0,
+      "matched_keywords": [
+        "evidence"
+      ],
+      "required": true,
+      "answered": true,
+      "value_type": "dict",
+      "empty_kind": null
+    },
+    {
+      "field": "uncertainty",
+      "matched_producer": "uncertainty",
+      "score": 1.0,
+      "matched_keywords": [
+        "uncertain"
+      ],
+      "required": true,
+      "answered": true,
+      "value_type": "str",
+      "empty_kind": null
+    }
+  ]
+}

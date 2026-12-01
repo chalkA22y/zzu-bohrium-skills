@@ -1,0 +1,482 @@
+{
+  "schema": "dsh-academic-polish/rules/v1",
+  "language": "en",
+  "notes": "Auto-applied English rules. Every rule must be span-local, guarded by protected-token and hedge/booster conservation checks (see scripts/pl_engine.py). risk: low|medium; confidence: high|medium. profiles: optional whitelist of inferred register profiles. propose_only 规则不自动落地：候选改动只交给守门与 needs_human_confirmation 判定/记录。",
+  "rules": [
+    {
+      "id": "EN_SVA_WE",
+      "category": "grammar",
+      "category_zh": "语法/主谓一致",
+      "pattern": "\\b(we|they)\\s+(proposes|shows|demonstrates|indicates|suggests|confirms|reports|finds|observes|has|is|was|does)\\b",
+      "repl": "{1} {map2}",
+      "repl_map": {
+        "proposes": "propose",
+        "shows": "show",
+        "demonstrates": "demonstrate",
+        "indicates": "indicate",
+        "suggests": "suggest",
+        "confirms": "confirm",
+        "reports": "report",
+        "finds": "find",
+        "observes": "observe",
+        "has": "have",
+        "is": "are",
+        "was": "were",
+        "does": "do"
+      },
+      "reason_zh": "第一/第三人称复数主语（we/they）要求动词原形；修正主谓一致。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_SVA_SINGULAR_SUBJECT",
+      "category": "grammar",
+      "category_zh": "语法/主谓一致",
+      "pattern": "\\b(this study|this paper|this work|this article|our approach|our method|the proposed method|the proposed framework|the model|the framework|the analysis)\\s+(propose|show|demonstrate|indicate|suggest|confirm|report|integrate|achieve|provide|perform|use|reveal)\\b",
+      "repl": "{1} {map2}",
+      "repl_map": {
+        "propose": "proposes",
+        "show": "shows",
+        "demonstrate": "demonstrates",
+        "indicate": "indicates",
+        "suggest": "suggests",
+        "confirm": "confirms",
+        "report": "reports",
+        "integrate": "integrates",
+        "achieve": "achieves",
+        "provide": "provides",
+        "perform": "performs",
+        "use": "uses",
+        "reveal": "reveals"
+      },
+      "reason_zh": "单数主语（this study / the framework …）要求第三人称单数动词；修正主谓一致。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_SVA_PLURAL_SUBJECT",
+      "category": "grammar",
+      "category_zh": "语法/主谓一致",
+      "pattern": "\\b(the results|these results|the findings|the data|results|findings)\\s+(shows|indicates|suggests|demonstrates|confirms|reveals|has|is)\\b",
+      "repl": "{1} {map2}",
+      "repl_map": {
+        "shows": "show",
+        "indicates": "indicate",
+        "suggests": "suggest",
+        "demonstrates": "demonstrate",
+        "confirms": "confirm",
+        "reveals": "reveal",
+        "has": "have",
+        "is": "are"
+      },
+      "reason_zh": "复数主语（results / findings / data）配复数动词；修正主谓一致。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_HAVE_SINGULAR_ABSTRACT",
+      "category": "grammar",
+      "category_zh": "语法/主谓一致",
+      "pattern": "\\b(heterogeneity|expression|activity|distribution|population|significance|sensitivity|specificity|accuracy|variability)\\s+have\\b",
+      "repl": "{1} has",
+      "reason_zh": "抽象名词单数主语配 has；修正主谓一致。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_HAVE_SINGULAR_ABSTRACT_EXT",
+      "category": "grammar",
+      "category_zh": "语法/主谓一致",
+      "pattern": "\\b(heterogeneity|expression|activity|distribution|population|significance|sensitivity|specificity|accuracy|variability)\\s+((?:of\\s+[A-Za-z\\-]+(?:\\s+[A-Za-z\\-]+){0,3}\\s+)?)have\\b",
+      "repl": "{1} {2}has",
+      "reason_zh": "抽象名词单数主语（即使后接 of 短语修饰）配 has；修正主谓一致。",
+      "risk": "medium",
+      "confidence": "medium"
+    },
+    {
+      "id": "EN_ARTICLE_A_VOWEL",
+      "category": "grammar",
+      "category_zh": "语法/冠词",
+      "pattern": "\\ba (?!(?:uni|use|usu|uti|ure|uro|ubiq|eu|one|once|us\\b|uk\\b|user))([aeiou][a-z]{2,})",
+      "repl": "an {1}",
+      "reason_zh": "元音音素开头的词前用 an（已排除 university/user/one 等读作辅音的词）。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_ARTICLE_AN_CONSONANT",
+      "category": "grammar",
+      "category_zh": "语法/冠词",
+      "pattern": "\\ban (?!(?:hour|honest|honor|honour|heir|mri|nmr|xrd|scc|hplc))([b-df-hj-np-tv-z][a-z]{2,})",
+      "repl": "a {1}",
+      "reason_zh": "辅音音素开头的词前用 a（已排除 hour/honest 等不发音 h 的词）。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_UNIT_SPACE",
+      "category": "units",
+      "category_zh": "单位格式",
+      "pattern": "(\\d)(mL|μL|L|mg|μg|kg|ng|mmol|μmol|nmol|mM|μM|nM|kHz|MHz|GHz|rpm|kDa|Da|GB|MB|KB|TB|min|sec|ms|hr)(?![A-Za-z])",
+      "repl": "{1} {2}",
+      "reason_zh": "数值与单位之间留一个空格（5mL → 5 mL）；按 references/terminology_conventions.json 的 spacing_policy，% 与 °C 紧跟数值不加空格，故本规则不含这两者。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_SPACE_BEFORE_PUNCT",
+      "category": "punctuation",
+      "category_zh": "标点",
+      "pattern": "[ \\t]+([,;:!?])",
+      "repl": "\\1",
+      "reason_zh": "英文标点前不留空格。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_SPACE_BEFORE_PERIOD",
+      "category": "punctuation",
+      "category_zh": "标点",
+      "pattern": "([A-Za-z0-9\\)])[ \\t]+\\.(?=\\s|$)",
+      "repl": "\\1.",
+      "reason_zh": "句点前不留空格（\"et al .\" 一类排版错误）。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_DOUBLE_SPACE",
+      "category": "whitespace",
+      "category_zh": "空白",
+      "pattern": "(?<=\\S)[ \\t]{2,}(?=\\S)",
+      "repl": " ",
+      "reason_zh": "词间多余空格压缩为一个。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_MISSING_SPACE_AFTER_COMMA",
+      "category": "punctuation",
+      "category_zh": "标点",
+      "pattern": "([,;:])(?=[A-Za-z])",
+      "repl": "\\1 ",
+      "reason_zh": "逗号/分号/冒号后缺空格。",
+      "risk": "medium",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_ET_AL_PERIOD",
+      "category": "citation",
+      "category_zh": "引用格式",
+      "pattern": "\\bet[ ]?al(?![.\\w])",
+      "repl": "et al.",
+      "reason_zh": "拉丁缩写 et al. 需带终句点。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_EG_IE_PERIOD",
+      "category": "citation",
+      "category_zh": "引用格式",
+      "pattern": "\\b(e|i)\\.?(g|e)(?![.\\w])",
+      "repl": "\\1.\\2.",
+      "reason_zh": "e.g./i.e. 需补足两个句点。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_DUPLICATED_WORD",
+      "category": "grammar",
+      "category_zh": "语法",
+      "pattern": "\\b(the|a|an|of|in|to|and|is|are|was|were|that|this|for|with|on|by|as|at|from|be|we|it|results?)\\s+\\1\\b",
+      "repl": "\\1",
+      "reason_zh": "删除重复词（输入法/排版重复）。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_COMPRISED_OF",
+      "category": "usage",
+      "category_zh": "用词",
+      "pattern": "\\b(is|are|was|were)\\s+comprised of\\b",
+      "repl": "\\1 composed of",
+      "reason_zh": "comprise 为及物动词，\"be comprised of\" 应改为 \"be composed of\"（保守惯例修正，语义不变）。",
+      "risk": "medium",
+      "confidence": "medium"
+    },
+    {
+      "id": "EN_DIFFERENT_THAN",
+      "category": "usage",
+      "category_zh": "用词",
+      "pattern": "\\bdifferent than\\b",
+      "repl": "different from",
+      "reason_zh": "学术书面语中比较用 different from。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_DUE_TO_FACT",
+      "category": "concision",
+      "category_zh": "冗余",
+      "pattern": "\\bdue to the fact that\\b",
+      "repl": "because",
+      "reason_zh": "冗余短语，改为 because，语义不变、更简洁。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_REASON_IS_BECAUSE",
+      "category": "grammar",
+      "category_zh": "语法",
+      "pattern": "\\bthe reason (is|was) because\\b",
+      "repl": "the reason \\1 that",
+      "reason_zh": "reason is because 属冗余句式（保留时态，仅替换 because→that）。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_AT_THIS_POINT_IN_TIME",
+      "category": "concision",
+      "category_zh": "冗余",
+      "pattern": "\\bat this point in time\\b",
+      "repl": "currently",
+      "reason_zh": "冗长短语，改为 currently。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_IN_ORDER_TO",
+      "category": "concision",
+      "category_zh": "冗余",
+      "pattern": "\\bin order to\\b",
+      "repl": "to",
+      "reason_zh": "in order to 与 to 同义；学术期刊普遍要求精简。",
+      "risk": "low",
+      "confidence": "high",
+      "profiles": [
+        "journal",
+        "thesis",
+        "abstract",
+        "grant",
+        "response"
+      ]
+    },
+    {
+      "id": "EN_A_LARGE_NUMBER_OF",
+      "category": "concision",
+      "category_zh": "冗余",
+      "pattern": "\\ba (?:large|great) number of\\b",
+      "repl": "many",
+      "reason_zh": "冗长量词短语，改为 many；不改动数量语义强度。",
+      "risk": "low",
+      "confidence": "medium",
+      "profiles": [
+        "journal",
+        "thesis",
+        "abstract",
+        "grant",
+        "response"
+      ]
+    },
+    {
+      "id": "EN_THE_MAJORITY_OF",
+      "category": "concision",
+      "category_zh": "冗余",
+      "pattern": "\\bthe majority of\\b",
+      "repl": "most",
+      "reason_zh": "the majority of 改为 most，语义等价且更简洁。",
+      "risk": "low",
+      "confidence": "high",
+      "profiles": [
+        "journal",
+        "thesis",
+        "abstract",
+        "grant",
+        "response"
+      ]
+    },
+    {
+      "id": "EN_PRIOR_TO",
+      "category": "concision",
+      "category_zh": "冗余",
+      "pattern": "\\bprior to\\b",
+      "repl": "before",
+      "reason_zh": "prior to 改为 before（期刊风格要求，语义不变）。",
+      "risk": "medium",
+      "confidence": "high",
+      "profiles": [
+        "journal",
+        "thesis",
+        "abstract"
+      ]
+    },
+    {
+      "id": "EN_SUBSEQUENT_TO",
+      "category": "concision",
+      "category_zh": "冗余",
+      "pattern": "\\bsubsequent to\\b",
+      "repl": "after",
+      "reason_zh": "subsequent to 改为 after。",
+      "risk": "medium",
+      "confidence": "high",
+      "profiles": [
+        "journal",
+        "thesis",
+        "abstract"
+      ]
+    },
+    {
+      "id": "EN_MORE_AND_MORE",
+      "category": "register",
+      "category_zh": "语域",
+      "pattern": "\\bmore and more\\b",
+      "repl": "increasingly",
+      "reason_zh": "口语化递进表达，改为 increasingly。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_HAS_A_PERFORMANCE",
+      "category": "register",
+      "category_zh": "语域",
+      "pattern": "\\b(has) (?:a )?(good|better|best|poor) performance\\b",
+      "repl": "performs {map2}",
+      "repl_map": {
+        "good": "well",
+        "better": "better",
+        "best": "best",
+        "poor": "poorly"
+      },
+      "reason_zh": "中式英语 \"has good performance\" 改为动词表达 performs well/better（语域与搭配）。",
+      "risk": "medium",
+      "confidence": "medium"
+    },
+    {
+      "id": "EN_ACCORDING_TO_RESULTS",
+      "category": "register",
+      "category_zh": "语域",
+      "pattern": "\\bAccording to the (?:experimental |measured |simulation )?results,[ ]*",
+      "repl": "The results show that ",
+      "reason_zh": "\"According to the results\" 为翻译腔；改为 The results show that（信息重心前置，主语明确）。",
+      "risk": "medium",
+      "confidence": "medium"
+    },
+    {
+      "id": "EN_AS_IS_WELL_KNOWN",
+      "category": "register",
+      "category_zh": "语域",
+      "pattern": "\\bAs is well[- ]known,[ ]*",
+      "repl": "",
+      "reason_zh": "删除空泛的 \"As is well known\"；学术文本直接陈述即可。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_AS_WE_ALL_KNOW",
+      "category": "register",
+      "category_zh": "语域",
+      "pattern": "\\bAs we all know,[ ]*",
+      "repl": "",
+      "reason_zh": "口语化开场，删除；首句主语随后大写化。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_IT_IS_IMPORTANT_TO_NOTE",
+      "category": "concision",
+      "category_zh": "冗余",
+      "pattern": "\\bIt is (?:important|worth) (?:to note|noting) that[ ]*",
+      "repl": "",
+      "reason_zh": "元话语冗余，删除后直接陈述命题；不改变任何限定词。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_IT_SHOULD_BE_NOTED",
+      "category": "concision",
+      "category_zh": "冗余",
+      "pattern": "\\bIt should be (?:noted|mentioned) that[ ]*",
+      "repl": "",
+      "reason_zh": "元话语冗余，删除后直接陈述。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "EN_CAN_BE_SEEN_FROM",
+      "category": "register",
+      "category_zh": "语域",
+      "pattern": "\\b(?:It )?(?:can|could) be seen from ((?:Fig(?:ure)?\\.?|Table|Eq(?:uation)?\\.?)\\s*\\d+[a-z]?(?:\\s*\\([a-z]\\))?) that\\b",
+      "repl": "\\1 shows that",
+      "reason_zh": "\"can be seen from Fig. N\" 为弱主语句式；改为 \"Fig. N shows that\"，图表编号原样保留。",
+      "risk": "medium",
+      "confidence": "high",
+      "touch_protected": true
+    },
+    {
+      "id": "EN_THIS_PAPER_MAINLY",
+      "category": "register",
+      "category_zh": "语域",
+      "pattern": "\\bThis paper mainly (studies|investigates|discusses|analyzes|analyses)\\b",
+      "repl": "This study \\1",
+      "reason_zh": "去除 mainly 这一模糊程度副词，并把 paper→study（研究对象是研究本身）；不改变研究范围限定。",
+      "risk": "medium",
+      "confidence": "medium"
+    },
+    {
+      "id": "EN_IN_RECENT_YEARS_WITH",
+      "category": "register",
+      "category_zh": "语域",
+      "pattern": "\\bin recent years,? with the (?:rapid|fast|continuous) development of\\b",
+      "repl": "with recent advances in",
+      "reason_zh": "模板化开场，改为 with recent advances in，避免 \"rapid development\" 这一无来源判断。",
+      "risk": "medium",
+      "confidence": "medium"
+    },
+    {
+      "id": "EN_RESPECTIVELY_COMMA",
+      "category": "punctuation",
+      "category_zh": "标点",
+      "pattern": "\\brespectively\\.\\s*$",
+      "repl": "respectively.",
+      "reason_zh": "占位规则：确保 respectively 前不用逗号之外的分隔符（不做实质改动）。",
+      "risk": "low",
+      "confidence": "high",
+      "enabled": false
+    },
+    {
+      "id": "EN_DEGREE_ADVERB_PROPOSAL",
+      "category": "register",
+      "category_zh": "语域/结论强度",
+      "pattern": "\\b(very|extremely|highly|particularly|quite|rather|especially)\\s+(?=[A-Za-z])",
+      "repl": "",
+      "reason_zh": "候选：删除程度副词以收缩评价性表述。删除会削弱结论强度，属作者判断范围。",
+      "human_action_zh": "确认该程度副词是否有数据/引用支撑：有依据则保留原强度（引擎默认保留），无依据且作者同意收缩时才可手改。",
+      "risk": "high",
+      "confidence": "medium",
+      "propose_only": true
+    },
+    {
+      "id": "EN_ABSOLUTIST_SOFTEN",
+      "category": "register",
+      "category_zh": "语域/绝对化",
+      "pattern": "\\b(proves|prove|proved|always|never|completely|undoubtedly|certainly|obviously|clearly)\\b",
+      "repl": "{map1}",
+      "repl_map": {
+        "proves": "indicates",
+        "prove": "indicate",
+        "proved": "indicated",
+        "always": "generally",
+        "never": "rarely",
+        "completely": "largely",
+        "undoubtedly": "likely",
+        "certainly": "likely",
+        "obviously": "apparently",
+        "clearly": "apparently"
+      },
+      "reason_zh": "候选：把绝对化/断言化表述降级为有保留的陈述。会同时改变强化词与限定词计数，属作者判断范围。",
+      "human_action_zh": "确认该断言是否有对照实验或统计检验支撑；无支撑时按审稿意见改写，并同步调整结论部分的措辞强度。",
+      "risk": "high",
+      "confidence": "medium",
+      "propose_only": true
+    }
+  ]
+}

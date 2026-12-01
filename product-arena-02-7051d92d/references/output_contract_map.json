@@ -1,0 +1,647 @@
+{
+  "schema": "dsh-academic-polish/output-contract-map/v1",
+  "notes": "运行时动态匹配 output_contract 字段名用。绝不硬编码字段名：引擎读取 /input/case.json 的 output_contract（dict 或 list），把每个字段的 name+description 与下表的 keywords 做加权模糊匹配（name×3 + description×1，最长关键词优先），命中即用对应 producer 产出的真实值；未命中则如实写 {\"status\":\"not_found\",\"reason\":...}。 needs_human_confirmation 与 uncertainty 的 keywords 有意不重叠（后者保留 human_review_items 等），避免同一字段名被两个 producer 争抢；fidelity_declaration 排在 preservation 之后，保证笼统的 fidelity 字段仍落到 preservation。\n匹配算法：名称 x3（精确名 > 整词 > 子串；字段名与关键词都做英文去屈折），描述命中（中文关键词 +2 / 英文关键词 +1，并计入 producer 自己的 description_zh），按 producer 的 weight 缩放；catch-all（full_artifact_bundle）weight=0.35，避免 report/content/all 这类泛词吞掉具体字段。",
+  "producers": [
+    {
+      "id": "polished_text",
+      "value_kind": "string",
+      "keywords": [
+        "polished_text",
+        "revised_text",
+        "corrected_text",
+        "final_text",
+        "text",
+        "manuscript",
+        "draft",
+        "rewrite",
+        "rewritten",
+        "output",
+        "polished",
+        "revised",
+        "corrected",
+        "clean",
+        "editable"
+      ],
+      "keywords_zh": [
+        "润色后的文本",
+        "润色后",
+        "改后文本",
+        "修改后文本",
+        "全文",
+        "正文",
+        "稿件",
+        "文本",
+        "成品",
+        "可编辑稿件",
+        "改写结果"
+      ],
+      "description_zh": "任务口径要求交付的完整润色文本；必须是可编辑的全文，而不是写作建议或摘要。"
+    },
+    {
+      "id": "edits",
+      "value_kind": "list",
+      "keywords": [
+        "edits",
+        "edit",
+        "edit_log",
+        "changes",
+        "change_log",
+        "diff",
+        "diffs",
+        "modifications",
+        "revisions",
+        "corrections",
+        "changelog",
+        "sentence_edits",
+        "per_sentence_edits",
+        "edit_notes",
+        "edit_list",
+        "revision_log",
+        "changed_sentences",
+        "revised_sentences",
+        "annotations_log",
+        "modification",
+        "revision",
+        "correction",
+        "modification_records",
+        "edit_records",
+        "change_records",
+        "revision_history",
+        "modification_history",
+        "corrections_log",
+        "change_set",
+        "patch_log",
+        "edit_map",
+        "revised_spans"
+      ],
+      "keywords_zh": [
+        "修改",
+        "改动",
+        "修改清单",
+        "逐句",
+        "逐句修改",
+        "修改说明",
+        "差异",
+        "校对记录",
+        "编辑记录",
+        "修订",
+        "修改类型",
+        "理由",
+        "修改记录",
+        "改动记录",
+        "修订记录",
+        "逐条",
+        "校对",
+        "修改条目"
+      ],
+      "description_zh": "逐条修改记录：原文、改文、修改类型、修改理由、位置；第三方据此判断该处该不该改。"
+    },
+    {
+      "id": "terminology",
+      "value_kind": "list",
+      "keywords": [
+        "terminology",
+        "term",
+        "terms",
+        "term_table",
+        "glossary",
+        "lexicon",
+        "nomenclature",
+        "vocabulary",
+        "abbreviations",
+        "term_base",
+        "termbase",
+        "glossary_audit",
+        "abbreviation",
+        "abbreviations_table",
+        "acronyms",
+        "acronym_list",
+        "abbreviation_list",
+        "term_map",
+        "terminology_table"
+      ],
+      "keywords_zh": [
+        "术语",
+        "术语表",
+        "词汇表",
+        "名词",
+        "缩写表",
+        "术语一致性",
+        "译名",
+        "缩写",
+        "术语对照",
+        "名词表",
+        "缩写首现"
+      ],
+      "description_zh": "术语表：规范写法、出现次数、位置、变体与判定依据；含缩写首次出现检查。"
+    },
+    {
+      "id": "preservation",
+      "value_kind": "object",
+      "keywords": [
+        "preservation",
+        "preserved",
+        "verification",
+        "verify",
+        "checks",
+        "consistency",
+        "integrity",
+        "invariants",
+        "fidelity",
+        "semantic_keeping",
+        "guard",
+        "invariant",
+        "audit",
+        "audits",
+        "invariance",
+        "integrity_check",
+        "consistency_check",
+        "invariants_report",
+        "invariant_audit",
+        "check_report",
+        "guards",
+        "guard_report"
+      ],
+      "keywords_zh": [
+        "保真",
+        "保真核验",
+        "核验",
+        "一致性检查",
+        "校验",
+        "守恒",
+        "限定强度",
+        "原意保持",
+        "没改坏",
+        "不变量",
+        "核验结果",
+        "保真检查",
+        "数值守恒"
+      ],
+      "description_zh": "语义保真核验：数字/单位/引用编号/图表指向/限定词/否定/量词是否逐项保持不变，以及核验方法与结果。"
+    },
+    {
+      "id": "fidelity_declaration",
+      "value_kind": "object",
+      "keywords": [
+        "fidelity_declaration",
+        "non_editable_blocks",
+        "untouched_blocks",
+        "verbatim_blocks",
+        "preserved_blocks",
+        "table_fidelity",
+        "code_block_fidelity",
+        "skipped_blocks"
+      ],
+      "keywords_zh": [
+        "保真声明",
+        "未改动区块",
+        "原样保留",
+        "表格保真",
+        "代码块保真",
+        "豁免区块",
+        "逐字未改"
+      ],
+      "description_zh": "保真声明：表格/代码块/公式块按保真原则不参与改写，逐块列出位置与逐字核验结果（含块数统计）。"
+    },
+    {
+      "id": "sources",
+      "value_kind": "object",
+      "keywords": [
+        "sources",
+        "source",
+        "source_map",
+        "provenance",
+        "evidence",
+        "citations",
+        "references",
+        "traceability",
+        "location",
+        "locations",
+        "anchors",
+        "fact_map",
+        "citation",
+        "citation_map",
+        "cite",
+        "reference_map",
+        "evidence_map",
+        "provenance_map",
+        "number_map",
+        "figure_refs",
+        "table_refs",
+        "anchor",
+        "anchors_map"
+      ],
+      "keywords_zh": [
+        "来源",
+        "来源定位",
+        "原文定位",
+        "引用",
+        "文献",
+        "证据",
+        "可回溯",
+        "事实映射",
+        "定位",
+        "出处",
+        "引用位置",
+        "图表指向",
+        "出处定位"
+      ],
+      "description_zh": "事实与来源映射：每个数字/术语/引用/论断对应的原文位置（文件、段落、句子、字符区间）。"
+    },
+    {
+      "id": "uncertainty",
+      "value_kind": "object",
+      "keywords": [
+        "uncertainty",
+        "uncertainties",
+        "limitations",
+        "limitation",
+        "caveats",
+        "manual_review",
+        "review_required",
+        "open_questions",
+        "risks",
+        "gaps",
+        "conflicts",
+        "not_found_items",
+        "human_review",
+        "human_review_items",
+        "review_items",
+        "review_notes",
+        "items_for_review",
+        "manual_items",
+        "confirm",
+        "confirmations",
+        "to_confirm",
+        "flags",
+        "flagged",
+        "open_issues",
+        "pending",
+        "follow_ups",
+        "open_item",
+        "open_items",
+        "pending_items",
+        "todo_items",
+        "question_list",
+        "issue",
+        "issues",
+        "issue_list",
+        "flag_list"
+      ],
+      "keywords_zh": [
+        "不确定",
+        "不确定项",
+        "局限",
+        "限制",
+        "待确认",
+        "人工确认",
+        "人工复核",
+        "需人工",
+        "风险",
+        "缺口",
+        "冲突",
+        "无法判断",
+        "材料不足",
+        "待办",
+        "遗留",
+        "待确认项",
+        "问题清单",
+        "遗留问题",
+        "需人工确认"
+      ],
+      "description_zh": "不确定性、材料缺口、冲突与需要人工确认的条目；需与\"完全失败\"区分。"
+    },
+    {
+      "id": "needs_human_confirmation",
+      "value_kind": "object",
+      "keywords": [
+        "needs_human_confirmation",
+        "needs_author_confirmation",
+        "requires_confirmation",
+        "needs_confirmation",
+        "confirmation_required",
+        "items_to_confirm",
+        "author_confirmation",
+        "manual_check_items",
+        "escalations",
+        "suspicious_values",
+        "conflict_items"
+      ],
+      "keywords_zh": [
+        "需作者确认",
+        "需人工确认清单",
+        "需要确认",
+        "待作者确认",
+        "材料可疑",
+        "存疑数值",
+        "冲突项",
+        "需确认问题"
+      ],
+      "description_zh": "需要作者/人工确认的条目清单：材料可疑数值（保留原文并给定位与问题）、无依据的结论强度、被守门拒绝的候选改动；每条带定位与明确问题，引擎不代作者判断。"
+    },
+    {
+      "id": "status",
+      "value_kind": "object",
+      "keywords": [
+        "status",
+        "state",
+        "run_status",
+        "execution_status",
+        "run_meta",
+        "run_info",
+        "run_record",
+        "execution_report",
+        "run_metadata",
+        "execution_meta"
+      ],
+      "keywords_zh": [
+        "状态",
+        "运行状态",
+        "运行摘要",
+        "运行记录"
+      ],
+      "description_zh": "本次运行状态：ok/partial/error，以及覆盖范围与失败原因。"
+    },
+    {
+      "id": "summary",
+      "value_kind": "string",
+      "keywords": [
+        "summary",
+        "overview",
+        "notes",
+        "note",
+        "comment",
+        "comments",
+        "description",
+        "explanation",
+        "rationale"
+      ],
+      "keywords_zh": [
+        "概述",
+        "说明",
+        "摘要",
+        "总体",
+        "总结",
+        "简述",
+        "方法说明"
+      ],
+      "description_zh": "本次处理的一句话概述与可选的方法说明。"
+    },
+    {
+      "id": "style_report",
+      "value_kind": "object",
+      "keywords": [
+        "style",
+        "register",
+        "tone",
+        "voice",
+        "style_report",
+        "register_report",
+        "hedging"
+      ],
+      "keywords_zh": [
+        "风格",
+        "语域",
+        "语气",
+        "文体",
+        "声调",
+        "学术腔"
+      ],
+      "description_zh": "目标文体判定与风格观察（口语化/宣传化/绝对化等），带位置。"
+    },
+    {
+      "id": "bilingual",
+      "value_kind": "object",
+      "keywords": [
+        "bilingual",
+        "translation",
+        "translated",
+        "parallel",
+        "alignment",
+        "aligned",
+        "zh_en",
+        "en_zh",
+        "chinese_english"
+      ],
+      "keywords_zh": [
+        "双语",
+        "翻译",
+        "中译英",
+        "英译中",
+        "对照",
+        "中英",
+        "平行文本",
+        "双语对照"
+      ],
+      "description_zh": "中英双语对照与术语对齐；确定性引擎只做术语级对齐与缺口标注，句子级翻译由 Agent 模型完成并需经 audit_external.py 复核。"
+    },
+    {
+      "id": "metrics",
+      "value_kind": "object",
+      "keywords": [
+        "metrics",
+        "metric",
+        "stats",
+        "statistics",
+        "counts",
+        "numbers",
+        "scores",
+        "measurements"
+      ],
+      "keywords_zh": [
+        "指标",
+        "统计",
+        "计数",
+        "数据指标",
+        "规模"
+      ],
+      "description_zh": "量化指标：字数/句数/修改数/各类修改占比/运行耗时等。"
+    },
+    {
+      "id": "requirements",
+      "value_kind": "list",
+      "keywords": [
+        "requirements",
+        "requirement",
+        "checklist",
+        "coverage",
+        "task_coverage",
+        "completeness",
+        "must_have",
+        "deliverables"
+      ],
+      "keywords_zh": [
+        "要求",
+        "任务要求",
+        "检查清单",
+        "覆盖",
+        "完成情况",
+        "交付项",
+        "必备项"
+      ],
+      "description_zh": "从 task.md 抽取的任务要求逐项完成情况（含字数上限、必须包含的产物等可机器验证的约束）。"
+    },
+    {
+      "id": "artifacts",
+      "value_kind": "list",
+      "keywords": [
+        "artifacts",
+        "artifact",
+        "files",
+        "file",
+        "deliverables",
+        "attachments",
+        "paths",
+        "outputs"
+      ],
+      "keywords_zh": [
+        "产物",
+        "文件",
+        "交付文件",
+        "输出文件",
+        "附件",
+        "路径"
+      ],
+      "description_zh": "落盘产物清单（文件名、用途、字节数、sha256）。"
+    },
+    {
+      "id": "annotated_text",
+      "value_kind": "string",
+      "keywords": [
+        "annotated",
+        "annotation",
+        "inline",
+        "marked",
+        "highlighted",
+        "tracked",
+        "commented_text"
+      ],
+      "keywords_zh": [
+        "标注",
+        "标注稿",
+        "行内标注",
+        "批注",
+        "带标记"
+      ],
+      "description_zh": "带行内标记的稿件（例如 [E0003] 定位到 edits 条目），用于人工逐处核对。"
+    },
+    {
+      "id": "review_response",
+      "value_kind": "object",
+      "keywords": [
+        "response",
+        "rebuttal",
+        "reply",
+        "letter",
+        "point_by_point",
+        "response_letter"
+      ],
+      "keywords_zh": [
+        "回复",
+        "答复",
+        "审稿回复",
+        "逐条回复",
+        "回复信"
+      ],
+      "description_zh": "审稿回复类产物：逐条回应、修改位置与修改说明。"
+    },
+    {
+      "id": "section_structure",
+      "value_kind": "object",
+      "keywords": [
+        "sections",
+        "structure",
+        "outline",
+        "headings",
+        "organization",
+        "layout"
+      ],
+      "keywords_zh": [
+        "章节",
+        "结构",
+        "提纲",
+        "层级",
+        "组织"
+      ],
+      "description_zh": "章节结构识别结果（用于分章节输入与逐段处理记录）。"
+    },
+    {
+      "id": "paragraphs",
+      "value_kind": "list",
+      "keywords": [
+        "paragraphs",
+        "paragraph",
+        "para",
+        "paras",
+        "per_paragraph",
+        "paragraph_results",
+        "blocks"
+      ],
+      "keywords_zh": [
+        "段落",
+        "逐段",
+        "段",
+        "段落结果"
+      ],
+      "description_zh": "逐段结果：段落序号、原文、改文、修改条数、位置。"
+    },
+    {
+      "id": "sentences",
+      "value_kind": "list",
+      "keywords": [
+        "sentences",
+        "sentence",
+        "sentence_table",
+        "sentence_level",
+        "clauses"
+      ],
+      "keywords_zh": [
+        "句子",
+        "逐句",
+        "句子级",
+        "句表"
+      ],
+      "description_zh": "逐句记录：句子原文、改后、是否修改、限定词清单、位置。用于第三方逐句核对。"
+    },
+    {
+      "id": "full_artifact_bundle",
+      "value_kind": "object",
+      "keywords": [
+        "result",
+        "results",
+        "data",
+        "payload",
+        "content",
+        "report",
+        "full",
+        "all",
+        "bundle",
+        "full_bundle",
+        "full_artifact_bundle",
+        "complete_bundle",
+        "all_outputs",
+        "everything"
+      ],
+      "keywords_zh": [
+        "结果",
+        "全部结果",
+        "完整结果",
+        "报告",
+        "数据",
+        "内容"
+      ],
+      "description_zh": "兜底：把全部产物打包成一个对象（键名与上面 producer 同名），保证任何笼统字段名都不为空。",
+      "weight": 0.35
+    }
+  ],
+  "match_policy": {
+    "name_weight": 3,
+    "description_weight": 1,
+    "min_score": 2,
+    "tie_break": "先按 score，再按 keywords 匹配长度，最后按表中顺序",
+    "no_match_value": {
+      "status": "not_found",
+      "reason": "declared field name/description matches no producer; see output_contract_resolution for the scoring trace"
+    }
+  }
+}

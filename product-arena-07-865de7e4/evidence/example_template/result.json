@@ -1,0 +1,1165 @@
+{
+  "schema_version": "latex-doctor/1.0",
+  "case_id": "example-template-adapt",
+  "input_id": "example-template-adapt",
+  "status": "success",
+  "summary": "案例 example-template-adapt: 主文件 manuscript.tex。 最终编译 通过（引擎 tectonic，修复 0 轮 + 最终编译），错误 0 条。 应用 6 条可追溯修改；未解析引用 0、未解析文献 0；数字溯源匹配率 1.0。 单遍基线错误 0 条、编译成功 True。",
+  "task": "Adapt the manuscript to the example journal class; fill required fields from the source note; report overfull tables, duplicate labels and citation issues.",
+  "task_interpretation": "在提供的 LaTeX 工程/材料上完成编译修复与可编辑交付，保留来源、修改记录、模板必填项与不确定项；不做无依据的科研数据改写。",
+  "target_artifact": {
+    "main_file": "editable/manuscript.tex",
+    "format": "latex-source",
+    "editable": true,
+    "compiled_pdf": "build/manuscript.pdf",
+    "project_dir": "editable"
+  },
+  "main_result": {
+    "type": "editable_latex_project",
+    "main_file": "editable/manuscript.tex",
+    "compiled_pdf": "build/manuscript.pdf",
+    "compile_success": true,
+    "changes": 6,
+    "unresolved_errors": 0,
+    "drafted_from_material": null
+  },
+  "artifacts": [
+    {
+      "path": "editable/manuscript.tex",
+      "kind": "latex_source",
+      "editable": true
+    },
+    {
+      "path": "build/manuscript.pdf",
+      "kind": "pdf_preview",
+      "editable": false
+    },
+    {
+      "path": "build/compile.txt",
+      "kind": "compile_log"
+    },
+    {
+      "path": "changes.diff",
+      "kind": "diff"
+    },
+    {
+      "path": "change_ledger.json",
+      "kind": "change_record"
+    },
+    {
+      "path": "lint_report.json",
+      "kind": "audit"
+    },
+    {
+      "path": "provenance_report.json",
+      "kind": "provenance"
+    },
+    {
+      "path": "table_value_report.json",
+      "kind": "table_value_audit"
+    },
+    {
+      "path": "source_index.json",
+      "kind": "source_index"
+    }
+  ],
+  "compile": {
+    "engine": "tectonic",
+    "engine_status": "available",
+    "success": true,
+    "pdf_exists": true,
+    "round_count": 1,
+    "commands": [
+      "tectonic -X compile manuscript.tex --outdir /tmp/r2/example_template/work/build_final --keep-logs --keep-intermediates"
+    ],
+    "seconds": 1.646,
+    "error_count": 0,
+    "warning_count": 3,
+    "errors": [],
+    "warnings": [
+      {
+        "message": "Label `sec:intro' multiply defined.",
+        "kind": "warning"
+      },
+      {
+        "message": "Empty `thebibliography' environment on input line 3.",
+        "kind": "warning"
+      },
+      {
+        "message": "There were multiply-defined labels.",
+        "kind": "warning"
+      }
+    ],
+    "overfull": [
+      {
+        "amount_pt": 99.1475,
+        "line_start": 28,
+        "line_end": 36
+      }
+    ],
+    "history": [
+      {
+        "stage": "initial",
+        "error_count": 0,
+        "success": true,
+        "pdf": true,
+        "error_categories": []
+      },
+      {
+        "stage": "final",
+        "error_count": 0,
+        "success": true,
+        "pdf": true,
+        "error_categories": []
+      }
+    ],
+    "log_file": "build/compile.txt"
+  },
+  "validation": {
+    "tex_source_delivered": true,
+    "compiles": true,
+    "pdf_rendered": true,
+    "unresolved_refs": 0,
+    "unresolved_citations": 0,
+    "duplicate_labels": 1,
+    "table_column_mismatches": 0,
+    "math_issues": 0,
+    "math_errors": 0,
+    "math_issue_kinds": [],
+    "template_missing_fields": [],
+    "number_match_rate": 1.0,
+    "numbers_unmatched": 0,
+    "table_values_checked": 6,
+    "table_value_match_rate": 1.0,
+    "table_values_unmatched": 0
+  },
+  "deliverable_completeness": {
+    "target_artifact_editable_tex": {
+      "present": true,
+      "detail": "manuscript.tex"
+    },
+    "compiled_pdf_preview": {
+      "present": true,
+      "detail": "build/manuscript.pdf"
+    },
+    "change_ledger": {
+      "present": true,
+      "count": 6,
+      "rejected_rounds": 0
+    },
+    "fact_source_map": {
+      "present": true,
+      "count": 26
+    },
+    "number_provenance": {
+      "present": true,
+      "numbers_found": 9,
+      "match_rate": 1.0
+    },
+    "template_required_fields": {
+      "present": true,
+      "required": [
+        "title",
+        "author",
+        "maketitle",
+        "abstract",
+        "keywords",
+        "date"
+      ],
+      "missing": [],
+      "class_version": "2024/01/01 v1.0 Example Journal class"
+    },
+    "citation_reference_audit": {
+      "present": true,
+      "unresolved_refs": 0,
+      "unresolved_citations": 0
+    },
+    "table_audit": {
+      "present": true,
+      "tables": 1,
+      "column_mismatches": 0,
+      "values_checked": 6,
+      "value_match_rate": 1.0,
+      "values_unmatched": 0
+    },
+    "math_audit": {
+      "present": true,
+      "issues": 0,
+      "kinds": []
+    },
+    "uncertainty_and_manual_review": {
+      "present": true,
+      "uncertainty": 0,
+      "manual_review": 0
+    },
+    "reproducibility_record": {
+      "present": true,
+      "engine": "tectonic",
+      "rounds": 1,
+      "template_version": "2024/01/01 v1.0 Example Journal class",
+      "package_versions_resolver": null
+    },
+    "supporting_files": {
+      "present": true,
+      "artifacts": 9
+    }
+  },
+  "diagnostics": {
+    "errors_before": 0,
+    "errors_after": 0,
+    "errors_fixed": 0,
+    "baseline_stopped_at_first_error": true,
+    "skill_reports_all_errors": true,
+    "unresolved_refs": [],
+    "unresolved_citations": [],
+    "duplicate_labels": [
+      {
+        "key": "sec:intro",
+        "occurrences": [
+          {
+            "key": "sec:intro",
+            "file": "manuscript.tex",
+            "line": 16
+          },
+          {
+            "key": "sec:intro",
+            "file": "manuscript.tex",
+            "line": 21
+          }
+        ]
+      }
+    ],
+    "math_issues": [],
+    "math_issue_kinds": []
+  },
+  "changes": [
+    {
+      "rule": "fill_template_field",
+      "category": "template_error",
+      "file": "manuscript.tex",
+      "line": 5,
+      "before": "",
+      "after": "\\title{A Study of Example Systems} % SRC: source_note.md#L3",
+      "evidence": "field 'title' supplied by source_note.md#L3",
+      "round": 0,
+      "confidence": "high",
+      "safe": true,
+      "id": "C0001"
+    },
+    {
+      "rule": "fill_template_field",
+      "category": "template_error",
+      "file": "manuscript.tex",
+      "line": 6,
+      "before": "",
+      "after": "\\author{Jane Smith} % SRC: source_note.md#L4",
+      "evidence": "field 'author' supplied by source_note.md#L4",
+      "round": 0,
+      "confidence": "high",
+      "safe": true,
+      "id": "C0002"
+    },
+    {
+      "rule": "fill_template_field",
+      "category": "template_error",
+      "file": "manuscript.tex",
+      "line": 7,
+      "before": "",
+      "after": "\\date{2024} % SRC: source_note.md#L5",
+      "evidence": "field 'date' supplied by source_note.md#L5",
+      "round": 0,
+      "confidence": "high",
+      "safe": true,
+      "id": "C0003"
+    },
+    {
+      "rule": "fill_template_field",
+      "category": "template_error",
+      "file": "manuscript.tex",
+      "line": 9,
+      "before": "",
+      "after": "\\maketitle",
+      "evidence": "field 'maketitle' supplied by source_note.md#L3",
+      "round": 0,
+      "confidence": "high",
+      "safe": true,
+      "id": "C0004"
+    },
+    {
+      "rule": "fill_template_field",
+      "category": "template_error",
+      "file": "manuscript.tex",
+      "line": 10,
+      "before": "",
+      "after": "\\begin{abstract}...\\end{abstract}",
+      "evidence": "abstract supplied by source_note.md#L7",
+      "round": 0,
+      "confidence": "high",
+      "safe": true,
+      "id": "C0005"
+    },
+    {
+      "rule": "fill_template_field",
+      "category": "template_error",
+      "file": "manuscript.tex",
+      "line": 13,
+      "before": "",
+      "after": "\\keywords{reproducibility; calibration} % SRC: source_note.md#L6",
+      "evidence": "field 'keywords' supplied by source_note.md#L6",
+      "round": 0,
+      "confidence": "high",
+      "safe": true,
+      "id": "C0006"
+    }
+  ],
+  "change_ledger": "change_ledger.json",
+  "manual_review": [],
+  "uncertainty": [],
+  "limitations": [
+    "自动修复仅覆盖可解释的安全规则；未知命令、缺宏包、复杂宏错误保留为人工项。"
+  ],
+  "fact_source_map": [
+    {
+      "origin": "change_ledger:C0001",
+      "claim": "fill_template_field",
+      "source": "manuscript.tex#L5",
+      "evidence": "field 'title' supplied by source_note.md#L3",
+      "confidence": "high"
+    },
+    {
+      "origin": "change_ledger:C0002",
+      "claim": "fill_template_field",
+      "source": "manuscript.tex#L6",
+      "evidence": "field 'author' supplied by source_note.md#L4",
+      "confidence": "high"
+    },
+    {
+      "origin": "change_ledger:C0003",
+      "claim": "fill_template_field",
+      "source": "manuscript.tex#L7",
+      "evidence": "field 'date' supplied by source_note.md#L5",
+      "confidence": "high"
+    },
+    {
+      "origin": "change_ledger:C0004",
+      "claim": "fill_template_field",
+      "source": "manuscript.tex#L9",
+      "evidence": "field 'maketitle' supplied by source_note.md#L3",
+      "confidence": "high"
+    },
+    {
+      "origin": "change_ledger:C0005",
+      "claim": "fill_template_field",
+      "source": "manuscript.tex#L10",
+      "evidence": "abstract supplied by source_note.md#L7",
+      "confidence": "high"
+    },
+    {
+      "origin": "change_ledger:C0006",
+      "claim": "fill_template_field",
+      "source": "manuscript.tex#L13",
+      "evidence": "field 'keywords' supplied by source_note.md#L6",
+      "confidence": "high"
+    },
+    {
+      "origin": "tex_annotation",
+      "claim": "artifact line 5",
+      "source": "source_note.md#L3",
+      "location": "manuscript.tex#L5",
+      "kind": "declared_source"
+    },
+    {
+      "origin": "tex_annotation",
+      "claim": "artifact line 6",
+      "source": "source_note.md#L4",
+      "location": "manuscript.tex#L6",
+      "kind": "declared_source"
+    },
+    {
+      "origin": "tex_annotation",
+      "claim": "artifact line 7",
+      "source": "source_note.md#L5",
+      "location": "manuscript.tex#L7",
+      "kind": "declared_source"
+    },
+    {
+      "origin": "tex_annotation",
+      "claim": "artifact line 10",
+      "source": "source_note.md#L7",
+      "location": "manuscript.tex#L10",
+      "kind": "declared_source"
+    },
+    {
+      "origin": "tex_annotation",
+      "claim": "artifact line 13",
+      "source": "source_note.md#L6",
+      "location": "manuscript.tex#L13",
+      "kind": "declared_source"
+    },
+    {
+      "origin": "numeric_provenance",
+      "claim": "number 42",
+      "source": "source_note.md#L7",
+      "location": "manuscript.tex#L18",
+      "kind": "number"
+    },
+    {
+      "origin": "numeric_provenance",
+      "claim": "number 87.5\\%",
+      "source": "source_note.md#L7",
+      "location": "manuscript.tex#L18",
+      "kind": "number"
+    },
+    {
+      "origin": "numeric_provenance",
+      "claim": "number 25",
+      "source": "source_note.md#L8",
+      "location": "manuscript.tex#L32",
+      "kind": "number"
+    },
+    {
+      "origin": "numeric_provenance",
+      "claim": "number 30",
+      "source": "source_note.md#L8",
+      "location": "manuscript.tex#L32",
+      "kind": "number"
+    },
+    {
+      "origin": "numeric_provenance",
+      "claim": "number 87.5\\%",
+      "source": "source_note.md#L7",
+      "location": "manuscript.tex#L32",
+      "kind": "number"
+    },
+    {
+      "origin": "numeric_provenance",
+      "claim": "number 25",
+      "source": "source_note.md#L8",
+      "location": "manuscript.tex#L33",
+      "kind": "number"
+    },
+    {
+      "origin": "numeric_provenance",
+      "claim": "number 45",
+      "source": "source_note.md#L9",
+      "location": "manuscript.tex#L33",
+      "kind": "number"
+    },
+    {
+      "origin": "numeric_provenance",
+      "claim": "number 88.1\\%",
+      "source": "source_note.md#L9",
+      "location": "manuscript.tex#L33",
+      "kind": "number"
+    },
+    {
+      "origin": "numeric_provenance",
+      "claim": "number 87.5\\%",
+      "source": "source_note.md#L7",
+      "location": "manuscript.tex#L40",
+      "kind": "number"
+    },
+    {
+      "origin": "template_audit",
+      "claim": "field:title",
+      "present": true,
+      "location": "manuscript.tex"
+    },
+    {
+      "origin": "template_audit",
+      "claim": "field:author",
+      "present": true,
+      "location": "manuscript.tex"
+    },
+    {
+      "origin": "template_audit",
+      "claim": "field:maketitle",
+      "present": true,
+      "location": "manuscript.tex"
+    },
+    {
+      "origin": "template_audit",
+      "claim": "field:abstract",
+      "present": true,
+      "location": "manuscript.tex"
+    },
+    {
+      "origin": "template_audit",
+      "claim": "field:keywords",
+      "present": true,
+      "location": "manuscript.tex"
+    },
+    {
+      "origin": "template_audit",
+      "claim": "field:date",
+      "present": true,
+      "location": "manuscript.tex"
+    }
+  ],
+  "sources": [
+    {
+      "path": "example.cls",
+      "kind": "text",
+      "chars": 226,
+      "sha256": "0f10422c85877331d7e0f31c904860d9cd06c75adcc778d5b7ed040c44770015",
+      "lines": 7,
+      "extraction": null,
+      "is_scanned_like": null,
+      "excerpt": "\\NeedsTeXFormat{LaTeX2e}\\n\\ProvidesClass{example}[2024/01/01 v1.0 Example Journal class]\\n\\LoadClass[11pt]{article}\\n\\RequirePackage{geometry}\\n\\geometry{margin=2.5cm}\\n\\newcommand{\\keywords}[1]{\\par\\noindent\\textbf{Keywords:} #1}"
+    },
+    {
+      "path": "manuscript.tex",
+      "kind": "text",
+      "chars": 999,
+      "sha256": "636fc78d770fc7dd6f53b6fa23e5d7af5093fef2c40ee295fd46b38956bed67f",
+      "lines": 37,
+      "extraction": null,
+      "is_scanned_like": null,
+      "excerpt": "\\documentclass{example}\\n\\usepackage{amsmath}\\n\\usepackage{booktabs}\\n\\usepackage{graphicx}\\n\\begin{document}\\n\\n\\section{Introduction}\\n\\label{sec:intro}\\nThis manuscript must be adapted to the Example Journal template. The study\\nreports 42 samples and a recovery of 87.5\\%.\\n\\n\\section{Methods}..."
+    },
+    {
+      "path": "refs.bib",
+      "kind": "text",
+      "chars": 276,
+      "sha256": "1b0b6016b2fe53ea062d5220cab3f6a69889418d53d5f9ee43a6bd67151f85b6",
+      "lines": 14,
+      "extraction": null,
+      "is_scanned_like": null,
+      "excerpt": "@article{smith2021,\\n  author = {Smith, Jane},\\n  title = {A reliable calibration protocol},\\n  journal = {Journal of Reproducible Examples},\\n  year = {2021}\\n}\\n\\n@book{lee2019,\\n  author = {Lee, Kim},\\n  title = {Measurement Notes},\\n  publisher = {Example Press},\\n  year = {2019}\\n}"
+    },
+    {
+      "path": "source_note.md",
+      "kind": "text",
+      "chars": 375,
+      "sha256": "72828f7d40714e2ca8a70884a24c3e9c89f6472745c0b4a5fc621a3a03c6b5e4",
+      "lines": 11,
+      "extraction": null,
+      "is_scanned_like": null,
+      "excerpt": "# Source note (example material)\\n\\n- Title: A Study of Example Systems\\n- Author: Jane Smith\\n- Year: 2024\\n- Keywords: reproducibility; calibration\\n- The study reports 42 samples and a recovery of 87.5%.\\n- Samples were processed in three batches: B1 at 25 C for 30 min (87.5% recovery);\\n  B2 ..."
+    },
+    {
+      "path": "task.md",
+      "kind": "text",
+      "chars": 306,
+      "sha256": "aff12f00ec16a12282e9b9b38d3b3bd0f6b4bce7a6395268907b06c6362ea822",
+      "lines": 6,
+      "extraction": null,
+      "is_scanned_like": null,
+      "excerpt": "# Example task: adapt a manuscript to a journal template\\n\\nMove the manuscript onto the provided `example` class, fill the template's required\\nfields using only values present in the source note, flag any wide-table overflow,\\nand report duplicate labels and uncited references. Keep the scienti..."
+    },
+    {
+      "path": "template_fields.json",
+      "kind": "text",
+      "chars": 497,
+      "sha256": "b81759305844afeaea89d28704b2b2d58feaf5066e76fcb6b34d3b7f774cb38d",
+      "lines": 9,
+      "extraction": null,
+      "is_scanned_like": null,
+      "excerpt": "{\\n  \"title\": {\"value\": \"A Study of Example Systems\", \"source\": \"source_note.md#L3\"},\\n  \"author\": {\"value\": \"Jane Smith\", \"source\": \"source_note.md#L4\"},\\n  \"date\": {\"value\": \"2024\", \"source\": \"source_note.md#L5\"},\\n  \"maketitle\": {\"value\": \"\", \"source\": \"source_note.md#L3\"},\\n  \"abstract\": {\"va..."
+    }
+  ],
+  "source_annotations": [
+    {
+      "line": 5,
+      "source": "source_note.md",
+      "source_line": 3
+    },
+    {
+      "line": 6,
+      "source": "source_note.md",
+      "source_line": 4
+    },
+    {
+      "line": 7,
+      "source": "source_note.md",
+      "source_line": 5
+    },
+    {
+      "line": 10,
+      "source": "source_note.md",
+      "source_line": 7
+    },
+    {
+      "line": 13,
+      "source": "source_note.md",
+      "source_line": 6
+    }
+  ],
+  "reproducibility": {
+    "main_file": "manuscript.tex",
+    "engine": "tectonic",
+    "commands": [
+      "tectonic -X compile manuscript.tex --outdir /tmp/r2/example_template/work/build_final --keep-logs --keep-intermediates"
+    ],
+    "rounds": 1,
+    "log_file": "build/compile.txt",
+    "pdf": "build/manuscript.pdf",
+    "tex_distribution": "tectonic 0.15.0Tectonic 0.15.0",
+    "template_file": "example.cls",
+    "template_version": "2024/01/01 v1.0 Example Journal class",
+    "package_versions_resolver": null,
+    "font_resolver": "fc-match",
+    "notes": "Run the recorded commands with the same TeX distribution; refs/bib use multi-pass."
+  },
+  "environment": {
+    "engine": "tectonic",
+    "engine_status": "available",
+    "engine_available": [
+      "tectonic"
+    ],
+    "engine_hint": "",
+    "versions": {
+      "tectonic": "tectonic 0.15.0Tectonic 0.15.0"
+    },
+    "template": {
+      "class": {
+        "options": "",
+        "class": "example"
+      },
+      "class_file": "example.cls",
+      "resolved_class_file": null,
+      "class_version": "2024/01/01 v1.0 Example Journal class",
+      "provides_class": "\\ProvidesClass{example}[2024/01/01 v1.0 Example Journal class]"
+    },
+    "package_versions": {
+      "resolver": null,
+      "packages": {
+        "amsmath": {
+          "resolved": false,
+          "path": null,
+          "version": null,
+          "note": "kpsewhich not available in this image; version unresolved"
+        },
+        "booktabs": {
+          "resolved": false,
+          "path": null,
+          "version": null,
+          "note": "kpsewhich not available in this image; version unresolved"
+        },
+        "graphicx": {
+          "resolved": false,
+          "path": null,
+          "version": null,
+          "note": "kpsewhich not available in this image; version unresolved"
+        }
+      }
+    },
+    "fonts": {
+      "fontspec": false,
+      "requested": [],
+      "resolver": "fc-match",
+      "matches": {},
+      "note": null
+    },
+    "python": "3.10.6",
+    "cwd_contract": "/app/work",
+    "output_contract_path": "/app/output/result.json",
+    "work_dir": "/tmp/r2/example_template/work",
+    "work_dir_requested": "/tmp/r2/example_template/work",
+    "work_dir_fallback": false
+  },
+  "comparison": {
+    "definition": "Deterministic single-pass baseline: same input, same engine, compile once; no repair, no follow-up rounds. Reproducible with scripts/baseline.py.",
+    "baseline": {
+      "success": true,
+      "error_count": 0,
+      "error_count_reported": 0,
+      "pdf_exists": true,
+      "engine": "tectonic",
+      "round_count": 1,
+      "seconds": 1.694,
+      "first_error": null,
+      "definition": "single compilation pass, no repair/no rerun",
+      "lint_summary": {
+        "labels": 4,
+        "refs": 0,
+        "unresolved_refs": 0,
+        "citations": 0,
+        "bib_entries": 2,
+        "unresolved_citations": 0,
+        "duplicate_labels": 1,
+        "tables": 1,
+        "table_column_mismatches": 0,
+        "math_issues": 0,
+        "math_errors": 0,
+        "math_warnings": 0,
+        "math_issue_kinds": [],
+        "structure_issues": 0,
+        "unescaped_specials": 0,
+        "image_issues": 0
+      },
+      "template_missing": [
+        "title",
+        "author",
+        "maketitle",
+        "abstract",
+        "keywords",
+        "date"
+      ],
+      "duplicate_labels": 1,
+      "unresolved_refs": 0,
+      "unresolved_citations": 0,
+      "overfull_count": 1,
+      "math_issues": 0,
+      "math_issue_kinds": []
+    },
+    "skill": {
+      "success": true,
+      "error_count": 0,
+      "pdf_exists": true,
+      "rounds": 1,
+      "changes_applied": 6,
+      "unresolved_refs": 0,
+      "unresolved_cites": 0,
+      "seconds": 1.646
+    },
+    "delta": {
+      "errors_fixed": 0,
+      "compile_success_baseline": true,
+      "compile_success_skill": true,
+      "distinct_error_categories_baseline": [],
+      "distinct_error_categories_skill": [],
+      "extra_multi_error_reporting": false,
+      "changes_applied": 6,
+      "template_missing_baseline": [
+        "title",
+        "author",
+        "maketitle",
+        "abstract",
+        "keywords",
+        "date"
+      ],
+      "template_missing_skill": [],
+      "template_fields_added": 6,
+      "duplicate_labels_baseline": 1,
+      "duplicate_labels_skill": 1,
+      "overfull_baseline": 1,
+      "overfull_skill": 1,
+      "math_issues_baseline": 0,
+      "math_issues_skill": 0,
+      "math_issue_kinds_baseline": [],
+      "math_issue_kinds_skill": []
+    }
+  },
+  "lint_summary": {
+    "labels": 4,
+    "refs": 0,
+    "unresolved_refs": 0,
+    "citations": 0,
+    "bib_entries": 2,
+    "unresolved_citations": 0,
+    "duplicate_labels": 1,
+    "tables": 1,
+    "table_column_mismatches": 0,
+    "math_issues": 0,
+    "math_errors": 0,
+    "math_warnings": 0,
+    "math_issue_kinds": [],
+    "structure_issues": 0,
+    "unescaped_specials": 0,
+    "image_issues": 0
+  },
+  "lint_report": "lint_report.json",
+  "provenance_report": "provenance_report.json",
+  "table_value_audit": {
+    "tables": 1,
+    "values_found": 6,
+    "matched": 6,
+    "unmatched_count": 0,
+    "match_rate": 1.0,
+    "unmatched": [],
+    "records": [
+      {
+        "file": "manuscript.tex",
+        "table_index": 1,
+        "table_line": 28,
+        "label": "sec:results",
+        "row": 2,
+        "column": 2,
+        "value_index": 1,
+        "value": "25",
+        "quote": "25 C",
+        "status": "matched",
+        "source": "source_note.md",
+        "source_line": 8,
+        "source_excerpt": "- Samples were processed in three batches: B1 at 25 C for 30 min (87.5% recovery);"
+      },
+      {
+        "file": "manuscript.tex",
+        "table_index": 1,
+        "table_line": 28,
+        "label": "sec:results",
+        "row": 2,
+        "column": 3,
+        "value_index": 1,
+        "value": "30",
+        "quote": "30 min",
+        "status": "matched",
+        "source": "source_note.md",
+        "source_line": 8,
+        "source_excerpt": "- Samples were processed in three batches: B1 at 25 C for 30 min (87.5% recovery);"
+      },
+      {
+        "file": "manuscript.tex",
+        "table_index": 1,
+        "table_line": 28,
+        "label": "sec:results",
+        "row": 2,
+        "column": 4,
+        "value_index": 1,
+        "value": "87.5\\%",
+        "quote": "87.5\\%",
+        "status": "matched",
+        "source": "source_note.md",
+        "source_line": 7,
+        "source_excerpt": "- The study reports 42 samples and a recovery of 87.5%."
+      },
+      {
+        "file": "manuscript.tex",
+        "table_index": 1,
+        "table_line": 28,
+        "label": "sec:results",
+        "row": 3,
+        "column": 2,
+        "value_index": 1,
+        "value": "25",
+        "quote": "25 C",
+        "status": "matched",
+        "source": "source_note.md",
+        "source_line": 8,
+        "source_excerpt": "- Samples were processed in three batches: B1 at 25 C for 30 min (87.5% recovery);"
+      },
+      {
+        "file": "manuscript.tex",
+        "table_index": 1,
+        "table_line": 28,
+        "label": "sec:results",
+        "row": 3,
+        "column": 3,
+        "value_index": 1,
+        "value": "45",
+        "quote": "45 min",
+        "status": "matched",
+        "source": "source_note.md",
+        "source_line": 9,
+        "source_excerpt": "B2 at 25 C for 45 min (88.1% recovery)."
+      },
+      {
+        "file": "manuscript.tex",
+        "table_index": 1,
+        "table_line": 28,
+        "label": "sec:results",
+        "row": 3,
+        "column": 4,
+        "value_index": 1,
+        "value": "88.1\\%",
+        "quote": "88.1\\%",
+        "status": "matched",
+        "source": "source_note.md",
+        "source_line": 9,
+        "source_excerpt": "B2 at 25 C for 45 min (88.1% recovery)."
+      }
+    ]
+  },
+  "table_value_report": "table_value_report.json",
+  "diff_file": "changes.diff",
+  "logs": {
+    "pipeline": null,
+    "compile": "build/compile.txt"
+  },
+  "contract": {
+    "case_id": {
+      "requirement": "string"
+    },
+    "status": {
+      "requirement": "string"
+    },
+    "main_result": {
+      "requirement": "object"
+    },
+    "fact_source_map": {
+      "requirement": "list"
+    },
+    "changes": {
+      "requirement": "list"
+    },
+    "uncertainty": {
+      "requirement": "list"
+    },
+    "validation": {
+      "requirement": "object"
+    }
+  },
+  "output_contract": {
+    "case_id": "string",
+    "status": "string",
+    "main_result": "object",
+    "fact_source_map": "list",
+    "changes": "list",
+    "uncertainty": "list",
+    "validation": "object"
+  },
+  "parse": {
+    "status": "ok",
+    "main_file": true,
+    "files": 7,
+    "text_chars": 2679,
+    "reason": "LaTeX source found and readable"
+  },
+  "case_status": "complete",
+  "document_structure": {
+    "items": [
+      {
+        "kind": "section",
+        "level": "section",
+        "title": "Introduction",
+        "label": "sec:intro",
+        "page": 1,
+        "file": "manuscript.tex",
+        "line": 15
+      },
+      {
+        "kind": "section",
+        "level": "section",
+        "title": "Methods",
+        "label": "sec:intro",
+        "page": 1,
+        "file": "manuscript.tex",
+        "line": 20
+      },
+      {
+        "kind": "section",
+        "level": "section",
+        "title": "Results",
+        "label": "sec:results",
+        "page": 1,
+        "file": "manuscript.tex",
+        "line": 38
+      },
+      {
+        "kind": "table",
+        "caption": "A deliberately wide table that overflows the text width in the default layout.",
+        "label": "tab:wide",
+        "page": 1,
+        "file": "manuscript.tex",
+        "line": 24
+      },
+      {
+        "kind": "references",
+        "count": 2,
+        "page": null
+      }
+    ],
+    "counts": {
+      "section": 3,
+      "table": 1,
+      "references": 1
+    },
+    "pdf_pages": 1
+  },
+  "answers": [
+    {
+      "kind": "table_value",
+      "table": 1,
+      "row": 2,
+      "column": 2,
+      "value_index": 1,
+      "value": "25",
+      "quote": "25 C",
+      "page": 1,
+      "file": "manuscript.tex",
+      "origin": "project"
+    },
+    {
+      "kind": "table_value",
+      "table": 1,
+      "row": 2,
+      "column": 3,
+      "value_index": 1,
+      "value": "30",
+      "quote": "30 min",
+      "page": 1,
+      "file": "manuscript.tex",
+      "origin": "project"
+    },
+    {
+      "kind": "table_value",
+      "table": 1,
+      "row": 2,
+      "column": 4,
+      "value_index": 1,
+      "value": "87.5\\%",
+      "quote": "87.5\\%",
+      "page": 1,
+      "file": "manuscript.tex",
+      "origin": "project"
+    },
+    {
+      "kind": "table_value",
+      "table": 1,
+      "row": 3,
+      "column": 2,
+      "value_index": 1,
+      "value": "25",
+      "quote": "25 C",
+      "page": 1,
+      "file": "manuscript.tex",
+      "origin": "project"
+    },
+    {
+      "kind": "table_value",
+      "table": 1,
+      "row": 3,
+      "column": 3,
+      "value_index": 1,
+      "value": "45",
+      "quote": "45 min",
+      "page": 1,
+      "file": "manuscript.tex",
+      "origin": "project"
+    },
+    {
+      "kind": "table_value",
+      "table": 1,
+      "row": 3,
+      "column": 4,
+      "value_index": 1,
+      "value": "88.1\\%",
+      "quote": "88.1\\%",
+      "page": 1,
+      "file": "manuscript.tex",
+      "origin": "project"
+    }
+  ],
+  "missing_information": [],
+  "verification": {
+    "checks": [
+      {
+        "name": "required_fields_nonempty",
+        "status": "pass",
+        "checked": 7,
+        "verified": 7,
+        "detail": "each contract field resolved to a non-empty value"
+      },
+      {
+        "name": "contract_coverage",
+        "status": "pass",
+        "checked": 7,
+        "verified": 7,
+        "detail": "every resolved field is mirrored on the result root"
+      },
+      {
+        "name": "verbatim_quote",
+        "status": "pass",
+        "checked": 6,
+        "verified": 6,
+        "detail": "each answer quote found verbatim in its source file"
+      },
+      {
+        "name": "numeric_traceability",
+        "status": "pass",
+        "checked": 6,
+        "verified": 6,
+        "detail": "every number in an answer value appears in its quote"
+      },
+      {
+        "name": "table_coherence",
+        "status": "pass",
+        "checked": 6,
+        "verified": 6,
+        "detail": "table/row/column/value re-parsed and compared"
+      },
+      {
+        "name": "page_range",
+        "status": "pass",
+        "checked": 10,
+        "verified": 10,
+        "detail": "pages within 1..1"
+      },
+      {
+        "name": "missing_declared",
+        "status": "pass",
+        "checked": 0,
+        "verified": 0,
+        "detail": "every unresolved required field has a missing_information entry"
+      },
+      {
+        "name": "compile_or_degrade",
+        "status": "pass",
+        "checked": 1,
+        "verified": 1,
+        "detail": "engine present: reported compile success"
+      }
+    ],
+    "checked": 43,
+    "verified": 43,
+    "pass": 8,
+    "fail": 0
+  },
+  "output_contract_resolution": [
+    {
+      "requested": "case_id",
+      "field": "case_id",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    },
+    {
+      "requested": "status",
+      "field": "status",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    },
+    {
+      "requested": "main_result",
+      "field": "main_result",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    },
+    {
+      "requested": "fact_source_map",
+      "field": "fact_source_map",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    },
+    {
+      "requested": "changes",
+      "field": "changes",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    },
+    {
+      "requested": "uncertainty",
+      "field": "uncertainty",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    },
+    {
+      "requested": "validation",
+      "field": "validation",
+      "required": true,
+      "status": "resolved",
+      "value_present": true
+    }
+  ],
+  "_meta": {
+    "started_unix": 1796138250,
+    "seconds": 5.04,
+    "pipeline_version": "1.0",
+    "log": [
+      "[discover] case_id=example-template-adapt",
+      "[discover] files=7 tex=1 main=manuscript.tex",
+      "[engine] chosen=tectonic available=['tectonic'] versions={'tectonic': 'tectonic 0.15.0Tectonic 0.15.0'}",
+      "[baseline] success=True errors=0 pdf=True",
+      "[template] loaded fields from template_fields.json: ['title', 'author', 'date', 'maketitle', 'abstract', 'keywords']",
+      "[compile] initial success=True errors=0 warnings=3 undefined_refs=0 undefined_cites=0",
+      "[compile] final success=True errors=0 pdf=True rounds=1",
+      "[lint] labels=4 refs_unresolved=0 cites_unresolved=0 table_mismatch=0 math_issues=0",
+      "[provenance] numbers=9 matched=9 unmatched=0 rate=1.0"
+    ]
+  }
+}

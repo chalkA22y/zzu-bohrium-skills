@@ -1,0 +1,3677 @@
+{
+  "case_id": "example-gnn-molecular",
+  "status": "complete",
+  "skill": {
+    "name": "intro-related-work",
+    "version": "1.1.0",
+    "pipeline": "scripts/pipeline.py",
+    "deterministic": true
+  },
+  "target": {
+    "genre": "Introduction and Related Work",
+    "language": "en",
+    "citation_style": "ieee",
+    "audience": "computational chemistry researchers",
+    "sections": [
+      "background",
+      "related_work",
+      "research_gap",
+      "contributions"
+    ]
+  },
+  "format_compliance": {
+    "genre": "Introduction and Related Work",
+    "language": "en",
+    "citation_style": "ieee",
+    "audience": "computational chemistry researchers",
+    "word_count": 861,
+    "char_count": 5348,
+    "section_word_counts": {
+      "background": 82,
+      "related_work": 368,
+      "research_gap": 252,
+      "contributions": 159
+    },
+    "max_words": 900,
+    "within_word_limit": true
+  },
+  "input_summary": {
+    "materials": 3,
+    "material_titles": [
+      "Draft background excerpts",
+      "Method notes",
+      "Results notes"
+    ],
+    "references": 5,
+    "facts_extracted": 13,
+    "figures": 1,
+    "tables": 1,
+    "language": "en",
+    "citation_style": "ieee",
+    "instructions_present": true,
+    "task_md_present": true
+  },
+  "manuscript": {
+    "sections": {
+      "background": {
+        "heading": "1. Research Background",
+        "text": "The concrete problem this paper addresses is: Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed. The background statements below are traceable to supplied sources and establish why this problem remains open. (author synthesis)\n\nScaffold splits expose generalization failures that random splits can hide [1].\n\nCalibration is rarely reported alongside accuracy in molecular benchmarks [2].\n\nThese issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.",
+        "paragraphs": [
+          "The concrete problem this paper addresses is: Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed. The background statements below are traceable to supplied sources and establish why this problem remains open. (author synthesis)",
+          "Scaffold splits expose generalization failures that random splits can hide [1].",
+          "Calibration is rarely reported alongside accuracy in molecular benchmarks [2].",
+          "These issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly."
+        ],
+        "claims": [
+          {
+            "claim_id": "S1",
+            "text": "Scaffold splits expose generalization failures that random splits can hide [1].",
+            "ref_ids": [
+              "R2"
+            ],
+            "fact_id": "F1",
+            "source_location": "background.txt",
+            "citation_basis": "explicit citation field in structured fact"
+          },
+          {
+            "claim_id": "S2",
+            "text": "Calibration is rarely reported alongside accuracy in molecular benchmarks [2].",
+            "ref_ids": [
+              "R3"
+            ],
+            "fact_id": "F2",
+            "source_location": "synthesis note",
+            "citation_basis": "explicit citation field in structured fact"
+          },
+          {
+            "claim_id": "S3",
+            "text": "These issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.",
+            "ref_ids": [],
+            "fact_id": "F7",
+            "source_location": "background.txt : sentence 5",
+            "citation_basis": "no citation bound"
+          }
+        ],
+        "citation_ids": [
+          "R2",
+          "R3"
+        ]
+      },
+      "related_work": {
+        "heading": "2. Related Work",
+        "text": "The cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\n### deep-learning\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [3] Rivera (2021); [4] Berg (2023).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [3] targets molecular property regression, whereas [4] targets label scarcity.\n\nOn the reported evaluation setting, [3] uses random split, one benchmark, MAE, whereas [4] uses random split, three benchmarks, MAE.\n\nOn method route, [3] uses graph neural network / message passing, whereas [4] uses self-supervised representation learning.\n\nTheir stated limitations differ: [3] reports Evaluation uses random splits only, so unseen-scaffold generalization is not tested; [4] reports Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported.\n\n### empirical-benchmark\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [1] Okafor (2022); [5] Laurent (2019).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [1] targets model evaluation under distribution shift, whereas [5] targets representation choice.\n\nOn the reported evaluation setting, [1] uses scaffold split, multiple benchmarks, classification metrics, whereas [5] uses qualitative comparison across studies.\n\nOn method route, [1] uses empirical benchmark, whereas [5] uses survey / review.\n\nTheir stated limitations differ: [1] reports The benchmark covers classification only and does not evaluate regression calibration; [5] reports Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison.\n\n### statistical-model\n\nThis route contains 1 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nOnly one supplied work falls on this route, so no within-route cross-work comparison is possible; its problem, data/evaluation and stated limitation are recorded in the comparison table instead.\n\nCited works in this route, in detail:\n\n[2] H. Nakamura, J. Silva (2020), \"Uncertainty estimation for molecular property models\"; problem: calibration and uncertainty; method route: probabilistic / ensemble uncertainty; data/evaluation: random split, calibration error; stated limitation: Ensemble methods increase training and inference cost, limiting deployment at scale.",
+        "groups": [
+          {
+            "route": "deep-learning",
+            "size": 2,
+            "basis": "canonical method-route lexicon fallback (singleton regroup)",
+            "ref_ids": [
+              "R1",
+              "R4"
+            ],
+            "comparison_dimensions": [
+              "problem",
+              "method",
+              "data_eval",
+              "limitation"
+            ],
+            "synthesis": "Within this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)",
+            "summary": "Route 'deep-learning' covers 2 work(s): R1, R4. Grouping basis: canonical method-route lexicon fallback (singleton regroup). Common reported limitation: Evaluation uses random splits only, so unseen-scaffold generalization is not tested."
+          },
+          {
+            "route": "empirical-benchmark",
+            "size": 2,
+            "basis": "canonical method-route lexicon fallback (singleton regroup)",
+            "ref_ids": [
+              "R2",
+              "R5"
+            ],
+            "comparison_dimensions": [
+              "problem",
+              "method",
+              "data_eval",
+              "limitation"
+            ],
+            "synthesis": "Within this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)",
+            "summary": "Route 'empirical-benchmark' covers 2 work(s): R2, R5. Grouping basis: canonical method-route lexicon fallback (singleton regroup). Common reported limitation: The benchmark covers classification only and does not evaluate regression calibration."
+          },
+          {
+            "route": "statistical-model",
+            "size": 1,
+            "basis": "canonical method-route lexicon fallback (singleton regroup)",
+            "ref_ids": [
+              "R3"
+            ],
+            "comparison_dimensions": [
+              "problem",
+              "method",
+              "data_eval",
+              "limitation"
+            ],
+            "synthesis": "",
+            "summary": "Route 'statistical-model' covers 1 work(s): R3. Grouping basis: canonical method-route lexicon fallback (singleton regroup). Common reported limitation: Ensemble methods increase training and inference cost, limiting deployment at scale."
+          }
+        ],
+        "comparison_table": [
+          {
+            "ref_id": "R1",
+            "citation": "[3]",
+            "route": "deep-learning",
+            "authors": "A. Rivera, M. Chen",
+            "year": "2021",
+            "title": "Message passing networks for molecular property regression",
+            "venue": "Journal of Example Chemistry",
+            "doi": "10.5555/example.0001",
+            "problem": "molecular property regression",
+            "method": "graph neural network / message passing",
+            "data_eval": "random split, one benchmark, MAE",
+            "limitation": "Evaluation uses random splits only, so unseen-scaffold generalization is not tested."
+          },
+          {
+            "ref_id": "R4",
+            "citation": "[4]",
+            "route": "deep-learning",
+            "authors": "T. Berg, R. Ali",
+            "year": "2023",
+            "title": "Contrastive pretraining for molecular representations",
+            "venue": "Example Conference on Representation Learning",
+            "doi": "10.5555/example.0004",
+            "problem": "label scarcity",
+            "method": "self-supervised representation learning",
+            "data_eval": "random split, three benchmarks, MAE",
+            "limitation": "Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported."
+          },
+          {
+            "ref_id": "R2",
+            "citation": "[1]",
+            "route": "empirical-benchmark",
+            "authors": "L. Okafor, S. Patel",
+            "year": "2022",
+            "title": "Scaffold-aware evaluation of graph models for drug discovery",
+            "venue": "Proceedings of the Example ML Conference",
+            "doi": "10.5555/example.0002",
+            "problem": "model evaluation under distribution shift",
+            "method": "empirical benchmark",
+            "data_eval": "scaffold split, multiple benchmarks, classification metrics",
+            "limitation": "The benchmark covers classification only and does not evaluate regression calibration."
+          },
+          {
+            "ref_id": "R5",
+            "citation": "[5]",
+            "route": "empirical-benchmark",
+            "authors": "P. Laurent, K. Ito",
+            "year": "2019",
+            "title": "A survey of molecular descriptors and learned representations",
+            "venue": "Example Reviews in Computational Science",
+            "doi": "10.5555/example.0005",
+            "problem": "representation choice",
+            "method": "survey / review",
+            "data_eval": "qualitative comparison across studies",
+            "limitation": "Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison."
+          },
+          {
+            "ref_id": "R3",
+            "citation": "[2]",
+            "route": "statistical-model",
+            "authors": "H. Nakamura, J. Silva",
+            "year": "2020",
+            "title": "Uncertainty estimation for molecular property models",
+            "venue": "Example Journal of Cheminformatics",
+            "doi": "10.5555/example.0003",
+            "problem": "calibration and uncertainty",
+            "method": "probabilistic / ensemble uncertainty",
+            "data_eval": "random split, calibration error",
+            "limitation": "Ensemble methods increase training and inference cost, limiting deployment at scale."
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "S4",
+            "text": "Cited works in this route: [3] Rivera (2021); [4] Berg (2023).",
+            "ref_ids": [
+              "R1",
+              "R4"
+            ],
+            "source_location": "reference metadata (group)"
+          },
+          {
+            "claim_id": "S5",
+            "text": "Cited works in this route: [1] Okafor (2022); [5] Laurent (2019).",
+            "ref_ids": [
+              "R2",
+              "R5"
+            ],
+            "source_location": "reference metadata (group)"
+          },
+          {
+            "claim_id": "S6",
+            "ref_id": "R3",
+            "text": "[2] H. Nakamura, J. Silva (2020), \"Uncertainty estimation for molecular property models\"; problem: calibration and uncertainty; method route: probabilistic / ensemble uncertainty; data/evaluation: random split, calibration error; stated limitation: Ensemble methods increase training and inference cost, limiting deployment at scale.",
+            "source_location": "reference R3 metadata"
+          }
+        ],
+        "citation_ids": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5"
+        ]
+      },
+      "research_gap": {
+        "heading": "3. Research Gap",
+        "text": "Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.\n\nThis gap is addressed by C1, which states: We propose a scaffold-aware graph encoder that combines message passing with a calibration head. (author synthesis)\n\nDerived from the cited limitation: Evaluation uses random splits only, so unseen-scaffold generalization is not tested. [3]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: The benchmark covers classification only and does not evaluate regression calibration. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: Ensemble methods increase training and inference cost, limiting deployment at scale. [2]\n\nThe link between this gap and a specific contribution is not established by the supplied materials and is flagged for author confirmation.\n\nDerived from the cited limitation: Ensembles improve calibration but are expensive to train and deploy. [2]\n\nThis gap is addressed by C3, which states: We show that removing the calibration head increases expected calibration error in ablation. (author synthesis)",
+        "derivation": [
+          {
+            "id": "G1",
+            "statement": "Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.",
+            "basis": "explicit gap supplied in case input",
+            "evidence_refs": [],
+            "source_locations": [],
+            "linked_contributions": [
+              "C1",
+              "C2"
+            ],
+            "confidence": "high"
+          },
+          {
+            "id": "G2",
+            "statement": "Evaluation uses random splits only, so unseen-scaffold generalization is not tested.",
+            "basis": "derived from limitation statements in cited reference metadata",
+            "evidence_refs": [
+              "R1"
+            ],
+            "source_locations": [
+              "reference.limitations field"
+            ],
+            "linked_contributions": [
+              "C2"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "G3",
+            "statement": "The benchmark covers classification only and does not evaluate regression calibration.",
+            "basis": "derived from limitation statements in cited reference metadata",
+            "evidence_refs": [
+              "R2"
+            ],
+            "source_locations": [
+              "reference.limitations field"
+            ],
+            "linked_contributions": [
+              "C2",
+              "C3"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "G4",
+            "statement": "It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks.",
+            "basis": "derived from limitation statements in cited reference metadata",
+            "evidence_refs": [
+              "R2"
+            ],
+            "source_locations": [
+              "reference.abstract"
+            ],
+            "linked_contributions": [
+              "C2"
+            ],
+            "confidence": "medium"
+          },
+          {
+            "id": "G5",
+            "statement": "Ensemble methods increase training and inference cost, limiting deployment at scale.",
+            "basis": "derived from limitation statements in cited reference metadata",
+            "evidence_refs": [
+              "R3"
+            ],
+            "source_locations": [
+              "reference.limitations field"
+            ],
+            "linked_contributions": [],
+            "confidence": "medium"
+          },
+          {
+            "id": "G6",
+            "statement": "Ensembles improve calibration but are expensive to train and deploy.",
+            "basis": "derived from limitation statements in cited reference metadata",
+            "evidence_refs": [
+              "R3"
+            ],
+            "source_locations": [
+              "reference.abstract"
+            ],
+            "linked_contributions": [
+              "C3"
+            ],
+            "confidence": "medium"
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "S7",
+            "gap_id": "G1",
+            "text": "Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.",
+            "ref_ids": [],
+            "basis": "explicit gap supplied in case input"
+          },
+          {
+            "claim_id": "S8",
+            "gap_id": "G2",
+            "text": "Derived from the cited limitation: Evaluation uses random splits only, so unseen-scaffold generalization is not tested. [3]",
+            "ref_ids": [
+              "R1"
+            ],
+            "basis": "derived from limitation statements in cited reference metadata"
+          },
+          {
+            "claim_id": "S9",
+            "gap_id": "G3",
+            "text": "Derived from the cited limitation: The benchmark covers classification only and does not evaluate regression calibration. [1]",
+            "ref_ids": [
+              "R2"
+            ],
+            "basis": "derived from limitation statements in cited reference metadata"
+          },
+          {
+            "claim_id": "S10",
+            "gap_id": "G4",
+            "text": "Derived from the cited limitation: It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks. [1]",
+            "ref_ids": [
+              "R2"
+            ],
+            "basis": "derived from limitation statements in cited reference metadata"
+          },
+          {
+            "claim_id": "S11",
+            "gap_id": "G5",
+            "text": "Derived from the cited limitation: Ensemble methods increase training and inference cost, limiting deployment at scale. [2]",
+            "ref_ids": [
+              "R3"
+            ],
+            "basis": "derived from limitation statements in cited reference metadata"
+          },
+          {
+            "claim_id": "S12",
+            "gap_id": "G6",
+            "text": "Derived from the cited limitation: Ensembles improve calibration but are expensive to train and deploy. [2]",
+            "ref_ids": [
+              "R3"
+            ],
+            "basis": "derived from limitation statements in cited reference metadata"
+          }
+        ],
+        "citation_ids": [
+          "R1",
+          "R2",
+          "R3"
+        ]
+      },
+      "contributions": {
+        "heading": "4. Contributions",
+        "text": "C1. We propose a scaffold-aware graph encoder that combines message passing with a calibration head. Evidence: Figure 1: \"Model architecture Scaffold-aware graph encoder with message passing and a calibration head.\"; method statement F8: \"We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ...\".\n\nC2. We evaluate the model under both scaffold and random splits on three public benchmarks. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F10: \"We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ...\".\n\nC3. We show that removing the calibration head increases expected calibration error in ablation. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F12: \"The ablation removing the calibration head increases calibration error, which supports the role of that component.\".",
+        "items": [
+          {
+            "id": "C1",
+            "text": "We propose a scaffold-aware graph encoder that combines message passing with a calibration head.",
+            "source": "explicit contributions in case input",
+            "evidence_units": [
+              "E1",
+              "E7"
+            ],
+            "alignment_status": "aligned to supplied figure/table/result/method",
+            "needs_human_confirmation": false,
+            "evidence_details": [
+              {
+                "id": "E1",
+                "label": "Figure 1",
+                "location": "Figure 1",
+                "snippet": "Model architecture Scaffold-aware graph encoder with message passing and a calibration head."
+              },
+              {
+                "id": "E7",
+                "label": "method statement F8",
+                "location": "method.txt : sentence 1",
+                "snippet": "We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ..."
+              }
+            ]
+          },
+          {
+            "id": "C2",
+            "text": "We evaluate the model under both scaffold and random splits on three public benchmarks.",
+            "source": "explicit contributions in case input",
+            "evidence_units": [
+              "E2",
+              "E3"
+            ],
+            "alignment_status": "aligned to supplied figure/table/result/method",
+            "needs_human_confirmation": false,
+            "evidence_details": [
+              {
+                "id": "E2",
+                "label": "Table 1",
+                "location": "Table 1",
+                "snippet": "Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split."
+              },
+              {
+                "id": "E3",
+                "label": "reported result F10",
+                "location": "method.txt : sentence 3",
+                "snippet": "We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ..."
+              }
+            ]
+          },
+          {
+            "id": "C3",
+            "text": "We show that removing the calibration head increases expected calibration error in ablation.",
+            "source": "explicit contributions in case input",
+            "evidence_units": [
+              "E2",
+              "E5"
+            ],
+            "alignment_status": "aligned to supplied figure/table/result/method",
+            "needs_human_confirmation": false,
+            "evidence_details": [
+              {
+                "id": "E2",
+                "label": "Table 1",
+                "location": "Table 1",
+                "snippet": "Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split."
+              },
+              {
+                "id": "E5",
+                "label": "reported result F12",
+                "location": "results.txt : sentence 2",
+                "snippet": "The ablation removing the calibration head increases calibration error, which supports the role of that component."
+              }
+            ]
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "S13",
+            "contribution_id": "C1",
+            "text": "C1. We propose a scaffold-aware graph encoder that combines message passing with a calibration head. Evidence: Figure 1: \"Model architecture Scaffold-aware graph encoder with message passing and a calibration head.\"; method statement F8: \"We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ...\".",
+            "evidence_units": [
+              "E1",
+              "E7"
+            ]
+          },
+          {
+            "claim_id": "S14",
+            "contribution_id": "C2",
+            "text": "C2. We evaluate the model under both scaffold and random splits on three public benchmarks. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F10: \"We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ...\".",
+            "evidence_units": [
+              "E2",
+              "E3"
+            ]
+          },
+          {
+            "claim_id": "S15",
+            "contribution_id": "C3",
+            "text": "C3. We show that removing the calibration head increases expected calibration error in ablation. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F12: \"The ablation removing the calibration head increases calibration error, which supports the role of that component.\".",
+            "evidence_units": [
+              "E2",
+              "E5"
+            ]
+          }
+        ]
+      },
+      "full_markdown": "## 1. Research Background\n\nThe concrete problem this paper addresses is: Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed. The background statements below are traceable to supplied sources and establish why this problem remains open. (author synthesis)\n\nScaffold splits expose generalization failures that random splits can hide [1].\n\nCalibration is rarely reported alongside accuracy in molecular benchmarks [2].\n\nThese issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.\n\n## 2. Related Work\n\nThe cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\n### deep-learning\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [3] Rivera (2021); [4] Berg (2023).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [3] targets molecular property regression, whereas [4] targets label scarcity.\n\nOn the reported evaluation setting, [3] uses random split, one benchmark, MAE, whereas [4] uses random split, three benchmarks, MAE.\n\nOn method route, [3] uses graph neural network / message passing, whereas [4] uses self-supervised representation learning.\n\nTheir stated limitations differ: [3] reports Evaluation uses random splits only, so unseen-scaffold generalization is not tested; [4] reports Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported.\n\n### empirical-benchmark\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [1] Okafor (2022); [5] Laurent (2019).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [1] targets model evaluation under distribution shift, whereas [5] targets representation choice.\n\nOn the reported evaluation setting, [1] uses scaffold split, multiple benchmarks, classification metrics, whereas [5] uses qualitative comparison across studies.\n\nOn method route, [1] uses empirical benchmark, whereas [5] uses survey / review.\n\nTheir stated limitations differ: [1] reports The benchmark covers classification only and does not evaluate regression calibration; [5] reports Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison.\n\n### statistical-model\n\nThis route contains 1 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nOnly one supplied work falls on this route, so no within-route cross-work comparison is possible; its problem, data/evaluation and stated limitation are recorded in the comparison table instead.\n\nCited works in this route, in detail:\n\n[2] H. Nakamura, J. Silva (2020), \"Uncertainty estimation for molecular property models\"; problem: calibration and uncertainty; method route: probabilistic / ensemble uncertainty; data/evaluation: random split, calibration error; stated limitation: Ensemble methods increase training and inference cost, limiting deployment at scale.\n\n## 3. Research Gap\n\nExisting graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.\n\nThis gap is addressed by C1, which states: We propose a scaffold-aware graph encoder that combines message passing with a calibration head. (author synthesis)\n\nDerived from the cited limitation: Evaluation uses random splits only, so unseen-scaffold generalization is not tested. [3]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: The benchmark covers classification only and does not evaluate regression calibration. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: Ensemble methods increase training and inference cost, limiting deployment at scale. [2]\n\nThe link between this gap and a specific contribution is not established by the supplied materials and is flagged for author confirmation.\n\nDerived from the cited limitation: Ensembles improve calibration but are expensive to train and deploy. [2]\n\nThis gap is addressed by C3, which states: We show that removing the calibration head increases expected calibration error in ablation. (author synthesis)\n\n## 4. Contributions\n\nC1. We propose a scaffold-aware graph encoder that combines message passing with a calibration head. Evidence: Figure 1: \"Model architecture Scaffold-aware graph encoder with message passing and a calibration head.\"; method statement F8: \"We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ...\".\n\nC2. We evaluate the model under both scaffold and random splits on three public benchmarks. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F10: \"We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ...\".\n\nC3. We show that removing the calibration head increases expected calibration error in ablation. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F12: \"The ablation removing the calibration head increases calibration error, which supports the role of that component.\".\n\n## References\n\n- [1] L. Okafor, S. Patel. (2022). Scaffold-aware evaluation of graph models for drug discovery. Proceedings of the Example ML Conference. doi:10.5555/example.0002.\n- [2] H. Nakamura, J. Silva. (2020). Uncertainty estimation for molecular property models. Example Journal of Cheminformatics. doi:10.5555/example.0003.\n- [3] A. Rivera, M. Chen. (2021). Message passing networks for molecular property regression. Journal of Example Chemistry. doi:10.5555/example.0001.\n- [4] T. Berg, R. Ali. (2023). Contrastive pretraining for molecular representations. Example Conference on Representation Learning. doi:10.5555/example.0004.\n- [5] P. Laurent, K. Ito. (2019). A survey of molecular descriptors and learned representations. Example Reviews in Computational Science. doi:10.5555/example.0005.\n",
+      "full_latex": "% Draft assembled by intro-related-work skill. Verify citations before submission.\n\\documentclass[11pt]{article}\n\\usepackage[utf8]{inputenc}\n\\usepackage[T1]{fontenc}\n\\usepackage{hyperref}\n\\begin{document}\n\n\\section{Research Background}\nThe concrete problem this paper addresses is: Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed. The background statements below are traceable to supplied sources and establish why this problem remains open. (author synthesis)\n\nScaffold splits expose generalization failures that random splits can hide [1].\n\nCalibration is rarely reported alongside accuracy in molecular benchmarks [2].\n\nThese issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.\n\n\\section{Related Work}\nThe cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\n\\subsection{deep-learning}\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [3] Rivera (2021); [4] Berg (2023).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [3] targets molecular property regression, whereas [4] targets label scarcity.\n\nOn the reported evaluation setting, [3] uses random split, one benchmark, MAE, whereas [4] uses random split, three benchmarks, MAE.\n\nOn method route, [3] uses graph neural network / message passing, whereas [4] uses self-supervised representation learning.\n\nTheir stated limitations differ: [3] reports Evaluation uses random splits only, so unseen-scaffold generalization is not tested; [4] reports Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported.\n\n\\subsection{empirical-benchmark}\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [1] Okafor (2022); [5] Laurent (2019).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [1] targets model evaluation under distribution shift, whereas [5] targets representation choice.\n\nOn the reported evaluation setting, [1] uses scaffold split, multiple benchmarks, classification metrics, whereas [5] uses qualitative comparison across studies.\n\nOn method route, [1] uses empirical benchmark, whereas [5] uses survey / review.\n\nTheir stated limitations differ: [1] reports The benchmark covers classification only and does not evaluate regression calibration; [5] reports Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison.\n\n\\subsection{statistical-model}\n\nThis route contains 1 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nOnly one supplied work falls on this route, so no within-route cross-work comparison is possible; its problem, data/evaluation and stated limitation are recorded in the comparison table instead.\n\nCited works in this route, in detail:\n\n[2] H. Nakamura, J. Silva (2020), \"Uncertainty estimation for molecular property models\"; problem: calibration and uncertainty; method route: probabilistic / ensemble uncertainty; data/evaluation: random split, calibration error; stated limitation: Ensemble methods increase training and inference cost, limiting deployment at scale.\n\n\\section{Research Gap}\nExisting graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.\n\nThis gap is addressed by C1, which states: We propose a scaffold-aware graph encoder that combines message passing with a calibration head. (author synthesis)\n\nDerived from the cited limitation: Evaluation uses random splits only, so unseen-scaffold generalization is not tested. [3]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: The benchmark covers classification only and does not evaluate regression calibration. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: Ensemble methods increase training and inference cost, limiting deployment at scale. [2]\n\nThe link between this gap and a specific contribution is not established by the supplied materials and is flagged for author confirmation.\n\nDerived from the cited limitation: Ensembles improve calibration but are expensive to train and deploy. [2]\n\nThis gap is addressed by C3, which states: We show that removing the calibration head increases expected calibration error in ablation. (author synthesis)\n\n\\section{Contributions}\nC1. We propose a scaffold-aware graph encoder that combines message passing with a calibration head. Evidence: Figure 1: \"Model architecture Scaffold-aware graph encoder with message passing and a calibration head.\"; method statement F8: \"We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ...\".\n\nC2. We evaluate the model under both scaffold and random splits on three public benchmarks. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F10: \"We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ...\".\n\nC3. We show that removing the calibration head increases expected calibration error in ablation. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F12: \"The ablation removing the calibration head increases calibration error, which supports the role of that component.\".\n\n\\section*{References}\n\\begin{thebibliography}{99}\n\\bibitem{R2} L. Okafor, S. Patel. (2022). Scaffold-aware evaluation of graph models for drug discovery. Proceedings of the Example ML Conference. doi:10.5555/example.0002.\n\\bibitem{R3} H. Nakamura, J. Silva. (2020). Uncertainty estimation for molecular property models. Example Journal of Cheminformatics. doi:10.5555/example.0003.\n\\bibitem{R1} A. Rivera, M. Chen. (2021). Message passing networks for molecular property regression. Journal of Example Chemistry. doi:10.5555/example.0001.\n\\bibitem{R4} T. Berg, R. Ali. (2023). Contrastive pretraining for molecular representations. Example Conference on Representation Learning. doi:10.5555/example.0004.\n\\bibitem{R5} P. Laurent, K. Ito. (2019). A survey of molecular descriptors and learned representations. Example Reviews in Computational Science. doi:10.5555/example.0005.\n\\end{thebibliography}\n\\end{document}\n",
+      "references": [
+        {
+          "ref_id": "R2",
+          "label": "[1]",
+          "text": "L. Okafor, S. Patel. (2022). Scaffold-aware evaluation of graph models for drug discovery. Proceedings of the Example ML Conference. doi:10.5555/example.0002.",
+          "complete": true
+        },
+        {
+          "ref_id": "R3",
+          "label": "[2]",
+          "text": "H. Nakamura, J. Silva. (2020). Uncertainty estimation for molecular property models. Example Journal of Cheminformatics. doi:10.5555/example.0003.",
+          "complete": true
+        },
+        {
+          "ref_id": "R1",
+          "label": "[3]",
+          "text": "A. Rivera, M. Chen. (2021). Message passing networks for molecular property regression. Journal of Example Chemistry. doi:10.5555/example.0001.",
+          "complete": true
+        },
+        {
+          "ref_id": "R4",
+          "label": "[4]",
+          "text": "T. Berg, R. Ali. (2023). Contrastive pretraining for molecular representations. Example Conference on Representation Learning. doi:10.5555/example.0004.",
+          "complete": true
+        },
+        {
+          "ref_id": "R5",
+          "label": "[5]",
+          "text": "P. Laurent, K. Ito. (2019). A survey of molecular descriptors and learned representations. Example Reviews in Computational Science. doi:10.5555/example.0005.",
+          "complete": true
+        }
+      ]
+    },
+    "full_markdown": "## 1. Research Background\n\nThe concrete problem this paper addresses is: Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed. The background statements below are traceable to supplied sources and establish why this problem remains open. (author synthesis)\n\nScaffold splits expose generalization failures that random splits can hide [1].\n\nCalibration is rarely reported alongside accuracy in molecular benchmarks [2].\n\nThese issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.\n\n## 2. Related Work\n\nThe cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\n### deep-learning\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [3] Rivera (2021); [4] Berg (2023).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [3] targets molecular property regression, whereas [4] targets label scarcity.\n\nOn the reported evaluation setting, [3] uses random split, one benchmark, MAE, whereas [4] uses random split, three benchmarks, MAE.\n\nOn method route, [3] uses graph neural network / message passing, whereas [4] uses self-supervised representation learning.\n\nTheir stated limitations differ: [3] reports Evaluation uses random splits only, so unseen-scaffold generalization is not tested; [4] reports Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported.\n\n### empirical-benchmark\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [1] Okafor (2022); [5] Laurent (2019).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [1] targets model evaluation under distribution shift, whereas [5] targets representation choice.\n\nOn the reported evaluation setting, [1] uses scaffold split, multiple benchmarks, classification metrics, whereas [5] uses qualitative comparison across studies.\n\nOn method route, [1] uses empirical benchmark, whereas [5] uses survey / review.\n\nTheir stated limitations differ: [1] reports The benchmark covers classification only and does not evaluate regression calibration; [5] reports Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison.\n\n### statistical-model\n\nThis route contains 1 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nOnly one supplied work falls on this route, so no within-route cross-work comparison is possible; its problem, data/evaluation and stated limitation are recorded in the comparison table instead.\n\nCited works in this route, in detail:\n\n[2] H. Nakamura, J. Silva (2020), \"Uncertainty estimation for molecular property models\"; problem: calibration and uncertainty; method route: probabilistic / ensemble uncertainty; data/evaluation: random split, calibration error; stated limitation: Ensemble methods increase training and inference cost, limiting deployment at scale.\n\n## 3. Research Gap\n\nExisting graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.\n\nThis gap is addressed by C1, which states: We propose a scaffold-aware graph encoder that combines message passing with a calibration head. (author synthesis)\n\nDerived from the cited limitation: Evaluation uses random splits only, so unseen-scaffold generalization is not tested. [3]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: The benchmark covers classification only and does not evaluate regression calibration. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: Ensemble methods increase training and inference cost, limiting deployment at scale. [2]\n\nThe link between this gap and a specific contribution is not established by the supplied materials and is flagged for author confirmation.\n\nDerived from the cited limitation: Ensembles improve calibration but are expensive to train and deploy. [2]\n\nThis gap is addressed by C3, which states: We show that removing the calibration head increases expected calibration error in ablation. (author synthesis)\n\n## 4. Contributions\n\nC1. We propose a scaffold-aware graph encoder that combines message passing with a calibration head. Evidence: Figure 1: \"Model architecture Scaffold-aware graph encoder with message passing and a calibration head.\"; method statement F8: \"We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ...\".\n\nC2. We evaluate the model under both scaffold and random splits on three public benchmarks. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F10: \"We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ...\".\n\nC3. We show that removing the calibration head increases expected calibration error in ablation. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F12: \"The ablation removing the calibration head increases calibration error, which supports the role of that component.\".\n\n## References\n\n- [1] L. Okafor, S. Patel. (2022). Scaffold-aware evaluation of graph models for drug discovery. Proceedings of the Example ML Conference. doi:10.5555/example.0002.\n- [2] H. Nakamura, J. Silva. (2020). Uncertainty estimation for molecular property models. Example Journal of Cheminformatics. doi:10.5555/example.0003.\n- [3] A. Rivera, M. Chen. (2021). Message passing networks for molecular property regression. Journal of Example Chemistry. doi:10.5555/example.0001.\n- [4] T. Berg, R. Ali. (2023). Contrastive pretraining for molecular representations. Example Conference on Representation Learning. doi:10.5555/example.0004.\n- [5] P. Laurent, K. Ito. (2019). A survey of molecular descriptors and learned representations. Example Reviews in Computational Science. doi:10.5555/example.0005.\n",
+    "full_latex": "% Draft assembled by intro-related-work skill. Verify citations before submission.\n\\documentclass[11pt]{article}\n\\usepackage[utf8]{inputenc}\n\\usepackage[T1]{fontenc}\n\\usepackage{hyperref}\n\\begin{document}\n\n\\section{Research Background}\nThe concrete problem this paper addresses is: Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed. The background statements below are traceable to supplied sources and establish why this problem remains open. (author synthesis)\n\nScaffold splits expose generalization failures that random splits can hide [1].\n\nCalibration is rarely reported alongside accuracy in molecular benchmarks [2].\n\nThese issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.\n\n\\section{Related Work}\nThe cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\n\\subsection{deep-learning}\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [3] Rivera (2021); [4] Berg (2023).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [3] targets molecular property regression, whereas [4] targets label scarcity.\n\nOn the reported evaluation setting, [3] uses random split, one benchmark, MAE, whereas [4] uses random split, three benchmarks, MAE.\n\nOn method route, [3] uses graph neural network / message passing, whereas [4] uses self-supervised representation learning.\n\nTheir stated limitations differ: [3] reports Evaluation uses random splits only, so unseen-scaffold generalization is not tested; [4] reports Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported.\n\n\\subsection{empirical-benchmark}\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [1] Okafor (2022); [5] Laurent (2019).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [1] targets model evaluation under distribution shift, whereas [5] targets representation choice.\n\nOn the reported evaluation setting, [1] uses scaffold split, multiple benchmarks, classification metrics, whereas [5] uses qualitative comparison across studies.\n\nOn method route, [1] uses empirical benchmark, whereas [5] uses survey / review.\n\nTheir stated limitations differ: [1] reports The benchmark covers classification only and does not evaluate regression calibration; [5] reports Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison.\n\n\\subsection{statistical-model}\n\nThis route contains 1 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nOnly one supplied work falls on this route, so no within-route cross-work comparison is possible; its problem, data/evaluation and stated limitation are recorded in the comparison table instead.\n\nCited works in this route, in detail:\n\n[2] H. Nakamura, J. Silva (2020), \"Uncertainty estimation for molecular property models\"; problem: calibration and uncertainty; method route: probabilistic / ensemble uncertainty; data/evaluation: random split, calibration error; stated limitation: Ensemble methods increase training and inference cost, limiting deployment at scale.\n\n\\section{Research Gap}\nExisting graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.\n\nThis gap is addressed by C1, which states: We propose a scaffold-aware graph encoder that combines message passing with a calibration head. (author synthesis)\n\nDerived from the cited limitation: Evaluation uses random splits only, so unseen-scaffold generalization is not tested. [3]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: The benchmark covers classification only and does not evaluate regression calibration. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: Ensemble methods increase training and inference cost, limiting deployment at scale. [2]\n\nThe link between this gap and a specific contribution is not established by the supplied materials and is flagged for author confirmation.\n\nDerived from the cited limitation: Ensembles improve calibration but are expensive to train and deploy. [2]\n\nThis gap is addressed by C3, which states: We show that removing the calibration head increases expected calibration error in ablation. (author synthesis)\n\n\\section{Contributions}\nC1. We propose a scaffold-aware graph encoder that combines message passing with a calibration head. Evidence: Figure 1: \"Model architecture Scaffold-aware graph encoder with message passing and a calibration head.\"; method statement F8: \"We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ...\".\n\nC2. We evaluate the model under both scaffold and random splits on three public benchmarks. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F10: \"We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ...\".\n\nC3. We show that removing the calibration head increases expected calibration error in ablation. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F12: \"The ablation removing the calibration head increases calibration error, which supports the role of that component.\".\n\n\\section*{References}\n\\begin{thebibliography}{99}\n\\bibitem{R2} L. Okafor, S. Patel. (2022). Scaffold-aware evaluation of graph models for drug discovery. Proceedings of the Example ML Conference. doi:10.5555/example.0002.\n\\bibitem{R3} H. Nakamura, J. Silva. (2020). Uncertainty estimation for molecular property models. Example Journal of Cheminformatics. doi:10.5555/example.0003.\n\\bibitem{R1} A. Rivera, M. Chen. (2021). Message passing networks for molecular property regression. Journal of Example Chemistry. doi:10.5555/example.0001.\n\\bibitem{R4} T. Berg, R. Ali. (2023). Contrastive pretraining for molecular representations. Example Conference on Representation Learning. doi:10.5555/example.0004.\n\\bibitem{R5} P. Laurent, K. Ito. (2019). A survey of molecular descriptors and learned representations. Example Reviews in Computational Science. doi:10.5555/example.0005.\n\\end{thebibliography}\n\\end{document}\n",
+    "references": [
+      {
+        "ref_id": "R2",
+        "label": "[1]",
+        "text": "L. Okafor, S. Patel. (2022). Scaffold-aware evaluation of graph models for drug discovery. Proceedings of the Example ML Conference. doi:10.5555/example.0002.",
+        "complete": true
+      },
+      {
+        "ref_id": "R3",
+        "label": "[2]",
+        "text": "H. Nakamura, J. Silva. (2020). Uncertainty estimation for molecular property models. Example Journal of Cheminformatics. doi:10.5555/example.0003.",
+        "complete": true
+      },
+      {
+        "ref_id": "R1",
+        "label": "[3]",
+        "text": "A. Rivera, M. Chen. (2021). Message passing networks for molecular property regression. Journal of Example Chemistry. doi:10.5555/example.0001.",
+        "complete": true
+      },
+      {
+        "ref_id": "R4",
+        "label": "[4]",
+        "text": "T. Berg, R. Ali. (2023). Contrastive pretraining for molecular representations. Example Conference on Representation Learning. doi:10.5555/example.0004.",
+        "complete": true
+      },
+      {
+        "ref_id": "R5",
+        "label": "[5]",
+        "text": "P. Laurent, K. Ito. (2019). A survey of molecular descriptors and learned representations. Example Reviews in Computational Science. doi:10.5555/example.0005.",
+        "complete": true
+      }
+    ]
+  },
+  "draft": "## 1. Research Background\n\nThe concrete problem this paper addresses is: Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed. The background statements below are traceable to supplied sources and establish why this problem remains open. (author synthesis)\n\nScaffold splits expose generalization failures that random splits can hide [1].\n\nCalibration is rarely reported alongside accuracy in molecular benchmarks [2].\n\nThese issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.\n\n## 2. Related Work\n\nThe cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\n### deep-learning\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [3] Rivera (2021); [4] Berg (2023).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [3] targets molecular property regression, whereas [4] targets label scarcity.\n\nOn the reported evaluation setting, [3] uses random split, one benchmark, MAE, whereas [4] uses random split, three benchmarks, MAE.\n\nOn method route, [3] uses graph neural network / message passing, whereas [4] uses self-supervised representation learning.\n\nTheir stated limitations differ: [3] reports Evaluation uses random splits only, so unseen-scaffold generalization is not tested; [4] reports Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported.\n\n### empirical-benchmark\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [1] Okafor (2022); [5] Laurent (2019).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [1] targets model evaluation under distribution shift, whereas [5] targets representation choice.\n\nOn the reported evaluation setting, [1] uses scaffold split, multiple benchmarks, classification metrics, whereas [5] uses qualitative comparison across studies.\n\nOn method route, [1] uses empirical benchmark, whereas [5] uses survey / review.\n\nTheir stated limitations differ: [1] reports The benchmark covers classification only and does not evaluate regression calibration; [5] reports Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison.\n\n### statistical-model\n\nThis route contains 1 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nOnly one supplied work falls on this route, so no within-route cross-work comparison is possible; its problem, data/evaluation and stated limitation are recorded in the comparison table instead.\n\nCited works in this route, in detail:\n\n[2] H. Nakamura, J. Silva (2020), \"Uncertainty estimation for molecular property models\"; problem: calibration and uncertainty; method route: probabilistic / ensemble uncertainty; data/evaluation: random split, calibration error; stated limitation: Ensemble methods increase training and inference cost, limiting deployment at scale.\n\n## 3. Research Gap\n\nExisting graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.\n\nThis gap is addressed by C1, which states: We propose a scaffold-aware graph encoder that combines message passing with a calibration head. (author synthesis)\n\nDerived from the cited limitation: Evaluation uses random splits only, so unseen-scaffold generalization is not tested. [3]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: The benchmark covers classification only and does not evaluate regression calibration. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: Ensemble methods increase training and inference cost, limiting deployment at scale. [2]\n\nThe link between this gap and a specific contribution is not established by the supplied materials and is flagged for author confirmation.\n\nDerived from the cited limitation: Ensembles improve calibration but are expensive to train and deploy. [2]\n\nThis gap is addressed by C3, which states: We show that removing the calibration head increases expected calibration error in ablation. (author synthesis)\n\n## 4. Contributions\n\nC1. We propose a scaffold-aware graph encoder that combines message passing with a calibration head. Evidence: Figure 1: \"Model architecture Scaffold-aware graph encoder with message passing and a calibration head.\"; method statement F8: \"We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ...\".\n\nC2. We evaluate the model under both scaffold and random splits on three public benchmarks. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F10: \"We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ...\".\n\nC3. We show that removing the calibration head increases expected calibration error in ablation. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F12: \"The ablation removing the calibration head increases calibration error, which supports the role of that component.\".\n\n## References\n\n- [1] L. Okafor, S. Patel. (2022). Scaffold-aware evaluation of graph models for drug discovery. Proceedings of the Example ML Conference. doi:10.5555/example.0002.\n- [2] H. Nakamura, J. Silva. (2020). Uncertainty estimation for molecular property models. Example Journal of Cheminformatics. doi:10.5555/example.0003.\n- [3] A. Rivera, M. Chen. (2021). Message passing networks for molecular property regression. Journal of Example Chemistry. doi:10.5555/example.0001.\n- [4] T. Berg, R. Ali. (2023). Contrastive pretraining for molecular representations. Example Conference on Representation Learning. doi:10.5555/example.0004.\n- [5] P. Laurent, K. Ito. (2019). A survey of molecular descriptors and learned representations. Example Reviews in Computational Science. doi:10.5555/example.0005.\n",
+  "sections": {
+    "background": {
+      "heading": "1. Research Background",
+      "text": "The concrete problem this paper addresses is: Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed. The background statements below are traceable to supplied sources and establish why this problem remains open. (author synthesis)\n\nScaffold splits expose generalization failures that random splits can hide [1].\n\nCalibration is rarely reported alongside accuracy in molecular benchmarks [2].\n\nThese issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.",
+      "paragraphs": [
+        "The concrete problem this paper addresses is: Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed. The background statements below are traceable to supplied sources and establish why this problem remains open. (author synthesis)",
+        "Scaffold splits expose generalization failures that random splits can hide [1].",
+        "Calibration is rarely reported alongside accuracy in molecular benchmarks [2].",
+        "These issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly."
+      ],
+      "claims": [
+        {
+          "claim_id": "S1",
+          "text": "Scaffold splits expose generalization failures that random splits can hide [1].",
+          "ref_ids": [
+            "R2"
+          ],
+          "fact_id": "F1",
+          "source_location": "background.txt",
+          "citation_basis": "explicit citation field in structured fact"
+        },
+        {
+          "claim_id": "S2",
+          "text": "Calibration is rarely reported alongside accuracy in molecular benchmarks [2].",
+          "ref_ids": [
+            "R3"
+          ],
+          "fact_id": "F2",
+          "source_location": "synthesis note",
+          "citation_basis": "explicit citation field in structured fact"
+        },
+        {
+          "claim_id": "S3",
+          "text": "These issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.",
+          "ref_ids": [],
+          "fact_id": "F7",
+          "source_location": "background.txt : sentence 5",
+          "citation_basis": "no citation bound"
+        }
+      ],
+      "citation_ids": [
+        "R2",
+        "R3"
+      ]
+    },
+    "related_work": {
+      "heading": "2. Related Work",
+      "text": "The cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\n### deep-learning\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [3] Rivera (2021); [4] Berg (2023).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [3] targets molecular property regression, whereas [4] targets label scarcity.\n\nOn the reported evaluation setting, [3] uses random split, one benchmark, MAE, whereas [4] uses random split, three benchmarks, MAE.\n\nOn method route, [3] uses graph neural network / message passing, whereas [4] uses self-supervised representation learning.\n\nTheir stated limitations differ: [3] reports Evaluation uses random splits only, so unseen-scaffold generalization is not tested; [4] reports Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported.\n\n### empirical-benchmark\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [1] Okafor (2022); [5] Laurent (2019).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [1] targets model evaluation under distribution shift, whereas [5] targets representation choice.\n\nOn the reported evaluation setting, [1] uses scaffold split, multiple benchmarks, classification metrics, whereas [5] uses qualitative comparison across studies.\n\nOn method route, [1] uses empirical benchmark, whereas [5] uses survey / review.\n\nTheir stated limitations differ: [1] reports The benchmark covers classification only and does not evaluate regression calibration; [5] reports Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison.\n\n### statistical-model\n\nThis route contains 1 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nOnly one supplied work falls on this route, so no within-route cross-work comparison is possible; its problem, data/evaluation and stated limitation are recorded in the comparison table instead.\n\nCited works in this route, in detail:\n\n[2] H. Nakamura, J. Silva (2020), \"Uncertainty estimation for molecular property models\"; problem: calibration and uncertainty; method route: probabilistic / ensemble uncertainty; data/evaluation: random split, calibration error; stated limitation: Ensemble methods increase training and inference cost, limiting deployment at scale.",
+      "groups": [
+        {
+          "route": "deep-learning",
+          "size": 2,
+          "basis": "canonical method-route lexicon fallback (singleton regroup)",
+          "ref_ids": [
+            "R1",
+            "R4"
+          ],
+          "comparison_dimensions": [
+            "problem",
+            "method",
+            "data_eval",
+            "limitation"
+          ],
+          "synthesis": "Within this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)",
+          "summary": "Route 'deep-learning' covers 2 work(s): R1, R4. Grouping basis: canonical method-route lexicon fallback (singleton regroup). Common reported limitation: Evaluation uses random splits only, so unseen-scaffold generalization is not tested."
+        },
+        {
+          "route": "empirical-benchmark",
+          "size": 2,
+          "basis": "canonical method-route lexicon fallback (singleton regroup)",
+          "ref_ids": [
+            "R2",
+            "R5"
+          ],
+          "comparison_dimensions": [
+            "problem",
+            "method",
+            "data_eval",
+            "limitation"
+          ],
+          "synthesis": "Within this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)",
+          "summary": "Route 'empirical-benchmark' covers 2 work(s): R2, R5. Grouping basis: canonical method-route lexicon fallback (singleton regroup). Common reported limitation: The benchmark covers classification only and does not evaluate regression calibration."
+        },
+        {
+          "route": "statistical-model",
+          "size": 1,
+          "basis": "canonical method-route lexicon fallback (singleton regroup)",
+          "ref_ids": [
+            "R3"
+          ],
+          "comparison_dimensions": [
+            "problem",
+            "method",
+            "data_eval",
+            "limitation"
+          ],
+          "synthesis": "",
+          "summary": "Route 'statistical-model' covers 1 work(s): R3. Grouping basis: canonical method-route lexicon fallback (singleton regroup). Common reported limitation: Ensemble methods increase training and inference cost, limiting deployment at scale."
+        }
+      ],
+      "comparison_table": [
+        {
+          "ref_id": "R1",
+          "citation": "[3]",
+          "route": "deep-learning",
+          "authors": "A. Rivera, M. Chen",
+          "year": "2021",
+          "title": "Message passing networks for molecular property regression",
+          "venue": "Journal of Example Chemistry",
+          "doi": "10.5555/example.0001",
+          "problem": "molecular property regression",
+          "method": "graph neural network / message passing",
+          "data_eval": "random split, one benchmark, MAE",
+          "limitation": "Evaluation uses random splits only, so unseen-scaffold generalization is not tested."
+        },
+        {
+          "ref_id": "R4",
+          "citation": "[4]",
+          "route": "deep-learning",
+          "authors": "T. Berg, R. Ali",
+          "year": "2023",
+          "title": "Contrastive pretraining for molecular representations",
+          "venue": "Example Conference on Representation Learning",
+          "doi": "10.5555/example.0004",
+          "problem": "label scarcity",
+          "method": "self-supervised representation learning",
+          "data_eval": "random split, three benchmarks, MAE",
+          "limitation": "Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported."
+        },
+        {
+          "ref_id": "R2",
+          "citation": "[1]",
+          "route": "empirical-benchmark",
+          "authors": "L. Okafor, S. Patel",
+          "year": "2022",
+          "title": "Scaffold-aware evaluation of graph models for drug discovery",
+          "venue": "Proceedings of the Example ML Conference",
+          "doi": "10.5555/example.0002",
+          "problem": "model evaluation under distribution shift",
+          "method": "empirical benchmark",
+          "data_eval": "scaffold split, multiple benchmarks, classification metrics",
+          "limitation": "The benchmark covers classification only and does not evaluate regression calibration."
+        },
+        {
+          "ref_id": "R5",
+          "citation": "[5]",
+          "route": "empirical-benchmark",
+          "authors": "P. Laurent, K. Ito",
+          "year": "2019",
+          "title": "A survey of molecular descriptors and learned representations",
+          "venue": "Example Reviews in Computational Science",
+          "doi": "10.5555/example.0005",
+          "problem": "representation choice",
+          "method": "survey / review",
+          "data_eval": "qualitative comparison across studies",
+          "limitation": "Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison."
+        },
+        {
+          "ref_id": "R3",
+          "citation": "[2]",
+          "route": "statistical-model",
+          "authors": "H. Nakamura, J. Silva",
+          "year": "2020",
+          "title": "Uncertainty estimation for molecular property models",
+          "venue": "Example Journal of Cheminformatics",
+          "doi": "10.5555/example.0003",
+          "problem": "calibration and uncertainty",
+          "method": "probabilistic / ensemble uncertainty",
+          "data_eval": "random split, calibration error",
+          "limitation": "Ensemble methods increase training and inference cost, limiting deployment at scale."
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "S4",
+          "text": "Cited works in this route: [3] Rivera (2021); [4] Berg (2023).",
+          "ref_ids": [
+            "R1",
+            "R4"
+          ],
+          "source_location": "reference metadata (group)"
+        },
+        {
+          "claim_id": "S5",
+          "text": "Cited works in this route: [1] Okafor (2022); [5] Laurent (2019).",
+          "ref_ids": [
+            "R2",
+            "R5"
+          ],
+          "source_location": "reference metadata (group)"
+        },
+        {
+          "claim_id": "S6",
+          "ref_id": "R3",
+          "text": "[2] H. Nakamura, J. Silva (2020), \"Uncertainty estimation for molecular property models\"; problem: calibration and uncertainty; method route: probabilistic / ensemble uncertainty; data/evaluation: random split, calibration error; stated limitation: Ensemble methods increase training and inference cost, limiting deployment at scale.",
+          "source_location": "reference R3 metadata"
+        }
+      ],
+      "citation_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ]
+    },
+    "research_gap": {
+      "heading": "3. Research Gap",
+      "text": "Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.\n\nThis gap is addressed by C1, which states: We propose a scaffold-aware graph encoder that combines message passing with a calibration head. (author synthesis)\n\nDerived from the cited limitation: Evaluation uses random splits only, so unseen-scaffold generalization is not tested. [3]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: The benchmark covers classification only and does not evaluate regression calibration. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: Ensemble methods increase training and inference cost, limiting deployment at scale. [2]\n\nThe link between this gap and a specific contribution is not established by the supplied materials and is flagged for author confirmation.\n\nDerived from the cited limitation: Ensembles improve calibration but are expensive to train and deploy. [2]\n\nThis gap is addressed by C3, which states: We show that removing the calibration head increases expected calibration error in ablation. (author synthesis)",
+      "derivation": [
+        {
+          "id": "G1",
+          "statement": "Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.",
+          "basis": "explicit gap supplied in case input",
+          "evidence_refs": [],
+          "source_locations": [],
+          "linked_contributions": [
+            "C1",
+            "C2"
+          ],
+          "confidence": "high"
+        },
+        {
+          "id": "G2",
+          "statement": "Evaluation uses random splits only, so unseen-scaffold generalization is not tested.",
+          "basis": "derived from limitation statements in cited reference metadata",
+          "evidence_refs": [
+            "R1"
+          ],
+          "source_locations": [
+            "reference.limitations field"
+          ],
+          "linked_contributions": [
+            "C2"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "id": "G3",
+          "statement": "The benchmark covers classification only and does not evaluate regression calibration.",
+          "basis": "derived from limitation statements in cited reference metadata",
+          "evidence_refs": [
+            "R2"
+          ],
+          "source_locations": [
+            "reference.limitations field"
+          ],
+          "linked_contributions": [
+            "C2",
+            "C3"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "id": "G4",
+          "statement": "It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks.",
+          "basis": "derived from limitation statements in cited reference metadata",
+          "evidence_refs": [
+            "R2"
+          ],
+          "source_locations": [
+            "reference.abstract"
+          ],
+          "linked_contributions": [
+            "C2"
+          ],
+          "confidence": "medium"
+        },
+        {
+          "id": "G5",
+          "statement": "Ensemble methods increase training and inference cost, limiting deployment at scale.",
+          "basis": "derived from limitation statements in cited reference metadata",
+          "evidence_refs": [
+            "R3"
+          ],
+          "source_locations": [
+            "reference.limitations field"
+          ],
+          "linked_contributions": [],
+          "confidence": "medium"
+        },
+        {
+          "id": "G6",
+          "statement": "Ensembles improve calibration but are expensive to train and deploy.",
+          "basis": "derived from limitation statements in cited reference metadata",
+          "evidence_refs": [
+            "R3"
+          ],
+          "source_locations": [
+            "reference.abstract"
+          ],
+          "linked_contributions": [
+            "C3"
+          ],
+          "confidence": "medium"
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "S7",
+          "gap_id": "G1",
+          "text": "Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.",
+          "ref_ids": [],
+          "basis": "explicit gap supplied in case input"
+        },
+        {
+          "claim_id": "S8",
+          "gap_id": "G2",
+          "text": "Derived from the cited limitation: Evaluation uses random splits only, so unseen-scaffold generalization is not tested. [3]",
+          "ref_ids": [
+            "R1"
+          ],
+          "basis": "derived from limitation statements in cited reference metadata"
+        },
+        {
+          "claim_id": "S9",
+          "gap_id": "G3",
+          "text": "Derived from the cited limitation: The benchmark covers classification only and does not evaluate regression calibration. [1]",
+          "ref_ids": [
+            "R2"
+          ],
+          "basis": "derived from limitation statements in cited reference metadata"
+        },
+        {
+          "claim_id": "S10",
+          "gap_id": "G4",
+          "text": "Derived from the cited limitation: It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks. [1]",
+          "ref_ids": [
+            "R2"
+          ],
+          "basis": "derived from limitation statements in cited reference metadata"
+        },
+        {
+          "claim_id": "S11",
+          "gap_id": "G5",
+          "text": "Derived from the cited limitation: Ensemble methods increase training and inference cost, limiting deployment at scale. [2]",
+          "ref_ids": [
+            "R3"
+          ],
+          "basis": "derived from limitation statements in cited reference metadata"
+        },
+        {
+          "claim_id": "S12",
+          "gap_id": "G6",
+          "text": "Derived from the cited limitation: Ensembles improve calibration but are expensive to train and deploy. [2]",
+          "ref_ids": [
+            "R3"
+          ],
+          "basis": "derived from limitation statements in cited reference metadata"
+        }
+      ],
+      "citation_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ]
+    },
+    "contributions": {
+      "heading": "4. Contributions",
+      "text": "C1. We propose a scaffold-aware graph encoder that combines message passing with a calibration head. Evidence: Figure 1: \"Model architecture Scaffold-aware graph encoder with message passing and a calibration head.\"; method statement F8: \"We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ...\".\n\nC2. We evaluate the model under both scaffold and random splits on three public benchmarks. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F10: \"We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ...\".\n\nC3. We show that removing the calibration head increases expected calibration error in ablation. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F12: \"The ablation removing the calibration head increases calibration error, which supports the role of that component.\".",
+      "items": [
+        {
+          "id": "C1",
+          "text": "We propose a scaffold-aware graph encoder that combines message passing with a calibration head.",
+          "source": "explicit contributions in case input",
+          "evidence_units": [
+            "E1",
+            "E7"
+          ],
+          "alignment_status": "aligned to supplied figure/table/result/method",
+          "needs_human_confirmation": false,
+          "evidence_details": [
+            {
+              "id": "E1",
+              "label": "Figure 1",
+              "location": "Figure 1",
+              "snippet": "Model architecture Scaffold-aware graph encoder with message passing and a calibration head."
+            },
+            {
+              "id": "E7",
+              "label": "method statement F8",
+              "location": "method.txt : sentence 1",
+              "snippet": "We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ..."
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "text": "We evaluate the model under both scaffold and random splits on three public benchmarks.",
+          "source": "explicit contributions in case input",
+          "evidence_units": [
+            "E2",
+            "E3"
+          ],
+          "alignment_status": "aligned to supplied figure/table/result/method",
+          "needs_human_confirmation": false,
+          "evidence_details": [
+            {
+              "id": "E2",
+              "label": "Table 1",
+              "location": "Table 1",
+              "snippet": "Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split."
+            },
+            {
+              "id": "E3",
+              "label": "reported result F10",
+              "location": "method.txt : sentence 3",
+              "snippet": "We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ..."
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "text": "We show that removing the calibration head increases expected calibration error in ablation.",
+          "source": "explicit contributions in case input",
+          "evidence_units": [
+            "E2",
+            "E5"
+          ],
+          "alignment_status": "aligned to supplied figure/table/result/method",
+          "needs_human_confirmation": false,
+          "evidence_details": [
+            {
+              "id": "E2",
+              "label": "Table 1",
+              "location": "Table 1",
+              "snippet": "Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split."
+            },
+            {
+              "id": "E5",
+              "label": "reported result F12",
+              "location": "results.txt : sentence 2",
+              "snippet": "The ablation removing the calibration head increases calibration error, which supports the role of that component."
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "S13",
+          "contribution_id": "C1",
+          "text": "C1. We propose a scaffold-aware graph encoder that combines message passing with a calibration head. Evidence: Figure 1: \"Model architecture Scaffold-aware graph encoder with message passing and a calibration head.\"; method statement F8: \"We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ...\".",
+          "evidence_units": [
+            "E1",
+            "E7"
+          ]
+        },
+        {
+          "claim_id": "S14",
+          "contribution_id": "C2",
+          "text": "C2. We evaluate the model under both scaffold and random splits on three public benchmarks. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F10: \"We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ...\".",
+          "evidence_units": [
+            "E2",
+            "E3"
+          ]
+        },
+        {
+          "claim_id": "S15",
+          "contribution_id": "C3",
+          "text": "C3. We show that removing the calibration head increases expected calibration error in ablation. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F12: \"The ablation removing the calibration head increases calibration error, which supports the role of that component.\".",
+          "evidence_units": [
+            "E2",
+            "E5"
+          ]
+        }
+      ]
+    },
+    "full_markdown": "## 1. Research Background\n\nThe concrete problem this paper addresses is: Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed. The background statements below are traceable to supplied sources and establish why this problem remains open. (author synthesis)\n\nScaffold splits expose generalization failures that random splits can hide [1].\n\nCalibration is rarely reported alongside accuracy in molecular benchmarks [2].\n\nThese issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.\n\n## 2. Related Work\n\nThe cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\n### deep-learning\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [3] Rivera (2021); [4] Berg (2023).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [3] targets molecular property regression, whereas [4] targets label scarcity.\n\nOn the reported evaluation setting, [3] uses random split, one benchmark, MAE, whereas [4] uses random split, three benchmarks, MAE.\n\nOn method route, [3] uses graph neural network / message passing, whereas [4] uses self-supervised representation learning.\n\nTheir stated limitations differ: [3] reports Evaluation uses random splits only, so unseen-scaffold generalization is not tested; [4] reports Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported.\n\n### empirical-benchmark\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [1] Okafor (2022); [5] Laurent (2019).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [1] targets model evaluation under distribution shift, whereas [5] targets representation choice.\n\nOn the reported evaluation setting, [1] uses scaffold split, multiple benchmarks, classification metrics, whereas [5] uses qualitative comparison across studies.\n\nOn method route, [1] uses empirical benchmark, whereas [5] uses survey / review.\n\nTheir stated limitations differ: [1] reports The benchmark covers classification only and does not evaluate regression calibration; [5] reports Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison.\n\n### statistical-model\n\nThis route contains 1 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nOnly one supplied work falls on this route, so no within-route cross-work comparison is possible; its problem, data/evaluation and stated limitation are recorded in the comparison table instead.\n\nCited works in this route, in detail:\n\n[2] H. Nakamura, J. Silva (2020), \"Uncertainty estimation for molecular property models\"; problem: calibration and uncertainty; method route: probabilistic / ensemble uncertainty; data/evaluation: random split, calibration error; stated limitation: Ensemble methods increase training and inference cost, limiting deployment at scale.\n\n## 3. Research Gap\n\nExisting graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.\n\nThis gap is addressed by C1, which states: We propose a scaffold-aware graph encoder that combines message passing with a calibration head. (author synthesis)\n\nDerived from the cited limitation: Evaluation uses random splits only, so unseen-scaffold generalization is not tested. [3]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: The benchmark covers classification only and does not evaluate regression calibration. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: Ensemble methods increase training and inference cost, limiting deployment at scale. [2]\n\nThe link between this gap and a specific contribution is not established by the supplied materials and is flagged for author confirmation.\n\nDerived from the cited limitation: Ensembles improve calibration but are expensive to train and deploy. [2]\n\nThis gap is addressed by C3, which states: We show that removing the calibration head increases expected calibration error in ablation. (author synthesis)\n\n## 4. Contributions\n\nC1. We propose a scaffold-aware graph encoder that combines message passing with a calibration head. Evidence: Figure 1: \"Model architecture Scaffold-aware graph encoder with message passing and a calibration head.\"; method statement F8: \"We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ...\".\n\nC2. We evaluate the model under both scaffold and random splits on three public benchmarks. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F10: \"We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ...\".\n\nC3. We show that removing the calibration head increases expected calibration error in ablation. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F12: \"The ablation removing the calibration head increases calibration error, which supports the role of that component.\".\n\n## References\n\n- [1] L. Okafor, S. Patel. (2022). Scaffold-aware evaluation of graph models for drug discovery. Proceedings of the Example ML Conference. doi:10.5555/example.0002.\n- [2] H. Nakamura, J. Silva. (2020). Uncertainty estimation for molecular property models. Example Journal of Cheminformatics. doi:10.5555/example.0003.\n- [3] A. Rivera, M. Chen. (2021). Message passing networks for molecular property regression. Journal of Example Chemistry. doi:10.5555/example.0001.\n- [4] T. Berg, R. Ali. (2023). Contrastive pretraining for molecular representations. Example Conference on Representation Learning. doi:10.5555/example.0004.\n- [5] P. Laurent, K. Ito. (2019). A survey of molecular descriptors and learned representations. Example Reviews in Computational Science. doi:10.5555/example.0005.\n",
+    "full_latex": "% Draft assembled by intro-related-work skill. Verify citations before submission.\n\\documentclass[11pt]{article}\n\\usepackage[utf8]{inputenc}\n\\usepackage[T1]{fontenc}\n\\usepackage{hyperref}\n\\begin{document}\n\n\\section{Research Background}\nThe concrete problem this paper addresses is: Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed. The background statements below are traceable to supplied sources and establish why this problem remains open. (author synthesis)\n\nScaffold splits expose generalization failures that random splits can hide [1].\n\nCalibration is rarely reported alongside accuracy in molecular benchmarks [2].\n\nThese issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.\n\n\\section{Related Work}\nThe cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\n\\subsection{deep-learning}\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [3] Rivera (2021); [4] Berg (2023).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [3] targets molecular property regression, whereas [4] targets label scarcity.\n\nOn the reported evaluation setting, [3] uses random split, one benchmark, MAE, whereas [4] uses random split, three benchmarks, MAE.\n\nOn method route, [3] uses graph neural network / message passing, whereas [4] uses self-supervised representation learning.\n\nTheir stated limitations differ: [3] reports Evaluation uses random splits only, so unseen-scaffold generalization is not tested; [4] reports Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported.\n\n\\subsection{empirical-benchmark}\n\nThis route contains 2 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nCited works in this route: [1] Okafor (2022); [5] Laurent (2019).\n\nWithin this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)\n\nOn problem setting, [1] targets model evaluation under distribution shift, whereas [5] targets representation choice.\n\nOn the reported evaluation setting, [1] uses scaffold split, multiple benchmarks, classification metrics, whereas [5] uses qualitative comparison across studies.\n\nOn method route, [1] uses empirical benchmark, whereas [5] uses survey / review.\n\nTheir stated limitations differ: [1] reports The benchmark covers classification only and does not evaluate regression calibration; [5] reports Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison.\n\n\\subsection{statistical-model}\n\nThis route contains 1 cited work(s).\n\nGrouping basis: canonical method-route lexicon fallback (singleton regroup).\n\nOnly one supplied work falls on this route, so no within-route cross-work comparison is possible; its problem, data/evaluation and stated limitation are recorded in the comparison table instead.\n\nCited works in this route, in detail:\n\n[2] H. Nakamura, J. Silva (2020), \"Uncertainty estimation for molecular property models\"; problem: calibration and uncertainty; method route: probabilistic / ensemble uncertainty; data/evaluation: random split, calibration error; stated limitation: Ensemble methods increase training and inference cost, limiting deployment at scale.\n\n\\section{Research Gap}\nExisting graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.\n\nThis gap is addressed by C1, which states: We propose a scaffold-aware graph encoder that combines message passing with a calibration head. (author synthesis)\n\nDerived from the cited limitation: Evaluation uses random splits only, so unseen-scaffold generalization is not tested. [3]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: The benchmark covers classification only and does not evaluate regression calibration. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks. [1]\n\nThis gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)\n\nDerived from the cited limitation: Ensemble methods increase training and inference cost, limiting deployment at scale. [2]\n\nThe link between this gap and a specific contribution is not established by the supplied materials and is flagged for author confirmation.\n\nDerived from the cited limitation: Ensembles improve calibration but are expensive to train and deploy. [2]\n\nThis gap is addressed by C3, which states: We show that removing the calibration head increases expected calibration error in ablation. (author synthesis)\n\n\\section{Contributions}\nC1. We propose a scaffold-aware graph encoder that combines message passing with a calibration head. Evidence: Figure 1: \"Model architecture Scaffold-aware graph encoder with message passing and a calibration head.\"; method statement F8: \"We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ...\".\n\nC2. We evaluate the model under both scaffold and random splits on three public benchmarks. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F10: \"We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ...\".\n\nC3. We show that removing the calibration head increases expected calibration error in ablation. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F12: \"The ablation removing the calibration head increases calibration error, which supports the role of that component.\".\n\n\\section*{References}\n\\begin{thebibliography}{99}\n\\bibitem{R2} L. Okafor, S. Patel. (2022). Scaffold-aware evaluation of graph models for drug discovery. Proceedings of the Example ML Conference. doi:10.5555/example.0002.\n\\bibitem{R3} H. Nakamura, J. Silva. (2020). Uncertainty estimation for molecular property models. Example Journal of Cheminformatics. doi:10.5555/example.0003.\n\\bibitem{R1} A. Rivera, M. Chen. (2021). Message passing networks for molecular property regression. Journal of Example Chemistry. doi:10.5555/example.0001.\n\\bibitem{R4} T. Berg, R. Ali. (2023). Contrastive pretraining for molecular representations. Example Conference on Representation Learning. doi:10.5555/example.0004.\n\\bibitem{R5} P. Laurent, K. Ito. (2019). A survey of molecular descriptors and learned representations. Example Reviews in Computational Science. doi:10.5555/example.0005.\n\\end{thebibliography}\n\\end{document}\n",
+    "references": [
+      {
+        "ref_id": "R2",
+        "label": "[1]",
+        "text": "L. Okafor, S. Patel. (2022). Scaffold-aware evaluation of graph models for drug discovery. Proceedings of the Example ML Conference. doi:10.5555/example.0002.",
+        "complete": true
+      },
+      {
+        "ref_id": "R3",
+        "label": "[2]",
+        "text": "H. Nakamura, J. Silva. (2020). Uncertainty estimation for molecular property models. Example Journal of Cheminformatics. doi:10.5555/example.0003.",
+        "complete": true
+      },
+      {
+        "ref_id": "R1",
+        "label": "[3]",
+        "text": "A. Rivera, M. Chen. (2021). Message passing networks for molecular property regression. Journal of Example Chemistry. doi:10.5555/example.0001.",
+        "complete": true
+      },
+      {
+        "ref_id": "R4",
+        "label": "[4]",
+        "text": "T. Berg, R. Ali. (2023). Contrastive pretraining for molecular representations. Example Conference on Representation Learning. doi:10.5555/example.0004.",
+        "complete": true
+      },
+      {
+        "ref_id": "R5",
+        "label": "[5]",
+        "text": "P. Laurent, K. Ito. (2019). A survey of molecular descriptors and learned representations. Example Reviews in Computational Science. doi:10.5555/example.0005.",
+        "complete": true
+      }
+    ]
+  },
+  "references": [
+    {
+      "ref_id": "R2",
+      "label": "[1]",
+      "text": "L. Okafor, S. Patel. (2022). Scaffold-aware evaluation of graph models for drug discovery. Proceedings of the Example ML Conference. doi:10.5555/example.0002.",
+      "complete": true
+    },
+    {
+      "ref_id": "R3",
+      "label": "[2]",
+      "text": "H. Nakamura, J. Silva. (2020). Uncertainty estimation for molecular property models. Example Journal of Cheminformatics. doi:10.5555/example.0003.",
+      "complete": true
+    },
+    {
+      "ref_id": "R1",
+      "label": "[3]",
+      "text": "A. Rivera, M. Chen. (2021). Message passing networks for molecular property regression. Journal of Example Chemistry. doi:10.5555/example.0001.",
+      "complete": true
+    },
+    {
+      "ref_id": "R4",
+      "label": "[4]",
+      "text": "T. Berg, R. Ali. (2023). Contrastive pretraining for molecular representations. Example Conference on Representation Learning. doi:10.5555/example.0004.",
+      "complete": true
+    },
+    {
+      "ref_id": "R5",
+      "label": "[5]",
+      "text": "P. Laurent, K. Ito. (2019). A survey of molecular descriptors and learned representations. Example Reviews in Computational Science. doi:10.5555/example.0005.",
+      "complete": true
+    }
+  ],
+  "provenance": [
+    {
+      "claim_id": null,
+      "section": "background",
+      "text": "The concrete problem this paper addresses is: Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed. The background statements below are traceable to supplied sources and establish why this problem remains open. (author synthesis)",
+      "source": {
+        "gap_id": "G1",
+        "basis": "explicit gap supplied in case input"
+      },
+      "citation_ids": [],
+      "citation_basis": "restates a supplied/derived gap or reference problem (framing, not an empirical claim)",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S1",
+      "section": "background",
+      "text": "Scaffold splits expose generalization failures that random splits can hide [1].",
+      "source": {
+        "fact_id": "F1",
+        "material_id": null,
+        "location": "background.txt"
+      },
+      "citation_ids": [
+        "R2"
+      ],
+      "citation_basis": "explicit citation field in structured fact",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "S2",
+      "section": "background",
+      "text": "Calibration is rarely reported alongside accuracy in molecular benchmarks [2].",
+      "source": {
+        "fact_id": "F2",
+        "material_id": null,
+        "location": "synthesis note"
+      },
+      "citation_ids": [
+        "R3"
+      ],
+      "citation_basis": "explicit citation field in structured fact",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "S3",
+      "section": "background",
+      "text": "These issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.",
+      "source": {
+        "fact_id": "F7",
+        "material_id": "M1",
+        "location": "background.txt : sentence 5"
+      },
+      "citation_ids": [],
+      "citation_basis": "no citation bound",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S4",
+      "section": "related_work",
+      "text": "Cited works in this route: [3] Rivera (2021); [4] Berg (2023).",
+      "source": {
+        "reference_ids": [
+          "R1",
+          "R4"
+        ],
+        "location": "reference metadata"
+      },
+      "citation_ids": [
+        "R1",
+        "R4"
+      ],
+      "citation_basis": "group citation anchor for grouped works",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "Within this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)",
+      "source": {
+        "reference_ids": [
+          "R1",
+          "R4"
+        ],
+        "location": "reference metadata fields"
+      },
+      "citation_ids": [
+        "R1",
+        "R4"
+      ],
+      "citation_basis": "route-level synthesis of supplied metadata fields (derived, not empirical)",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "On problem setting, [3] targets molecular property regression, whereas [4] targets label scarcity.",
+      "source": {
+        "reference_ids": [
+          "R1",
+          "R4"
+        ],
+        "location": "reference problem fields",
+        "dimension": "problem"
+      },
+      "citation_ids": [
+        "R1",
+        "R4"
+      ],
+      "citation_basis": "comparison of supplied problem fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "On the reported evaluation setting, [3] uses random split, one benchmark, MAE, whereas [4] uses random split, three benchmarks, MAE.",
+      "source": {
+        "reference_ids": [
+          "R1",
+          "R4"
+        ],
+        "location": "reference data/evaluation fields",
+        "dimension": "data_eval"
+      },
+      "citation_ids": [
+        "R1",
+        "R4"
+      ],
+      "citation_basis": "comparison of supplied evaluation fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "On method route, [3] uses graph neural network / message passing, whereas [4] uses self-supervised representation learning.",
+      "source": {
+        "reference_ids": [
+          "R1",
+          "R4"
+        ],
+        "location": "reference method fields",
+        "dimension": "method"
+      },
+      "citation_ids": [
+        "R1",
+        "R4"
+      ],
+      "citation_basis": "comparison of supplied method fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "Their stated limitations differ: [3] reports Evaluation uses random splits only, so unseen-scaffold generalization is not tested; [4] reports Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported.",
+      "source": {
+        "reference_ids": [
+          "R1",
+          "R4"
+        ],
+        "location": "reference limitation fields",
+        "dimension": "limitation"
+      },
+      "citation_ids": [
+        "R1",
+        "R4"
+      ],
+      "citation_basis": "comparison of supplied limitation fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "S5",
+      "section": "related_work",
+      "text": "Cited works in this route: [1] Okafor (2022); [5] Laurent (2019).",
+      "source": {
+        "reference_ids": [
+          "R2",
+          "R5"
+        ],
+        "location": "reference metadata"
+      },
+      "citation_ids": [
+        "R2",
+        "R5"
+      ],
+      "citation_basis": "group citation anchor for grouped works",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "Within this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)",
+      "source": {
+        "reference_ids": [
+          "R2",
+          "R5"
+        ],
+        "location": "reference metadata fields"
+      },
+      "citation_ids": [
+        "R2",
+        "R5"
+      ],
+      "citation_basis": "route-level synthesis of supplied metadata fields (derived, not empirical)",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "On problem setting, [1] targets model evaluation under distribution shift, whereas [5] targets representation choice.",
+      "source": {
+        "reference_ids": [
+          "R2",
+          "R5"
+        ],
+        "location": "reference problem fields",
+        "dimension": "problem"
+      },
+      "citation_ids": [
+        "R2",
+        "R5"
+      ],
+      "citation_basis": "comparison of supplied problem fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "On the reported evaluation setting, [1] uses scaffold split, multiple benchmarks, classification metrics, whereas [5] uses qualitative comparison across studies.",
+      "source": {
+        "reference_ids": [
+          "R2",
+          "R5"
+        ],
+        "location": "reference data/evaluation fields",
+        "dimension": "data_eval"
+      },
+      "citation_ids": [
+        "R2",
+        "R5"
+      ],
+      "citation_basis": "comparison of supplied evaluation fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "On method route, [1] uses empirical benchmark, whereas [5] uses survey / review.",
+      "source": {
+        "reference_ids": [
+          "R2",
+          "R5"
+        ],
+        "location": "reference method fields",
+        "dimension": "method"
+      },
+      "citation_ids": [
+        "R2",
+        "R5"
+      ],
+      "citation_basis": "comparison of supplied method fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "Their stated limitations differ: [1] reports The benchmark covers classification only and does not evaluate regression calibration; [5] reports Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison.",
+      "source": {
+        "reference_ids": [
+          "R2",
+          "R5"
+        ],
+        "location": "reference limitation fields",
+        "dimension": "limitation"
+      },
+      "citation_ids": [
+        "R2",
+        "R5"
+      ],
+      "citation_basis": "comparison of supplied limitation fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "S6",
+      "section": "related_work",
+      "text": "[2] H. Nakamura, J. Silva (2020), \"Uncertainty estimation for molecular property models\"; problem: calibration and uncertainty; method route: probabilistic / ensemble uncertainty; data/evaluation: random split, calibration error; stated limitation: Ensemble methods increase training and inference cost, limiting deployment at scale.",
+      "source": {
+        "reference_id": "R3",
+        "location": "reference metadata",
+        "title": "Uncertainty estimation for molecular property models"
+      },
+      "citation_ids": [
+        "R3"
+      ],
+      "citation_basis": "reference is the subject of this sentence",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "S7",
+      "section": "research_gap",
+      "text": "Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.",
+      "source": {
+        "gap_id": "G1",
+        "locations": [],
+        "basis": "explicit gap supplied in case input"
+      },
+      "citation_ids": [],
+      "citation_basis": "explicit gap supplied in case input",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "research_gap",
+      "text": "This gap is addressed by C1, which states: We propose a scaffold-aware graph encoder that combines message passing with a calibration head. (author synthesis)",
+      "source": {
+        "gap_id": "G1",
+        "contribution_id": "C1",
+        "locations": []
+      },
+      "citation_ids": [],
+      "citation_basis": "author synthesis linking a supplied gap to a supplied contribution",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S8",
+      "section": "research_gap",
+      "text": "Derived from the cited limitation: Evaluation uses random splits only, so unseen-scaffold generalization is not tested. [3]",
+      "source": {
+        "gap_id": "G2",
+        "locations": [
+          "reference.limitations field"
+        ],
+        "basis": "derived from limitation statements in cited reference metadata"
+      },
+      "citation_ids": [
+        "R1"
+      ],
+      "citation_basis": "derived from limitation statements in cited reference metadata",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": null,
+      "section": "research_gap",
+      "text": "This gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)",
+      "source": {
+        "gap_id": "G2",
+        "contribution_id": "C2",
+        "locations": [
+          "reference.limitations field"
+        ]
+      },
+      "citation_ids": [
+        "R1"
+      ],
+      "citation_basis": "author synthesis linking a supplied gap to a supplied contribution",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S9",
+      "section": "research_gap",
+      "text": "Derived from the cited limitation: The benchmark covers classification only and does not evaluate regression calibration. [1]",
+      "source": {
+        "gap_id": "G3",
+        "locations": [
+          "reference.limitations field"
+        ],
+        "basis": "derived from limitation statements in cited reference metadata"
+      },
+      "citation_ids": [
+        "R2"
+      ],
+      "citation_basis": "derived from limitation statements in cited reference metadata",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": null,
+      "section": "research_gap",
+      "text": "This gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)",
+      "source": {
+        "gap_id": "G3",
+        "contribution_id": "C2",
+        "locations": [
+          "reference.limitations field"
+        ]
+      },
+      "citation_ids": [
+        "R2"
+      ],
+      "citation_basis": "author synthesis linking a supplied gap to a supplied contribution",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S10",
+      "section": "research_gap",
+      "text": "Derived from the cited limitation: It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks. [1]",
+      "source": {
+        "gap_id": "G4",
+        "locations": [
+          "reference.abstract"
+        ],
+        "basis": "derived from limitation statements in cited reference metadata"
+      },
+      "citation_ids": [
+        "R2"
+      ],
+      "citation_basis": "derived from limitation statements in cited reference metadata",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": null,
+      "section": "research_gap",
+      "text": "This gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)",
+      "source": {
+        "gap_id": "G4",
+        "contribution_id": "C2",
+        "locations": [
+          "reference.abstract"
+        ]
+      },
+      "citation_ids": [
+        "R2"
+      ],
+      "citation_basis": "author synthesis linking a supplied gap to a supplied contribution",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S11",
+      "section": "research_gap",
+      "text": "Derived from the cited limitation: Ensemble methods increase training and inference cost, limiting deployment at scale. [2]",
+      "source": {
+        "gap_id": "G5",
+        "locations": [
+          "reference.limitations field"
+        ],
+        "basis": "derived from limitation statements in cited reference metadata"
+      },
+      "citation_ids": [
+        "R3"
+      ],
+      "citation_basis": "derived from limitation statements in cited reference metadata",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S12",
+      "section": "research_gap",
+      "text": "Derived from the cited limitation: Ensembles improve calibration but are expensive to train and deploy. [2]",
+      "source": {
+        "gap_id": "G6",
+        "locations": [
+          "reference.abstract"
+        ],
+        "basis": "derived from limitation statements in cited reference metadata"
+      },
+      "citation_ids": [
+        "R3"
+      ],
+      "citation_basis": "derived from limitation statements in cited reference metadata",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": null,
+      "section": "research_gap",
+      "text": "This gap is addressed by C3, which states: We show that removing the calibration head increases expected calibration error in ablation. (author synthesis)",
+      "source": {
+        "gap_id": "G6",
+        "contribution_id": "C3",
+        "locations": [
+          "reference.abstract"
+        ]
+      },
+      "citation_ids": [
+        "R3"
+      ],
+      "citation_basis": "author synthesis linking a supplied gap to a supplied contribution",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S13",
+      "section": "contributions",
+      "text": "C1. We propose a scaffold-aware graph encoder that combines message passing with a calibration head. Evidence: Figure 1: \"Model architecture Scaffold-aware graph encoder with message passing and a calibration head.\"; method statement F8: \"We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ...\".",
+      "source": {
+        "contribution_id": "C1",
+        "source": "explicit contributions in case input",
+        "evidence_units": [
+          "E1",
+          "E7"
+        ]
+      },
+      "citation_ids": [],
+      "citation_basis": "contribution statement supplied by case input",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "S14",
+      "section": "contributions",
+      "text": "C2. We evaluate the model under both scaffold and random splits on three public benchmarks. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F10: \"We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ...\".",
+      "source": {
+        "contribution_id": "C2",
+        "source": "explicit contributions in case input",
+        "evidence_units": [
+          "E2",
+          "E3"
+        ]
+      },
+      "citation_ids": [],
+      "citation_basis": "contribution statement supplied by case input",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "S15",
+      "section": "contributions",
+      "text": "C3. We show that removing the calibration head increases expected calibration error in ablation. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F12: \"The ablation removing the calibration head increases calibration error, which supports the role of that component.\".",
+      "source": {
+        "contribution_id": "C3",
+        "source": "explicit contributions in case input",
+        "evidence_units": [
+          "E2",
+          "E5"
+        ]
+      },
+      "citation_ids": [],
+      "citation_basis": "contribution statement supplied by case input",
+      "confidence": "high"
+    }
+  ],
+  "fact_source_map": [
+    {
+      "fact_id": "F1",
+      "text": "Scaffold splits expose generalization failures that random splits can hide [2].",
+      "location": "background.txt",
+      "material_id": null,
+      "bound_citations": [
+        "R2"
+      ],
+      "citation_basis": "explicit citation field in structured fact",
+      "used_in_claims": [
+        "S1"
+      ],
+      "kind": "explicit_fact"
+    },
+    {
+      "fact_id": "F2",
+      "text": "Calibration is rarely reported alongside accuracy in molecular benchmarks.",
+      "location": "synthesis note",
+      "material_id": null,
+      "bound_citations": [
+        "R3"
+      ],
+      "citation_basis": "explicit citation field in structured fact",
+      "used_in_claims": [
+        "S2"
+      ],
+      "kind": "explicit_fact"
+    },
+    {
+      "fact_id": "F4",
+      "text": "Graph neural networks (GNNs) have become a common approach because they can consume molecular graphs directly and learn task-specific representations [1], [2].",
+      "location": "background.txt : sentence 2",
+      "material_id": "M1",
+      "bound_citations": [
+        "R1",
+        "R2"
+      ],
+      "citation_basis": "explicit citation marker in source",
+      "used_in_claims": [],
+      "kind": "material_sentence"
+    },
+    {
+      "fact_id": "F5",
+      "text": "However, reported gains are often sensitive to scaffold splits, and many models degrade when the test set contains unseen scaffolds.",
+      "location": "background.txt : sentence 3",
+      "material_id": "M1",
+      "bound_citations": [
+        "R2"
+      ],
+      "citation_basis": "lexical similarity to reference metadata (top=0.30)",
+      "used_in_claims": [],
+      "kind": "material_sentence"
+    },
+    {
+      "fact_id": "F7",
+      "text": "These issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.",
+      "location": "background.txt : sentence 5",
+      "material_id": "M1",
+      "bound_citations": [],
+      "citation_basis": "",
+      "used_in_claims": [
+        "S3"
+      ],
+      "kind": "material_sentence"
+    }
+  ],
+  "source_map": [
+    {
+      "claim_id": null,
+      "section": "background",
+      "text": "The concrete problem this paper addresses is: Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed. The background statements below are traceable to supplied sources and establish why this problem remains open. (author synthesis)",
+      "source": {
+        "gap_id": "G1",
+        "basis": "explicit gap supplied in case input"
+      },
+      "citation_ids": [],
+      "citation_basis": "restates a supplied/derived gap or reference problem (framing, not an empirical claim)",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S1",
+      "section": "background",
+      "text": "Scaffold splits expose generalization failures that random splits can hide [1].",
+      "source": {
+        "fact_id": "F1",
+        "material_id": null,
+        "location": "background.txt"
+      },
+      "citation_ids": [
+        "R2"
+      ],
+      "citation_basis": "explicit citation field in structured fact",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "S2",
+      "section": "background",
+      "text": "Calibration is rarely reported alongside accuracy in molecular benchmarks [2].",
+      "source": {
+        "fact_id": "F2",
+        "material_id": null,
+        "location": "synthesis note"
+      },
+      "citation_ids": [
+        "R3"
+      ],
+      "citation_basis": "explicit citation field in structured fact",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "S3",
+      "section": "background",
+      "text": "These issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.",
+      "source": {
+        "fact_id": "F7",
+        "material_id": "M1",
+        "location": "background.txt : sentence 5"
+      },
+      "citation_ids": [],
+      "citation_basis": "no citation bound",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S4",
+      "section": "related_work",
+      "text": "Cited works in this route: [3] Rivera (2021); [4] Berg (2023).",
+      "source": {
+        "reference_ids": [
+          "R1",
+          "R4"
+        ],
+        "location": "reference metadata"
+      },
+      "citation_ids": [
+        "R1",
+        "R4"
+      ],
+      "citation_basis": "group citation anchor for grouped works",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "Within this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)",
+      "source": {
+        "reference_ids": [
+          "R1",
+          "R4"
+        ],
+        "location": "reference metadata fields"
+      },
+      "citation_ids": [
+        "R1",
+        "R4"
+      ],
+      "citation_basis": "route-level synthesis of supplied metadata fields (derived, not empirical)",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "On problem setting, [3] targets molecular property regression, whereas [4] targets label scarcity.",
+      "source": {
+        "reference_ids": [
+          "R1",
+          "R4"
+        ],
+        "location": "reference problem fields",
+        "dimension": "problem"
+      },
+      "citation_ids": [
+        "R1",
+        "R4"
+      ],
+      "citation_basis": "comparison of supplied problem fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "On the reported evaluation setting, [3] uses random split, one benchmark, MAE, whereas [4] uses random split, three benchmarks, MAE.",
+      "source": {
+        "reference_ids": [
+          "R1",
+          "R4"
+        ],
+        "location": "reference data/evaluation fields",
+        "dimension": "data_eval"
+      },
+      "citation_ids": [
+        "R1",
+        "R4"
+      ],
+      "citation_basis": "comparison of supplied evaluation fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "On method route, [3] uses graph neural network / message passing, whereas [4] uses self-supervised representation learning.",
+      "source": {
+        "reference_ids": [
+          "R1",
+          "R4"
+        ],
+        "location": "reference method fields",
+        "dimension": "method"
+      },
+      "citation_ids": [
+        "R1",
+        "R4"
+      ],
+      "citation_basis": "comparison of supplied method fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "Their stated limitations differ: [3] reports Evaluation uses random splits only, so unseen-scaffold generalization is not tested; [4] reports Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported.",
+      "source": {
+        "reference_ids": [
+          "R1",
+          "R4"
+        ],
+        "location": "reference limitation fields",
+        "dimension": "limitation"
+      },
+      "citation_ids": [
+        "R1",
+        "R4"
+      ],
+      "citation_basis": "comparison of supplied limitation fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "S5",
+      "section": "related_work",
+      "text": "Cited works in this route: [1] Okafor (2022); [5] Laurent (2019).",
+      "source": {
+        "reference_ids": [
+          "R2",
+          "R5"
+        ],
+        "location": "reference metadata"
+      },
+      "citation_ids": [
+        "R2",
+        "R5"
+      ],
+      "citation_basis": "group citation anchor for grouped works",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "Within this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)",
+      "source": {
+        "reference_ids": [
+          "R2",
+          "R5"
+        ],
+        "location": "reference metadata fields"
+      },
+      "citation_ids": [
+        "R2",
+        "R5"
+      ],
+      "citation_basis": "route-level synthesis of supplied metadata fields (derived, not empirical)",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "On problem setting, [1] targets model evaluation under distribution shift, whereas [5] targets representation choice.",
+      "source": {
+        "reference_ids": [
+          "R2",
+          "R5"
+        ],
+        "location": "reference problem fields",
+        "dimension": "problem"
+      },
+      "citation_ids": [
+        "R2",
+        "R5"
+      ],
+      "citation_basis": "comparison of supplied problem fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "On the reported evaluation setting, [1] uses scaffold split, multiple benchmarks, classification metrics, whereas [5] uses qualitative comparison across studies.",
+      "source": {
+        "reference_ids": [
+          "R2",
+          "R5"
+        ],
+        "location": "reference data/evaluation fields",
+        "dimension": "data_eval"
+      },
+      "citation_ids": [
+        "R2",
+        "R5"
+      ],
+      "citation_basis": "comparison of supplied evaluation fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "On method route, [1] uses empirical benchmark, whereas [5] uses survey / review.",
+      "source": {
+        "reference_ids": [
+          "R2",
+          "R5"
+        ],
+        "location": "reference method fields",
+        "dimension": "method"
+      },
+      "citation_ids": [
+        "R2",
+        "R5"
+      ],
+      "citation_basis": "comparison of supplied method fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "related_work",
+      "text": "Their stated limitations differ: [1] reports The benchmark covers classification only and does not evaluate regression calibration; [5] reports Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison.",
+      "source": {
+        "reference_ids": [
+          "R2",
+          "R5"
+        ],
+        "location": "reference limitation fields",
+        "dimension": "limitation"
+      },
+      "citation_ids": [
+        "R2",
+        "R5"
+      ],
+      "citation_basis": "comparison of supplied limitation fields",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "S6",
+      "section": "related_work",
+      "text": "[2] H. Nakamura, J. Silva (2020), \"Uncertainty estimation for molecular property models\"; problem: calibration and uncertainty; method route: probabilistic / ensemble uncertainty; data/evaluation: random split, calibration error; stated limitation: Ensemble methods increase training and inference cost, limiting deployment at scale.",
+      "source": {
+        "reference_id": "R3",
+        "location": "reference metadata",
+        "title": "Uncertainty estimation for molecular property models"
+      },
+      "citation_ids": [
+        "R3"
+      ],
+      "citation_basis": "reference is the subject of this sentence",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "S7",
+      "section": "research_gap",
+      "text": "Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.",
+      "source": {
+        "gap_id": "G1",
+        "locations": [],
+        "basis": "explicit gap supplied in case input"
+      },
+      "citation_ids": [],
+      "citation_basis": "explicit gap supplied in case input",
+      "confidence": "high"
+    },
+    {
+      "claim_id": null,
+      "section": "research_gap",
+      "text": "This gap is addressed by C1, which states: We propose a scaffold-aware graph encoder that combines message passing with a calibration head. (author synthesis)",
+      "source": {
+        "gap_id": "G1",
+        "contribution_id": "C1",
+        "locations": []
+      },
+      "citation_ids": [],
+      "citation_basis": "author synthesis linking a supplied gap to a supplied contribution",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S8",
+      "section": "research_gap",
+      "text": "Derived from the cited limitation: Evaluation uses random splits only, so unseen-scaffold generalization is not tested. [3]",
+      "source": {
+        "gap_id": "G2",
+        "locations": [
+          "reference.limitations field"
+        ],
+        "basis": "derived from limitation statements in cited reference metadata"
+      },
+      "citation_ids": [
+        "R1"
+      ],
+      "citation_basis": "derived from limitation statements in cited reference metadata",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": null,
+      "section": "research_gap",
+      "text": "This gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)",
+      "source": {
+        "gap_id": "G2",
+        "contribution_id": "C2",
+        "locations": [
+          "reference.limitations field"
+        ]
+      },
+      "citation_ids": [
+        "R1"
+      ],
+      "citation_basis": "author synthesis linking a supplied gap to a supplied contribution",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S9",
+      "section": "research_gap",
+      "text": "Derived from the cited limitation: The benchmark covers classification only and does not evaluate regression calibration. [1]",
+      "source": {
+        "gap_id": "G3",
+        "locations": [
+          "reference.limitations field"
+        ],
+        "basis": "derived from limitation statements in cited reference metadata"
+      },
+      "citation_ids": [
+        "R2"
+      ],
+      "citation_basis": "derived from limitation statements in cited reference metadata",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": null,
+      "section": "research_gap",
+      "text": "This gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)",
+      "source": {
+        "gap_id": "G3",
+        "contribution_id": "C2",
+        "locations": [
+          "reference.limitations field"
+        ]
+      },
+      "citation_ids": [
+        "R2"
+      ],
+      "citation_basis": "author synthesis linking a supplied gap to a supplied contribution",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S10",
+      "section": "research_gap",
+      "text": "Derived from the cited limitation: It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks. [1]",
+      "source": {
+        "gap_id": "G4",
+        "locations": [
+          "reference.abstract"
+        ],
+        "basis": "derived from limitation statements in cited reference metadata"
+      },
+      "citation_ids": [
+        "R2"
+      ],
+      "citation_basis": "derived from limitation statements in cited reference metadata",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": null,
+      "section": "research_gap",
+      "text": "This gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)",
+      "source": {
+        "gap_id": "G4",
+        "contribution_id": "C2",
+        "locations": [
+          "reference.abstract"
+        ]
+      },
+      "citation_ids": [
+        "R2"
+      ],
+      "citation_basis": "author synthesis linking a supplied gap to a supplied contribution",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S11",
+      "section": "research_gap",
+      "text": "Derived from the cited limitation: Ensemble methods increase training and inference cost, limiting deployment at scale. [2]",
+      "source": {
+        "gap_id": "G5",
+        "locations": [
+          "reference.limitations field"
+        ],
+        "basis": "derived from limitation statements in cited reference metadata"
+      },
+      "citation_ids": [
+        "R3"
+      ],
+      "citation_basis": "derived from limitation statements in cited reference metadata",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S12",
+      "section": "research_gap",
+      "text": "Derived from the cited limitation: Ensembles improve calibration but are expensive to train and deploy. [2]",
+      "source": {
+        "gap_id": "G6",
+        "locations": [
+          "reference.abstract"
+        ],
+        "basis": "derived from limitation statements in cited reference metadata"
+      },
+      "citation_ids": [
+        "R3"
+      ],
+      "citation_basis": "derived from limitation statements in cited reference metadata",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": null,
+      "section": "research_gap",
+      "text": "This gap is addressed by C3, which states: We show that removing the calibration head increases expected calibration error in ablation. (author synthesis)",
+      "source": {
+        "gap_id": "G6",
+        "contribution_id": "C3",
+        "locations": [
+          "reference.abstract"
+        ]
+      },
+      "citation_ids": [
+        "R3"
+      ],
+      "citation_basis": "author synthesis linking a supplied gap to a supplied contribution",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S13",
+      "section": "contributions",
+      "text": "C1. We propose a scaffold-aware graph encoder that combines message passing with a calibration head. Evidence: Figure 1: \"Model architecture Scaffold-aware graph encoder with message passing and a calibration head.\"; method statement F8: \"We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ...\".",
+      "source": {
+        "contribution_id": "C1",
+        "source": "explicit contributions in case input",
+        "evidence_units": [
+          "E1",
+          "E7"
+        ]
+      },
+      "citation_ids": [],
+      "citation_basis": "contribution statement supplied by case input",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "S14",
+      "section": "contributions",
+      "text": "C2. We evaluate the model under both scaffold and random splits on three public benchmarks. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F10: \"We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ...\".",
+      "source": {
+        "contribution_id": "C2",
+        "source": "explicit contributions in case input",
+        "evidence_units": [
+          "E2",
+          "E3"
+        ]
+      },
+      "citation_ids": [],
+      "citation_basis": "contribution statement supplied by case input",
+      "confidence": "high"
+    },
+    {
+      "claim_id": "S15",
+      "section": "contributions",
+      "text": "C3. We show that removing the calibration head increases expected calibration error in ablation. Evidence: Table 1: \"Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split.\"; reported result F12: \"The ablation removing the calibration head increases calibration error, which supports the role of that component.\".",
+      "source": {
+        "contribution_id": "C3",
+        "source": "explicit contributions in case input",
+        "evidence_units": [
+          "E2",
+          "E5"
+        ]
+      },
+      "citation_ids": [],
+      "citation_basis": "contribution statement supplied by case input",
+      "confidence": "high"
+    }
+  ],
+  "sources": [
+    {
+      "fact_id": "F1",
+      "text": "Scaffold splits expose generalization failures that random splits can hide [2].",
+      "location": "background.txt",
+      "material_id": null,
+      "bound_citations": [
+        "R2"
+      ],
+      "citation_basis": "explicit citation field in structured fact",
+      "used_in_claims": [
+        "S1"
+      ],
+      "kind": "explicit_fact"
+    },
+    {
+      "fact_id": "F2",
+      "text": "Calibration is rarely reported alongside accuracy in molecular benchmarks.",
+      "location": "synthesis note",
+      "material_id": null,
+      "bound_citations": [
+        "R3"
+      ],
+      "citation_basis": "explicit citation field in structured fact",
+      "used_in_claims": [
+        "S2"
+      ],
+      "kind": "explicit_fact"
+    },
+    {
+      "fact_id": "F4",
+      "text": "Graph neural networks (GNNs) have become a common approach because they can consume molecular graphs directly and learn task-specific representations [1], [2].",
+      "location": "background.txt : sentence 2",
+      "material_id": "M1",
+      "bound_citations": [
+        "R1",
+        "R2"
+      ],
+      "citation_basis": "explicit citation marker in source",
+      "used_in_claims": [],
+      "kind": "material_sentence"
+    },
+    {
+      "fact_id": "F5",
+      "text": "However, reported gains are often sensitive to scaffold splits, and many models degrade when the test set contains unseen scaffolds.",
+      "location": "background.txt : sentence 3",
+      "material_id": "M1",
+      "bound_citations": [
+        "R2"
+      ],
+      "citation_basis": "lexical similarity to reference metadata (top=0.30)",
+      "used_in_claims": [],
+      "kind": "material_sentence"
+    },
+    {
+      "fact_id": "F7",
+      "text": "These issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.",
+      "location": "background.txt : sentence 5",
+      "material_id": "M1",
+      "bound_citations": [],
+      "citation_basis": "",
+      "used_in_claims": [
+        "S3"
+      ],
+      "kind": "material_sentence"
+    }
+  ],
+  "citation_coverage": {
+    "total_references": 5,
+    "cited_references": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5"
+    ],
+    "uncited_references": [],
+    "coverage_rate": 1.0,
+    "orphan_citations": [],
+    "year_span": {
+      "min": 2019,
+      "max": 2023
+    },
+    "routes": [
+      "deep-learning",
+      "empirical-benchmark",
+      "statistical-model"
+    ],
+    "representative_works": [
+      {
+        "route": "deep-learning",
+        "ref_id": "R4",
+        "title": "Contrastive pretraining for molecular representations",
+        "year": "2023"
+      },
+      {
+        "route": "empirical-benchmark",
+        "ref_id": "R2",
+        "title": "Scaffold-aware evaluation of graph models for drug discovery",
+        "year": "2022"
+      },
+      {
+        "route": "statistical-model",
+        "ref_id": "R3",
+        "title": "Uncertainty estimation for molecular property models",
+        "year": "2020"
+      }
+    ],
+    "metadata_complete_count": 5,
+    "items": [
+      {
+        "ref_id": "R1",
+        "label": "[3]",
+        "cited": true,
+        "route": "deep-learning",
+        "title": "Message passing networks for molecular property regression",
+        "authors": "A. Rivera, M. Chen",
+        "year": "2021",
+        "venue": "Journal of Example Chemistry",
+        "doi": "10.5555/example.0001",
+        "metadata_complete": true,
+        "metadata_missing": []
+      },
+      {
+        "ref_id": "R2",
+        "label": "[1]",
+        "cited": true,
+        "route": "empirical-benchmark",
+        "title": "Scaffold-aware evaluation of graph models for drug discovery",
+        "authors": "L. Okafor, S. Patel",
+        "year": "2022",
+        "venue": "Proceedings of the Example ML Conference",
+        "doi": "10.5555/example.0002",
+        "metadata_complete": true,
+        "metadata_missing": []
+      },
+      {
+        "ref_id": "R3",
+        "label": "[2]",
+        "cited": true,
+        "route": "statistical-model",
+        "title": "Uncertainty estimation for molecular property models",
+        "authors": "H. Nakamura, J. Silva",
+        "year": "2020",
+        "venue": "Example Journal of Cheminformatics",
+        "doi": "10.5555/example.0003",
+        "metadata_complete": true,
+        "metadata_missing": []
+      },
+      {
+        "ref_id": "R4",
+        "label": "[4]",
+        "cited": true,
+        "route": "deep-learning",
+        "title": "Contrastive pretraining for molecular representations",
+        "authors": "T. Berg, R. Ali",
+        "year": "2023",
+        "venue": "Example Conference on Representation Learning",
+        "doi": "10.5555/example.0004",
+        "metadata_complete": true,
+        "metadata_missing": []
+      },
+      {
+        "ref_id": "R5",
+        "label": "[5]",
+        "cited": true,
+        "route": "empirical-benchmark",
+        "title": "A survey of molecular descriptors and learned representations",
+        "authors": "P. Laurent, K. Ito",
+        "year": "2019",
+        "venue": "Example Reviews in Computational Science",
+        "doi": "10.5555/example.0005",
+        "metadata_complete": true,
+        "metadata_missing": []
+      }
+    ]
+  },
+  "citations": [
+    {
+      "ref_id": "R1",
+      "label": "[3]",
+      "cited": true,
+      "route": "deep-learning",
+      "title": "Message passing networks for molecular property regression",
+      "authors": "A. Rivera, M. Chen",
+      "year": "2021",
+      "venue": "Journal of Example Chemistry",
+      "doi": "10.5555/example.0001",
+      "metadata_complete": true,
+      "metadata_missing": []
+    },
+    {
+      "ref_id": "R2",
+      "label": "[1]",
+      "cited": true,
+      "route": "empirical-benchmark",
+      "title": "Scaffold-aware evaluation of graph models for drug discovery",
+      "authors": "L. Okafor, S. Patel",
+      "year": "2022",
+      "venue": "Proceedings of the Example ML Conference",
+      "doi": "10.5555/example.0002",
+      "metadata_complete": true,
+      "metadata_missing": []
+    },
+    {
+      "ref_id": "R3",
+      "label": "[2]",
+      "cited": true,
+      "route": "statistical-model",
+      "title": "Uncertainty estimation for molecular property models",
+      "authors": "H. Nakamura, J. Silva",
+      "year": "2020",
+      "venue": "Example Journal of Cheminformatics",
+      "doi": "10.5555/example.0003",
+      "metadata_complete": true,
+      "metadata_missing": []
+    },
+    {
+      "ref_id": "R4",
+      "label": "[4]",
+      "cited": true,
+      "route": "deep-learning",
+      "title": "Contrastive pretraining for molecular representations",
+      "authors": "T. Berg, R. Ali",
+      "year": "2023",
+      "venue": "Example Conference on Representation Learning",
+      "doi": "10.5555/example.0004",
+      "metadata_complete": true,
+      "metadata_missing": []
+    },
+    {
+      "ref_id": "R5",
+      "label": "[5]",
+      "cited": true,
+      "route": "empirical-benchmark",
+      "title": "A survey of molecular descriptors and learned representations",
+      "authors": "P. Laurent, K. Ito",
+      "year": "2019",
+      "venue": "Example Reviews in Computational Science",
+      "doi": "10.5555/example.0005",
+      "metadata_complete": true,
+      "metadata_missing": []
+    }
+  ],
+  "works": [
+    {
+      "work_key": "R1",
+      "title": "Message passing networks for molecular property regression",
+      "authors": "A. Rivera, M. Chen",
+      "year": "2021",
+      "venue": "Journal of Example Chemistry",
+      "doi": "10.5555/example.0001",
+      "route": "deep-learning",
+      "claim": "The authors train message passing networks on atom-level graphs and report lower error than descriptor baselines. The evaluation uses random splits and a single benchmark.",
+      "problem": "molecular property regression",
+      "method": "graph neural network / message passing",
+      "data_eval": "random split, one benchmark, MAE",
+      "limitations": "Evaluation uses random splits only, so unseen-scaffold generalization is not tested.",
+      "anchor": "reference metadata",
+      "locator": "reference R1",
+      "metadata_complete": true
+    },
+    {
+      "work_key": "R2",
+      "title": "Scaffold-aware evaluation of graph models for drug discovery",
+      "authors": "L. Okafor, S. Patel",
+      "year": "2022",
+      "venue": "Proceedings of the Example ML Conference",
+      "doi": "10.5555/example.0002",
+      "route": "empirical-benchmark",
+      "claim": "This study benchmarks several graph models under scaffold and random splits. It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks.",
+      "problem": "model evaluation under distribution shift",
+      "method": "empirical benchmark",
+      "data_eval": "scaffold split, multiple benchmarks, classification metrics",
+      "limitations": "The benchmark covers classification only and does not evaluate regression calibration.",
+      "anchor": "reference metadata",
+      "locator": "reference R2",
+      "metadata_complete": true
+    },
+    {
+      "work_key": "R3",
+      "title": "Uncertainty estimation for molecular property models",
+      "authors": "H. Nakamura, J. Silva",
+      "year": "2020",
+      "venue": "Example Journal of Cheminformatics",
+      "doi": "10.5555/example.0003",
+      "route": "statistical-model",
+      "claim": "The paper compares Bayesian and ensemble uncertainty estimates on molecular datasets. Ensembles improve calibration but are expensive to train and deploy.",
+      "problem": "calibration and uncertainty",
+      "method": "probabilistic / ensemble uncertainty",
+      "data_eval": "random split, calibration error",
+      "limitations": "Ensemble methods increase training and inference cost, limiting deployment at scale.",
+      "anchor": "reference metadata",
+      "locator": "reference R3",
+      "metadata_complete": true
+    },
+    {
+      "work_key": "R4",
+      "title": "Contrastive pretraining for molecular representations",
+      "authors": "T. Berg, R. Ali",
+      "year": "2023",
+      "venue": "Example Conference on Representation Learning",
+      "doi": "10.5555/example.0004",
+      "route": "deep-learning",
+      "claim": "Contrastive pretraining improves downstream molecular property prediction when labelled data are scarce. The gains are uneven across benchmarks and depend on augmentation choices.",
+      "problem": "label scarcity",
+      "method": "self-supervised representation learning",
+      "data_eval": "random split, three benchmarks, MAE",
+      "limitations": "Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported.",
+      "anchor": "reference metadata",
+      "locator": "reference R4",
+      "metadata_complete": true
+    },
+    {
+      "work_key": "R5",
+      "title": "A survey of molecular descriptors and learned representations",
+      "authors": "P. Laurent, K. Ito",
+      "year": "2019",
+      "venue": "Example Reviews in Computational Science",
+      "doi": "10.5555/example.0005",
+      "route": "empirical-benchmark",
+      "claim": "This survey compares descriptor-based and learned representations for molecular tasks. It notes that results are hard to compare because evaluation protocols differ across studies.",
+      "problem": "representation choice",
+      "method": "survey / review",
+      "data_eval": "qualitative comparison across studies",
+      "limitations": "Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison.",
+      "anchor": "reference metadata",
+      "locator": "reference R5",
+      "metadata_complete": true
+    }
+  ],
+  "citation_map": [
+    {
+      "label": "[3]",
+      "work": "R1",
+      "material_anchor": "reference metadata",
+      "locator": "reference R1",
+      "first_use": "[3]",
+      "style": "ieee",
+      "cited": true
+    },
+    {
+      "label": "[1]",
+      "work": "R2",
+      "material_anchor": "reference metadata",
+      "locator": "reference R2",
+      "first_use": "[1]",
+      "style": "ieee",
+      "cited": true
+    },
+    {
+      "label": "[2]",
+      "work": "R3",
+      "material_anchor": "reference metadata",
+      "locator": "reference R3",
+      "first_use": "[2]",
+      "style": "ieee",
+      "cited": true
+    },
+    {
+      "label": "[4]",
+      "work": "R4",
+      "material_anchor": "reference metadata",
+      "locator": "reference R4",
+      "first_use": "[4]",
+      "style": "ieee",
+      "cited": true
+    },
+    {
+      "label": "[5]",
+      "work": "R5",
+      "material_anchor": "reference metadata",
+      "locator": "reference R5",
+      "first_use": "[5]",
+      "style": "ieee",
+      "cited": true
+    }
+  ],
+  "reference_quality": {
+    "total_references": 5,
+    "issue_count": 0,
+    "issues": [],
+    "complete_metadata_count": 5,
+    "incomplete_metadata_count": 0,
+    "checks_run": [
+      "doi_format",
+      "duplicate_doi",
+      "duplicate_title_year",
+      "year_numeric",
+      "year_range",
+      "core_field_presence"
+    ]
+  },
+  "gap_derivation": [
+    {
+      "id": "G1",
+      "statement": "Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.",
+      "basis": "explicit gap supplied in case input",
+      "evidence_refs": [],
+      "source_locations": [],
+      "linked_contributions": [
+        "C1",
+        "C2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "G2",
+      "statement": "Evaluation uses random splits only, so unseen-scaffold generalization is not tested.",
+      "basis": "derived from limitation statements in cited reference metadata",
+      "evidence_refs": [
+        "R1"
+      ],
+      "source_locations": [
+        "reference.limitations field"
+      ],
+      "linked_contributions": [
+        "C2"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "G3",
+      "statement": "The benchmark covers classification only and does not evaluate regression calibration.",
+      "basis": "derived from limitation statements in cited reference metadata",
+      "evidence_refs": [
+        "R2"
+      ],
+      "source_locations": [
+        "reference.limitations field"
+      ],
+      "linked_contributions": [
+        "C2",
+        "C3"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "G4",
+      "statement": "It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks.",
+      "basis": "derived from limitation statements in cited reference metadata",
+      "evidence_refs": [
+        "R2"
+      ],
+      "source_locations": [
+        "reference.abstract"
+      ],
+      "linked_contributions": [
+        "C2"
+      ],
+      "confidence": "medium"
+    },
+    {
+      "id": "G5",
+      "statement": "Ensemble methods increase training and inference cost, limiting deployment at scale.",
+      "basis": "derived from limitation statements in cited reference metadata",
+      "evidence_refs": [
+        "R3"
+      ],
+      "source_locations": [
+        "reference.limitations field"
+      ],
+      "linked_contributions": [],
+      "confidence": "medium"
+    },
+    {
+      "id": "G6",
+      "statement": "Ensembles improve calibration but are expensive to train and deploy.",
+      "basis": "derived from limitation statements in cited reference metadata",
+      "evidence_refs": [
+        "R3"
+      ],
+      "source_locations": [
+        "reference.abstract"
+      ],
+      "linked_contributions": [
+        "C3"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "contribution_alignment": [
+    {
+      "id": "C1",
+      "text": "We propose a scaffold-aware graph encoder that combines message passing with a calibration head.",
+      "source": "explicit contributions in case input",
+      "evidence_units": [
+        "E1",
+        "E7"
+      ],
+      "alignment_status": "aligned to supplied figure/table/result/method",
+      "needs_human_confirmation": false,
+      "evidence_details": [
+        {
+          "id": "E1",
+          "label": "Figure 1",
+          "location": "Figure 1",
+          "snippet": "Model architecture Scaffold-aware graph encoder with message passing and a calibration head."
+        },
+        {
+          "id": "E7",
+          "label": "method statement F8",
+          "location": "method.txt : sentence 1",
+          "snippet": "We propose a scaffold-aware graph encoder that combines message passing over atom and bond features with a calibration head trained on ..."
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "We evaluate the model under both scaffold and random splits on three public benchmarks.",
+      "source": "explicit contributions in case input",
+      "evidence_units": [
+        "E2",
+        "E3"
+      ],
+      "alignment_status": "aligned to supplied figure/table/result/method",
+      "needs_human_confirmation": false,
+      "evidence_details": [
+        {
+          "id": "E2",
+          "label": "Table 1",
+          "location": "Table 1",
+          "snippet": "Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split."
+        },
+        {
+          "id": "E3",
+          "label": "reported result F10",
+          "location": "method.txt : sentence 3",
+          "snippet": "We evaluate on three public molecular benchmarks using scaffold and random splits, and we report mean absolute error and expected ..."
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "We show that removing the calibration head increases expected calibration error in ablation.",
+      "source": "explicit contributions in case input",
+      "evidence_units": [
+        "E2",
+        "E5"
+      ],
+      "alignment_status": "aligned to supplied figure/table/result/method",
+      "needs_human_confirmation": false,
+      "evidence_details": [
+        {
+          "id": "E2",
+          "label": "Table 1",
+          "location": "Table 1",
+          "snippet": "Scaffold-split results MAE and expected calibration error on three benchmarks under scaffold split."
+        },
+        {
+          "id": "E5",
+          "label": "reported result F12",
+          "location": "results.txt : sentence 2",
+          "snippet": "The ablation removing the calibration head increases calibration error, which supports the role of that component."
+        }
+      ]
+    }
+  ],
+  "change_log": [
+    {
+      "action": "added_problem_framing",
+      "detail": "background opens with a concrete problem statement derived only from supplied gap/reference text"
+    },
+    {
+      "action": "assembled_research_background",
+      "detail": "4 paragraph(s) from 3 source sentence(s); every sentence has a provenance row"
+    },
+    {
+      "action": "assembled_related_work",
+      "detail": "3 route group(s); 5 reference(s) placed; comparison table has 5 row(s)"
+    },
+    {
+      "action": "derived_research_gap",
+      "detail": "6 gap item(s); each carries a basis and evidence reference list"
+    },
+    {
+      "action": "assembled_contributions",
+      "detail": "3 contribution item(s); evidence alignment recorded per item"
+    }
+  ],
+  "changes": [
+    {
+      "action": "added_problem_framing",
+      "detail": "background opens with a concrete problem statement derived only from supplied gap/reference text"
+    },
+    {
+      "action": "assembled_research_background",
+      "detail": "4 paragraph(s) from 3 source sentence(s); every sentence has a provenance row"
+    },
+    {
+      "action": "assembled_related_work",
+      "detail": "3 route group(s); 5 reference(s) placed; comparison table has 5 row(s)"
+    },
+    {
+      "action": "derived_research_gap",
+      "detail": "6 gap item(s); each carries a basis and evidence reference list"
+    },
+    {
+      "action": "assembled_contributions",
+      "detail": "3 contribution item(s); evidence alignment recorded per item"
+    }
+  ],
+  "authorial_synthesis": [
+    {
+      "section": "background",
+      "text": "The concrete problem this paper addresses is: Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed. The background statements below are traceable to supplied sources and establish why this problem remains open. (author synthesis)",
+      "basis": "restates a supplied/derived gap or reference problem (framing, not an empirical claim)"
+    },
+    {
+      "section": "related_work",
+      "text": "Within this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)",
+      "basis": "route-level synthesis of supplied metadata fields (derived, not empirical)"
+    },
+    {
+      "section": "related_work",
+      "text": "Within this route, the works differ on problem setting, method route, data/evaluation, stated limitation; these dimensions define their trade-offs. (author synthesis)",
+      "basis": "route-level synthesis of supplied metadata fields (derived, not empirical)"
+    },
+    {
+      "section": "research_gap",
+      "text": "This gap is addressed by C1, which states: We propose a scaffold-aware graph encoder that combines message passing with a calibration head. (author synthesis)",
+      "basis": "author synthesis linking a supplied gap to a supplied contribution"
+    },
+    {
+      "section": "research_gap",
+      "text": "This gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)",
+      "basis": "author synthesis linking a supplied gap to a supplied contribution"
+    },
+    {
+      "section": "research_gap",
+      "text": "This gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)",
+      "basis": "author synthesis linking a supplied gap to a supplied contribution"
+    },
+    {
+      "section": "research_gap",
+      "text": "This gap is addressed by C2, which states: We evaluate the model under both scaffold and random splits on three public benchmarks. (author synthesis)",
+      "basis": "author synthesis linking a supplied gap to a supplied contribution"
+    },
+    {
+      "section": "research_gap",
+      "text": "This gap is addressed by C3, which states: We show that removing the calibration head increases expected calibration error in ablation. (author synthesis)",
+      "basis": "author synthesis linking a supplied gap to a supplied contribution"
+    }
+  ],
+  "uncertainty": [
+    {
+      "kind": "uncited_background_claim",
+      "claim_id": "S3",
+      "detail": "no supplied citation could be bound to this background sentence",
+      "action": "author should add a supporting citation or confirm it is the paper's own motivation"
+    },
+    {
+      "kind": "gap_without_linked_contribution",
+      "gap_id": "G5",
+      "detail": "no contribution had sufficient lexical overlap with the gap",
+      "action": "author should state explicitly how the paper fills this gap"
+    }
+  ],
+  "uncertainties": [
+    {
+      "kind": "uncited_background_claim",
+      "claim_id": "S3",
+      "detail": "no supplied citation could be bound to this background sentence",
+      "action": "author should add a supporting citation or confirm it is the paper's own motivation"
+    },
+    {
+      "kind": "gap_without_linked_contribution",
+      "gap_id": "G5",
+      "detail": "no contribution had sufficient lexical overlap with the gap",
+      "action": "author should state explicitly how the paper fills this gap"
+    }
+  ],
+  "human_confirmation": [
+    {
+      "item": "S3",
+      "kind": "uncited_background_claim",
+      "reason": "no supplied citation could be bound to this background sentence",
+      "action": "author should add a supporting citation or confirm it is the paper's own motivation"
+    },
+    {
+      "item": "G5",
+      "kind": "gap_without_linked_contribution",
+      "reason": "no contribution had sufficient lexical overlap with the gap",
+      "action": "author should state explicitly how the paper fills this gap"
+    }
+  ],
+  "human_review_items": [
+    {
+      "item": "S3",
+      "kind": "uncited_background_claim",
+      "reason": "no supplied citation could be bound to this background sentence",
+      "action": "author should add a supporting citation or confirm it is the paper's own motivation"
+    },
+    {
+      "item": "G5",
+      "kind": "gap_without_linked_contribution",
+      "reason": "no contribution had sufficient lexical overlap with the gap",
+      "action": "author should state explicitly how the paper fills this gap"
+    }
+  ],
+  "material_gaps": [],
+  "limits": [],
+  "anomalies": [],
+  "warnings": [],
+  "missing_fields": [],
+  "notes": "Deterministic extractive draft. Every factual sentence has a provenance row. No source-external facts or references were added.",
+  "output_contract_echo": {
+    "required": [
+      "case_id",
+      "status",
+      "manuscript",
+      "provenance",
+      "citation_coverage",
+      "uncertainty",
+      "change_log"
+    ],
+    "fields": {
+      "draft": "editable manuscript",
+      "fact_source_map": "claim to source map"
+    }
+  },
+  "_unfilled_contract_fields": [],
+  "parse": {
+    "status": "ok",
+    "materials": 3,
+    "facts": 13,
+    "page_count": 1,
+    "read_errors": []
+  },
+  "case_status": "complete",
+  "output_contract_resolution": [
+    {
+      "field": "draft",
+      "required": true,
+      "resolved": true,
+      "value_source": "result.draft",
+      "status": "resolved",
+      "from_default_set": false
+    },
+    {
+      "field": "fact_source_map",
+      "required": true,
+      "resolved": true,
+      "value_source": "result.fact_source_map",
+      "status": "resolved",
+      "from_default_set": false
+    },
+    {
+      "field": "case_id",
+      "required": true,
+      "resolved": true,
+      "value_source": "result.case_id",
+      "status": "resolved",
+      "from_default_set": false
+    },
+    {
+      "field": "status",
+      "required": true,
+      "resolved": true,
+      "value_source": "result.status",
+      "status": "resolved",
+      "from_default_set": false
+    },
+    {
+      "field": "manuscript",
+      "required": true,
+      "resolved": true,
+      "value_source": "result.manuscript",
+      "status": "resolved",
+      "from_default_set": false
+    },
+    {
+      "field": "provenance",
+      "required": true,
+      "resolved": true,
+      "value_source": "result.provenance",
+      "status": "resolved",
+      "from_default_set": false
+    },
+    {
+      "field": "citation_coverage",
+      "required": true,
+      "resolved": true,
+      "value_source": "result.citation_coverage",
+      "status": "resolved",
+      "from_default_set": false
+    },
+    {
+      "field": "uncertainty",
+      "required": true,
+      "resolved": true,
+      "value_source": "result.uncertainty",
+      "status": "resolved",
+      "from_default_set": false
+    },
+    {
+      "field": "change_log",
+      "required": true,
+      "resolved": true,
+      "value_source": "result.change_log",
+      "status": "resolved",
+      "from_default_set": false
+    }
+  ],
+  "answers": [
+    {
+      "answer_id": "A1",
+      "field": "manuscript",
+      "section": "background",
+      "kind": "fact",
+      "text": "Scaffold splits expose generalization failures that random splits can hide [2].",
+      "quote": "Scaffold splits expose generalization failures that random splits can hide [2].",
+      "page": 1,
+      "verified": true
+    },
+    {
+      "answer_id": "A2",
+      "field": "manuscript",
+      "section": "background",
+      "kind": "fact",
+      "text": "Calibration is rarely reported alongside accuracy in molecular benchmarks.",
+      "quote": "Calibration is rarely reported alongside accuracy in molecular benchmarks.",
+      "page": 1,
+      "verified": true
+    },
+    {
+      "answer_id": "A3",
+      "field": "manuscript",
+      "section": "background",
+      "kind": "fact",
+      "text": "These issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.",
+      "quote": "These issues motivate methods that separate representation learning from robust evaluation and that report limitations explicitly.",
+      "page": 1,
+      "verified": true
+    },
+    {
+      "answer_id": "A4",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "molecular property regression",
+      "quote": "molecular property regression",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R1",
+      "column": "problem",
+      "value": "molecular property regression",
+      "verified": true
+    },
+    {
+      "answer_id": "A5",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "graph neural network / message passing",
+      "quote": "graph neural network / message passing",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R1",
+      "column": "method",
+      "value": "graph neural network / message passing",
+      "verified": true
+    },
+    {
+      "answer_id": "A6",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "random split, one benchmark, MAE",
+      "quote": "random split, one benchmark, MAE",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R1",
+      "column": "data_eval",
+      "value": "random split, one benchmark, MAE",
+      "verified": true
+    },
+    {
+      "answer_id": "A7",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "Evaluation uses random splits only, so unseen-scaffold generalization is not tested.",
+      "quote": "Evaluation uses random splits only, so unseen-scaffold generalization is not tested.",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R1",
+      "column": "limitation",
+      "value": "Evaluation uses random splits only, so unseen-scaffold generalization is not tested.",
+      "verified": true
+    },
+    {
+      "answer_id": "A8",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "model evaluation under distribution shift",
+      "quote": "model evaluation under distribution shift",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R2",
+      "column": "problem",
+      "value": "model evaluation under distribution shift",
+      "verified": true
+    },
+    {
+      "answer_id": "A9",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "empirical benchmark",
+      "quote": "empirical benchmark",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R2",
+      "column": "method",
+      "value": "empirical benchmark",
+      "verified": true
+    },
+    {
+      "answer_id": "A10",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "scaffold split, multiple benchmarks, classification metrics",
+      "quote": "scaffold split, multiple benchmarks, classification metrics",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R2",
+      "column": "data_eval",
+      "value": "scaffold split, multiple benchmarks, classification metrics",
+      "verified": true
+    },
+    {
+      "answer_id": "A11",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "The benchmark covers classification only and does not evaluate regression calibration.",
+      "quote": "The benchmark covers classification only and does not evaluate regression calibration.",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R2",
+      "column": "limitation",
+      "value": "The benchmark covers classification only and does not evaluate regression calibration.",
+      "verified": true
+    },
+    {
+      "answer_id": "A12",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "calibration and uncertainty",
+      "quote": "calibration and uncertainty",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R3",
+      "column": "problem",
+      "value": "calibration and uncertainty",
+      "verified": true
+    },
+    {
+      "answer_id": "A13",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "probabilistic / ensemble uncertainty",
+      "quote": "probabilistic / ensemble uncertainty",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R3",
+      "column": "method",
+      "value": "probabilistic / ensemble uncertainty",
+      "verified": true
+    },
+    {
+      "answer_id": "A14",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "random split, calibration error",
+      "quote": "random split, calibration error",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R3",
+      "column": "data_eval",
+      "value": "random split, calibration error",
+      "verified": true
+    },
+    {
+      "answer_id": "A15",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "Ensemble methods increase training and inference cost, limiting deployment at scale.",
+      "quote": "Ensemble methods increase training and inference cost, limiting deployment at scale.",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R3",
+      "column": "limitation",
+      "value": "Ensemble methods increase training and inference cost, limiting deployment at scale.",
+      "verified": true
+    },
+    {
+      "answer_id": "A16",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "label scarcity",
+      "quote": "label scarcity",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R4",
+      "column": "problem",
+      "value": "label scarcity",
+      "verified": true
+    },
+    {
+      "answer_id": "A17",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "self-supervised representation learning",
+      "quote": "self-supervised representation learning",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R4",
+      "column": "method",
+      "value": "self-supervised representation learning",
+      "verified": true
+    },
+    {
+      "answer_id": "A18",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "random split, three benchmarks, MAE",
+      "quote": "random split, three benchmarks, MAE",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R4",
+      "column": "data_eval",
+      "value": "random split, three benchmarks, MAE",
+      "verified": true
+    },
+    {
+      "answer_id": "A19",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported.",
+      "quote": "Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported.",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R4",
+      "column": "limitation",
+      "value": "Benchmark gains are uneven and sensitive to augmentation, and calibration is not reported.",
+      "verified": true
+    },
+    {
+      "answer_id": "A20",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "representation choice",
+      "quote": "representation choice",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R5",
+      "column": "problem",
+      "value": "representation choice",
+      "verified": true
+    },
+    {
+      "answer_id": "A21",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "survey / review",
+      "quote": "survey / review",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R5",
+      "column": "method",
+      "value": "survey / review",
+      "verified": true
+    },
+    {
+      "answer_id": "A22",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "qualitative comparison across studies",
+      "quote": "qualitative comparison across studies",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R5",
+      "column": "data_eval",
+      "value": "qualitative comparison across studies",
+      "verified": true
+    },
+    {
+      "answer_id": "A23",
+      "field": "manuscript",
+      "section": "related_work",
+      "kind": "table",
+      "text": "Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison.",
+      "quote": "Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison.",
+      "page": 1,
+      "table": "related_work_comparison",
+      "row": "R5",
+      "column": "limitation",
+      "value": "Evaluation protocols are inconsistent across the surveyed studies, limiting direct comparison.",
+      "verified": true
+    },
+    {
+      "answer_id": "A24",
+      "field": "manuscript",
+      "section": "research_gap",
+      "kind": "gap",
+      "text": "Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.",
+      "quote": "Existing graph models are rarely evaluated under scaffold splits with calibration reported, which leaves unseen-scaffold robustness and uncertainty jointly unaddressed.",
+      "page": 1,
+      "verified": true
+    },
+    {
+      "answer_id": "A25",
+      "field": "manuscript",
+      "section": "research_gap",
+      "kind": "gap",
+      "text": "Evaluation uses random splits only, so unseen-scaffold generalization is not tested.",
+      "quote": "Evaluation uses random splits only, so unseen-scaffold generalization is not tested.",
+      "page": 1,
+      "verified": true
+    },
+    {
+      "answer_id": "A26",
+      "field": "manuscript",
+      "section": "research_gap",
+      "kind": "gap",
+      "text": "The benchmark covers classification only and does not evaluate regression calibration.",
+      "quote": "The benchmark covers classification only and does not evaluate regression calibration.",
+      "page": 1,
+      "verified": true
+    },
+    {
+      "answer_id": "A27",
+      "field": "manuscript",
+      "section": "research_gap",
+      "kind": "gap",
+      "text": "It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks.",
+      "quote": "It finds that random-split gains often shrink on scaffold splits, but the study is limited to classification tasks.",
+      "page": 1,
+      "verified": true
+    },
+    {
+      "answer_id": "A28",
+      "field": "manuscript",
+      "section": "research_gap",
+      "kind": "gap",
+      "text": "Ensemble methods increase training and inference cost, limiting deployment at scale.",
+      "quote": "Ensemble methods increase training and inference cost, limiting deployment at scale.",
+      "page": 1,
+      "verified": true
+    },
+    {
+      "answer_id": "A29",
+      "field": "manuscript",
+      "section": "research_gap",
+      "kind": "gap",
+      "text": "Ensembles improve calibration but are expensive to train and deploy.",
+      "quote": "Ensembles improve calibration but are expensive to train and deploy.",
+      "page": 1,
+      "verified": true
+    },
+    {
+      "answer_id": "A30",
+      "field": "manuscript",
+      "section": "contributions",
+      "kind": "contribution",
+      "text": "We propose a scaffold-aware graph encoder that combines message passing with a calibration head.",
+      "quote": "We propose a scaffold-aware graph encoder that combines message passing with a calibration head.",
+      "page": 1,
+      "verified": true
+    },
+    {
+      "answer_id": "A31",
+      "field": "manuscript",
+      "section": "contributions",
+      "kind": "contribution",
+      "text": "We evaluate the model under both scaffold and random splits on three public benchmarks.",
+      "quote": "We evaluate the model under both scaffold and random splits on three public benchmarks.",
+      "page": 1,
+      "verified": true
+    },
+    {
+      "answer_id": "A32",
+      "field": "manuscript",
+      "section": "contributions",
+      "kind": "contribution",
+      "text": "We show that removing the calibration head increases expected calibration error in ablation.",
+      "quote": "We show that removing the calibration head increases expected calibration error in ablation.",
+      "page": 1,
+      "verified": true
+    }
+  ],
+  "document_structure": [
+    {
+      "kind": "title",
+      "label": "Draft background excerpts",
+      "page": 1,
+      "source": "case materials"
+    },
+    {
+      "kind": "section",
+      "label": "1. Research Background",
+      "page": 1,
+      "source": "manuscript.background"
+    },
+    {
+      "kind": "section",
+      "label": "2. Related Work",
+      "page": 1,
+      "source": "manuscript.related_work"
+    },
+    {
+      "kind": "section",
+      "label": "3. Research Gap",
+      "page": 1,
+      "source": "manuscript.research_gap"
+    },
+    {
+      "kind": "section",
+      "label": "4. Contributions",
+      "page": 1,
+      "source": "manuscript.contributions"
+    },
+    {
+      "kind": "figure",
+      "label": "Figure 1",
+      "page": 1,
+      "source": "case figures"
+    },
+    {
+      "kind": "table",
+      "label": "Table 1",
+      "page": 1,
+      "source": "case tables"
+    },
+    {
+      "kind": "reference",
+      "label": "L. Okafor, S. Patel. (2022). Scaffold-aware evaluation of graph models for drug discovery. Proceedings of the Example ML Conference. doi:10.5555/example.0002.",
+      "page": 1,
+      "source": "reference metadata"
+    },
+    {
+      "kind": "reference",
+      "label": "H. Nakamura, J. Silva. (2020). Uncertainty estimation for molecular property models. Example Journal of Cheminformatics. doi:10.5555/example.0003.",
+      "page": 1,
+      "source": "reference metadata"
+    },
+    {
+      "kind": "reference",
+      "label": "A. Rivera, M. Chen. (2021). Message passing networks for molecular property regression. Journal of Example Chemistry. doi:10.5555/example.0001.",
+      "page": 1,
+      "source": "reference metadata"
+    },
+    {
+      "kind": "reference",
+      "label": "T. Berg, R. Ali. (2023). Contrastive pretraining for molecular representations. Example Conference on Representation Learning. doi:10.5555/example.0004.",
+      "page": 1,
+      "source": "reference metadata"
+    },
+    {
+      "kind": "reference",
+      "label": "P. Laurent, K. Ito. (2019). A survey of molecular descriptors and learned representations. Example Reviews in Computational Science. doi:10.5555/example.0005.",
+      "page": 1,
+      "source": "reference metadata"
+    },
+    {
+      "kind": "page_count",
+      "label": "1",
+      "page": 1,
+      "source": "material pages (PDF object count; text=1)"
+    }
+  ],
+  "verification": {
+    "checked": 32,
+    "verified": 32,
+    "checks": [
+      {
+        "name": "required_fields_nonempty",
+        "passed": true,
+        "detail": "missing=[]"
+      },
+      {
+        "name": "contract_fields_resolved",
+        "passed": true,
+        "detail": "9/9 resolved"
+      },
+      {
+        "name": "page_range_valid",
+        "passed": true,
+        "detail": "pages 1..1"
+      },
+      {
+        "name": "quotes_verbatim",
+        "passed": true,
+        "detail": "checked=32 verified=32"
+      },
+      {
+        "name": "numbers_sourced",
+        "passed": true,
+        "detail": "checked=32"
+      },
+      {
+        "name": "table_cells_consistent",
+        "passed": true,
+        "detail": "table/row/column/value required for table answers"
+      },
+      {
+        "name": "reference_metadata_valid",
+        "passed": true,
+        "detail": "issues=0"
+      },
+      {
+        "name": "missing_information_declared",
+        "passed": true,
+        "detail": "0 declaration(s)"
+      }
+    ],
+    "passed": true
+  },
+  "missing_information": [],
+  "quality_checks": {
+    "checks": [
+      {
+        "check": "four_sections_present",
+        "ok": true,
+        "detail": "background / related_work / research_gap / contributions must all exist",
+        "severity": "error"
+      },
+      {
+        "check": "case_id_present",
+        "ok": true,
+        "detail": "case_id='example-gnn-molecular'",
+        "severity": "error"
+      },
+      {
+        "check": "status_present",
+        "ok": true,
+        "detail": "status='complete' case_status='complete'",
+        "severity": "error"
+      },
+      {
+        "check": "case_status_present",
+        "ok": true,
+        "detail": "case_status='complete'",
+        "severity": "error"
+      },
+      {
+        "check": "provenance_rows",
+        "ok": true,
+        "detail": "31 provenance row(s)",
+        "severity": "error"
+      },
+      {
+        "check": "provenance_has_source",
+        "ok": true,
+        "detail": "0 row(s) without a source",
+        "severity": "error"
+      },
+      {
+        "check": "coverage_reported",
+        "ok": true,
+        "detail": "citation coverage items must be reported",
+        "severity": "error"
+      },
+      {
+        "check": "no_orphan_citations",
+        "ok": true,
+        "detail": "0 citation marker(s) had no reference entry",
+        "severity": "warning"
+      },
+      {
+        "check": "sections_nonempty",
+        "ok": true,
+        "detail": "empty sections: []",
+        "severity": "error"
+      },
+      {
+        "check": "uncertainty_reported",
+        "ok": true,
+        "detail": "2 uncertainty item(s)",
+        "severity": "error"
+      }
+    ],
+    "error_count": 0,
+    "warning_count": 0,
+    "passed": true,
+    "summary": "10/10 checks passed (0 warning, 0 error)"
+  },
+  "metrics": {
+    "sections_present": 4,
+    "sections_present_list": [
+      "background",
+      "related_work",
+      "research_gap",
+      "contributions"
+    ],
+    "sections_nonempty": 4,
+    "sections_nonempty_list": [
+      "background",
+      "related_work",
+      "research_gap",
+      "contributions"
+    ],
+    "claim_count": 15,
+    "claims_with_citation": 10,
+    "citation_binding_rate": 0.6667,
+    "provenance_rows": 31,
+    "provenance_coverage": 1.0,
+    "reference_count": 5,
+    "cited_reference_count": 5,
+    "reference_coverage": 1.0,
+    "gap_count": 6,
+    "gaps_with_evidence": 5,
+    "gap_evidence_rate": 0.8333,
+    "contribution_count": 3,
+    "contributions_with_evidence": 3,
+    "contribution_alignment_rate": 1.0,
+    "uncertainty_items": 2,
+    "anomaly_items": 0,
+    "has_change_log": true,
+    "has_human_confirmation": true,
+    "status": "complete"
+  }
+}

@@ -1,0 +1,57 @@
+# Extra robustness runs (all exit code 0)
+
+== two-column PDF ==
+wrote /tmp/twocolout/result.json (status=success, evidence=19)
+checked=19 verified=19 position_ok=19 failures=0
+section order: ['Front matter', 'Abstract', '1 Introduction', '2 Materials and Methods', '3 Results', '4 Discussion', '5 Limitations', '6 Conclusion', 'References']
+
+== very long text (13x repeated paper, 61 kB) ==
+wrote /tmp/longout/result.json (status=success, evidence=19)
+checked=19 verified=19 position_ok=19 failures=0
+pages 1 blocks 130 max_block_len 869
+
+== Chinese-language paper (UTF-8) ==
+wrote /tmp/zhout/result.json (status=success, evidence=13)
+checked=13 verified=13 position_ok=13 failures=0
+outline: ['摘要', '1 引言', '2 材料与方法', '3 结果', '4 讨论', '5 局限', '6 结论']
+fields: {'research_question': 2, 'data': 3, 'methods': 2, 'findings': 2, 'conclusions': 1, 'limitations': 2, 'preconditions': 1}
+
+== Chinese-language TXT encoded as GB18030 (non-UTF-8) ==
+wrote /tmp/gbkout/result.json (status=success, evidence=4)
+checked=4 verified=4 position_ok=4 failures=0
+outline: ['摘要', '1 引言', '2 材料与方法', '3 结果', '4 局限', '5 结论']
+sample: 我们研究了结构化笔记模板能否提高研究生的笔记完整性。
+
+== HTML input ==
+wrote /tmp/htmlout/result.json (status=success, evidence=16)
+checked=16 verified=16 position_ok=16 failures=0
+extractor html sections 7
+
+== TXT input ==
+wrote /tmp/txtout/result.json (status=success, evidence=19)
+checked=19 verified=19 position_ok=19 failures=0
+extractor text sections 9
+
+== unsupported format only (.doc), plus task.md that must NOT be read as the paper ==
+wrote /tmp/unsupout/result.json (status=unable, evidence=0)
+status unable | uncertainty [('unsupported_format', ['paper.doc'])]
+
+== only task.md (metadata) present ==
+wrote /tmp/metaout/result.json (status=unable, evidence=0)
+status unable | uncertainty ['runtime']
+
+== valid paper plus an unsupported image ==
+wrote /tmp/mixedout/result.json (status=success, evidence=19)
+status success | uncertainty [('unsupported_format', ['figure1.png'])]
+
+== malformed case.json ==
+wrote /tmp/badout/result.json (status=success, evidence=19)
+status success | case_error True
+
+== encrypted PDF ==
+wrote /tmp/encout/result.json (status=unable, evidence=0)
+status unable | uncertainty ['encrypted']
+
+== figure/table caption gaps + unparsed formulas ==
+wrote /tmp/eqout/result.json (status=success, evidence=6)
+status success | formula_references 6

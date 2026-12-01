@@ -1,0 +1,9 @@
+{
+  "ok": true,
+  "problems": [],
+  "notes": [
+    "files=49 total_bytes=518010 largest=78458",
+    "example result.json deterministic across two runs",
+    "example status=complete citations=6"
+  ]
+}

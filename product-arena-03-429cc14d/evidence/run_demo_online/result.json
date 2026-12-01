@@ -1,0 +1,2211 @@
+{
+  "case_id": "demo-dl-protein-001",
+  "status": "ok",
+  "target_style": "gb7714",
+  "target_style_raw": "GB/T 7714-2015",
+  "language": "zh",
+  "actions_performed": [
+    "parse_case",
+    "parse_bibliography",
+    "deduplicate_references",
+    "match_claims_to_sources",
+    "verify_metadata",
+    "sync_reference_list",
+    "insert_citations",
+    "renumber_citations",
+    "format_references_gb7714",
+    "resolve_cross_references",
+    "check_citation_style_consistency",
+    "export_bibtex",
+    "export_ris",
+    "export_endnote",
+    "online_doi_check",
+    "write_editable_manuscript"
+  ],
+  "summary": "ok: 9 reference records -> 7 unique, 6 citations in output, 0 dangling, 3 uncited.",
+  "manuscript": "# 深度学习在蛋白质结构预测中的应用\n\n近年来，深度学习显著推动了蛋白质结构预测的发展[1]。AlphaFold2 在 CASP14 评测中取得了接近实验精度的结果，引起了广泛关注[1]。\n\n基于注意力机制的模型能够整合多序列比对信息，从而提升三维结构预测的准确性[2]。\n\nRoseTTAFold 在保持较高精度的同时显著缩短了计算时间，说明端到端深度学习框架具有实际应用价值[3]。\n\n已有研究指出，残差网络可以缓解深层网络的梯度消失问题，为后续模型设计提供了基础 [4]。\n\n部分方法在缺乏同源序列时性能会明显下降 [3]。\n\n我们预计该领域将在未来五年内持续快速发展。\n\n## 模型结构与实验设置\n\n\\label{fig:pipeline}\n图1 蛋白质结构预测的整体流程示意图。\n\n表1 各方法在 CASP14 测试集上的性能对比。\n\n公式(1) 损失函数定义为预测结构与真实结构之间的均方误差。\n\\label{eq:loss}\n\n如图1所示，整体流程分为三个阶段；表1汇总了不同方法的精度；公式(1)给出了训练所用的目标函数。\n\n## 参考文献\n\n[1] JUMPER J, EVANS R, PRITZEL A. Highly accurate protein structure prediction with AlphaFold[J]. Nature, 2021, 596(7873): 583-589. https://doi.org/10.1038/s41586-021-03819-2\n[2] VASWANI A, SHAZEER N. Attention is all you need[C]//Advances in Neural Information Processing Systems. 2017: 5998-6008. https://doi.org/10.5555/3295222.3295349\n[3] BAEK M, DIMAIO F, ANISHCHENKO I. Accurate prediction of protein structures and interactions using a three-track neural network[J]. Science, 2021, 373(6557): 871-876. https://doi.org/10.1126/science.abj8754\n[4] HE K, ZHANG X, REN S, et al. Deep residual learning for image recognition[C]//Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition. 2016: 770-778. https://doi.org/10.1109/cvpr.2016.90\n[5] Deep learning for everything[J]. Journal of Unverifiable Results, 2020. https://doi.org/10.xxxx/fake.2020\n[6] JUMPER J. Protein structure prediction using deep learning: a review[J]. Annual Review of Biochemistry, 2021, 90: 1-30. https://doi.org/10.1146/annurev-biochem-000000\n[7] DEEPMIND, EMBL-EBI. AlphaFold Protein Structure Database[EB/OL]. (2022). https://alphafold.ebi.ac.uk/.\n",
+  "manuscript_path": "manuscript.edited.md",
+  "references": [
+    {
+      "id": "alphafold2021",
+      "number": 1,
+      "text": "JUMPER J, EVANS R, PRITZEL A. Highly accurate protein structure prediction with AlphaFold[J]. Nature, 2021, 596(7873): 583-589. https://doi.org/10.1038/s41586-021-03819-2",
+      "cited": true
+    },
+    {
+      "id": "vaswani2017",
+      "number": 2,
+      "text": "VASWANI A, SHAZEER N. Attention is all you need[C]//Advances in Neural Information Processing Systems. 2017: 5998-6008. https://doi.org/10.5555/3295222.3295349",
+      "cited": true
+    },
+    {
+      "id": "rosettafold2021",
+      "number": 3,
+      "text": "BAEK M, DIMAIO F, ANISHCHENKO I. Accurate prediction of protein structures and interactions using a three-track neural network[J]. Science, 2021, 373(6557): 871-876. https://doi.org/10.1126/science.abj8754",
+      "cited": true
+    },
+    {
+      "id": "he2016resnet",
+      "number": 4,
+      "text": "HE K, ZHANG X, REN S, et al. Deep residual learning for image recognition[C]//Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition. 2016: 770-778. https://doi.org/10.1109/cvpr.2016.90",
+      "cited": true
+    },
+    {
+      "id": "fake_entry_2020",
+      "number": 5,
+      "text": "Deep learning for everything[J]. Journal of Unverifiable Results, 2020. https://doi.org/10.xxxx/fake.2020",
+      "cited": false
+    },
+    {
+      "id": "jumper_review_2021",
+      "number": 6,
+      "text": "JUMPER J. Protein structure prediction using deep learning: a review[J]. Annual Review of Biochemistry, 2021, 90: 1-30. https://doi.org/10.1146/annurev-biochem-000000",
+      "cited": false
+    },
+    {
+      "id": "alphafold_db",
+      "number": 7,
+      "text": "DEEPMIND, EMBL-EBI. AlphaFold Protein Structure Database[EB/OL]. (2022). https://alphafold.ebi.ac.uk/.",
+      "cited": false
+    }
+  ],
+  "reference_entries": [
+    {
+      "id": "alphafold2021",
+      "type": "article",
+      "authors": [
+        "Jumper",
+        "Evans",
+        "Pritzel"
+      ],
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "year": "2021",
+      "journal": "Nature",
+      "booktitle": "Nature",
+      "publisher": "",
+      "volume": "596",
+      "issue": "7873",
+      "pages": "583-589",
+      "doi": "10.1038/s41586-021-03819-2",
+      "url": "https://www.biorxiv.org/content/10.1101/2021.06.14.448402v1",
+      "language": "en",
+      "source_format": "csl",
+      "warnings": []
+    },
+    {
+      "id": "he2016resnet",
+      "type": "inproceedings",
+      "authors": [
+        "He",
+        "Zhang",
+        "Ren",
+        "Sun"
+      ],
+      "title": "Deep residual learning for image recognition",
+      "year": "2016",
+      "journal": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition",
+      "booktitle": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition",
+      "publisher": "",
+      "volume": "",
+      "issue": "",
+      "pages": "770-778",
+      "doi": "10.1109/cvpr.2016.90",
+      "url": "",
+      "language": "en",
+      "source_format": "csl",
+      "warnings": []
+    },
+    {
+      "id": "rosettafold2021",
+      "type": "article",
+      "authors": [
+        "Baek",
+        "DiMaio",
+        "Anishchenko"
+      ],
+      "title": "Accurate prediction of protein structures and interactions using a three-track neural network",
+      "year": "2021",
+      "journal": "Science",
+      "booktitle": "Science",
+      "publisher": "",
+      "volume": "373",
+      "issue": "6557",
+      "pages": "871-876",
+      "doi": "10.1126/science.abj8754",
+      "url": "",
+      "language": "en",
+      "source_format": "csl",
+      "warnings": []
+    },
+    {
+      "id": "vaswani2017",
+      "type": "inproceedings",
+      "authors": [
+        "Vaswani",
+        "Shazeer"
+      ],
+      "title": "Attention is all you need",
+      "year": "2017",
+      "journal": "Advances in Neural Information Processing Systems",
+      "booktitle": "Advances in Neural Information Processing Systems",
+      "publisher": "",
+      "volume": "30",
+      "issue": "",
+      "pages": "5998-6008",
+      "doi": "10.5555/3295222.3295349",
+      "url": "",
+      "language": "en",
+      "source_format": "csl",
+      "warnings": []
+    },
+    {
+      "id": "fake_entry_2020",
+      "type": "article",
+      "authors": [],
+      "title": "Deep learning for everything",
+      "year": "2020",
+      "journal": "Journal of Unverifiable Results",
+      "booktitle": "Journal of Unverifiable Results",
+      "publisher": "",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "doi": "10.xxxx/fake.2020",
+      "url": "",
+      "language": "en",
+      "source_format": "csl",
+      "warnings": []
+    },
+    {
+      "id": "jumper_review_2021",
+      "type": "article",
+      "authors": [
+        "Jumper"
+      ],
+      "title": "Protein structure prediction using deep learning: a review",
+      "year": "2021",
+      "journal": "Annual Review of Biochemistry",
+      "booktitle": "Annual Review of Biochemistry",
+      "publisher": "",
+      "volume": "90",
+      "issue": "",
+      "pages": "1-30",
+      "doi": "10.1146/annurev-biochem-000000",
+      "url": "",
+      "language": "en",
+      "source_format": "csl",
+      "warnings": []
+    },
+    {
+      "id": "alphafold_db",
+      "type": "web",
+      "authors": [
+        "DeepMind",
+        "EMBL-EBI"
+      ],
+      "title": "AlphaFold Protein Structure Database",
+      "year": "2022",
+      "journal": "",
+      "booktitle": "",
+      "publisher": "",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "doi": "",
+      "url": "https://alphafold.ebi.ac.uk/",
+      "language": "en",
+      "source_format": "csl",
+      "warnings": []
+    }
+  ],
+  "sources": [
+    {
+      "id": "alphafold2021",
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "doi": "10.1038/s41586-021-03819-2",
+      "year": "2021"
+    },
+    {
+      "id": "he2016resnet",
+      "title": "Deep residual learning for image recognition",
+      "doi": "10.1109/cvpr.2016.90",
+      "year": "2016"
+    },
+    {
+      "id": "rosettafold2021",
+      "title": "Accurate prediction of protein structures and interactions using a three-track neural network",
+      "doi": "10.1126/science.abj8754",
+      "year": "2021"
+    },
+    {
+      "id": "vaswani2017",
+      "title": "Attention is all you need",
+      "doi": "10.5555/3295222.3295349",
+      "year": "2017"
+    },
+    {
+      "id": "fake_entry_2020",
+      "title": "Deep learning for everything",
+      "doi": "10.xxxx/fake.2020",
+      "year": "2020"
+    },
+    {
+      "id": "jumper_review_2021",
+      "title": "Protein structure prediction using deep learning: a review",
+      "doi": "10.1146/annurev-biochem-000000",
+      "year": "2021"
+    },
+    {
+      "id": "alphafold_db",
+      "title": "AlphaFold Protein Structure Database",
+      "doi": "",
+      "year": "2022"
+    }
+  ],
+  "citations": [
+    {
+      "paragraph": 2,
+      "sentence_index": 0,
+      "sentence": "近年来，深度学习显著推动了蛋白质结构预测的发展",
+      "source_ids": [
+        "alphafold2021"
+      ],
+      "numbers": [
+        1
+      ],
+      "inserted_marker": "[1]",
+      "origin": "auto_match",
+      "confidence": 0.628,
+      "match_basis": {
+        "token_overlap": 0.619,
+        "jaccard": 0.4194,
+        "title_seq_ratio": 0.0244,
+        "title_in_sentence": false,
+        "author_mentioned": false,
+        "year_match": false,
+        "keyword_hits": [
+          "蛋白质结构预测",
+          "深度学习"
+        ],
+        "shared_terms": [
+          "prediction",
+          "structure",
+          "learning",
+          "protein",
+          "depth",
+          "deep",
+          "学习",
+          "度学"
+        ]
+      },
+      "evidence_location": "paragraph 3, sentence 1"
+    },
+    {
+      "paragraph": 2,
+      "sentence_index": 1,
+      "sentence": "AlphaFold2 在 CASP14 评测中取得了接近实验精度的结果，引起了广泛关注",
+      "source_ids": [
+        "alphafold2021"
+      ],
+      "numbers": [
+        1
+      ],
+      "inserted_marker": "[1]",
+      "origin": "auto_match",
+      "confidence": 0.374,
+      "match_basis": {
+        "token_overlap": 0.2286,
+        "jaccard": 0.1096,
+        "title_seq_ratio": 0.1765,
+        "title_in_sentence": false,
+        "author_mentioned": false,
+        "year_match": false,
+        "keyword_hits": [
+          "AlphaFold2",
+          "CASP14"
+        ],
+        "shared_terms": [
+          "alphafold2",
+          "accuracy",
+          "casp14",
+          "精度",
+          "度",
+          "测",
+          "精",
+          "结"
+        ]
+      },
+      "evidence_location": "paragraph 3, sentence 2"
+    },
+    {
+      "paragraph": 4,
+      "sentence_index": 0,
+      "sentence": "基于注意力机制的模型能够整合多序列比对信息，从而提升三维结构预测的准确性",
+      "source_ids": [
+        "vaswani2017"
+      ],
+      "numbers": [
+        2
+      ],
+      "inserted_marker": "[2]",
+      "origin": "auto_match",
+      "confidence": 0.291,
+      "match_basis": {
+        "token_overlap": 0.2941,
+        "jaccard": 0.122,
+        "title_seq_ratio": 0.0328,
+        "title_in_sentence": false,
+        "author_mentioned": false,
+        "year_match": false,
+        "keyword_hits": [
+          "注意力机制"
+        ],
+        "shared_terms": [
+          "attention",
+          "力机",
+          "意力",
+          "机制",
+          "注意",
+          "制",
+          "力",
+          "意"
+        ]
+      },
+      "evidence_location": "paragraph 5, sentence 1"
+    },
+    {
+      "paragraph": 6,
+      "sentence_index": 0,
+      "sentence": "RoseTTAFold 在保持较高精度的同时显著缩短了计算时间，说明端到端深度学习框架具有实际应用价值",
+      "source_ids": [
+        "rosettafold2021"
+      ],
+      "numbers": [
+        3
+      ],
+      "inserted_marker": "[3]",
+      "origin": "auto_match",
+      "confidence": 0.345,
+      "match_basis": {
+        "token_overlap": 0.2037,
+        "jaccard": 0.1048,
+        "title_seq_ratio": 0.0833,
+        "title_in_sentence": false,
+        "author_mentioned": false,
+        "year_match": false,
+        "keyword_hits": [
+          "RoseTTAFold",
+          "深度学习"
+        ],
+        "shared_terms": [
+          "rosettafold",
+          "learning",
+          "depth",
+          "deep",
+          "学习",
+          "度学",
+          "深度",
+          "习"
+        ]
+      },
+      "evidence_location": "paragraph 7, sentence 1"
+    },
+    {
+      "paragraph": 8,
+      "sentence_index": 0,
+      "sentence": "已有研究指出，残差网络可以缓解深层网络的梯度消失问题，为后续模型设计提供了基础 ",
+      "source_ids": [
+        "he2016resnet"
+      ],
+      "numbers": [
+        4
+      ],
+      "inserted_marker": "[4]",
+      "origin": "existing_placeholder",
+      "confidence": 0.99,
+      "match_basis": {
+        "keys": [
+          "he2016resnet"
+        ],
+        "unresolved_keys": []
+      },
+      "evidence_location": "paragraph 9, sentence 1"
+    },
+    {
+      "paragraph": 10,
+      "sentence_index": 0,
+      "sentence": "部分方法在缺乏同源序列时性能会明显下降 ",
+      "source_ids": [
+        "rosettafold2021"
+      ],
+      "numbers": [
+        3
+      ],
+      "inserted_marker": "[3]",
+      "origin": "existing_numeric",
+      "confidence": 0.9,
+      "match_basis": {
+        "numbers": [
+          4
+        ],
+        "unresolved_numbers": []
+      },
+      "evidence_location": "paragraph 11, sentence 1"
+    }
+  ],
+  "cross_references": {
+    "definitions": [
+      {
+        "label": "fig:pipeline",
+        "kind": "figure",
+        "number": "1",
+        "caption": "",
+        "location": "offset 304",
+        "source": "latex_label"
+      },
+      {
+        "label": "eq:loss",
+        "kind": "equation",
+        "number": "1",
+        "caption": "",
+        "location": "offset 404",
+        "source": "latex_label"
+      },
+      {
+        "label": null,
+        "kind": "figure",
+        "number": "1",
+        "caption": "蛋白质结构预测的整体流程示意图。",
+        "location": "line 18",
+        "source": "plain_caption"
+      },
+      {
+        "label": null,
+        "kind": "table",
+        "number": "1",
+        "caption": "各方法在 CASP14 测试集上的性能对比。",
+        "location": "line 20",
+        "source": "plain_caption"
+      },
+      {
+        "label": null,
+        "kind": "equation",
+        "number": "1",
+        "caption": "损失函数定义为预测结构与真实结构之间的均方误差。",
+        "location": "line 22",
+        "source": "plain_caption"
+      }
+    ],
+    "references": [
+      {
+        "raw": "\\ref{fig:pipeline}",
+        "macro": "ref",
+        "label": "fig:pipeline",
+        "kind": "figure",
+        "number": "1",
+        "resolved": true,
+        "location": "offset 423",
+        "style": "latex"
+      },
+      {
+        "raw": "\\eqref{eq:loss}",
+        "macro": "eqref",
+        "label": "eq:loss",
+        "kind": "equation",
+        "number": "1",
+        "resolved": true,
+        "location": "offset 470",
+        "style": "latex"
+      },
+      {
+        "raw": "图1",
+        "macro": null,
+        "label": null,
+        "kind": "figure",
+        "number": "1",
+        "resolved": true,
+        "location": "offset 325",
+        "style": "plain"
+      },
+      {
+        "raw": "表1",
+        "macro": null,
+        "label": null,
+        "kind": "table",
+        "number": "1",
+        "resolved": true,
+        "location": "offset 346",
+        "style": "plain"
+      },
+      {
+        "raw": "公式(1",
+        "macro": null,
+        "label": null,
+        "kind": "equation",
+        "number": "1",
+        "resolved": true,
+        "location": "offset 373",
+        "style": "plain"
+      },
+      {
+        "raw": "表1",
+        "macro": null,
+        "label": null,
+        "kind": "table",
+        "number": "1",
+        "resolved": true,
+        "location": "offset 455",
+        "style": "plain"
+      }
+    ],
+    "undefined_labels": [],
+    "definition_count": 5,
+    "reference_count": 6,
+    "resolved_count": 6,
+    "unresolved_count": 0,
+    "passes": 2,
+    "converged": true
+  },
+  "manuscript_ref_map": {},
+  "marker_style": {
+    "styles": [
+      "inline"
+    ],
+    "inline_count": 6,
+    "superscript_count": 0,
+    "fullwidth_count": 0,
+    "footnote_count": 0,
+    "consistent": true,
+    "has_markers": true
+  },
+  "fact_source_map": [
+    {
+      "claim": "近年来，深度学习显著推动了蛋白质结构预测的发展",
+      "source_id": "alphafold2021",
+      "source_title": "Highly accurate protein structure prediction with AlphaFold",
+      "evidence_location": "paragraph 3, sentence 1",
+      "match_assessment": "matched",
+      "similarity": 0.628,
+      "explanation": "shared terms: prediction, structure, learning, protein, depth, deep, 学习, 度学; author mentioned=False; year match=False; title-in-sentence=False"
+    },
+    {
+      "claim": "AlphaFold2 在 CASP14 评测中取得了接近实验精度的结果，引起了广泛关注",
+      "source_id": "alphafold2021",
+      "source_title": "Highly accurate protein structure prediction with AlphaFold",
+      "evidence_location": "paragraph 3, sentence 2",
+      "match_assessment": "matched",
+      "similarity": 0.374,
+      "explanation": "shared terms: alphafold2, accuracy, casp14, 精度, 度, 测, 精, 结; author mentioned=False; year match=False; title-in-sentence=False"
+    },
+    {
+      "claim": "基于注意力机制的模型能够整合多序列比对信息，从而提升三维结构预测的准确性",
+      "source_id": "vaswani2017",
+      "source_title": "Attention is all you need",
+      "evidence_location": "paragraph 5, sentence 1",
+      "match_assessment": "matched",
+      "similarity": 0.291,
+      "explanation": "shared terms: attention, 力机, 意力, 机制, 注意, 制, 力, 意; author mentioned=False; year match=False; title-in-sentence=False"
+    },
+    {
+      "claim": "RoseTTAFold 在保持较高精度的同时显著缩短了计算时间，说明端到端深度学习框架具有实际应用价值",
+      "source_id": "rosettafold2021",
+      "source_title": "Accurate prediction of protein structures and interactions using a three-track neural network",
+      "evidence_location": "paragraph 7, sentence 1",
+      "match_assessment": "matched",
+      "similarity": 0.345,
+      "explanation": "shared terms: rosettafold, learning, depth, deep, 学习, 度学, 深度, 习; author mentioned=False; year match=False; title-in-sentence=False"
+    },
+    {
+      "claim": "已有研究指出，残差网络可以缓解深层网络的梯度消失问题，为后续模型设计提供了基础 ",
+      "source_id": "he2016resnet",
+      "source_title": "Deep residual learning for image recognition",
+      "evidence_location": "paragraph 9, sentence 1",
+      "match_assessment": "matched",
+      "similarity": 0.402,
+      "explanation": "shared terms: residual, network, 差网, 度消, 梯度, 残差, 消失, 网络; author mentioned=False; year match=False; title-in-sentence=False"
+    },
+    {
+      "claim": "部分方法在缺乏同源序列时性能会明显下降 ",
+      "source_id": "rosettafold2021",
+      "source_title": "Accurate prediction of protein structures and interactions using a three-track neural network",
+      "evidence_location": "paragraph 11, sentence 1",
+      "match_assessment": "unsupported_by_text_overlap",
+      "similarity": 0.043,
+      "explanation": "shared terms: performance, 性; author mentioned=False; year match=False; title-in-sentence=False"
+    }
+  ],
+  "numeric_claims": [],
+  "deduplication": {
+    "input_entry_count": 9,
+    "canonical_entry_count": 7,
+    "merged_group_count": 2,
+    "merged_groups": [
+      {
+        "canonical_id": "alphafold2021",
+        "members": [
+          "alphafold2021",
+          "alphafold_preprint"
+        ],
+        "member_indices": [
+          0,
+          1
+        ],
+        "criteria": [
+          "different_doi_but_same_work_version"
+        ],
+        "kept_fields": {
+          "title": "Highly accurate protein structure prediction with AlphaFold",
+          "year": "2021",
+          "doi": "10.1038/s41586-021-03819-2",
+          "journal": "Nature",
+          "volume": "596",
+          "issue": "7873",
+          "pages": "583-589"
+        },
+        "filled_fields": {
+          "url": [
+            "alphafold_preprint"
+          ]
+        },
+        "provenance": [
+          {
+            "id": "alphafold2021",
+            "source_format": "csl"
+          },
+          {
+            "id": "alphafold_preprint",
+            "source_format": "csl"
+          }
+        ]
+      },
+      {
+        "canonical_id": "vaswani2017",
+        "members": [
+          "vaswani2017",
+          "transformer_cn"
+        ],
+        "member_indices": [
+          4,
+          7
+        ],
+        "criteria": [
+          "chinese_english_title_pair"
+        ],
+        "kept_fields": {
+          "title": "Attention is all you need",
+          "year": "2017",
+          "doi": "10.5555/3295222.3295349",
+          "journal": "Advances in Neural Information Processing Systems",
+          "volume": "30",
+          "issue": "",
+          "pages": "5998-6008"
+        },
+        "filled_fields": {},
+        "provenance": [
+          {
+            "id": "vaswani2017",
+            "source_format": "csl"
+          },
+          {
+            "id": "transformer_cn",
+            "source_format": "csl"
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "a": "alphafold2021",
+        "b": "alphafold_preprint",
+        "a_index": 0,
+        "b_index": 1,
+        "merge": true,
+        "criterion": "different_doi_but_same_work_version",
+        "evidence": {
+          "title_similarity": 1.0,
+          "author_overlap": true,
+          "same_year": true,
+          "doi_a": "10.1038/s41586-021-03819-2",
+          "doi_b": "10.1101/2021.06.14.448402",
+          "ids": [
+            "alphafold2021",
+            "alphafold_preprint"
+          ]
+        }
+      },
+      {
+        "a": "alphafold2021",
+        "b": "he2016resnet",
+        "a_index": 0,
+        "b_index": 2,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.2524,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1038/s41586-021-03819-2",
+          "doi_b": "10.1109/cvpr.2016.90",
+          "ids": [
+            "alphafold2021",
+            "he2016resnet"
+          ]
+        }
+      },
+      {
+        "a": "alphafold2021",
+        "b": "rosettafold2021",
+        "a_index": 0,
+        "b_index": 3,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.5395,
+          "author_overlap": false,
+          "same_year": true,
+          "doi_a": "10.1038/s41586-021-03819-2",
+          "doi_b": "10.1126/science.abj8754",
+          "ids": [
+            "alphafold2021",
+            "rosettafold2021"
+          ]
+        }
+      },
+      {
+        "a": "alphafold2021",
+        "b": "vaswani2017",
+        "a_index": 0,
+        "b_index": 4,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.381,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1038/s41586-021-03819-2",
+          "doi_b": "10.5555/3295222.3295349",
+          "ids": [
+            "alphafold2021",
+            "vaswani2017"
+          ]
+        }
+      },
+      {
+        "a": "alphafold2021",
+        "b": "fake_entry_2020",
+        "a_index": 0,
+        "b_index": 5,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.069,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1038/s41586-021-03819-2",
+          "doi_b": "10.xxxx/fake.2020",
+          "ids": [
+            "alphafold2021",
+            "fake_entry_2020"
+          ]
+        }
+      },
+      {
+        "a": "alphafold2021",
+        "b": "jumper_review_2021",
+        "a_index": 0,
+        "b_index": 6,
+        "merge": false,
+        "criterion": "protected_distinct_work",
+        "evidence": {
+          "title_similarity": 0.5517,
+          "author_overlap": true,
+          "same_year": true,
+          "doi_a": "10.1038/s41586-021-03819-2",
+          "doi_b": "10.1146/annurev-biochem-000000",
+          "ids": [
+            "alphafold2021",
+            "jumper_review_2021"
+          ],
+          "reason": "different DOI + same author/year but distinct title: kept separate (protected_distinct_work)"
+        }
+      },
+      {
+        "a": "alphafold2021",
+        "b": "transformer_cn",
+        "a_index": 0,
+        "b_index": 7,
+        "merge": false,
+        "criterion": "distinct",
+        "evidence": {
+          "title_similarity": 0.0,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1038/s41586-021-03819-2",
+          "doi_b": "",
+          "ids": [
+            "alphafold2021",
+            "transformer_cn"
+          ]
+        }
+      },
+      {
+        "a": "alphafold2021",
+        "b": "alphafold_db",
+        "a_index": 0,
+        "b_index": 8,
+        "merge": false,
+        "criterion": "distinct",
+        "evidence": {
+          "title_similarity": 0.4632,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1038/s41586-021-03819-2",
+          "doi_b": "",
+          "ids": [
+            "alphafold2021",
+            "alphafold_db"
+          ]
+        }
+      },
+      {
+        "a": "alphafold_preprint",
+        "b": "he2016resnet",
+        "a_index": 1,
+        "b_index": 2,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.2524,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1101/2021.06.14.448402",
+          "doi_b": "10.1109/cvpr.2016.90",
+          "ids": [
+            "alphafold_preprint",
+            "he2016resnet"
+          ]
+        }
+      },
+      {
+        "a": "alphafold_preprint",
+        "b": "rosettafold2021",
+        "a_index": 1,
+        "b_index": 3,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.5395,
+          "author_overlap": false,
+          "same_year": true,
+          "doi_a": "10.1101/2021.06.14.448402",
+          "doi_b": "10.1126/science.abj8754",
+          "ids": [
+            "alphafold_preprint",
+            "rosettafold2021"
+          ]
+        }
+      },
+      {
+        "a": "alphafold_preprint",
+        "b": "vaswani2017",
+        "a_index": 1,
+        "b_index": 4,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.381,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1101/2021.06.14.448402",
+          "doi_b": "10.5555/3295222.3295349",
+          "ids": [
+            "alphafold_preprint",
+            "vaswani2017"
+          ]
+        }
+      },
+      {
+        "a": "alphafold_preprint",
+        "b": "fake_entry_2020",
+        "a_index": 1,
+        "b_index": 5,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.069,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1101/2021.06.14.448402",
+          "doi_b": "10.xxxx/fake.2020",
+          "ids": [
+            "alphafold_preprint",
+            "fake_entry_2020"
+          ]
+        }
+      },
+      {
+        "a": "alphafold_preprint",
+        "b": "jumper_review_2021",
+        "a_index": 1,
+        "b_index": 6,
+        "merge": false,
+        "criterion": "protected_distinct_work",
+        "evidence": {
+          "title_similarity": 0.5517,
+          "author_overlap": true,
+          "same_year": true,
+          "doi_a": "10.1101/2021.06.14.448402",
+          "doi_b": "10.1146/annurev-biochem-000000",
+          "ids": [
+            "alphafold_preprint",
+            "jumper_review_2021"
+          ],
+          "reason": "different DOI + same author/year but distinct title: kept separate (protected_distinct_work)"
+        }
+      },
+      {
+        "a": "alphafold_preprint",
+        "b": "transformer_cn",
+        "a_index": 1,
+        "b_index": 7,
+        "merge": false,
+        "criterion": "distinct",
+        "evidence": {
+          "title_similarity": 0.0,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1101/2021.06.14.448402",
+          "doi_b": "",
+          "ids": [
+            "alphafold_preprint",
+            "transformer_cn"
+          ]
+        }
+      },
+      {
+        "a": "alphafold_preprint",
+        "b": "alphafold_db",
+        "a_index": 1,
+        "b_index": 8,
+        "merge": false,
+        "criterion": "distinct",
+        "evidence": {
+          "title_similarity": 0.4632,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1101/2021.06.14.448402",
+          "doi_b": "",
+          "ids": [
+            "alphafold_preprint",
+            "alphafold_db"
+          ]
+        }
+      },
+      {
+        "a": "he2016resnet",
+        "b": "rosettafold2021",
+        "a_index": 2,
+        "b_index": 3,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.2044,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1109/cvpr.2016.90",
+          "doi_b": "10.1126/science.abj8754",
+          "ids": [
+            "he2016resnet",
+            "rosettafold2021"
+          ]
+        }
+      },
+      {
+        "a": "he2016resnet",
+        "b": "vaswani2017",
+        "a_index": 2,
+        "b_index": 4,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.1739,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1109/cvpr.2016.90",
+          "doi_b": "10.5555/3295222.3295349",
+          "ids": [
+            "he2016resnet",
+            "vaswani2017"
+          ]
+        }
+      },
+      {
+        "a": "he2016resnet",
+        "b": "fake_entry_2020",
+        "a_index": 2,
+        "b_index": 5,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.5556,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1109/cvpr.2016.90",
+          "doi_b": "10.xxxx/fake.2020",
+          "ids": [
+            "he2016resnet",
+            "fake_entry_2020"
+          ]
+        }
+      },
+      {
+        "a": "he2016resnet",
+        "b": "jumper_review_2021",
+        "a_index": 2,
+        "b_index": 6,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.3762,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1109/cvpr.2016.90",
+          "doi_b": "10.1146/annurev-biochem-000000",
+          "ids": [
+            "he2016resnet",
+            "jumper_review_2021"
+          ]
+        }
+      },
+      {
+        "a": "he2016resnet",
+        "b": "transformer_cn",
+        "a_index": 2,
+        "b_index": 7,
+        "merge": false,
+        "criterion": "distinct",
+        "evidence": {
+          "title_similarity": 0.0,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1109/cvpr.2016.90",
+          "doi_b": "",
+          "ids": [
+            "he2016resnet",
+            "transformer_cn"
+          ]
+        }
+      },
+      {
+        "a": "he2016resnet",
+        "b": "alphafold_db",
+        "a_index": 2,
+        "b_index": 8,
+        "merge": false,
+        "criterion": "distinct",
+        "evidence": {
+          "title_similarity": 0.175,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1109/cvpr.2016.90",
+          "doi_b": "",
+          "ids": [
+            "he2016resnet",
+            "alphafold_db"
+          ]
+        }
+      },
+      {
+        "a": "rosettafold2021",
+        "b": "vaswani2017",
+        "a_index": 3,
+        "b_index": 4,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.322,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1126/science.abj8754",
+          "doi_b": "10.5555/3295222.3295349",
+          "ids": [
+            "rosettafold2021",
+            "vaswani2017"
+          ]
+        }
+      },
+      {
+        "a": "rosettafold2021",
+        "b": "fake_entry_2020",
+        "a_index": 3,
+        "b_index": 5,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.1818,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1126/science.abj8754",
+          "doi_b": "10.xxxx/fake.2020",
+          "ids": [
+            "rosettafold2021",
+            "fake_entry_2020"
+          ]
+        }
+      },
+      {
+        "a": "rosettafold2021",
+        "b": "jumper_review_2021",
+        "a_index": 3,
+        "b_index": 6,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.5067,
+          "author_overlap": false,
+          "same_year": true,
+          "doi_a": "10.1126/science.abj8754",
+          "doi_b": "10.1146/annurev-biochem-000000",
+          "ids": [
+            "rosettafold2021",
+            "jumper_review_2021"
+          ]
+        }
+      },
+      {
+        "a": "rosettafold2021",
+        "b": "transformer_cn",
+        "a_index": 3,
+        "b_index": 7,
+        "merge": false,
+        "criterion": "distinct",
+        "evidence": {
+          "title_similarity": 0.0,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1126/science.abj8754",
+          "doi_b": "",
+          "ids": [
+            "rosettafold2021",
+            "transformer_cn"
+          ]
+        }
+      },
+      {
+        "a": "rosettafold2021",
+        "b": "alphafold_db",
+        "a_index": 3,
+        "b_index": 8,
+        "merge": false,
+        "criterion": "distinct",
+        "evidence": {
+          "title_similarity": 0.3566,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1126/science.abj8754",
+          "doi_b": "",
+          "ids": [
+            "rosettafold2021",
+            "alphafold_db"
+          ]
+        }
+      },
+      {
+        "a": "vaswani2017",
+        "b": "fake_entry_2020",
+        "a_index": 4,
+        "b_index": 5,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.0755,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.5555/3295222.3295349",
+          "doi_b": "10.xxxx/fake.2020",
+          "ids": [
+            "vaswani2017",
+            "fake_entry_2020"
+          ]
+        }
+      },
+      {
+        "a": "vaswani2017",
+        "b": "jumper_review_2021",
+        "a_index": 4,
+        "b_index": 6,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.3415,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.5555/3295222.3295349",
+          "doi_b": "10.1146/annurev-biochem-000000",
+          "ids": [
+            "vaswani2017",
+            "jumper_review_2021"
+          ]
+        }
+      },
+      {
+        "a": "vaswani2017",
+        "b": "transformer_cn",
+        "a_index": 4,
+        "b_index": 7,
+        "merge": true,
+        "criterion": "chinese_english_title_pair",
+        "evidence": {
+          "title_similarity": 0.0,
+          "author_overlap": true,
+          "same_year": true,
+          "doi_a": "10.5555/3295222.3295349",
+          "doi_b": "",
+          "ids": [
+            "vaswani2017",
+            "transformer_cn"
+          ]
+        }
+      },
+      {
+        "a": "vaswani2017",
+        "b": "alphafold_db",
+        "a_index": 4,
+        "b_index": 8,
+        "merge": false,
+        "criterion": "distinct",
+        "evidence": {
+          "title_similarity": 0.0984,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.5555/3295222.3295349",
+          "doi_b": "",
+          "ids": [
+            "vaswani2017",
+            "alphafold_db"
+          ]
+        }
+      },
+      {
+        "a": "fake_entry_2020",
+        "b": "jumper_review_2021",
+        "a_index": 5,
+        "b_index": 6,
+        "merge": false,
+        "criterion": "different_doi",
+        "evidence": {
+          "title_similarity": 0.4235,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.xxxx/fake.2020",
+          "doi_b": "10.1146/annurev-biochem-000000",
+          "ids": [
+            "fake_entry_2020",
+            "jumper_review_2021"
+          ]
+        }
+      },
+      {
+        "a": "fake_entry_2020",
+        "b": "transformer_cn",
+        "a_index": 5,
+        "b_index": 7,
+        "merge": false,
+        "criterion": "distinct",
+        "evidence": {
+          "title_similarity": 0.0,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.xxxx/fake.2020",
+          "doi_b": "",
+          "ids": [
+            "fake_entry_2020",
+            "transformer_cn"
+          ]
+        }
+      },
+      {
+        "a": "fake_entry_2020",
+        "b": "alphafold_db",
+        "a_index": 5,
+        "b_index": 8,
+        "merge": false,
+        "criterion": "distinct",
+        "evidence": {
+          "title_similarity": 0.25,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.xxxx/fake.2020",
+          "doi_b": "",
+          "ids": [
+            "fake_entry_2020",
+            "alphafold_db"
+          ]
+        }
+      },
+      {
+        "a": "jumper_review_2021",
+        "b": "transformer_cn",
+        "a_index": 6,
+        "b_index": 7,
+        "merge": false,
+        "criterion": "distinct",
+        "evidence": {
+          "title_similarity": 0.0,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1146/annurev-biochem-000000",
+          "doi_b": "",
+          "ids": [
+            "jumper_review_2021",
+            "transformer_cn"
+          ]
+        }
+      },
+      {
+        "a": "jumper_review_2021",
+        "b": "alphafold_db",
+        "a_index": 6,
+        "b_index": 8,
+        "merge": false,
+        "criterion": "distinct",
+        "evidence": {
+          "title_similarity": 0.4086,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "10.1146/annurev-biochem-000000",
+          "doi_b": "",
+          "ids": [
+            "jumper_review_2021",
+            "alphafold_db"
+          ]
+        }
+      },
+      {
+        "a": "transformer_cn",
+        "b": "alphafold_db",
+        "a_index": 7,
+        "b_index": 8,
+        "merge": false,
+        "criterion": "distinct",
+        "evidence": {
+          "title_similarity": 0.0,
+          "author_overlap": false,
+          "same_year": false,
+          "doi_a": "",
+          "doi_b": "",
+          "ids": [
+            "transformer_cn",
+            "alphafold_db"
+          ]
+        }
+      }
+    ],
+    "fields_filled_count": 1,
+    "fields_filled_kinds": [
+      "url"
+    ],
+    "key_fields_present": 17,
+    "key_fields_total": 28,
+    "key_fields_lost": 0,
+    "rules": [
+      "same_doi",
+      "different_doi_but_same_work_version (title>=0.95 & shared author)",
+      "identical_title_and_author",
+      "high_title_similarity_with_shared_author (>=0.92)",
+      "near_identical_title (>=0.97)",
+      "same_author_year_and_similar_title (>=0.80)",
+      "chinese_english_title_pair",
+      "protected_distinct_work (same author+year, title<0.80 -> keep separate)"
+    ]
+  },
+  "coverage": {
+    "six_actions": {
+      "citation_insertion": {
+        "done": true,
+        "inserted": 4,
+        "synchronized": 2,
+        "citation_points": 6
+      },
+      "numbering_update": {
+        "done": true,
+        "assigned_numbers": 7,
+        "numbering_continuous": true,
+        "cross_references_renumbered": 6
+      },
+      "deduplication": {
+        "done": true,
+        "input_records": 9,
+        "canonical_records": 7,
+        "merged_groups": 2,
+        "records_merged": 2
+      },
+      "format_conversion": {
+        "done": true,
+        "target_style": "gb7714",
+        "fields_filled": 1,
+        "fields_filled_kinds": [
+          "url"
+        ],
+        "key_fields_present": 17,
+        "key_fields_total": 28,
+        "key_fields_lost": 0,
+        "exports": [
+          "manuscript.edited.md",
+          "references.formatted.md",
+          "references.bib",
+          "references.ris.txt",
+          "references.enw.txt",
+          "result.json"
+        ]
+      },
+      "source_verification": {
+        "done": true,
+        "entries_checked": 7,
+        "claim_pairs": 6,
+        "online_doi_checked": true
+      },
+      "cross_reference_sync": {
+        "done": true,
+        "applicable": true,
+        "definitions": 5,
+        "references": 6,
+        "resolved": 6,
+        "unresolved": 0,
+        "converged": true
+      }
+    },
+    "all_six_actions_done": true,
+    "sections_processed": 3,
+    "citation_points": 6,
+    "all_citation_points_have_evidence": true,
+    "reference_entries_input": 9,
+    "reference_entries_canonical": 7,
+    "reference_entries_in_list": 7,
+    "reference_entries_cited": 4,
+    "all_reference_ids_in_list": true,
+    "all_reference_entries_accounted_for": true
+  },
+  "verification": {
+    "references": {
+      "summary": {
+        "entries_checked": 7,
+        "ok": 5,
+        "warning": 1,
+        "error": 1,
+        "with_doi": 6,
+        "mode": "offline structural checks only; DOI resolution not performed unless --online"
+      },
+      "entries": [
+        {
+          "id": "alphafold2021",
+          "type": "article",
+          "doi_syntax_valid": true,
+          "doi_resolved": true,
+          "status": "ok",
+          "problems": [],
+          "warnings": [],
+          "crossref_title": "Highly accurate protein structure prediction with AlphaFold",
+          "crossref_year": 2021,
+          "crossref_year_match": true,
+          "crossref_title_match": 1.0
+        },
+        {
+          "id": "he2016resnet",
+          "type": "inproceedings",
+          "doi_syntax_valid": true,
+          "doi_resolved": true,
+          "status": "ok",
+          "problems": [],
+          "warnings": [],
+          "crossref_title": "Deep Residual Learning for Image Recognition",
+          "crossref_year": 2016,
+          "crossref_year_match": true,
+          "crossref_title_match": 1.0
+        },
+        {
+          "id": "rosettafold2021",
+          "type": "article",
+          "doi_syntax_valid": true,
+          "doi_resolved": true,
+          "status": "ok",
+          "problems": [],
+          "warnings": [],
+          "crossref_title": "Accurate prediction of protein structures and interactions using a three-track neural network",
+          "crossref_year": 2021,
+          "crossref_year_match": true,
+          "crossref_title_match": 1.0
+        },
+        {
+          "id": "vaswani2017",
+          "type": "inproceedings",
+          "doi_syntax_valid": true,
+          "doi_resolved": false,
+          "status": "ok",
+          "problems": [],
+          "warnings": [],
+          "crossref_title": null,
+          "crossref_year": null,
+          "crossref_year_match": null
+        },
+        {
+          "id": "fake_entry_2020",
+          "type": "article",
+          "doi_syntax_valid": false,
+          "doi_resolved": false,
+          "status": "error",
+          "problems": [
+            "DOI fails syntax check: 10.xxxx/fake.2020",
+            "DOI looks like a placeholder: 10.xxxx/fake.2020"
+          ],
+          "warnings": [
+            "missing required fields: authors"
+          ],
+          "crossref_title": null,
+          "crossref_year": null,
+          "crossref_year_match": null
+        },
+        {
+          "id": "jumper_review_2021",
+          "type": "article",
+          "doi_syntax_valid": true,
+          "doi_resolved": false,
+          "status": "ok",
+          "problems": [],
+          "warnings": [],
+          "crossref_title": null,
+          "crossref_year": null,
+          "crossref_year_match": null
+        },
+        {
+          "id": "alphafold_db",
+          "type": "web",
+          "doi_syntax_valid": null,
+          "doi_resolved": null,
+          "status": "warning",
+          "problems": [],
+          "warnings": [
+            "no DOI; existence not machine-verifiable offline"
+          ]
+        }
+      ]
+    },
+    "claim_pairs": {
+      "summary": {
+        "matched": 5,
+        "weak": 0,
+        "unsupported_by_text_overlap": 1,
+        "total": 6,
+        "note": "'unsupported_by_text_overlap' flags that the wording does not lexically echo the source; it does not prove the citation is wrong. Review those pairs manually."
+      },
+      "pairs": [
+        {
+          "source_id": "alphafold2021",
+          "source_title": "Highly accurate protein structure prediction with AlphaFold",
+          "sentence": "近年来，深度学习显著推动了蛋白质结构预测的发展",
+          "evidence_location": "paragraph 3, sentence 1",
+          "origin": "auto_match",
+          "similarity": 0.628,
+          "assessment": "matched",
+          "explanation": "shared terms: prediction, structure, learning, protein, depth, deep, 学习, 度学; author mentioned=False; year match=False; title-in-sentence=False"
+        },
+        {
+          "source_id": "alphafold2021",
+          "source_title": "Highly accurate protein structure prediction with AlphaFold",
+          "sentence": "AlphaFold2 在 CASP14 评测中取得了接近实验精度的结果，引起了广泛关注",
+          "evidence_location": "paragraph 3, sentence 2",
+          "origin": "auto_match",
+          "similarity": 0.374,
+          "assessment": "matched",
+          "explanation": "shared terms: alphafold2, accuracy, casp14, 精度, 度, 测, 精, 结; author mentioned=False; year match=False; title-in-sentence=False"
+        },
+        {
+          "source_id": "vaswani2017",
+          "source_title": "Attention is all you need",
+          "sentence": "基于注意力机制的模型能够整合多序列比对信息，从而提升三维结构预测的准确性",
+          "evidence_location": "paragraph 5, sentence 1",
+          "origin": "auto_match",
+          "similarity": 0.291,
+          "assessment": "matched",
+          "explanation": "shared terms: attention, 力机, 意力, 机制, 注意, 制, 力, 意; author mentioned=False; year match=False; title-in-sentence=False"
+        },
+        {
+          "source_id": "rosettafold2021",
+          "source_title": "Accurate prediction of protein structures and interactions using a three-track neural network",
+          "sentence": "RoseTTAFold 在保持较高精度的同时显著缩短了计算时间，说明端到端深度学习框架具有实际应用价值",
+          "evidence_location": "paragraph 7, sentence 1",
+          "origin": "auto_match",
+          "similarity": 0.345,
+          "assessment": "matched",
+          "explanation": "shared terms: rosettafold, learning, depth, deep, 学习, 度学, 深度, 习; author mentioned=False; year match=False; title-in-sentence=False"
+        },
+        {
+          "source_id": "he2016resnet",
+          "source_title": "Deep residual learning for image recognition",
+          "sentence": "已有研究指出，残差网络可以缓解深层网络的梯度消失问题，为后续模型设计提供了基础 ",
+          "evidence_location": "paragraph 9, sentence 1",
+          "origin": "existing_placeholder",
+          "similarity": 0.402,
+          "assessment": "matched",
+          "explanation": "shared terms: residual, network, 差网, 度消, 梯度, 残差, 消失, 网络; author mentioned=False; year match=False; title-in-sentence=False"
+        },
+        {
+          "source_id": "rosettafold2021",
+          "source_title": "Accurate prediction of protein structures and interactions using a three-track neural network",
+          "sentence": "部分方法在缺乏同源序列时性能会明显下降 ",
+          "evidence_location": "paragraph 11, sentence 1",
+          "origin": "existing_numeric",
+          "similarity": 0.043,
+          "assessment": "unsupported_by_text_overlap",
+          "explanation": "shared terms: performance, 性; author mentioned=False; year match=False; title-in-sentence=False"
+        }
+      ]
+    },
+    "consistency": {
+      "numbering_continuous": true,
+      "assigned_numbers": 7,
+      "reference_count": 7,
+      "dangling_citation_count": 0,
+      "dangling_details": [],
+      "uncited_reference_count": 3,
+      "uncited_reference_ids": [
+        "fake_entry_2020",
+        "jumper_review_2021",
+        "alphafold_db"
+      ],
+      "needs_source_unmatched_count": 0,
+      "needs_source_review_count": 0,
+      "ambiguous_author_year_count": 0,
+      "cross_reference_definitions": 5,
+      "cross_reference_occurrences": 6,
+      "cross_reference_resolved": 6,
+      "cross_reference_unresolved": 0,
+      "cross_reference_undefined_labels": [],
+      "cross_reference_passes": 2,
+      "cross_reference_converged": true,
+      "citation_marker_style_consistent": true,
+      "citation_marker_styles": [
+        "inline"
+      ],
+      "superscript_citation_count": 0
+    },
+    "online_doi": [
+      {
+        "id": "alphafold2021",
+        "doi": "10.1038/s41586-021-03819-2",
+        "status": "found",
+        "crossref_title": "Highly accurate protein structure prediction with AlphaFold",
+        "title_match": 1.0,
+        "http_status": 200,
+        "record_year": "2021",
+        "year_match": true,
+        "crossref_year": 2021
+      },
+      {
+        "id": "he2016resnet",
+        "doi": "10.1109/cvpr.2016.90",
+        "status": "found",
+        "crossref_title": "Deep Residual Learning for Image Recognition",
+        "title_match": 1.0,
+        "http_status": 200,
+        "record_year": "2016",
+        "year_match": true,
+        "crossref_year": 2016
+      },
+      {
+        "id": "rosettafold2021",
+        "doi": "10.1126/science.abj8754",
+        "status": "found",
+        "crossref_title": "Accurate prediction of protein structures and interactions using a three-track neural network",
+        "title_match": 1.0,
+        "http_status": 200,
+        "record_year": "2021",
+        "year_match": true,
+        "crossref_year": 2021
+      },
+      {
+        "id": "vaswani2017",
+        "doi": "10.5555/3295222.3295349",
+        "status": "not_found",
+        "crossref_title": null,
+        "title_match": null,
+        "http_status": 404,
+        "record_year": "2017",
+        "year_match": null,
+        "crossref_year": null
+      },
+      {
+        "id": "fake_entry_2020",
+        "doi": "10.xxxx/fake.2020",
+        "status": "not_found",
+        "crossref_title": null,
+        "title_match": null,
+        "http_status": 404,
+        "record_year": "2020",
+        "year_match": null,
+        "crossref_year": null
+      },
+      {
+        "id": "jumper_review_2021",
+        "doi": "10.1146/annurev-biochem-000000",
+        "status": "not_found",
+        "crossref_title": null,
+        "title_match": null,
+        "http_status": 404,
+        "record_year": "2021",
+        "year_match": null,
+        "crossref_year": null
+      }
+    ],
+    "scope": "offline structural checks + optional Crossref"
+  },
+  "change_records": [
+    {
+      "action": "insert_citation",
+      "location": "paragraph 3, sentence 1",
+      "detail": "inserted [1] -> alphafold2021",
+      "before": "近年来，深度学习显著推动了蛋白质结构预测的发展",
+      "after": "近年来，深度学习显著推动了蛋白质结构预测的发展 [1]",
+      "source_ids": [
+        "alphafold2021"
+      ],
+      "confidence": 0.628
+    },
+    {
+      "action": "insert_citation",
+      "location": "paragraph 3, sentence 2",
+      "detail": "inserted [1] -> alphafold2021",
+      "before": "AlphaFold2 在 CASP14 评测中取得了接近实验精度的结果，引起了广泛关注",
+      "after": "AlphaFold2 在 CASP14 评测中取得了接近实验精度的结果，引起了广泛关注 [1]",
+      "source_ids": [
+        "alphafold2021"
+      ],
+      "confidence": 0.374
+    },
+    {
+      "action": "insert_citation",
+      "location": "paragraph 5, sentence 1",
+      "detail": "inserted [2] -> vaswani2017",
+      "before": "基于注意力机制的模型能够整合多序列比对信息，从而提升三维结构预测的准确性",
+      "after": "基于注意力机制的模型能够整合多序列比对信息，从而提升三维结构预测的准确性 [2]",
+      "source_ids": [
+        "vaswani2017"
+      ],
+      "confidence": 0.291
+    },
+    {
+      "action": "insert_citation",
+      "location": "paragraph 7, sentence 1",
+      "detail": "inserted [3] -> rosettafold2021",
+      "before": "RoseTTAFold 在保持较高精度的同时显著缩短了计算时间，说明端到端深度学习框架具有实际应用价值",
+      "after": "RoseTTAFold 在保持较高精度的同时显著缩短了计算时间，说明端到端深度学习框架具有实际应用价值 [3]",
+      "source_ids": [
+        "rosettafold2021"
+      ],
+      "confidence": 0.345
+    },
+    {
+      "action": "sync_citation_marker",
+      "location": "paragraph 9, sentence 1",
+      "detail": "existing_placeholder -> [4] (he2016resnet)",
+      "after": "已有研究指出，残差网络可以缓解深层网络的梯度消失问题，为后续模型设计提供了基础 ",
+      "source_ids": [
+        "he2016resnet"
+      ]
+    },
+    {
+      "action": "sync_citation_marker",
+      "location": "paragraph 11, sentence 1",
+      "detail": "existing_numeric -> [3] (rosettafold2021)",
+      "after": "部分方法在缺乏同源序列时性能会明显下降 ",
+      "source_ids": [
+        "rosettafold2021"
+      ]
+    },
+    {
+      "action": "merge_references",
+      "location": "bibliography",
+      "detail": "merged ['alphafold2021', 'alphafold_preprint'] -> alphafold2021 via ['different_doi_but_same_work_version']",
+      "source_ids": [
+        "alphafold2021",
+        "alphafold_preprint"
+      ]
+    },
+    {
+      "action": "merge_references",
+      "location": "bibliography",
+      "detail": "merged ['vaswani2017', 'transformer_cn'] -> vaswani2017 via ['chinese_english_title_pair']",
+      "source_ids": [
+        "vaswani2017",
+        "transformer_cn"
+      ]
+    },
+    {
+      "action": "resolve_cross_reference",
+      "location": "offset 423",
+      "detail": "\\ref{fig:pipeline} -> figure:1",
+      "label": "fig:pipeline",
+      "number": "1"
+    },
+    {
+      "action": "resolve_cross_reference",
+      "location": "offset 470",
+      "detail": "\\eqref{eq:loss} -> equation:1",
+      "label": "eq:loss",
+      "number": "1"
+    },
+    {
+      "action": "replace_reference_section",
+      "location": "manuscript reference section",
+      "detail": "rebuilt reference list from deduplicated records"
+    },
+    {
+      "action": "rebuild_reference_list",
+      "location": "output references",
+      "detail": "7 entries formatted as gb7714"
+    }
+  ],
+  "uncertainty": [
+    {
+      "type": "reference_problem",
+      "reference": "fake_entry_2020",
+      "message": "DOI fails syntax check: 10.xxxx/fake.2020"
+    },
+    {
+      "type": "reference_problem",
+      "reference": "fake_entry_2020",
+      "message": "DOI looks like a placeholder: 10.xxxx/fake.2020"
+    },
+    {
+      "type": "reference_warning",
+      "reference": "fake_entry_2020",
+      "message": "missing required fields: authors"
+    },
+    {
+      "type": "reference_warning",
+      "reference": "alphafold_db",
+      "message": "no DOI; existence not machine-verifiable offline"
+    },
+    {
+      "type": "doi_resolution",
+      "reference": "vaswani2017",
+      "message": "Crossref not_found for 10.5555/3295222.3295349"
+    },
+    {
+      "type": "doi_resolution",
+      "reference": "fake_entry_2020",
+      "message": "Crossref not_found for 10.xxxx/fake.2020"
+    },
+    {
+      "type": "doi_resolution",
+      "reference": "jumper_review_2021",
+      "message": "Crossref not_found for 10.1146/annurev-biochem-000000"
+    },
+    {
+      "type": "claim_source_review",
+      "reference": "rosettafold2021",
+      "message": "unsupported_by_text_overlap (sim=0.043): 部分方法在缺乏同源序列时性能会明显下降 "
+    }
+  ],
+  "metrics": {
+    "input_reference_count": 9,
+    "canonical_reference_count": 7,
+    "merged_group_count": 2,
+    "duplicate_records_merged": 2,
+    "citation_count": 6,
+    "citations_inserted": 4,
+    "citations_synced": 2,
+    "uncited_reference_count": 3,
+    "dangling_citation_count": 0,
+    "numbering_continuous": true,
+    "manuscript_chars": 1630,
+    "claim_pairs_total": 6,
+    "claim_pairs_matched": 5,
+    "claim_pairs_weak": 0,
+    "claim_pairs_unsupported": 1,
+    "reference_errors": 1,
+    "reference_warnings": 1,
+    "cross_reference_definitions": 5,
+    "cross_reference_occurrences": 6,
+    "cross_reference_resolved": 6,
+    "cross_reference_unresolved": 0,
+    "cross_reference_passes": 2,
+    "cross_reference_converged": true,
+    "citation_marker_style_consistent": true,
+    "needs_source_review_count": 0,
+    "needs_source_unmatched_count": 0,
+    "ambiguous_author_year_count": 0,
+    "online_doi_checked": 6,
+    "online_doi_found": 3,
+    "online_title_mismatch": 0,
+    "online_year_mismatch": 0,
+    "fields_filled_count": 1,
+    "key_fields_present": 17,
+    "key_fields_total": 28,
+    "key_fields_lost": 0
+  },
+  "outputs": {
+    "result": "result.json",
+    "manuscript": "manuscript.edited.md",
+    "references_formatted": "references.formatted.md",
+    "references_bibtex": "references.bib",
+    "references_ris": "references.ris.txt",
+    "references_endnote": "references.enw.txt",
+    "online_doi": "online_doi.json",
+    "report": "report.md"
+  },
+  "evidence": {
+    "input_dir_files": [
+      "README.md",
+      "case.json",
+      "manuscript.md",
+      "task.md"
+    ],
+    "manuscript_source": "manuscript",
+    "bibliography_source": "references",
+    "claims_source": "",
+    "manuscript_sha256": "7bb04cce47e5335e5f61d7f64e343e667af566dce71245422dabf3b4e595f6c2",
+    "output_manuscript_sha256": "82b255b47a56be33de2568ceb339eba3f77373671dd350016004d6383dc9156b",
+    "bibliography_sha256": "a5101153bf8e03da2463371e01edeb504f141ee976625faf6f31d57ebff7918a",
+    "bibliography_entry_count": 9,
+    "bibliography_ids": [
+      "alphafold2021",
+      "alphafold_preprint",
+      "he2016resnet",
+      "rosettafold2021",
+      "vaswani2017",
+      "fake_entry_2020",
+      "jumper_review_2021",
+      "transformer_cn",
+      "alphafold_db"
+    ],
+    "reference_list_sha256": "0584a534586a9352352d82688d8efe91ef70a644fa4f851266b8f65073483e58",
+    "input_case_sha256": "948d3f777bf712b20bcfdb91fd0882f49ab8e591d705a2fdf0e5d9996106cefc",
+    "script": "src/reproduce.py -> scripts/pipeline.run_case"
+  },
+  "main_result": {
+    "manuscript": "# 深度学习在蛋白质结构预测中的应用\n\n近年来，深度学习显著推动了蛋白质结构预测的发展[1]。AlphaFold2 在 CASP14 评测中取得了接近实验精度的结果，引起了广泛关注[1]。\n\n基于注意力机制的模型能够整合多序列比对信息，从而提升三维结构预测的准确性[2]。\n\nRoseTTAFold 在保持较高精度的同时显著缩短了计算时间，说明端到端深度学习框架具有实际应用价值[3]。\n\n已有研究指出，残差网络可以缓解深层网络的梯度消失问题，为后续模型设计提供了基础 [4]。\n\n部分方法在缺乏同源序列时性能会明显下降 [3]。\n\n我们预计该领域将在未来五年内持续快速发展。\n\n## 模型结构与实验设置\n\n\\label{fig:pipeline}\n图1 蛋白质结构预测的整体流程示意图。\n\n表1 各方法在 CASP14 测试集上的性能对比。\n\n公式(1) 损失函数定义为预测结构与真实结构之间的均方误差。\n\\label{eq:loss}\n\n如图1所示，整体流程分为三个阶段；表1汇总了不同方法的精度；公式(1)给出了训练所用的目标函数。\n\n## 参考文献\n\n[1] JUMPER J, EVANS R, PRITZEL A. Highly accurate protein structure prediction with AlphaFold[J]. Nature, 2021, 596(7873): 583-589. https://doi.org/10.1038/s41586-021-03819-2\n[2] VASWANI A, SHAZEER N. Attention is all you need[C]//Advances in Neural Information Processing Systems. 2017: 5998-6008. https://doi.org/10.5555/3295222.3295349\n[3] BAEK M, DIMAIO F, ANISHCHENKO I. Accurate prediction of protein structures and interactions using a three-track neural network[J]. Science, 2021, 373(6557): 871-876. https://doi.org/10.1126/science.abj8754\n[4] HE K, ZHANG X, REN S, et al. Deep residual learning for image recognition[C]//Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition. 2016: 770-778. https://doi.org/10.1109/cvpr.2016.90\n[5] Deep learning for everything[J]. Journal of Unverifiable Results, 2020. https://doi.org/10.xxxx/fake.2020\n[6] JUMPER J. Protein structure prediction using deep learning: a review[J]. Annual Review of Biochemistry, 2021, 90: 1-30. https://doi.org/10.1146/annurev-biochem-000000\n[7] DEEPMIND, EMBL-EBI. AlphaFold Protein Structure Database[EB/OL]. (2022). https://alphafold.ebi.ac.uk/.\n",
+    "references": [
+      {
+        "id": "alphafold2021",
+        "number": 1,
+        "text": "JUMPER J, EVANS R, PRITZEL A. Highly accurate protein structure prediction with AlphaFold[J]. Nature, 2021, 596(7873): 583-589. https://doi.org/10.1038/s41586-021-03819-2",
+        "cited": true
+      },
+      {
+        "id": "vaswani2017",
+        "number": 2,
+        "text": "VASWANI A, SHAZEER N. Attention is all you need[C]//Advances in Neural Information Processing Systems. 2017: 5998-6008. https://doi.org/10.5555/3295222.3295349",
+        "cited": true
+      },
+      {
+        "id": "rosettafold2021",
+        "number": 3,
+        "text": "BAEK M, DIMAIO F, ANISHCHENKO I. Accurate prediction of protein structures and interactions using a three-track neural network[J]. Science, 2021, 373(6557): 871-876. https://doi.org/10.1126/science.abj8754",
+        "cited": true
+      },
+      {
+        "id": "he2016resnet",
+        "number": 4,
+        "text": "HE K, ZHANG X, REN S, et al. Deep residual learning for image recognition[C]//Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition. 2016: 770-778. https://doi.org/10.1109/cvpr.2016.90",
+        "cited": true
+      },
+      {
+        "id": "fake_entry_2020",
+        "number": 5,
+        "text": "Deep learning for everything[J]. Journal of Unverifiable Results, 2020. https://doi.org/10.xxxx/fake.2020",
+        "cited": false
+      },
+      {
+        "id": "jumper_review_2021",
+        "number": 6,
+        "text": "JUMPER J. Protein structure prediction using deep learning: a review[J]. Annual Review of Biochemistry, 2021, 90: 1-30. https://doi.org/10.1146/annurev-biochem-000000",
+        "cited": false
+      },
+      {
+        "id": "alphafold_db",
+        "number": 7,
+        "text": "DEEPMIND, EMBL-EBI. AlphaFold Protein Structure Database[EB/OL]. (2022). https://alphafold.ebi.ac.uk/.",
+        "cited": false
+      }
+    ]
+  },
+  "changes": [
+    {
+      "action": "insert_citation",
+      "location": "paragraph 3, sentence 1",
+      "detail": "inserted [1] -> alphafold2021",
+      "before": "近年来，深度学习显著推动了蛋白质结构预测的发展",
+      "after": "近年来，深度学习显著推动了蛋白质结构预测的发展 [1]",
+      "source_ids": [
+        "alphafold2021"
+      ],
+      "confidence": 0.628
+    },
+    {
+      "action": "insert_citation",
+      "location": "paragraph 3, sentence 2",
+      "detail": "inserted [1] -> alphafold2021",
+      "before": "AlphaFold2 在 CASP14 评测中取得了接近实验精度的结果，引起了广泛关注",
+      "after": "AlphaFold2 在 CASP14 评测中取得了接近实验精度的结果，引起了广泛关注 [1]",
+      "source_ids": [
+        "alphafold2021"
+      ],
+      "confidence": 0.374
+    },
+    {
+      "action": "insert_citation",
+      "location": "paragraph 5, sentence 1",
+      "detail": "inserted [2] -> vaswani2017",
+      "before": "基于注意力机制的模型能够整合多序列比对信息，从而提升三维结构预测的准确性",
+      "after": "基于注意力机制的模型能够整合多序列比对信息，从而提升三维结构预测的准确性 [2]",
+      "source_ids": [
+        "vaswani2017"
+      ],
+      "confidence": 0.291
+    },
+    {
+      "action": "insert_citation",
+      "location": "paragraph 7, sentence 1",
+      "detail": "inserted [3] -> rosettafold2021",
+      "before": "RoseTTAFold 在保持较高精度的同时显著缩短了计算时间，说明端到端深度学习框架具有实际应用价值",
+      "after": "RoseTTAFold 在保持较高精度的同时显著缩短了计算时间，说明端到端深度学习框架具有实际应用价值 [3]",
+      "source_ids": [
+        "rosettafold2021"
+      ],
+      "confidence": 0.345
+    },
+    {
+      "action": "sync_citation_marker",
+      "location": "paragraph 9, sentence 1",
+      "detail": "existing_placeholder -> [4] (he2016resnet)",
+      "after": "已有研究指出，残差网络可以缓解深层网络的梯度消失问题，为后续模型设计提供了基础 ",
+      "source_ids": [
+        "he2016resnet"
+      ]
+    },
+    {
+      "action": "sync_citation_marker",
+      "location": "paragraph 11, sentence 1",
+      "detail": "existing_numeric -> [3] (rosettafold2021)",
+      "after": "部分方法在缺乏同源序列时性能会明显下降 ",
+      "source_ids": [
+        "rosettafold2021"
+      ]
+    },
+    {
+      "action": "merge_references",
+      "location": "bibliography",
+      "detail": "merged ['alphafold2021', 'alphafold_preprint'] -> alphafold2021 via ['different_doi_but_same_work_version']",
+      "source_ids": [
+        "alphafold2021",
+        "alphafold_preprint"
+      ]
+    },
+    {
+      "action": "merge_references",
+      "location": "bibliography",
+      "detail": "merged ['vaswani2017', 'transformer_cn'] -> vaswani2017 via ['chinese_english_title_pair']",
+      "source_ids": [
+        "vaswani2017",
+        "transformer_cn"
+      ]
+    },
+    {
+      "action": "resolve_cross_reference",
+      "location": "offset 423",
+      "detail": "\\ref{fig:pipeline} -> figure:1",
+      "label": "fig:pipeline",
+      "number": "1"
+    },
+    {
+      "action": "resolve_cross_reference",
+      "location": "offset 470",
+      "detail": "\\eqref{eq:loss} -> equation:1",
+      "label": "eq:loss",
+      "number": "1"
+    },
+    {
+      "action": "replace_reference_section",
+      "location": "manuscript reference section",
+      "detail": "rebuilt reference list from deduplicated records"
+    },
+    {
+      "action": "rebuild_reference_list",
+      "location": "output references",
+      "detail": "7 entries formatted as gb7714"
+    }
+  ],
+  "output_contract": {
+    "source": "output_contract",
+    "expected_fields": [
+      "case_id",
+      "status",
+      "manuscript",
+      "references",
+      "citations",
+      "changes",
+      "uncertainty",
+      "evidence"
+    ],
+    "field_status": {
+      "case_id": {
+        "present": true,
+        "mapped_to": "case_id"
+      },
+      "status": {
+        "present": true,
+        "mapped_to": "status"
+      },
+      "manuscript": {
+        "present": true,
+        "mapped_to": "manuscript"
+      },
+      "references": {
+        "present": true,
+        "mapped_to": "references"
+      },
+      "citations": {
+        "present": true,
+        "mapped_to": "citations"
+      },
+      "changes": {
+        "present": true,
+        "mapped_to": "change_records"
+      },
+      "uncertainty": {
+        "present": true,
+        "mapped_to": "uncertainty"
+      },
+      "evidence": {
+        "present": true,
+        "mapped_to": "evidence"
+      }
+    },
+    "all_fields_present": true
+  },
+  "audit": {
+    "reference_record_count": 7,
+    "duplicate_reference_records": 0,
+    "citation_occurrences": 6,
+    "dangling_numeric_citations": 0,
+    "dangling_numbers": [],
+    "unresolved_placeholders": 0,
+    "raw_placeholders_remaining": 0,
+    "unresolved_placeholder_keys": [],
+    "unresolved_author_year": 0,
+    "claims_total": 2,
+    "claims_without_citation": 0,
+    "numbering_continuous": true,
+    "entries_with_missing_required_fields": 1,
+    "missing_required_field_count": 1,
+    "unresolved_cross_references": 0,
+    "cross_reference_occurrences": 6,
+    "undefined_cross_reference_labels": [],
+    "citation_marker_style_consistent": true,
+    "citation_marker_styles": [
+      "inline"
+    ],
+    "manual_fix_estimate": 1
+  }
+}

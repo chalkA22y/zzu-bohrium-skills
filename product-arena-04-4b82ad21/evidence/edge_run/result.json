@@ -1,0 +1,819 @@
+{
+  "case_id": "edge-empty-inputs",
+  "status": "failed",
+  "skill": {
+    "name": "intro-related-work",
+    "version": "1.1.0",
+    "pipeline": "scripts/pipeline.py",
+    "deterministic": true
+  },
+  "target": {
+    "genre": "Introduction and Related Work",
+    "language": "en",
+    "citation_style": "apa",
+    "audience": "not specified",
+    "sections": [
+      "background",
+      "related_work",
+      "research_gap",
+      "contributions"
+    ]
+  },
+  "format_compliance": {
+    "genre": "Introduction and Related Work",
+    "language": "en",
+    "citation_style": "apa",
+    "audience": "not specified",
+    "word_count": 152,
+    "char_count": 859,
+    "section_word_counts": {
+      "background": 23,
+      "related_work": 48,
+      "research_gap": 48,
+      "contributions": 33
+    },
+    "max_words": null,
+    "within_word_limit": null
+  },
+  "input_summary": {
+    "materials": 0,
+    "material_titles": [],
+    "references": 0,
+    "facts_extracted": 0,
+    "figures": 0,
+    "tables": 0,
+    "language": "en",
+    "citation_style": "apa",
+    "instructions_present": true,
+    "task_md_present": true
+  },
+  "manuscript": {
+    "sections": {
+      "background": {
+        "heading": "1. Research Background",
+        "text": "The supplied materials did not contain text usable for the research background; this section is intentionally left as a placeholder rather than fabricated.",
+        "paragraphs": [
+          "The supplied materials did not contain text usable for the research background; this section is intentionally left as a placeholder rather than fabricated."
+        ],
+        "claims": [],
+        "citation_ids": []
+      },
+      "related_work": {
+        "heading": "2. Related Work",
+        "text": "The cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\nNo reference library was supplied, so a grouped related-work section could not be produced. This is recorded as a material gap rather than filled with invented citations.",
+        "groups": [],
+        "comparison_table": [],
+        "claims": [],
+        "citation_ids": []
+      },
+      "research_gap": {
+        "heading": "3. Research Gap",
+        "text": "No explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.\n\nThis gap is addressed by C1, which states: No contribution statement was supplied; please state the paper's concrete contributions. (author synthesis)",
+        "derivation": [
+          {
+            "id": "G1",
+            "statement": "No explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.",
+            "basis": "no gap evidence in input (flagged, not invented)",
+            "evidence_refs": [],
+            "source_locations": [],
+            "linked_contributions": [
+              "C1"
+            ],
+            "confidence": "low",
+            "needs_human_confirmation": true
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "S1",
+            "gap_id": "G1",
+            "text": "No explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.",
+            "ref_ids": [],
+            "basis": "no gap evidence in input (flagged, not invented)"
+          }
+        ],
+        "citation_ids": []
+      },
+      "contributions": {
+        "heading": "4. Contributions",
+        "text": "C1. No contribution statement was supplied; please state the paper's concrete contributions. No matching figure, table, result, or method statement was found in the supplied input for this contribution; author confirmation is required.",
+        "items": [
+          {
+            "id": "C1",
+            "text": "No contribution statement was supplied; please state the paper's concrete contributions.",
+            "source": "missing contribution input (flagged, not invented)",
+            "evidence_units": [],
+            "alignment_status": "missing input",
+            "needs_human_confirmation": true
+          }
+        ],
+        "claims": [
+          {
+            "claim_id": "S2",
+            "contribution_id": "C1",
+            "text": "C1. No contribution statement was supplied; please state the paper's concrete contributions. No matching figure, table, result, or method statement was found in the supplied input for this contribution; author confirmation is required.",
+            "evidence_units": []
+          }
+        ]
+      },
+      "full_markdown": "## 1. Research Background\n\nThe supplied materials did not contain text usable for the research background; this section is intentionally left as a placeholder rather than fabricated.\n\n## 2. Related Work\n\nThe cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\nNo reference library was supplied, so a grouped related-work section could not be produced. This is recorded as a material gap rather than filled with invented citations.\n\n## 3. Research Gap\n\nNo explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.\n\nThis gap is addressed by C1, which states: No contribution statement was supplied; please state the paper's concrete contributions. (author synthesis)\n\n## 4. Contributions\n\nC1. No contribution statement was supplied; please state the paper's concrete contributions. No matching figure, table, result, or method statement was found in the supplied input for this contribution; author confirmation is required.\n\n## References\n\nNo reference metadata was supplied; reference list intentionally empty.\n",
+      "full_latex": "% Draft assembled by intro-related-work skill. Verify citations before submission.\n\\documentclass[11pt]{article}\n\\usepackage[utf8]{inputenc}\n\\usepackage[T1]{fontenc}\n\\usepackage{hyperref}\n\\begin{document}\n\n\\section{Research Background}\nThe supplied materials did not contain text usable for the research background; this section is intentionally left as a placeholder rather than fabricated.\n\n\\section{Related Work}\nThe cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\nNo reference library was supplied, so a grouped related-work section could not be produced. This is recorded as a material gap rather than filled with invented citations.\n\n\\section{Research Gap}\nNo explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.\n\nThis gap is addressed by C1, which states: No contribution statement was supplied; please state the paper's concrete contributions. (author synthesis)\n\n\\section{Contributions}\nC1. No contribution statement was supplied; please state the paper's concrete contributions. No matching figure, table, result, or method statement was found in the supplied input for this contribution; author confirmation is required.\n\n\\section*{References}\n\\begin{thebibliography}{99}\n\\end{thebibliography}\n\\end{document}\n",
+      "references": []
+    },
+    "full_markdown": "## 1. Research Background\n\nThe supplied materials did not contain text usable for the research background; this section is intentionally left as a placeholder rather than fabricated.\n\n## 2. Related Work\n\nThe cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\nNo reference library was supplied, so a grouped related-work section could not be produced. This is recorded as a material gap rather than filled with invented citations.\n\n## 3. Research Gap\n\nNo explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.\n\nThis gap is addressed by C1, which states: No contribution statement was supplied; please state the paper's concrete contributions. (author synthesis)\n\n## 4. Contributions\n\nC1. No contribution statement was supplied; please state the paper's concrete contributions. No matching figure, table, result, or method statement was found in the supplied input for this contribution; author confirmation is required.\n\n## References\n\nNo reference metadata was supplied; reference list intentionally empty.\n",
+    "full_latex": "% Draft assembled by intro-related-work skill. Verify citations before submission.\n\\documentclass[11pt]{article}\n\\usepackage[utf8]{inputenc}\n\\usepackage[T1]{fontenc}\n\\usepackage{hyperref}\n\\begin{document}\n\n\\section{Research Background}\nThe supplied materials did not contain text usable for the research background; this section is intentionally left as a placeholder rather than fabricated.\n\n\\section{Related Work}\nThe cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\nNo reference library was supplied, so a grouped related-work section could not be produced. This is recorded as a material gap rather than filled with invented citations.\n\n\\section{Research Gap}\nNo explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.\n\nThis gap is addressed by C1, which states: No contribution statement was supplied; please state the paper's concrete contributions. (author synthesis)\n\n\\section{Contributions}\nC1. No contribution statement was supplied; please state the paper's concrete contributions. No matching figure, table, result, or method statement was found in the supplied input for this contribution; author confirmation is required.\n\n\\section*{References}\n\\begin{thebibliography}{99}\n\\end{thebibliography}\n\\end{document}\n",
+    "references": []
+  },
+  "draft": "## 1. Research Background\n\nThe supplied materials did not contain text usable for the research background; this section is intentionally left as a placeholder rather than fabricated.\n\n## 2. Related Work\n\nThe cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\nNo reference library was supplied, so a grouped related-work section could not be produced. This is recorded as a material gap rather than filled with invented citations.\n\n## 3. Research Gap\n\nNo explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.\n\nThis gap is addressed by C1, which states: No contribution statement was supplied; please state the paper's concrete contributions. (author synthesis)\n\n## 4. Contributions\n\nC1. No contribution statement was supplied; please state the paper's concrete contributions. No matching figure, table, result, or method statement was found in the supplied input for this contribution; author confirmation is required.\n\n## References\n\nNo reference metadata was supplied; reference list intentionally empty.\n",
+  "sections": {
+    "background": {
+      "heading": "1. Research Background",
+      "text": "The supplied materials did not contain text usable for the research background; this section is intentionally left as a placeholder rather than fabricated.",
+      "paragraphs": [
+        "The supplied materials did not contain text usable for the research background; this section is intentionally left as a placeholder rather than fabricated."
+      ],
+      "claims": [],
+      "citation_ids": []
+    },
+    "related_work": {
+      "heading": "2. Related Work",
+      "text": "The cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\nNo reference library was supplied, so a grouped related-work section could not be produced. This is recorded as a material gap rather than filled with invented citations.",
+      "groups": [],
+      "comparison_table": [],
+      "claims": [],
+      "citation_ids": []
+    },
+    "research_gap": {
+      "heading": "3. Research Gap",
+      "text": "No explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.\n\nThis gap is addressed by C1, which states: No contribution statement was supplied; please state the paper's concrete contributions. (author synthesis)",
+      "derivation": [
+        {
+          "id": "G1",
+          "statement": "No explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.",
+          "basis": "no gap evidence in input (flagged, not invented)",
+          "evidence_refs": [],
+          "source_locations": [],
+          "linked_contributions": [
+            "C1"
+          ],
+          "confidence": "low",
+          "needs_human_confirmation": true
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "S1",
+          "gap_id": "G1",
+          "text": "No explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.",
+          "ref_ids": [],
+          "basis": "no gap evidence in input (flagged, not invented)"
+        }
+      ],
+      "citation_ids": []
+    },
+    "contributions": {
+      "heading": "4. Contributions",
+      "text": "C1. No contribution statement was supplied; please state the paper's concrete contributions. No matching figure, table, result, or method statement was found in the supplied input for this contribution; author confirmation is required.",
+      "items": [
+        {
+          "id": "C1",
+          "text": "No contribution statement was supplied; please state the paper's concrete contributions.",
+          "source": "missing contribution input (flagged, not invented)",
+          "evidence_units": [],
+          "alignment_status": "missing input",
+          "needs_human_confirmation": true
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "S2",
+          "contribution_id": "C1",
+          "text": "C1. No contribution statement was supplied; please state the paper's concrete contributions. No matching figure, table, result, or method statement was found in the supplied input for this contribution; author confirmation is required.",
+          "evidence_units": []
+        }
+      ]
+    },
+    "full_markdown": "## 1. Research Background\n\nThe supplied materials did not contain text usable for the research background; this section is intentionally left as a placeholder rather than fabricated.\n\n## 2. Related Work\n\nThe cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\nNo reference library was supplied, so a grouped related-work section could not be produced. This is recorded as a material gap rather than filled with invented citations.\n\n## 3. Research Gap\n\nNo explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.\n\nThis gap is addressed by C1, which states: No contribution statement was supplied; please state the paper's concrete contributions. (author synthesis)\n\n## 4. Contributions\n\nC1. No contribution statement was supplied; please state the paper's concrete contributions. No matching figure, table, result, or method statement was found in the supplied input for this contribution; author confirmation is required.\n\n## References\n\nNo reference metadata was supplied; reference list intentionally empty.\n",
+    "full_latex": "% Draft assembled by intro-related-work skill. Verify citations before submission.\n\\documentclass[11pt]{article}\n\\usepackage[utf8]{inputenc}\n\\usepackage[T1]{fontenc}\n\\usepackage{hyperref}\n\\begin{document}\n\n\\section{Research Background}\nThe supplied materials did not contain text usable for the research background; this section is intentionally left as a placeholder rather than fabricated.\n\n\\section{Related Work}\nThe cited work is grouped by method route so that studies are compared on the same dimensions rather than listed chronologically.\n\nNo reference library was supplied, so a grouped related-work section could not be produced. This is recorded as a material gap rather than filled with invented citations.\n\n\\section{Research Gap}\nNo explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.\n\nThis gap is addressed by C1, which states: No contribution statement was supplied; please state the paper's concrete contributions. (author synthesis)\n\n\\section{Contributions}\nC1. No contribution statement was supplied; please state the paper's concrete contributions. No matching figure, table, result, or method statement was found in the supplied input for this contribution; author confirmation is required.\n\n\\section*{References}\n\\begin{thebibliography}{99}\n\\end{thebibliography}\n\\end{document}\n",
+    "references": []
+  },
+  "references": [],
+  "provenance": [
+    {
+      "claim_id": "S1",
+      "section": "research_gap",
+      "text": "No explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.",
+      "source": {
+        "gap_id": "G1",
+        "locations": [],
+        "basis": "no gap evidence in input (flagged, not invented)"
+      },
+      "citation_ids": [],
+      "citation_basis": "no gap evidence in input (flagged, not invented)",
+      "confidence": "low"
+    },
+    {
+      "claim_id": null,
+      "section": "research_gap",
+      "text": "This gap is addressed by C1, which states: No contribution statement was supplied; please state the paper's concrete contributions. (author synthesis)",
+      "source": {
+        "gap_id": "G1",
+        "contribution_id": "C1",
+        "locations": []
+      },
+      "citation_ids": [],
+      "citation_basis": "author synthesis linking a supplied gap to a supplied contribution",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S2",
+      "section": "contributions",
+      "text": "C1. No contribution statement was supplied; please state the paper's concrete contributions. No matching figure, table, result, or method statement was found in the supplied input for this contribution; author confirmation is required.",
+      "source": {
+        "contribution_id": "C1",
+        "source": "missing contribution input (flagged, not invented)",
+        "evidence_units": []
+      },
+      "citation_ids": [],
+      "citation_basis": "contribution statement supplied by case input",
+      "confidence": "medium"
+    }
+  ],
+  "fact_source_map": [],
+  "source_map": [
+    {
+      "claim_id": "S1",
+      "section": "research_gap",
+      "text": "No explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.",
+      "source": {
+        "gap_id": "G1",
+        "locations": [],
+        "basis": "no gap evidence in input (flagged, not invented)"
+      },
+      "citation_ids": [],
+      "citation_basis": "no gap evidence in input (flagged, not invented)",
+      "confidence": "low"
+    },
+    {
+      "claim_id": null,
+      "section": "research_gap",
+      "text": "This gap is addressed by C1, which states: No contribution statement was supplied; please state the paper's concrete contributions. (author synthesis)",
+      "source": {
+        "gap_id": "G1",
+        "contribution_id": "C1",
+        "locations": []
+      },
+      "citation_ids": [],
+      "citation_basis": "author synthesis linking a supplied gap to a supplied contribution",
+      "confidence": "medium"
+    },
+    {
+      "claim_id": "S2",
+      "section": "contributions",
+      "text": "C1. No contribution statement was supplied; please state the paper's concrete contributions. No matching figure, table, result, or method statement was found in the supplied input for this contribution; author confirmation is required.",
+      "source": {
+        "contribution_id": "C1",
+        "source": "missing contribution input (flagged, not invented)",
+        "evidence_units": []
+      },
+      "citation_ids": [],
+      "citation_basis": "contribution statement supplied by case input",
+      "confidence": "medium"
+    }
+  ],
+  "sources": [],
+  "citation_coverage": {
+    "total_references": 0,
+    "cited_references": [],
+    "uncited_references": [],
+    "coverage_rate": 0.0,
+    "orphan_citations": [],
+    "year_span": null,
+    "routes": [],
+    "representative_works": [],
+    "metadata_complete_count": 0,
+    "items": []
+  },
+  "citations": [],
+  "works": [],
+  "citation_map": [],
+  "reference_quality": {
+    "total_references": 0,
+    "issue_count": 0,
+    "issues": [],
+    "complete_metadata_count": 0,
+    "incomplete_metadata_count": 0,
+    "checks_run": [
+      "doi_format",
+      "duplicate_doi",
+      "duplicate_title_year",
+      "year_numeric",
+      "year_range",
+      "core_field_presence"
+    ]
+  },
+  "gap_derivation": [
+    {
+      "id": "G1",
+      "statement": "No explicit research gap or limitation statement was present in the supplied reference metadata; the gap must be confirmed by the author against the cited full texts.",
+      "basis": "no gap evidence in input (flagged, not invented)",
+      "evidence_refs": [],
+      "source_locations": [],
+      "linked_contributions": [
+        "C1"
+      ],
+      "confidence": "low",
+      "needs_human_confirmation": true
+    }
+  ],
+  "contribution_alignment": [
+    {
+      "id": "C1",
+      "text": "No contribution statement was supplied; please state the paper's concrete contributions.",
+      "source": "missing contribution input (flagged, not invented)",
+      "evidence_units": [],
+      "alignment_status": "missing input",
+      "needs_human_confirmation": true
+    }
+  ],
+  "change_log": [
+    {
+      "action": "assembled_research_background",
+      "detail": "1 paragraph(s) from 0 source sentence(s); every sentence has a provenance row"
+    },
+    {
+      "action": "assembled_related_work",
+      "detail": "0 route group(s); 0 reference(s) placed; comparison table has 0 row(s)"
+    },
+    {
+      "action": "derived_research_gap",
+      "detail": "1 gap item(s); each carries a basis and evidence reference list"
+    },
+    {
+      "action": "assembled_contributions",
+      "detail": "1 contribution item(s); evidence alignment recorded per item"
+    }
+  ],
+  "changes": [
+    {
+      "action": "assembled_research_background",
+      "detail": "1 paragraph(s) from 0 source sentence(s); every sentence has a provenance row"
+    },
+    {
+      "action": "assembled_related_work",
+      "detail": "0 route group(s); 0 reference(s) placed; comparison table has 0 row(s)"
+    },
+    {
+      "action": "derived_research_gap",
+      "detail": "1 gap item(s); each carries a basis and evidence reference list"
+    },
+    {
+      "action": "assembled_contributions",
+      "detail": "1 contribution item(s); evidence alignment recorded per item"
+    }
+  ],
+  "authorial_synthesis": [
+    {
+      "section": "research_gap",
+      "text": "This gap is addressed by C1, which states: No contribution statement was supplied; please state the paper's concrete contributions. (author synthesis)",
+      "basis": "author synthesis linking a supplied gap to a supplied contribution"
+    }
+  ],
+  "uncertainty": [
+    {
+      "kind": "empty_background",
+      "detail": "no background sentences available",
+      "action": "provide source materials"
+    },
+    {
+      "kind": "empty_reference_library",
+      "detail": "no references in case input",
+      "action": "provide a bibliography"
+    },
+    {
+      "kind": "unverified_gap",
+      "gap_id": "G1",
+      "detail": "no gap evidence in input (flagged, not invented)",
+      "action": "confirm against cited full texts"
+    },
+    {
+      "kind": "contribution_without_evidence",
+      "contribution_id": "C1",
+      "detail": "no figure/table/result/method matched this contribution",
+      "action": "link it to a specific figure, table, or result before submission"
+    }
+  ],
+  "uncertainties": [
+    {
+      "kind": "empty_background",
+      "detail": "no background sentences available",
+      "action": "provide source materials"
+    },
+    {
+      "kind": "empty_reference_library",
+      "detail": "no references in case input",
+      "action": "provide a bibliography"
+    },
+    {
+      "kind": "unverified_gap",
+      "gap_id": "G1",
+      "detail": "no gap evidence in input (flagged, not invented)",
+      "action": "confirm against cited full texts"
+    },
+    {
+      "kind": "contribution_without_evidence",
+      "contribution_id": "C1",
+      "detail": "no figure/table/result/method matched this contribution",
+      "action": "link it to a specific figure, table, or result before submission"
+    }
+  ],
+  "human_confirmation": [
+    {
+      "item": "C1",
+      "kind": "contribution_evidence",
+      "reason": "missing input",
+      "action": "link this contribution to a specific figure/table/result"
+    },
+    {
+      "item": "G1",
+      "kind": "gap_basis",
+      "reason": "no gap evidence in input (flagged, not invented)",
+      "action": "confirm the gap against cited full texts"
+    }
+  ],
+  "human_review_items": [
+    {
+      "item": "C1",
+      "kind": "contribution_evidence",
+      "reason": "missing input",
+      "action": "link this contribution to a specific figure/table/result"
+    },
+    {
+      "item": "G1",
+      "kind": "gap_basis",
+      "reason": "no gap evidence in input (flagged, not invented)",
+      "action": "confirm the gap against cited full texts"
+    }
+  ],
+  "material_gaps": [
+    {
+      "kind": "input_warning",
+      "detail": "no source materials discovered in case.json",
+      "action": "confirm whether the missing material is required"
+    },
+    {
+      "kind": "input_warning",
+      "detail": "no reference library discovered in case.json",
+      "action": "confirm whether the missing material is required"
+    },
+    {
+      "kind": "missing_materials",
+      "detail": "no source material text",
+      "action": "supply the paper draft or source text"
+    },
+    {
+      "kind": "missing_reference_library",
+      "detail": "no references",
+      "action": "supply a bibliography; related work was not invented"
+    },
+    {
+      "kind": "missing_gap_evidence",
+      "detail": "no explicit gap and no limitation statement in reference metadata",
+      "action": "confirm the research gap manually"
+    },
+    {
+      "kind": "missing_figure_table_evidence",
+      "detail": "no figures/tables supplied for contribution alignment",
+      "action": "supply figure/table captions or result summaries"
+    }
+  ],
+  "limits": [
+    {
+      "kind": "input_warning",
+      "detail": "no source materials discovered in case.json",
+      "action": "confirm whether the missing material is required"
+    },
+    {
+      "kind": "input_warning",
+      "detail": "no reference library discovered in case.json",
+      "action": "confirm whether the missing material is required"
+    },
+    {
+      "kind": "missing_materials",
+      "detail": "no source material text",
+      "action": "supply the paper draft or source text"
+    },
+    {
+      "kind": "missing_reference_library",
+      "detail": "no references",
+      "action": "supply a bibliography; related work was not invented"
+    },
+    {
+      "kind": "missing_gap_evidence",
+      "detail": "no explicit gap and no limitation statement in reference metadata",
+      "action": "confirm the research gap manually"
+    },
+    {
+      "kind": "missing_figure_table_evidence",
+      "detail": "no figures/tables supplied for contribution alignment",
+      "action": "supply figure/table captions or result summaries"
+    }
+  ],
+  "anomalies": [],
+  "warnings": [],
+  "missing_fields": [
+    "input_warning: no source materials discovered in case.json",
+    "input_warning: no reference library discovered in case.json",
+    "missing_materials: no source material text",
+    "missing_reference_library: no references",
+    "missing_gap_evidence: no explicit gap and no limitation statement in reference metadata",
+    "missing_figure_table_evidence: no figures/tables supplied for contribution alignment"
+  ],
+  "notes": "Deterministic extractive draft. Every factual sentence has a provenance row. No source-external facts or references were added.",
+  "output_contract_echo": {
+    "required": [
+      "case_id",
+      "status",
+      "manuscript",
+      "provenance",
+      "uncertainty"
+    ]
+  },
+  "_unfilled_contract_fields": [],
+  "parse": {
+    "status": "failed",
+    "materials": 0,
+    "facts": 0,
+    "page_count": 1,
+    "read_errors": []
+  },
+  "case_status": "failed",
+  "output_contract_resolution": [
+    {
+      "field": "case_id",
+      "required": true,
+      "resolved": true,
+      "value_source": "result.case_id",
+      "status": "resolved",
+      "from_default_set": false
+    },
+    {
+      "field": "status",
+      "required": true,
+      "resolved": true,
+      "value_source": "result.status",
+      "status": "resolved",
+      "from_default_set": false
+    },
+    {
+      "field": "manuscript",
+      "required": true,
+      "resolved": true,
+      "value_source": "result.manuscript",
+      "status": "resolved",
+      "from_default_set": false
+    },
+    {
+      "field": "provenance",
+      "required": true,
+      "resolved": true,
+      "value_source": "result.provenance",
+      "status": "resolved",
+      "from_default_set": false
+    },
+    {
+      "field": "uncertainty",
+      "required": true,
+      "resolved": true,
+      "value_source": "result.uncertainty",
+      "status": "resolved",
+      "from_default_set": false
+    }
+  ],
+  "answers": [],
+  "document_structure": [
+    {
+      "kind": "title",
+      "label": "edge-empty-inputs",
+      "page": 1,
+      "source": "case materials"
+    },
+    {
+      "kind": "section",
+      "label": "1. Research Background",
+      "page": 1,
+      "source": "manuscript.background"
+    },
+    {
+      "kind": "section",
+      "label": "2. Related Work",
+      "page": 1,
+      "source": "manuscript.related_work"
+    },
+    {
+      "kind": "section",
+      "label": "3. Research Gap",
+      "page": 1,
+      "source": "manuscript.research_gap"
+    },
+    {
+      "kind": "section",
+      "label": "4. Contributions",
+      "page": 1,
+      "source": "manuscript.contributions"
+    },
+    {
+      "kind": "page_count",
+      "label": "1",
+      "page": 1,
+      "source": "material pages (PDF object count; text=1)"
+    }
+  ],
+  "verification": {
+    "checked": 0,
+    "verified": 0,
+    "checks": [
+      {
+        "name": "required_fields_nonempty",
+        "passed": true,
+        "detail": "missing=[]"
+      },
+      {
+        "name": "contract_fields_resolved",
+        "passed": true,
+        "detail": "5/5 resolved"
+      },
+      {
+        "name": "page_range_valid",
+        "passed": true,
+        "detail": "pages 1..1"
+      },
+      {
+        "name": "quotes_verbatim",
+        "passed": false,
+        "detail": "checked=0 verified=0"
+      },
+      {
+        "name": "numbers_sourced",
+        "passed": true,
+        "detail": "checked=0"
+      },
+      {
+        "name": "table_cells_consistent",
+        "passed": true,
+        "detail": "table/row/column/value required for table answers"
+      },
+      {
+        "name": "reference_metadata_valid",
+        "passed": true,
+        "detail": "issues=0"
+      },
+      {
+        "name": "missing_information_declared",
+        "passed": true,
+        "detail": "6 declaration(s)"
+      }
+    ],
+    "passed": false
+  },
+  "missing_information": [
+    {
+      "field": "input_warning",
+      "type": "not_reported_in_source",
+      "detail": "no source materials discovered in case.json",
+      "action": "confirm whether the missing material is required"
+    },
+    {
+      "field": "input_warning",
+      "type": "not_reported_in_source",
+      "detail": "no reference library discovered in case.json",
+      "action": "confirm whether the missing material is required"
+    },
+    {
+      "field": "missing_materials",
+      "type": "parse_failed",
+      "detail": "no source material text",
+      "action": "supply the paper draft or source text"
+    },
+    {
+      "field": "missing_reference_library",
+      "type": "not_reported_in_source",
+      "detail": "no references",
+      "action": "supply a bibliography; related work was not invented"
+    },
+    {
+      "field": "missing_gap_evidence",
+      "type": "not_reported_in_source",
+      "detail": "no explicit gap and no limitation statement in reference metadata",
+      "action": "confirm the research gap manually"
+    },
+    {
+      "field": "missing_figure_table_evidence",
+      "type": "not_reported_in_source",
+      "detail": "no figures/tables supplied for contribution alignment",
+      "action": "supply figure/table captions or result summaries"
+    }
+  ],
+  "quality_checks": {
+    "checks": [
+      {
+        "check": "four_sections_present",
+        "ok": true,
+        "detail": "background / related_work / research_gap / contributions must all exist",
+        "severity": "error"
+      },
+      {
+        "check": "case_id_present",
+        "ok": true,
+        "detail": "case_id='edge-empty-inputs'",
+        "severity": "error"
+      },
+      {
+        "check": "status_present",
+        "ok": true,
+        "detail": "status='failed' case_status='failed'",
+        "severity": "error"
+      },
+      {
+        "check": "case_status_present",
+        "ok": true,
+        "detail": "case_status='failed'",
+        "severity": "error"
+      },
+      {
+        "check": "provenance_rows",
+        "ok": true,
+        "detail": "3 provenance row(s)",
+        "severity": "error"
+      },
+      {
+        "check": "provenance_has_source",
+        "ok": true,
+        "detail": "0 row(s) without a source",
+        "severity": "error"
+      },
+      {
+        "check": "coverage_reported",
+        "ok": true,
+        "detail": "citation coverage items must be reported",
+        "severity": "error"
+      },
+      {
+        "check": "no_orphan_citations",
+        "ok": true,
+        "detail": "0 citation marker(s) had no reference entry",
+        "severity": "warning"
+      },
+      {
+        "check": "sections_nonempty",
+        "ok": true,
+        "detail": "empty sections: []",
+        "severity": "error"
+      },
+      {
+        "check": "uncertainty_reported",
+        "ok": true,
+        "detail": "4 uncertainty item(s)",
+        "severity": "error"
+      }
+    ],
+    "error_count": 0,
+    "warning_count": 0,
+    "passed": true,
+    "summary": "10/10 checks passed (0 warning, 0 error)"
+  },
+  "metrics": {
+    "sections_present": 4,
+    "sections_present_list": [
+      "background",
+      "related_work",
+      "research_gap",
+      "contributions"
+    ],
+    "sections_nonempty": 3,
+    "sections_nonempty_list": [
+      "related_work",
+      "research_gap",
+      "contributions"
+    ],
+    "claim_count": 2,
+    "claims_with_citation": 0,
+    "citation_binding_rate": 0.0,
+    "provenance_rows": 3,
+    "provenance_coverage": 1.0,
+    "reference_count": 0,
+    "cited_reference_count": 0,
+    "reference_coverage": 0.0,
+    "gap_count": 1,
+    "gaps_with_evidence": 0,
+    "gap_evidence_rate": 0.0,
+    "contribution_count": 1,
+    "contributions_with_evidence": 0,
+    "contribution_alignment_rate": 0.0,
+    "uncertainty_items": 4,
+    "anomaly_items": 0,
+    "has_change_log": true,
+    "has_human_confirmation": true,
+    "status": "failed"
+  }
+}

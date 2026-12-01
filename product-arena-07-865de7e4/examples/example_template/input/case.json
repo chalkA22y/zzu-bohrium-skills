@@ -1,0 +1,13 @@
+{
+  "case_id": "example-template-adapt",
+  "task": "Adapt the manuscript to the example journal class; fill required fields from the source note; report overfull tables, duplicate labels and citation issues.",
+  "output_contract": {
+    "case_id": "string",
+    "status": "string",
+    "main_result": "object",
+    "fact_source_map": "list",
+    "changes": "list",
+    "uncertainty": "list",
+    "validation": "object"
+  }
+}

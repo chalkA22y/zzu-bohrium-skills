@@ -1,0 +1,175 @@
+{
+  "source_result": "examples/demo_case/output/result.json",
+  "case_id": "demo-synthetic-001",
+  "status": "success",
+  "parse": {
+    "status": "ok",
+    "reason": "已解析全部材料、抽取带证据实体与关系并执行查询。",
+    "paragraphs_total": 11,
+    "papers_parsed": 2
+  },
+  "case_status": "complete",
+  "case_status_reason": "全部必填项已填，且逐字引用/数字溯源等检查通过。",
+  "graph_stats": {
+    "node_count": 26,
+    "edge_count": 11,
+    "entity_type_counts": {
+      "CONCLUSION": 2,
+      "DATASET": 1,
+      "MATERIAL": 5,
+      "METHOD": 3,
+      "METRIC": 4,
+      "PAPER": 2,
+      "RESEARCHER": 5,
+      "TASK": 4
+    },
+    "relation_type_counts": {
+      "ACHIEVES": 2,
+      "COMPARES_WITH": 2,
+      "CONTRADICTS": 1,
+      "OUTPERFORMS": 1,
+      "SUPPORTS": 1,
+      "USED_FOR": 2,
+      "USES": 2
+    },
+    "merge_decision_count": 5,
+    "conflict_count": 1,
+    "not_merged_count": 4,
+    "unresolved_edge_count": 0,
+    "edge_conflict_count": 0,
+    "negated_relation_count": 0
+  },
+  "coverage": {
+    "required_entity_types": [
+      "RESEARCHER",
+      "MATERIAL",
+      "METHOD",
+      "TASK",
+      "METRIC",
+      "CONCLUSION"
+    ],
+    "observed_entity_types": [
+      "CONCLUSION",
+      "DATASET",
+      "MATERIAL",
+      "METHOD",
+      "METRIC",
+      "PAPER",
+      "RESEARCHER",
+      "TASK"
+    ],
+    "not_observed_entity_types": [],
+    "required_relation_types": [
+      "USES",
+      "USED_FOR",
+      "BASED_ON",
+      "OUTPERFORMS",
+      "COMPARES_WITH",
+      "SUPPORTS",
+      "CONTRADICTS",
+      "PROPOSES",
+      "EVALUATES_WITH",
+      "ACHIEVES"
+    ],
+    "observed_relation_types": [
+      "ACHIEVES",
+      "COMPARES_WITH",
+      "CONTRADICTS",
+      "OUTPERFORMS",
+      "SUPPORTS",
+      "USED_FOR",
+      "USES"
+    ],
+    "not_observed_relation_types": [
+      "BASED_ON",
+      "PROPOSES",
+      "EVALUATES_WITH"
+    ],
+    "note": "未出现的类型按未报告处理，不补造；关系类型缺失只表示本批材料未出现该线索。"
+  },
+  "missing_fields": [],
+  "missing_information": [],
+  "answers_count": 24,
+  "answers_verified": 24,
+  "verification": [
+    {
+      "check": "required_fields_present",
+      "status": "pass",
+      "detail": "filled=8/8"
+    },
+    {
+      "check": "contract_coverage",
+      "status": "pass",
+      "detail": "8/8 fields resolved"
+    },
+    {
+      "check": "quote_verbatim",
+      "status": "pass",
+      "detail": "checked=24 verified=24"
+    },
+    {
+      "check": "number_provenance",
+      "status": "pass",
+      "detail": "checked=0 verified=0"
+    },
+    {
+      "check": "locator_present",
+      "status": "pass",
+      "detail": "with_locator=24/24"
+    },
+    {
+      "check": "table_consistency",
+      "status": "pass",
+      "detail": "0 table answer(s)"
+    },
+    {
+      "check": "missing_information_declared",
+      "status": "pass",
+      "detail": "missing=0 declared=0"
+    }
+  ],
+  "queries": [
+    {
+      "id": "Q1",
+      "status": "answered",
+      "question": "两篇论文各自贡献了哪些实体？哪些概念被跨篇合并、哪些被明确保留为不同对象？",
+      "evidence_rows": 3
+    },
+    {
+      "id": "Q2",
+      "status": "answered",
+      "question": "关系“ACHIEVES”在哪些实体之间成立，方向和适用条件是什么？",
+      "evidence_rows": 2
+    },
+    {
+      "id": "Q3",
+      "status": "answered",
+      "question": "实体“DesalNet”（METHOD）的邻接子图、关系方向与支撑证据是什么？",
+      "evidence_rows": 9
+    },
+    {
+      "id": "Q4",
+      "status": "answered",
+      "question": "哪些别名被合并、依据是什么？哪些同名或通用术语必须保留为不同对象？",
+      "evidence_rows": 1
+    },
+    {
+      "id": "Q5",
+      "status": "answered",
+      "question": "论文作者自述的结论有哪些，分别出自哪一段原文？",
+      "evidence_rows": 2
+    },
+    {
+      "id": "Q6",
+      "status": "no_result",
+      "question": "语料是否报告了“未在语料中出现的对照条件”这一实体或关系？",
+      "evidence_rows": 0
+    },
+    {
+      "id": "Q7",
+      "status": "answered",
+      "question": "哪些关系是证据无法确定的（共现、弱证据、端点缺失、跨篇同名未合并、证据冲突、否定）？",
+      "evidence_rows": 8
+    }
+  ]
+}

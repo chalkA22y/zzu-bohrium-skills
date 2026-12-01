@@ -1,0 +1,51 @@
+# Abnormal / degraded input tests (real run, final code)
+=== empty ===
+case_id=t-empty status=failed nodes=0 edges=0 queries=0
+result=/tmp/kg_tests/empty/out/result.json
+exit=0
+  status=failed parse=failed case_status=failed reason=输入无法解析，合同必填项无法回答。
+  limitations=['位置使用输入提供的段落 ID，不推断 PDF 页码；无图像的像素或补充数据。', '关系只覆盖带显式线索词的句子，未出现的关系统计为无法确定而非事实。']
+=== malformed ===
+case_id=t-malformed status=partial nodes=4 edges=2 queries=7
+result=/tmp/kg_tests/malformed/out/result.json
+exit=0
+  status=partial parse=ok case_status=incomplete reason=必填项已填，但有证据检查未通过。
+  limitations=['位置使用输入提供的段落 ID，不推断 PDF 页码；无图像的像素或补充数据。', '关系只覆盖带显式线索词的句子，未出现的关系统计为无法确定而非事实。', 'unparsed_file:primary-material.json']
+=== onlymat ===
+case_id=t-onlymat status=partial nodes=4 edges=3 queries=7
+result=/tmp/kg_tests/onlymat/out/result.json
+exit=0
+  status=partial parse=ok case_status=incomplete reason=必填项已填，但有证据检查未通过。
+  limitations=['位置使用输入提供的段落 ID，不推断 PDF 页码；无图像的像素或补充数据。', '关系只覆盖带显式线索词的句子，未出现的关系统计为无法确定而非事实。']
+=== emptytext ===
+case_id=t-emptytext status=partial nodes=1 edges=0 queries=7
+result=/tmp/kg_tests/emptytext/out/result.json
+exit=0
+  status=partial parse=partial case_status=incomplete reason=必填项已填，但有证据检查未通过。
+  limitations=['位置使用输入提供的段落 ID，不推断 PDF 页码；无图像的像素或补充数据。', '关系只覆盖带显式线索词的句子，未出现的关系统计为无法确定而非事实。', 'no_paragraphs:primary-material.json']
+=== pdfonly ===
+case_id=t-pdf status=partial nodes=1 edges=0 queries=7
+result=/tmp/kg_tests/pdfonly/out/result.json
+exit=0
+  status=partial parse=partial case_status=incomplete reason=必填项已填，但有证据检查未通过。
+  limitations=['位置使用输入提供的段落 ID，不推断 PDF 页码；无图像的像素或补充数据。', '关系只覆盖带显式线索词的句子，未出现的关系统计为无法确定而非事实。', 'parse_error:paper.pdf:no_extractable_text_possibly_scanned_or_image_pdf', 'no_paragraphs:paper.pdf']
+=== scanned (simulated pdftotext returning empty text) ===
+case_id=t-scanned status=partial nodes=1 edges=0 queries=7
+result=/tmp/kg_tests/scanned/out/result.json
+exit=0
+  status=partial parse=partial case_status=incomplete
+  limitations=['位置使用输入提供的段落 ID，不推断 PDF 页码；无图像的像素或补充数据。', 'parse_error:scan.pdf:no_extractable_text_possibly_scanned_or_image_pdf', 'no_paragraphs:scan.pdf']
+=== missing case file ===
+WARNING: case file not found: /tmp/kg_tests/nope/case.json
+Hint: pass --case <path/to/case.json>
+case_id=case status=failed nodes=0 edges=0 queries=0
+exit=0
+  status=failed parse=failed case_status=failed reason=未找到 case.json：/tmp/kg_tests/nope/case.json。已写出失败结果，未读取任何材料，也未补造内容。
+
+=== output path is a regular file ===
+WARNING: could not pre-write partial result: [Errno 17] File exists: '/tmp/outfile'
+error: E3: 管线处理输入时发生异常：FileExistsError: [Errno 17] File exists: '/tmp/outfile'
+WARNING: could not write result.json to /tmp/outfile/result.json: [Errno 17] File exists: '/tmp/outfile'
+case_id=demo-synthetic-001 status=failed nodes=0 edges=0 queries=0
+result=/tmp/outfile/result.json
+exit=0

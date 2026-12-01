@@ -1,0 +1,56 @@
+{
+  "name": "literature-translation",
+  "display_name": "Verifiable literature translation (阅读03)",
+  "version": "1.3.0",
+  "license": "MIT",
+  "language_pair": "en->zh",
+  "runtime": {
+    "language": "python",
+    "python": ">=3.8 (tested 3.10.6)",
+    "third_party_dependencies": [],
+    "entry_point": "src/reproduce.py",
+    "invocation": "python3 src/reproduce.py --case <case.json> --out <result.json> [--batches <dir>] [--translations-dir <dir> | --translations <t.json>] [--answers <a.json>] [--glossary <g.tsv>]",
+    "outputs": ["result.json", "bilingual.md", "translation_worksheet.md", "questions_worksheet.md", "batches/batch_NN.md", "batches/batches_index.json"]
+  },
+  "contract": {
+    "reads": ["/input/case.json", "/input/task.md", "/input/glossary.tsv (optional)"],
+    "writes": ["/app/output/result.json", "batches under /app/work"],
+    "always_fields": ["case_id", "status"],
+    "status_values": ["success", "partial", "needs_translation", "unable"],
+    "output_contract": "mirrored: every field listed in case.output_contract is guaranteed present"
+  },
+  "components": {
+    "scripts/pdftext.py": "multi-backend + zero-dependency PDF text extraction",
+    "scripts/segment.py": "stable segmentation: prose + caption + table_header/table_row + equation",
+    "scripts/glossary.py": "glossary load / candidate extraction / lock / consistency",
+    "scripts/protect.py": "sentinel protection for numbers, units, citations, equation numbers, math",
+    "scripts/verify.py": "deterministic verification (+per-kind coverage) + manual-review list",
+    "scripts/pipeline.py": "orchestration, batch emitter, translations-dir assembler",
+    "scripts/selftest.py": "94 deterministic offline checks",
+    "src/reproduce.py": "real entry point"
+  },
+  "capabilities": [
+    "mandatory batched translation loop within the 64-request budget",
+    "glossary enforcement and full-document backfill",
+    "cross-page / cross-line paragraph continuation",
+    "paragraph-level bilingual alignment with page/char/sentence evidence and translation basis",
+    "measured traceability.coverage_rate and efficiency block per run",
+    "optional evidence-backed Q&A: deterministic paragraph retrieval + --answers",
+    "inline glossary object or list accepted without filesystem calls",
+    "caption / table header / table row / equation coverage with equation-number protection",
+    "number / unit / citation / formula protection via sentinels",
+    "deterministic verification checklist and manual-review list",
+    "graceful degradation on missing / scanned / empty input"
+  ],
+  "evidence_dir": "evidence/",
+  "results": "RESULTS.md",
+  "gain_protocol": "references/07_gain_protocol.md",
+  "limits": [
+    "pipeline scaffolds and verifies; the agent must run the batch translation step",
+    "heuristic segmentation for two-column PDFs without a layout backend",
+    "table detection is whitespace-cell based (image tables not handled)",
+    "OCR not invoked automatically",
+    "relation checking is cue-based screening",
+    "official hidden cases and base-agent comparison are produced by the platform, not this bundle"
+  ]
+}

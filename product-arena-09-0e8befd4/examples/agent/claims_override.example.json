@@ -1,0 +1,177 @@
+{
+  "mode": "replace",
+  "note": "Hand-written 20-claim example of Agent-style output for the bundled open-access example paper. It now covers the evidence for all five example questions (pages 1-4 and 6). Quotes are verbatim substrings, verified by the gate. This is an illustrative example, not a model-run log or an official evaluation result.",
+  "claims": [
+    {
+      "sentence_id": "S0002",
+      "claim": "Nanopublications are a Linked Data format for scholarly data publishing.",
+      "quote": "Nanopublications are a Linked Data format for scholarly data publishing",
+      "relation": "IS_A",
+      "subject": "Nanopublications",
+      "object": "a Linked Data format for scholarly data publishing",
+      "evidence_type": "direct"
+    },
+    {
+      "sentence_id": "S0003",
+      "claim": "Nanopublications provide a consistent container format to attach provenance and metadata at the atomic level.",
+      "quote": "provide a consistent container format to attach provenance and metadata at this atomic level",
+      "relation": "PROVIDES",
+      "subject": "Nanopublications",
+      "object": "a consistent container format to attach provenance and metadata at the atomic level",
+      "evidence_type": "direct"
+    },
+    {
+      "sentence_id": "S0004",
+      "claim": "The datasets available in the nanopublication format are mostly from Life Science domains.",
+      "quote": "the datasets that have become available in this format are mostly from Life Science domains",
+      "relation": "HAS_PROPERTY",
+      "subject": "the datasets available in this format",
+      "object": "mostly from Life Science domains",
+      "evidence_type": "direct"
+    },
+    {
+      "sentence_id": "S0005",
+      "claim": "More than 10 million such nanopublications have been published.",
+      "quote": "More than 10 million such nanopublications have been published",
+      "relation": "HAS_VALUE",
+      "subject": "such nanopublications",
+      "object": "more than 10 million published",
+      "evidence_type": "direct"
+    },
+    {
+      "sentence_id": "S0007",
+      "claim": "Provenance is a crucial aspect that enables trust in Linked Data environments.",
+      "quote": "Provenance has been identified as a crucial aspect to enable trust in Linked Data environments",
+      "relation": "ENABLES",
+      "subject": "Provenance",
+      "object": "trust in Linked Data environments",
+      "evidence_type": "direct"
+    },
+    {
+      "sentence_id": "S0007",
+      "claim": "Provenance has led to the now widely adopted PROV ontology.",
+      "quote": "has led to the now widely adopted PROV ontology [23]",
+      "relation": "CAUSES",
+      "subject": "Provenance",
+      "object": "the now widely adopted PROV ontology",
+      "evidence_type": "direct"
+    },
+    {
+      "sentence_id": "S0010",
+      "claim": "A nanopublication consists of an atomic snippet of a formal statement.",
+      "quote": "Such a nanopublication consists of an atomic snippet of a formal statement",
+      "relation": "HAS_PROPERTY",
+      "subject": "a nanopublication",
+      "object": "an atomic snippet of a formal statement",
+      "evidence_type": "direct"
+    },
+    {
+      "sentence_id": "S0011",
+      "claim": "All three nanopublication parts are represented as Linked Data in RDF.",
+      "quote": "All these three parts are represented as Linked Data (in RDF)",
+      "relation": "HAS_PROPERTY",
+      "subject": "all three nanopublication parts",
+      "object": "Linked Data in RDF",
+      "evidence_type": "direct"
+    },
+    {
+      "sentence_id": "S0012",
+      "claim": "Nanopublications are implemented with named RDF graphs.",
+      "quote": "nanopublications are implemented with the help of named RDF graphs [8]",
+      "relation": "USES",
+      "subject": "Nanopublications",
+      "object": "named RDF graphs",
+      "evidence_type": "direct"
+    },
+    {
+      "sentence_id": "S0013",
+      "claim": "The dataset currently consists of more than 10 million nanopublications.",
+      "quote": "currently consisting of more than 10 million nanopublications",
+      "relation": "HAS_VALUE",
+      "subject": "the nanopublication dataset",
+      "object": "more than 10 million nanopublications",
+      "evidence_type": "direct"
+    },
+    {
+      "sentence_id": "S0013",
+      "claim": "The nanopublications come from a variety of contributors.",
+      "quote": "coming from a variety of contributors",
+      "relation": "HAS_PROPERTY",
+      "subject": "the nanopublications",
+      "object": "a variety of contributors",
+      "evidence_type": "direct"
+    },
+    {
+      "sentence_id": "S0063",
+      "quote": "consisting in total of 10 803 231 nanopublications",
+      "claim": "The nanopublication collection contains 10,803,231 nanopublications in total.",
+      "relation": "HAS_VALUE",
+      "subject": "the nanopublication collection",
+      "object": "10,803,231 nanopublications"
+    },
+    {
+      "sentence_id": "S0083",
+      "quote": "The results of this meta-analysis were then represented in 1657 nanopublications.",
+      "claim": "The results of this meta-analysis were then represented in 1657 nanopublications.",
+      "relation": "HAS_VALUE",
+      "subject": "the results of this meta-analysis",
+      "object": "1657 nanopublications"
+    },
+    {
+      "sentence_id": "S0077",
+      "quote": "The Avian Diet Database is a compilation of quantitative diet data for bird species of North America",
+      "claim": "The Avian Diet Database is a compilation of quantitative diet data for bird species of North America.",
+      "relation": "IS_A",
+      "subject": "The Avian Diet Database",
+      "object": "a compilation of quantitative diet data for bird species of North America"
+    },
+    {
+      "sentence_id": "S0047",
+      "quote": "currently consisting of fifteen server instances in nine countries",
+      "claim": "The decentralized publishing network currently consists of fifteen server instances in nine countries.",
+      "relation": "HAS_VALUE",
+      "subject": "the decentralized publishing network",
+      "object": "fifteen server instances in nine countries"
+    },
+    {
+      "sentence_id": "S0062",
+      "quote": "Nanopublications differ from these approaches in their exclusive focus on Linked Data",
+      "claim": "Nanopublications differ from other approaches in their exclusive focus on Linked Data.",
+      "relation": "CONTRADICTS",
+      "subject": "Nanopublications",
+      "object": "other approaches in their exclusive focus on Linked Data"
+    },
+    {
+      "sentence_id": "S0129",
+      "quote": "378 654 287 triples in total",
+      "claim": "The nanopublications comprise 378,654,287 triples in total.",
+      "relation": "HAS_VALUE",
+      "subject": "the nanopublications",
+      "object": "378,654,287 triples in total"
+    },
+    {
+      "sentence_id": "S0131",
+      "quote": "The average size of a nanopublication is 35.1 triples.",
+      "claim": "The average size of a nanopublication is 35.1 triples.",
+      "relation": "HAS_VALUE",
+      "subject": "the average size of a nanopublication",
+      "object": "35.1 triples"
+    },
+    {
+      "sentence_id": "S0137",
+      "quote": "By far the most widely adopted identification scheme is ORCID (86% of all mentions)",
+      "claim": "ORCID is the most widely adopted creator identification scheme, used in 86% of all mentions.",
+      "relation": "HAS_VALUE",
+      "subject": "ORCID",
+      "object": "86% of all mentions"
+    },
+    {
+      "sentence_id": "S0175",
+      "quote": "A nanopublication dump of the complete nanopublication content of the server network is furthermore made available on Zenodo12.",
+      "claim": "A complete nanopublication dump of the server network is available on Zenodo.",
+      "relation": "PROVIDES",
+      "subject": "the server network",
+      "object": "a complete nanopublication dump on Zenodo"
+    }
+  ]
+}

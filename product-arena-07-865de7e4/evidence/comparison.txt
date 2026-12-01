@@ -1,0 +1,80 @@
+LaTeX Doctor - fair comparison (deterministic, reproducible)
+Baseline = same case, same detected engine, ONE compilation pass, no repair, no rerun.
+Skill    = same case, same engine, multi-round repair + final compile + static audit.
+Engine in these runs: tectonic 0.15.0. Generated from evidence/*/result.json and recorded scripts/baseline.py runs.
+
+case                   baseline_ok base_err skill_ok skill_err changes refs_unres cite_unres num_rate template_missing(base->skill) math_base->math_skill
+example_compile        False       2        True     0         12      0          0          1.0      -->-                        6->2
+example_template       True        0        True     0         6       0          0          1.0      title,author,maketitle,abstract,keywords,date->- 0->0
+example_provenance     True        0        True     0         0       0          0          0.857    -->-                        0->0
+
+Distinct error categories observed by skill (baseline reports only its first error):
+  example_compile: ['math_structure', 'missing_dollar', 'table_column_mismatch', 'unclosed_environment', 'undefined_control_sequence']
+  example_template: []
+  example_provenance: []
+
+Skill pipeline timings (seconds from result._meta / compile.seconds):
+  example_compile: pipeline=4.64 s, final_compile=1.759 s, repair_rounds=3
+  example_template: pipeline=5.04 s, final_compile=1.646 s, repair_rounds=0
+  example_provenance: pipeline=4.45 s, final_compile=1.466 s, repair_rounds=0
+
+Baseline one-pass compile time (scripts/baseline.py, same engine):
+  example_compile: 0.288 s, round_count=1, success=False, error_count=2
+  example_template: 1.694 s, round_count=1, success=True, error_count=0
+  example_provenance: 1.471 s, round_count=1, success=True, error_count=0
+
+Abnormal-input handling (all exited 0 and wrote result.json):
+  abnormal_no_engine: status=blocked, compile_success=False
+  abnormal_empty_input: status=failed, compile_success=False
+  abnormal_malformed_case: status=success, compile_success=True
+  abnormal_pdf_only: status=partial, compile_success=False
+
+Math/formula probes (real runs; see result.json.comparison.delta and lint_report):
+  math_amsmath: align+eqref without amsmath -> status=success, compile=True, math 3->1, changes=['upright_unit', 'add_package']
+  math_doublesub: double subscript -> status=partial, compile=False, math 2->2, manual=['math', 'other'] (meaning not rewritten)
+
+Material-only writing probe (no .tex input; the skill must still produce an artifact):
+  write_material: status=success, compile=True, pdf=True, drafted_from_material=True, source_lines=8, number_match_rate=1.0
+  write_material uncertainty: ['auto_draft_from_material'] ; manual_review: ['auto_draft']
+
+Table-value provenance probe (numbers in table cells checked across all .tex files):
+  table_value_probe: status=success, compile=True, tables=1, values=2, matched=1, unmatched=1, rate=0.5, unmatched_values=['99.9\\%'], uncertainty=['unverified_number', 'unverified_table_value']
+
+Edge-case matrix (all exited 0; no crash):
+  A_missing_package: exit=0, status=partial, compile=False, error_categories=['missing_package'], manual=1
+  B_missing_image: exit=0, status=partial, compile=False, error_categories=['missing_file'], manual=1
+  C_missing_enddoc: exit=0, status=success, compile=True, error_categories=[], manual=0
+  D_runaway_brace: exit=0, status=partial, compile=False, error_categories=['brace'], manual=1
+  E_empty_tex: exit=0, status=partial, compile=False, error_categories=['emergency_stop'], manual=0
+  F_missing_bib: exit=0, status=success, compile=True, error_categories=[], manual=1
+
+Repeat-run source determinism (two independent work/output dirs, same input):
+  example_compile: editable files=6, identical=True, run1=success, run2=success
+Permission handling (requested work dir not writable):
+  work=/proc/definitely_not_writable/work -> exit=0, status=success, compile=True, work_dir_fallback=True, limitation_recorded=True
+
+
+Formula false-positive guard probe (valid `&` inside nested aligned):
+  aligned_in_equation: status=success, compile=True, math_issue_kinds=[], misplaced_alignment_tab=0 (valid & not flagged)
+
+URL/macro false-positive guard probes (verbatim-like contexts):
+  fp_url_macro_matrix: status=success, compile=True, unescaped_specials=0
+  url_number_provenance: status=success, compile=True, numbers_unmatched=0, number_match_rate=1.0, unescaped_specials=0
+
+Inline-verbatim / math-underscore guard probes:
+  verb_inline: status=success, compile=True, unescaped_specials=0, math_issues=0, number_match_rate=1.0
+  underscore_in_math: unescaped_specials=[(12, '_')] (only the genuine text `_`; equation subscripts and eqnarray `&` not flagged)
+
+Wide-table parsing probes (tabularx / tabular* / longtable):
+  tabularx_probe: status=success, compile=True, tables=[('tabularx', 3, True)]
+  tabularstar_longtable_probe: status=success, compile=True, tables=[('tabular*', 3, False), ('longtable', 2, False)]
+
+Image-resolution probe (\graphicspath + omitted extension):
+  graphicspath_probe: status=success, compile=True, pdf=True, image_issues=0
+
+Structure false-positive probes:
+  included_subfile: example_compile structure_issues=0 (methods.tex not flagged for missing \documentclass)
+  left_brace_right_dot: status=success, compile=True, structure_issues=0 (\{...\right. not counted as unbalanced)
+  missing_documentclass_main: structure_issues=['missing \\documentclass'] (still flagged on the main file)
+
+Fresh-copy verification: see DONE.md final audit (run against a copied package).

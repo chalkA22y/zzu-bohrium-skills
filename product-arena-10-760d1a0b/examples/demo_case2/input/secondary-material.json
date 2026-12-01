@@ -1,0 +1,9 @@
+{
+  "notice": "SYNTHETIC DEMO TEXT 2 - not real research data.",
+  "paper": {"doi": "10.9999/synthetic.demo.102", "title": "Synthetic NLP study B: entity alignment comparison", "authors": ["Demo Author G"], "license": "CC0-1.0 (synthetic demo text)"},
+  "paragraphs": [
+    {"paragraph_id": "demo-q2-001", "section": "Methods", "text": "We employed KGGraph for entity alignment on a new corpus."},
+    {"paragraph_id": "demo-q2-002", "section": "Results", "text": "KGGraph was compared with BERT on entity linking. KGGraph achieved an F1 score of 84.0%."},
+    {"paragraph_id": "demo-q2-003", "section": "Conclusion", "text": "We conclude that KGGraph is consistent with the earlier alignment results."}
+  ]
+}

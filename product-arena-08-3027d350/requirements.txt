@@ -1,0 +1,10 @@
+# 本 Skill 的脚本本身只用 Python 标准库（3.8+）。
+# 下面这些是 PDF 提取后端，可选：装任意一个即可获得词级坐标。
+# 一个都不装时，Skill 会先尝试运行时自动安装（scripts/bootstrap.py），
+# 仍失败则如实报告无法解析，而不是猜文字。
+pdfplumber>=0.11.0
+
+# 备选后端（与 pdfplumber 二选一即可；pymupdf 是单个二进制 wheel，装得更快）
+# pymupdf>=1.24.0
+# pdfminer.six>=20231228
+# pypdf>=4.0.0

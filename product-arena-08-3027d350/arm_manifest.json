@@ -1,0 +1,101 @@
+{
+  "arm_version": "1.1",
+  "skill": "pdf-layout-parser",
+  "paper": {
+    "title": "文献文档解析：双栏阅读顺序还原与结构提取",
+    "challenge_id": "product-arena-08-3027d350",
+    "challenge_name": "阅读01｜文献文档解析"
+  },
+  "entrypoint": "src/reproduce.py",
+  "environment": {
+    "python_version": "3.8+",
+    "dependencies": "requirements.txt",
+    "runtime_dependencies": "无第三方硬依赖；PDF 后端按 pdfplumber → pymupdf → pdfminer → pypdf/PyPDF2 → pdftotext 顺序自动选择",
+    "gpu_required": false,
+    "network_required": false,
+    "estimated_runtime_minutes": 0.1
+  },
+  "execution": {
+    "_note": "下面是本作品在开发机上真实跑过的一次验证运行，不是正式评测运行。命令与产物哈希均可复核。",
+    "command": "python3 scripts/evaluate.py --pdf bert.pdf --pdf roberta.pdf --repeat 2 --json eval/real-papers.json",
+    "log_path": "RESULTS.md",
+    "exit_code": 0,
+    "ran_at": "2026-11-28T21:05:00+08:00",
+    "wall_time_s": 1.35,
+    "artifacts": [
+      {
+        "id": "evidence-real-papers",
+        "path": "eval/real-papers.json",
+        "type": "evidence",
+        "format": "json",
+        "checksum_sha256": "1cfa094f94edfebc"
+      },
+      {
+        "id": "writing-layout",
+        "path": "scripts/layout.py",
+        "type": "code",
+        "format": "py",
+        "checksum_sha256": "2415334e134eaa74"
+      },
+      {
+        "id": "writing-extract",
+        "path": "scripts/extract_pdf.py",
+        "type": "code",
+        "format": "py",
+        "checksum_sha256": "92f16fb8ae41c5d3"
+      },
+      {
+        "id": "delivery-audit",
+        "path": "scripts/audit.py",
+        "type": "code",
+        "format": "py",
+        "checksum_sha256": "d895efc790163965"
+      }
+    ]
+  },
+  "expected_outputs": [
+    {
+      "name": "result.json",
+      "type": "json",
+      "produced_by": "src/reproduce.py",
+      "reference": "契约字段由运行时 /input/case.json 的 output_contract 决定，逐案不同；未分配上的字段进 missing_information 与 missing_fields，不猜。根上另有七个交付审计字段：parse / case_status / missing_information / document_structure / answer_evidence / verification / output_contract_resolution"
+    },
+    {
+      "name": "analysis.json",
+      "type": "json",
+      "produced_by": "src/reproduce.py --dump-analysis",
+      "reference": "中间产物：逐页 reading order、栏数、章节切分、表格候选、页眉页脚剔除记录"
+    },
+    {
+      "name": "run.log",
+      "type": "text",
+      "produced_by": "src/reproduce.py",
+      "reference": "运行日志；失败时仍写出 result.json 且 status=failed"
+    }
+  ],
+  "characterization": {
+    "path": "characterization.json"
+  },
+  "evidence": {
+    "path": "eval/real-papers.json",
+    "corpus": [
+      {"id": "bert", "source": "arXiv:1810.04805v2", "pages": 16, "sha256_prefix": "5692a5514787a8c6"},
+      {"id": "roberta", "source": "arXiv:1907.11692", "pages": 13, "sha256_prefix": "76a3872d24479356"}
+    ],
+    "headline": {
+      "bridged_lines_bert": 1,
+      "bridged_lines_roberta": 0,
+      "bridged_ratio_worst": 0.0007,
+      "deterministic": true,
+      "selfcheck": "15/15"
+    }
+  },
+  "trace": "trace/trace.jsonl",
+  "handoff": {
+    "status": "ready",
+    "blocked_by": [],
+    "next_suggestion": "若评测口径要求单元格级表格结构，应在表格候选区块上增加渲染+视觉重建环节；当前只给候选区块是刻意的保守选择。",
+    "hypothesis": "该题的基础 Agent 已预装 pdf-text-tool 与 ocr-tool，增量价值集中在它们之上的版面与阅读顺序层，因此本作品把全部工程量投在 XY-cut 阅读顺序还原、行内分类与可回溯证据上，而不重复做文字提取。"
+  },
+  "skills_used": []
+}

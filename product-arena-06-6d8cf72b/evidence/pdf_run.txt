@@ -1,0 +1,4 @@
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+wrote extraction.json (pages=2, blocks=10)
+wrote evidence/pdf_run/result.json (status=success, evidence=20)
+checked=20 verified=20 position_ok=20 failures=0

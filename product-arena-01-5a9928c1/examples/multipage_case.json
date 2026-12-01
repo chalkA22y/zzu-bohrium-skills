@@ -1,0 +1,12 @@
+{
+  "case_id": "example-multipage-001",
+  "language": "en->zh",
+  "title": "Synthetic two-page example (cross-page wrap) - NOT an official case",
+  "material": "multipage_sample.pdf",
+  "glossary": {
+    "glucose uptake": "葡萄糖摄取",
+    "cultured cells": "培养细胞",
+    "transporter": "转运蛋白",
+    "in vitro": "体外"
+  }
+}

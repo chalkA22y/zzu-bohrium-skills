@@ -1,0 +1,144 @@
+condition              coverage_categ traceability_r parameter_rows   traced_facts           gaps      conflicts completeness_s provenance_sco number_traceab model_requests
+skill                               6            1.0             14             86              6              2          100.0          100.0            1.0              0
+baseline_task_only                  0            0.0              0              0              0              0            0.0            0.0            0.0              0
+baseline_flat_extract               1            0.0             51              0              0              0            7.5            0.0            0.0              0
+baseline_raw_dump                   1            0.0             51              0              0              0            7.5            0.0          0.583              0
+
+wrote ./evidence/baseline_vs_skill.json
+=== number audit (real, executed) ===
+{
+  "coverage_categories": 6,
+  "coverage_ratio": 1.0,
+  "coverage_detail": {
+    "steps": true,
+    "experimental_setup": true,
+    "parameters": true,
+    "datasets": true,
+    "baselines": true,
+    "reproducibility_and_limitations": true
+  },
+  "parameter_rows": 14,
+  "parameter_rows_with_source": 14,
+  "traceability_rate": 1.0,
+  "traced_facts": 86,
+  "gaps": 6,
+  "conflicts": 2,
+  "gap_plus_conflict": 8,
+  "citation_count": 64,
+  "numeric_tokens_in_manuscript": 113,
+  "citations_per_1k_chars": 10.44,
+  "manuscript_chars": 6130,
+  "completeness_score": 100.0,
+  "provenance_score": 100.0,
+  "model_requests": 0,
+  "status": "partial",
+  "provenance_checked": 86,
+  "provenance_verified": 86,
+  "provenance_failed": 0,
+  "provenance_unchecked": 0,
+  "provenance_verification_rate": 1.0,
+  "numeric_tokens_audited": 100,
+  "numeric_tokens_traceable": 100,
+  "numeric_tokens_unsourced": 0,
+  "number_traceability_rate": 1.0,
+  "unsourced_number_samples": []
+}
+$ --manuscript /tmp/bad_prose.md
+{
+  "coverage_categories": 6,
+  "coverage_ratio": 1.0,
+  "coverage_detail": {
+    "steps": true,
+    "experimental_setup": true,
+    "parameters": true,
+    "datasets": true,
+    "baselines": true,
+    "reproducibility_and_limitations": true
+  },
+  "parameter_rows": 14,
+  "parameter_rows_with_source": 14,
+  "traceability_rate": 1.0,
+  "traced_facts": 86,
+  "gaps": 6,
+  "conflicts": 2,
+  "gap_plus_conflict": 8,
+  "citation_count": 64,
+  "numeric_tokens_in_manuscript": 113,
+  "citations_per_1k_chars": 10.44,
+  "manuscript_chars": 6131,
+  "completeness_score": 100.0,
+  "provenance_score": 100.0,
+  "model_requests": 0,
+  "status": "partial",
+  "provenance_checked": 86,
+  "provenance_verified": 86,
+  "provenance_failed": 0,
+  "provenance_unchecked": 0,
+  "provenance_verification_rate": 1.0,
+  "numeric_tokens_audited": 100,
+  "numeric_tokens_traceable": 99,
+  "numeric_tokens_unsourced": 1,
+  "number_traceability_rate": 0.99,
+  "unsourced_number_samples": [
+    "2560"
+  ]
+}
+$ --manuscript references/prose_sample.md
+{
+  "coverage_categories": 6,
+  "coverage_ratio": 1.0,
+  "coverage_detail": {
+    "steps": true,
+    "experimental_setup": true,
+    "parameters": true,
+    "datasets": true,
+    "baselines": true,
+    "reproducibility_and_limitations": true
+  },
+  "parameter_rows": 14,
+  "parameter_rows_with_source": 14,
+  "traceability_rate": 1.0,
+  "traced_facts": 86,
+  "gaps": 6,
+  "conflicts": 2,
+  "gap_plus_conflict": 8,
+  "citation_count": 39,
+  "numeric_tokens_in_manuscript": 37,
+  "citations_per_1k_chars": 17.44,
+  "manuscript_chars": 2236,
+  "completeness_score": 100.0,
+  "provenance_score": 100.0,
+  "model_requests": 0,
+  "status": "partial",
+  "provenance_checked": 86,
+  "provenance_verified": 86,
+  "provenance_failed": 0,
+  "provenance_unchecked": 0,
+  "provenance_verification_rate": 1.0,
+  "numeric_tokens_audited": 37,
+  "numeric_tokens_traceable": 37,
+  "numeric_tokens_unsourced": 0,
+  "number_traceability_rate": 1.0,
+  "unsourced_number_samples": []
+}
+
+=== status split: readable input, missing required field (real, executed) ===
+parse.status: ok
+case_status: blocked
+top status: blocked
+missing_information: [{'field': 'authors', 'reason': 'object_not_present', 'detail': 'no result object matched the declared contract field'}]
+verification: [('required_fields_nonempty', 'fail'), ('contract_coverage', 'fail'), ('page_range_valid', 'pass'), ('quotes_verbatim', 'fail'), ('numbers_in_quote', 'pass'), ('table_row_column_value', 'pass'), ('missing_information_declared', 'pass')]
+
+=== evidence: page/quote + table row/column/value (real, executed) ===
+evidence: {'checked': 12, 'verified': 9, 'quote_verified': 11, 'numbers_verified': 10, 'table_checked': 1, 'table_verified': 1}
+table answers: [{'table': 'table.xlsx', 'row': '2', 'column': 'epochs', 'value': '100', 'cell': '100', 'consistent': True}]
+verification: [('required_fields_nonempty', 'pass', '0/0 required fields have values'), ('contract_coverage', 'pass', 'fields=[]'), ('page_range_valid', 'pass', 'page_count=1'), ('quotes_verbatim', 'fail', '11/12'), ('numbers_in_quote', 'fail', '10/12'), ('table_row_column_value', 'pass', '1/1'), ('missing_information_declared', 'pass', '0 missing fields declared')]
+
+=== provenance re-verification + tamper (real, executed) ===
+tampered: other experiment cifar10_resnet50_finetune -> 999999
+summary: {'checked': 86, 'verified': 85, 'failed': 1, 'unchecked': 0}
+
+=== output-contract resolution field (real, executed) ===
+required_fields: ['chapter_text', 'authors']
+chapter_text mirrored: True
+authors mirrored: True None

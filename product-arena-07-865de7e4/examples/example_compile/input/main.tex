@@ -1,0 +1,37 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{graphicx}
+\usepackage[utf8]{inputenc}
+\newtheorem{theorem}{Theorem}
+\title{A Reproducible Example Manuscript}
+\author{Example Author}
+\date{2024-01-02}
+\begin{document}
+\maketitle
+\input{sections/methods}
+
+\section{Results}
+The measured variable_x increased by 12.5\% under condition A, consistent with
+the “pilot” observations reported in the source note.
+These changes are summarized in Table~\ref{tab:summary} and Figure~\ref{fig:result}.
+
+\begin{table}[h]
+\centering
+\caption{Summary of measurements.}
+\label{tab:summary}
+\begin{tabular}{lcr}
+\toprule
+Name & Value & Unit \\
+\midrule
+A & 12.5 & \% \\
+D & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primary reference is \cite{smith2020}. Values and units follow the source note.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+\end{document}

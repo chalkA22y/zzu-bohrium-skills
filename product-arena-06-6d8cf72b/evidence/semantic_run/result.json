@@ -1,0 +1,987 @@
+{
+  "case_id": "example-synthetic-001",
+  "skill": {
+    "name": "structured-paper-notes",
+    "version": "1.1.0"
+  },
+  "status": "success",
+  "status_reason": "确定性管线完成章节切分、字段抽取与逐字锚点生成。",
+  "input": {
+    "source_files": [
+      {
+        "path": "paper.md",
+        "backend": "text",
+        "pages": 1,
+        "role": "primary"
+      }
+    ],
+    "other_files": [],
+    "pages": 1,
+    "characters": 4702,
+    "extractor": "text",
+    "task_present": false,
+    "task": "",
+    "case": {
+      "case_id": "example-synthetic-001",
+      "task": "Read the provided paper and produce a section-aligned structured note that records the research question, data, methods, findings, conclusions and limitations, with page/section/paragraph anchors for every key claim.",
+      "material": "paper.md",
+      "note": "SYNTHETIC example for interface demonstration only; not a real study."
+    }
+  },
+  "reading_result": {
+    "paper_meta": {
+      "title": "Effects of a Structured Reading Intervention on Note Quality: A Synthetic Example",
+      "authors": "Ada Example and Bo Sample",
+      "year": "",
+      "doi": "",
+      "venue": ""
+    },
+    "paper_card": {
+      "research_question": [
+        {
+          "text": "We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students.",
+          "confidence": "high",
+          "evidence_id": "E001",
+          "anchor": {
+            "section": "Abstract",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0003",
+            "quote": "We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students."
+          }
+        },
+        {
+          "text": "We hypothesized that the template would improve both outcomes relative to free-form notes.",
+          "confidence": "high",
+          "evidence_id": "E002",
+          "anchor": {
+            "section": "1 Introduction",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0004",
+            "quote": "We hypothesized that the template would improve both outcomes relative to free-form notes."
+          }
+        }
+      ],
+      "data": [
+        {
+          "text": "We conducted a randomized controlled trial with N = 120 participants who read the same open-access article under two conditions.",
+          "confidence": "high",
+          "evidence_id": "E003",
+          "anchor": {
+            "section": "Abstract",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0003",
+            "quote": "We conducted a randomized controlled trial with N = 120 participants who read the same open-access article under two conditions."
+          }
+        },
+        {
+          "text": "Participants were randomly assigned to the intervention (n = 60) or control (n = 60) condition using a computer-generated sequence.",
+          "confidence": "high",
+          "evidence_id": "E004",
+          "anchor": {
+            "section": "2 Materials and Methods",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0005",
+            "quote": "Participants were randomly assigned to the intervention (n = 60) or control (n = 60) condition using a computer-generated sequence."
+          }
+        },
+        {
+          "text": "All participants read the same 12-page open-access article for 45 minutes in a controlled room.",
+          "confidence": "medium",
+          "evidence_id": "E005",
+          "anchor": {
+            "section": "2 Materials and Methods",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0005",
+            "quote": "All participants read the same 12-page open-access article for 45 minutes in a controlled room."
+          }
+        }
+      ],
+      "methods": [
+        {
+          "text": "We recruited 120 graduate students from a single university through departmental mailing lists.",
+          "confidence": "medium",
+          "evidence_id": "E006",
+          "anchor": {
+            "section": "2 Materials and Methods",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0005",
+            "quote": "We recruited 120 graduate students from a single university through departmental mailing lists."
+          }
+        },
+        {
+          "text": "Inter-rater agreement was assessed with Cohen's kappa.",
+          "confidence": "medium",
+          "evidence_id": "E007",
+          "anchor": {
+            "section": "2 Materials and Methods",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0005",
+            "quote": "Inter-rater agreement was assessed with Cohen's kappa."
+          }
+        },
+        {
+          "text": "The intervention group used a template with six mandatory fields: research question, data, methods, findings, conclusions, and limitations.",
+          "confidence": "medium",
+          "evidence_id": "E008",
+          "anchor": {
+            "section": "2 Materials and Methods",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0005",
+            "quote": "The intervention group used a template with six mandatory fields: research question, data, methods, findings, conclusions, and limitations."
+          }
+        }
+      ],
+      "findings": [
+        {
+          "text": "The intervention group covered a mean of 4.6 fields (SD = 0.8), whereas the control group covered 2.9 fields (SD = 1.1); the difference was significant (p < 0.001).",
+          "confidence": "high",
+          "evidence_id": "E009",
+          "anchor": {
+            "section": "3 Results",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0006",
+            "quote": "The intervention group covered a mean of 4.6 fields (SD = 0.8), whereas the control group covered 2.9 fields (SD = 1.1); the difference was significant (p < 0.001)."
+          }
+        },
+        {
+          "text": "Notes in the intervention group covered 4.6 of 6 required fields on average, compared with 2.9 in the control group (p < 0.001).",
+          "confidence": "high",
+          "evidence_id": "E010",
+          "anchor": {
+            "section": "Abstract",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0003",
+            "quote": "Notes in the intervention group covered 4.6 of 6 required fields on average, compared with 2.9 in the control group (p < 0.001)."
+          }
+        },
+        {
+          "text": "We observed no significant difference in reading time between conditions.",
+          "confidence": "high",
+          "evidence_id": "E011",
+          "anchor": {
+            "section": "3 Results",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0006",
+            "quote": "We observed no significant difference in reading time between conditions."
+          }
+        },
+        {
+          "text": "Anchoring rate rose from 0.31 to 0.82 under the template.",
+          "confidence": "high",
+          "evidence_id": "E020",
+          "provenance": "semantic",
+          "anchor": {
+            "section": "3 Results",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0006",
+            "quote": "The anchored-claim proportion was 0.82 in the intervention group and 0.31 in the control group."
+          }
+        }
+      ],
+      "conclusions": [
+        {
+          "text": "We conclude that section alignment and anchor requirements substantially improve note completeness, although the study is limited by a short follow-up and a single discipline.",
+          "confidence": "high",
+          "evidence_id": "E012",
+          "anchor": {
+            "section": "Abstract",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0003",
+            "quote": "We conclude that section alignment and anchor requirements substantially improve note completeness, although the study is limited by a short follow-up and a single discipline."
+          }
+        },
+        {
+          "text": "These findings suggest that structured templates can be a practical aid for literature review, but generalization to other fields remains untested.",
+          "confidence": "high",
+          "evidence_id": "E013",
+          "anchor": {
+            "section": "Abstract",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0003",
+            "quote": "These findings suggest that structured templates can be a practical aid for literature review, but generalization to other fields remains untested."
+          }
+        },
+        {
+          "text": "These results support the hypothesis that section-aligned templates improve both field coverage and traceability.",
+          "confidence": "high",
+          "evidence_id": "E014",
+          "anchor": {
+            "section": "4 Discussion",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0007",
+            "quote": "These results support the hypothesis that section-aligned templates improve both field coverage and traceability."
+          }
+        }
+      ],
+      "limitations": [
+        {
+          "text": "Finally, we did not measure note reuse in later writing tasks, which remains an open question for future work.",
+          "confidence": "high",
+          "evidence_id": "E015",
+          "anchor": {
+            "section": "5 Limitations",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0008",
+            "quote": "Finally, we did not measure note reuse in later writing tasks, which remains an open question for future work."
+          }
+        },
+        {
+          "text": "This study has several limitations.",
+          "confidence": "high",
+          "evidence_id": "E016",
+          "anchor": {
+            "section": "5 Limitations",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0008",
+            "quote": "This study has several limitations."
+          }
+        },
+        {
+          "text": "First, the sample was drawn from a single discipline and a single university, so generalization to other fields is uncertain.",
+          "confidence": "high",
+          "evidence_id": "E017",
+          "anchor": {
+            "section": "5 Limitations",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0008",
+            "quote": "First, the sample was drawn from a single discipline and a single university, so generalization to other fields is uncertain."
+          }
+        }
+      ],
+      "preconditions": [
+        {
+          "text": "However, the mechanism may depend on the template's mandatory fields rather than on section alignment per se, because the two features were bundled in one condition.",
+          "confidence": "high",
+          "evidence_id": "E018",
+          "anchor": {
+            "section": "4 Discussion",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0007",
+            "quote": "However, the mechanism may depend on the template's mandatory fields rather than on section alignment per se, because the two features were bundled in one condition."
+          }
+        },
+        {
+          "text": "We conclude that a structured, section-aligned note template with mandatory source anchors substantially improves note completeness and traceability in this setting.",
+          "confidence": "medium",
+          "evidence_id": "E019",
+          "anchor": {
+            "section": "6 Conclusion",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0009",
+            "quote": "We conclude that a structured, section-aligned note template with mandatory source anchors substantially improves note completeness and traceability in this setting."
+          }
+        },
+        {
+          "text": "The benefit is bounded by a single discipline and a bundled design.",
+          "confidence": "medium",
+          "evidence_id": "E021",
+          "provenance": "semantic",
+          "anchor": {
+            "section": "5 Limitations",
+            "page": 1,
+            "paragraph": 1,
+            "block_id": "B0008",
+            "quote": "the sample was drawn from a single discipline and a single university, so generalization to other fields is uncertain"
+          }
+        }
+      ]
+    },
+    "outline": [
+      {
+        "section_id": "S01",
+        "title": "Effects of a Structured Reading Intervention on Note Quality: A Synthetic Example",
+        "canonical": "effects of a structured reading intervention on note quality",
+        "number": "",
+        "level": 1,
+        "parent_id": null,
+        "start_page": 1,
+        "end_page": 1,
+        "paragraphs": 2,
+        "summary": "This document is a SYNTHETIC example written only to demonstrate the skill interface. It is not a real study and its numbers must not be cited as scientific evidence.",
+        "summary_anchors": [
+          {
+            "block_id": "B0001",
+            "section": "Effects of a Structured Reading Intervention on Note Quality: A Synthetic Example",
+            "section_id": "S01",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "This document is a SYNTHETIC example written only to demonstrate the skill interface.",
+            "char_start": 0,
+            "char_end": 85
+          },
+          {
+            "block_id": "B0001",
+            "section": "Effects of a Structured Reading Intervention on Note Quality: A Synthetic Example",
+            "section_id": "S01",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "It is not a real study and its numbers must not be cited as scientific evidence.",
+            "char_start": 86,
+            "char_end": 166
+          }
+        ]
+      },
+      {
+        "section_id": "S02",
+        "title": "Abstract",
+        "canonical": "abstract",
+        "number": "",
+        "level": 1,
+        "parent_id": null,
+        "start_page": 1,
+        "end_page": 1,
+        "paragraphs": 1,
+        "summary": "We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students. Notes in the intervention group covered 4.6 of 6 required fields on average, compared with 2.9 in the control group (p < 0.001).",
+        "summary_anchors": [
+          {
+            "block_id": "B0003",
+            "section": "Abstract",
+            "section_id": "S02",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students.",
+            "char_start": 193,
+            "char_end": 346
+          },
+          {
+            "block_id": "B0003",
+            "section": "Abstract",
+            "section_id": "S02",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "Notes in the intervention group covered 4.6 of 6 required fields on average, compared with 2.9 in the control group (p < 0.001).",
+            "char_start": 610,
+            "char_end": 738
+          }
+        ]
+      },
+      {
+        "section_id": "S03",
+        "title": "1 Introduction",
+        "canonical": "introduction",
+        "number": "1",
+        "level": 1,
+        "parent_id": null,
+        "start_page": 1,
+        "end_page": 1,
+        "paragraphs": 1,
+        "summary": "Reading primary literature is central to scientific training, yet readers often produce summaries that omit methods and limitations. Prior work has examined generic summarization tools, but these tools rarely preserve the section order of the source article.",
+        "summary_anchors": [
+          {
+            "block_id": "B0004",
+            "section": "1 Introduction",
+            "section_id": "S03",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "Reading primary literature is central to scientific training, yet readers often produce summaries that omit methods and limitations.",
+            "char_start": 1063,
+            "char_end": 1195
+          },
+          {
+            "block_id": "B0004",
+            "section": "1 Introduction",
+            "section_id": "S03",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "Prior work has examined generic summarization tools, but these tools rarely preserve the section order of the source article.",
+            "char_start": 1196,
+            "char_end": 1321
+          }
+        ]
+      },
+      {
+        "section_id": "S04",
+        "title": "2 Materials and Methods",
+        "canonical": "materials and methods",
+        "number": "2",
+        "level": 1,
+        "parent_id": null,
+        "start_page": 1,
+        "end_page": 1,
+        "paragraphs": 1,
+        "summary": "We recruited 120 graduate students from a single university through departmental mailing lists. Participants were randomly assigned to the intervention (n = 60) or control (n = 60) condition using a computer-generated sequence.",
+        "summary_anchors": [
+          {
+            "block_id": "B0005",
+            "section": "2 Materials and Methods",
+            "section_id": "S04",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "We recruited 120 graduate students from a single university through departmental mailing lists.",
+            "char_start": 1616,
+            "char_end": 1711
+          },
+          {
+            "block_id": "B0005",
+            "section": "2 Materials and Methods",
+            "section_id": "S04",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "Participants were randomly assigned to the intervention (n = 60) or control (n = 60) condition using a computer-generated sequence.",
+            "char_start": 1712,
+            "char_end": 1843
+          }
+        ]
+      },
+      {
+        "section_id": "S05",
+        "title": "3 Results",
+        "canonical": "results",
+        "number": "3",
+        "level": 1,
+        "parent_id": null,
+        "start_page": 1,
+        "end_page": 1,
+        "paragraphs": 1,
+        "summary": "The intervention group covered a mean of 4.6 fields (SD = 0.8), whereas the control group covered 2.9 fields (SD = 1.1); the difference was significant (p < 0.001). Notes in the control group frequently omitted limitations and methods, while intervention notes omitted these fields in fewer than 15% of cases.",
+        "summary_anchors": [
+          {
+            "block_id": "B0006",
+            "section": "3 Results",
+            "section_id": "S05",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "The intervention group covered a mean of 4.6 fields (SD = 0.8), whereas the control group covered 2.9 fields (SD = 1.1); the difference was significant (p < 0.001).",
+            "char_start": 2411,
+            "char_end": 2575
+          },
+          {
+            "block_id": "B0006",
+            "section": "3 Results",
+            "section_id": "S05",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "Notes in the control group frequently omitted limitations and methods, while intervention notes omitted these fields in fewer than 15% of cases.",
+            "char_start": 2719,
+            "char_end": 2863
+          }
+        ]
+      },
+      {
+        "section_id": "S06",
+        "title": "4 Discussion",
+        "canonical": "discussion",
+        "number": "4",
+        "level": 1,
+        "parent_id": null,
+        "start_page": 1,
+        "end_page": 1,
+        "paragraphs": 1,
+        "summary": "These results support the hypothesis that section-aligned templates improve both field coverage and traceability. The large effect on anchoring suggests that requiring a quoted sentence forces readers to locate evidence rather than paraphrase from memory.",
+        "summary_anchors": [
+          {
+            "block_id": "B0007",
+            "section": "4 Discussion",
+            "section_id": "S06",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "These results support the hypothesis that section-aligned templates improve both field coverage and traceability.",
+            "char_start": 2938,
+            "char_end": 3051
+          },
+          {
+            "block_id": "B0007",
+            "section": "4 Discussion",
+            "section_id": "S06",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "The large effect on anchoring suggests that requiring a quoted sentence forces readers to locate evidence rather than paraphrase from memory.",
+            "char_start": 3052,
+            "char_end": 3193
+          }
+        ]
+      },
+      {
+        "section_id": "S07",
+        "title": "5 Limitations",
+        "canonical": "limitations",
+        "number": "5",
+        "level": 1,
+        "parent_id": null,
+        "start_page": 1,
+        "end_page": 1,
+        "paragraphs": 1,
+        "summary": "This study has several limitations. First, the sample was drawn from a single discipline and a single university, so generalization to other fields is uncertain.",
+        "summary_anchors": [
+          {
+            "block_id": "B0008",
+            "section": "5 Limitations",
+            "section_id": "S07",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "This study has several limitations.",
+            "char_start": 3498,
+            "char_end": 3533
+          },
+          {
+            "block_id": "B0008",
+            "section": "5 Limitations",
+            "section_id": "S07",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "First, the sample was drawn from a single discipline and a single university, so generalization to other fields is uncertain.",
+            "char_start": 3534,
+            "char_end": 3659
+          }
+        ]
+      },
+      {
+        "section_id": "S08",
+        "title": "6 Conclusion",
+        "canonical": "conclusion",
+        "number": "6",
+        "level": 1,
+        "parent_id": null,
+        "start_page": 1,
+        "end_page": 1,
+        "paragraphs": 1,
+        "summary": "We conclude that a structured, section-aligned note template with mandatory source anchors substantially improves note completeness and traceability in this setting. Future research should test whether the benefit persists across disciplines, over longer periods, and when notes are reused in actual literature reviews.",
+        "summary_anchors": [
+          {
+            "block_id": "B0009",
+            "section": "6 Conclusion",
+            "section_id": "S08",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "We conclude that a structured, section-aligned note template with mandatory source anchors substantially improves note completeness and traceability in this setting.",
+            "char_start": 3973,
+            "char_end": 4138
+          },
+          {
+            "block_id": "B0009",
+            "section": "6 Conclusion",
+            "section_id": "S08",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "Future research should test whether the benefit persists across disciplines, over longer periods, and when notes are reused in actual literature reviews.",
+            "char_start": 4139,
+            "char_end": 4292
+          }
+        ]
+      },
+      {
+        "section_id": "S09",
+        "title": "References",
+        "canonical": "references",
+        "number": "",
+        "level": 1,
+        "parent_id": null,
+        "start_page": 1,
+        "end_page": 1,
+        "paragraphs": 1,
+        "summary": "Generic summarization of scientific articles. Journal of Example Studies, 12(3), 45-60.",
+        "summary_anchors": [
+          {
+            "block_id": "B0010",
+            "section": "References",
+            "section_id": "S09",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "Generic summarization of scientific articles.",
+            "char_start": 4308,
+            "char_end": 4353
+          },
+          {
+            "block_id": "B0010",
+            "section": "References",
+            "section_id": "S09",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "Journal of Example Studies, 12(3), 45-60.",
+            "char_start": 4354,
+            "char_end": 4395
+          }
+        ]
+      },
+      {
+        "section_id": "",
+        "title": "3 Results",
+        "canonical": "",
+        "start_page": 1,
+        "end_page": 1,
+        "summary": "Template group covered more fields and had a higher anchored-claim proportion.",
+        "summary_anchors": [
+          {
+            "block_id": "B0006",
+            "section": "3 Results",
+            "section_id": "S05",
+            "page": 1,
+            "paragraph": 1,
+            "quote": "The anchored-claim proportion was 0.82 in the intervention group and 0.31 in the control group.",
+            "char_start": 2576,
+            "char_end": 2671
+          }
+        ],
+        "verified": true,
+        "provenance": "semantic"
+      }
+    ],
+    "knowledge_points": [],
+    "figures_tables": [],
+    "answers": []
+  },
+  "evidence": [
+    {
+      "block_id": "B0003",
+      "section": "Abstract",
+      "section_id": "S02",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "We investigated whether a structured note-taking intervention improves the completeness and traceability of research notes produced by graduate students.",
+      "char_start": 193,
+      "char_end": 346,
+      "id": "E001",
+      "field": "research_question"
+    },
+    {
+      "block_id": "B0004",
+      "section": "1 Introduction",
+      "section_id": "S03",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "We hypothesized that the template would improve both outcomes relative to free-form notes.",
+      "char_start": 1525,
+      "char_end": 1615,
+      "id": "E002",
+      "field": "research_question"
+    },
+    {
+      "block_id": "B0003",
+      "section": "Abstract",
+      "section_id": "S02",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "We conducted a randomized controlled trial with N = 120 participants who read the same open-access article under two conditions.",
+      "char_start": 347,
+      "char_end": 475,
+      "id": "E003",
+      "field": "data"
+    },
+    {
+      "block_id": "B0005",
+      "section": "2 Materials and Methods",
+      "section_id": "S04",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "Participants were randomly assigned to the intervention (n = 60) or control (n = 60) condition using a computer-generated sequence.",
+      "char_start": 1712,
+      "char_end": 1843,
+      "id": "E004",
+      "field": "data"
+    },
+    {
+      "block_id": "B0005",
+      "section": "2 Materials and Methods",
+      "section_id": "S04",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "All participants read the same 12-page open-access article for 45 minutes in a controlled room.",
+      "char_start": 1844,
+      "char_end": 1939,
+      "id": "E005",
+      "field": "data"
+    },
+    {
+      "block_id": "B0005",
+      "section": "2 Materials and Methods",
+      "section_id": "S04",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "We recruited 120 graduate students from a single university through departmental mailing lists.",
+      "char_start": 1616,
+      "char_end": 1711,
+      "id": "E006",
+      "field": "methods"
+    },
+    {
+      "block_id": "B0005",
+      "section": "2 Materials and Methods",
+      "section_id": "S04",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "Inter-rater agreement was assessed with Cohen's kappa.",
+      "char_start": 2356,
+      "char_end": 2410,
+      "id": "E007",
+      "field": "methods"
+    },
+    {
+      "block_id": "B0005",
+      "section": "2 Materials and Methods",
+      "section_id": "S04",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "The intervention group used a template with six mandatory fields: research question, data, methods, findings, conclusions, and limitations.",
+      "char_start": 1940,
+      "char_end": 2079,
+      "id": "E008",
+      "field": "methods"
+    },
+    {
+      "block_id": "B0006",
+      "section": "3 Results",
+      "section_id": "S05",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "The intervention group covered a mean of 4.6 fields (SD = 0.8), whereas the control group covered 2.9 fields (SD = 1.1); the difference was significant (p < 0.001).",
+      "char_start": 2411,
+      "char_end": 2575,
+      "id": "E009",
+      "field": "findings"
+    },
+    {
+      "block_id": "B0003",
+      "section": "Abstract",
+      "section_id": "S02",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "Notes in the intervention group covered 4.6 of 6 required fields on average, compared with 2.9 in the control group (p < 0.001).",
+      "char_start": 610,
+      "char_end": 738,
+      "id": "E010",
+      "field": "findings"
+    },
+    {
+      "block_id": "B0006",
+      "section": "3 Results",
+      "section_id": "S05",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "We observed no significant difference in reading time between conditions.",
+      "char_start": 2864,
+      "char_end": 2937,
+      "id": "E011",
+      "field": "findings"
+    },
+    {
+      "block_id": "B0003",
+      "section": "Abstract",
+      "section_id": "S02",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "We conclude that section alignment and anchor requirements substantially improve note completeness, although the study is limited by a short follow-up and a single discipline.",
+      "char_start": 739,
+      "char_end": 914,
+      "id": "E012",
+      "field": "conclusions"
+    },
+    {
+      "block_id": "B0003",
+      "section": "Abstract",
+      "section_id": "S02",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "These findings suggest that structured templates can be a practical aid for literature review, but generalization to other fields remains untested.",
+      "char_start": 915,
+      "char_end": 1062,
+      "id": "E013",
+      "field": "conclusions"
+    },
+    {
+      "block_id": "B0007",
+      "section": "4 Discussion",
+      "section_id": "S06",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "These results support the hypothesis that section-aligned templates improve both field coverage and traceability.",
+      "char_start": 2938,
+      "char_end": 3051,
+      "id": "E014",
+      "field": "conclusions"
+    },
+    {
+      "block_id": "B0008",
+      "section": "5 Limitations",
+      "section_id": "S07",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "Finally, we did not measure note reuse in later writing tasks, which remains an open question for future work.",
+      "char_start": 3862,
+      "char_end": 3972,
+      "id": "E015",
+      "field": "limitations"
+    },
+    {
+      "block_id": "B0008",
+      "section": "5 Limitations",
+      "section_id": "S07",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "This study has several limitations.",
+      "char_start": 3498,
+      "char_end": 3533,
+      "id": "E016",
+      "field": "limitations"
+    },
+    {
+      "block_id": "B0008",
+      "section": "5 Limitations",
+      "section_id": "S07",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "First, the sample was drawn from a single discipline and a single university, so generalization to other fields is uncertain.",
+      "char_start": 3534,
+      "char_end": 3659,
+      "id": "E017",
+      "field": "limitations"
+    },
+    {
+      "block_id": "B0007",
+      "section": "4 Discussion",
+      "section_id": "S06",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "However, the mechanism may depend on the template's mandatory fields rather than on section alignment per se, because the two features were bundled in one condition.",
+      "char_start": 3332,
+      "char_end": 3497,
+      "id": "E018",
+      "field": "preconditions"
+    },
+    {
+      "block_id": "B0009",
+      "section": "6 Conclusion",
+      "section_id": "S08",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "We conclude that a structured, section-aligned note template with mandatory source anchors substantially improves note completeness and traceability in this setting.",
+      "char_start": 3973,
+      "char_end": 4138,
+      "id": "E019",
+      "field": "preconditions"
+    },
+    {
+      "block_id": "B0006",
+      "section": "3 Results",
+      "section_id": "S05",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "The anchored-claim proportion was 0.82 in the intervention group and 0.31 in the control group.",
+      "char_start": 2576,
+      "char_end": 2671,
+      "id": "E020",
+      "field": "findings",
+      "provenance": "semantic"
+    },
+    {
+      "block_id": "B0008",
+      "section": "5 Limitations",
+      "section_id": "S07",
+      "page": 1,
+      "paragraph": 1,
+      "quote": "the sample was drawn from a single discipline and a single university, so generalization to other fields is uncertain",
+      "char_start": 3541,
+      "char_end": 3658,
+      "id": "E021",
+      "field": "preconditions",
+      "provenance": "semantic"
+    }
+  ],
+  "verification": {
+    "machine_verifiable": [
+      "evidence[].quote 是对应 block 的逐字子串",
+      "page/section/section_id/paragraph 与所引 block 一致",
+      "global_text[char_start:char_end] 与 quote 完全对应",
+      "outline 标题来自检测到的原文标题且顺序一致"
+    ],
+    "human_required": [
+      "抽取句是否真正回答了该字段（字段相关性）",
+      "前提条件/局限的语义解释是否准确",
+      "图表题注是否确实对应其编号"
+    ],
+    "by_field": {
+      "research_question": {
+        "anchor": "machine-verifiable",
+        "semantic_relevance": "requires human confirmation"
+      },
+      "data": {
+        "anchor": "machine-verifiable",
+        "semantic_relevance": "requires human confirmation"
+      },
+      "methods": {
+        "anchor": "machine-verifiable",
+        "semantic_relevance": "requires human confirmation"
+      },
+      "findings": {
+        "anchor": "machine-verifiable",
+        "semantic_relevance": "requires human confirmation"
+      },
+      "conclusions": {
+        "anchor": "machine-verifiable",
+        "semantic_relevance": "requires human confirmation"
+      },
+      "limitations": {
+        "anchor": "machine-verifiable",
+        "semantic_relevance": "requires human confirmation"
+      },
+      "preconditions": {
+        "anchor": "machine-verifiable",
+        "semantic_relevance": "requires human confirmation"
+      }
+    }
+  },
+  "uncertainty": [
+    {
+      "kind": "semantic_rejected",
+      "detail": "semantic.json 中有 1 条内容因引用无法逐字回链而被拒绝，未写入主结果。",
+      "rejected": [
+        {
+          "field": "findings",
+          "quote": "The authors used a quantum telescope.",
+          "reason": "quote 未能在任何原文 block 中逐字匹配"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "paper.md",
+      "backend": "text",
+      "pages": 1,
+      "role": "primary"
+    }
+  ],
+  "change_records": [
+    {
+      "step": "deterministic_pipeline",
+      "version": "1.1.0",
+      "note": "由 scripts/papertool.py 自动生成；所有 quote 均为对应 block 的逐字子串。"
+    },
+    {
+      "step": "semantic_merge",
+      "source": "semantic.json",
+      "note": "仅接受能在原文 block 中逐字匹配的引用；未匹配项被拒绝并记入 uncertainty。"
+    }
+  ],
+  "metrics": {
+    "sections": 9,
+    "blocks": 10,
+    "evidence_items": 21,
+    "knowledge_points": 0,
+    "figures_tables": 0,
+    "missing_figure_table_labels": 0,
+    "formula_references": 0,
+    "answers": 0,
+    "fields_with_evidence": 7,
+    "semantic_accepted": 2
+  }
+}

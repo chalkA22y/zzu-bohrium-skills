@@ -1,0 +1,7 @@
+# This skill runs on the Python standard library alone: no third-party package is
+# imported anywhere under scripts/. Nothing is pinned here on purpose — an empty
+# dependency set is the honest one, and it keeps the submission reproducible in the
+# pinned image without network access.
+#
+# Verified by:  grep -rn "^import \|^from " scripts/  ->  only stdlib modules
+# Required Python: >= 3.8 (uses only argparse / pathlib / re / json / collections)

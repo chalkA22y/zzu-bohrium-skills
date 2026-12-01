@@ -1,0 +1,101 @@
+{
+  "root": "/tmp/wkedge_aq1hbgxt",
+  "records": [
+    {
+      "name": "missing_case_and_task",
+      "cmd": "/opt/mamba/bin/python3 ./src/reproduce.py --case /tmp/wkedge_aq1hbgxt/nope.json --task /tmp/wkedge_aq1hbgxt/nope.md --out /tmp/wkedge_aq1hbgxt/out_missing",
+      "exit_code": 0,
+      "stdout": "{\n  \"case_id\": \"nope\",\n  \"status\": \"partial\",\n  \"result_json\": \"/tmp/wkedge_aq1hbgxt/out_missing/result.json\",\n  \"artifacts\": [\n    \"/tmp/wkedge_aq1hbgxt/out_missing/manuscript.md\",\n    \"/tmp/wkedge_aq1hbgxt/out_missing/parameter_table.csv\",\n    \"/tmp/wkedge_aq1hbgxt/out_missing/parameter_table.md\",\n    \"/tmp/wkedge_aq1hbgxt/out_missing/elements.csv\",\n    \"/tmp/wkedge_aq1hbgxt/out_missing/source_map.json\",\n    \"/tmp/wkedge_aq1hbgxt/out_missing/gaps.json\"\n  ],\n  \"parameters\": 0,\n  \"traced_facts\": 1,\n  \"gaps\": 12,\n  \"conflicts\": 0,\n  \"missing_fields\": [],\n  \"model_requests\": 0,\n  \"elapsed_seconds\": 0.017\n}\n",
+      "stderr": "",
+      "result_json_exists": true,
+      "status": "partial",
+      "case_id": "nope",
+      "gaps": 12,
+      "warnings": [
+        "case.json not found at /tmp/wkedge_aq1hbgxt/nope.json",
+        "task.md not found at None"
+      ],
+      "artifacts": 6
+    },
+    {
+      "name": "malformed_case_empty_material",
+      "cmd": "/opt/mamba/bin/python3 ./src/reproduce.py --case /tmp/wkedge_aq1hbgxt/malformed/case.json --task /tmp/wkedge_aq1hbgxt/malformed/task.md --out /tmp/wkedge_aq1hbgxt/out_malformed",
+      "exit_code": 0,
+      "stdout": "{\n  \"case_id\": \"case\",\n  \"status\": \"partial\",\n  \"result_json\": \"/tmp/wkedge_aq1hbgxt/out_malformed/result.json\",\n  \"artifacts\": [\n    \"/tmp/wkedge_aq1hbgxt/out_malformed/manuscript.md\",\n    \"/tmp/wkedge_aq1hbgxt/out_malformed/parameter_table.csv\",\n    \"/tmp/wkedge_aq1hbgxt/out_malformed/parameter_table.md\",\n    \"/tmp/wkedge_aq1hbgxt/out_malformed/elements.csv\",\n    \"/tmp/wkedge_aq1hbgxt/out_malformed/source_map.json\",\n    \"/tmp/wkedge_aq1hbgxt/out_malformed/gaps.json\"\n  ],\n  \"parameters\": 0,\n  \"traced_facts\": 0,\n  \"gaps\": 12,\n  \"conflicts\": 0,\n  \"missing_fields\": [],\n  \"model_requests\": 0,\n  \"elapsed_seconds\": 0.017\n}\n",
+      "stderr": "",
+      "result_json_exists": true,
+      "status": "partial",
+      "case_id": "case",
+      "gaps": 12,
+      "warnings": [
+        "case.json parse failed: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+      ],
+      "artifacts": 6
+    },
+    {
+      "name": "scanned_pdf_no_text",
+      "cmd": "/opt/mamba/bin/python3 ./src/reproduce.py --case /tmp/wkedge_aq1hbgxt/scanned/case.json --task /tmp/wkedge_aq1hbgxt/scanned/task.md --out /tmp/wkedge_aq1hbgxt/out_pdf",
+      "exit_code": 0,
+      "stdout": "{\n  \"case_id\": \"edge-pdf\",\n  \"status\": \"failed\",\n  \"result_json\": \"/tmp/wkedge_aq1hbgxt/out_pdf/result.json\",\n  \"artifacts\": [\n    \"/tmp/wkedge_aq1hbgxt/out_pdf/manuscript.md\",\n    \"/tmp/wkedge_aq1hbgxt/out_pdf/parameter_table.csv\",\n    \"/tmp/wkedge_aq1hbgxt/out_pdf/parameter_table.md\",\n    \"/tmp/wkedge_aq1hbgxt/out_pdf/elements.csv\",\n    \"/tmp/wkedge_aq1hbgxt/out_pdf/source_map.json\",\n    \"/tmp/wkedge_aq1hbgxt/out_pdf/gaps.json\"\n  ],\n  \"parameters\": 0,\n  \"traced_facts\": 0,\n  \"gaps\": 13,\n  \"conflicts\": 0,\n  \"missing_fields\": [],\n  \"model_requests\": 0,\n  \"elapsed_seconds\": 0.005\n}\n",
+      "stderr": "",
+      "result_json_exists": true,
+      "status": "failed",
+      "case_id": "edge-pdf",
+      "gaps": 13,
+      "warnings": [
+        "paper.pdf: PDF has no extractable text layer (possibly scanned); OCR not run",
+        "no readable material beyond task/case; output will be a gap report"
+      ],
+      "artifacts": 6
+    },
+    {
+      "name": "binary_plus_config",
+      "cmd": "/opt/mamba/bin/python3 ./src/reproduce.py --case /tmp/wkedge_aq1hbgxt/binary/case.json --task /tmp/wkedge_aq1hbgxt/binary/task.md --out /tmp/wkedge_aq1hbgxt/out_binary",
+      "exit_code": 0,
+      "stdout": "{\n  \"case_id\": \"edge-binary\",\n  \"status\": \"partial\",\n  \"result_json\": \"/tmp/wkedge_aq1hbgxt/out_binary/result.json\",\n  \"artifacts\": [\n    \"/tmp/wkedge_aq1hbgxt/out_binary/manuscript.md\",\n    \"/tmp/wkedge_aq1hbgxt/out_binary/parameter_table.csv\",\n    \"/tmp/wkedge_aq1hbgxt/out_binary/parameter_table.md\",\n    \"/tmp/wkedge_aq1hbgxt/out_binary/elements.csv\",\n    \"/tmp/wkedge_aq1hbgxt/out_binary/source_map.json\",\n    \"/tmp/wkedge_aq1hbgxt/out_binary/gaps.json\"\n  ],\n  \"parameters\": 3,\n  \"traced_facts\": 3,\n  \"gaps\": 12,\n  \"conflicts\": 0,\n  \"missing_fields\": [],\n  \"model_requests\": 0,\n  \"elapsed_seconds\": 0.007\n}\n",
+      "stderr": "",
+      "result_json_exists": true,
+      "status": "partial",
+      "case_id": "edge-binary",
+      "gaps": 12,
+      "warnings": [
+        "weights.bin: binary or unsupported format; not parsed as text"
+      ],
+      "artifacts": 6
+    },
+    {
+      "name": "symlink_skipped",
+      "cmd": "/opt/mamba/bin/python3 ./src/reproduce.py --case /tmp/wkedge_aq1hbgxt/symlink/case.json --task /tmp/wkedge_aq1hbgxt/symlink/task.md --out /tmp/wkedge_aq1hbgxt/out_symlink",
+      "exit_code": 0,
+      "stdout": "{\n  \"case_id\": \"edge-symlink\",\n  \"status\": \"failed\",\n  \"result_json\": \"/tmp/wkedge_aq1hbgxt/out_symlink/result.json\",\n  \"artifacts\": [\n    \"/tmp/wkedge_aq1hbgxt/out_symlink/manuscript.md\",\n    \"/tmp/wkedge_aq1hbgxt/out_symlink/parameter_table.csv\",\n    \"/tmp/wkedge_aq1hbgxt/out_symlink/parameter_table.md\",\n    \"/tmp/wkedge_aq1hbgxt/out_symlink/elements.csv\",\n    \"/tmp/wkedge_aq1hbgxt/out_symlink/source_map.json\",\n    \"/tmp/wkedge_aq1hbgxt/out_symlink/gaps.json\"\n  ],\n  \"parameters\": 0,\n  \"traced_facts\": 0,\n  \"gaps\": 12,\n  \"conflicts\": 0,\n  \"missing_fields\": [],\n  \"model_requests\": 0,\n  \"elapsed_seconds\": 0.004\n}\n",
+      "stderr": "",
+      "result_json_exists": true,
+      "status": "failed",
+      "case_id": "edge-symlink",
+      "gaps": 12,
+      "warnings": [
+        "no readable material beyond task/case; output will be a gap report"
+      ],
+      "artifacts": 6
+    },
+    {
+      "name": "permission_denied_file",
+      "cmd": "setpriv --reuid=65534 --regid=65534 --clear-groups /opt/mamba/bin/python3 ./src/reproduce.py --case /tmp/wkedge_aq1hbgxt/permission/case.json --task /tmp/wkedge_aq1hbgxt/permission/task.md --out /tmp/wkedge_aq1hbgxt/out_permission",
+      "exit_code": 0,
+      "stdout": "{\n  \"case_id\": \"edge-permission\",\n  \"status\": \"failed\",\n  \"result_json\": \"/tmp/wkedge_aq1hbgxt/out_permission/result.json\",\n  \"artifacts\": [\n    \"/tmp/wkedge_aq1hbgxt/out_permission/manuscript.md\",\n    \"/tmp/wkedge_aq1hbgxt/out_permission/parameter_table.csv\",\n    \"/tmp/wkedge_aq1hbgxt/out_permission/parameter_table.md\",\n    \"/tmp/wkedge_aq1hbgxt/out_permission/elements.csv\",\n    \"/tmp/wkedge_aq1hbgxt/out_permission/source_map.json\",\n    \"/tmp/wkedge_aq1hbgxt/out_permission/gaps.json\"\n  ],\n  \"parameters\": 0,\n  \"traced_facts\": 0,\n  \"gaps\": 12,\n  \"conflicts\": 0,\n  \"missing_fields\": [],\n  \"model_requests\": 0,\n  \"elapsed_seconds\": 0.004\n}\n",
+      "stderr": "",
+      "result_json_exists": true,
+      "privilege_dropped": true,
+      "status": "failed",
+      "gaps": 12,
+      "warnings": [
+        "secret.yaml: read failed: [Errno 13] Permission denied: '/tmp/wkedge_aq1hbgxt/permission/secret.yaml'",
+        "no readable material beyond task/case; output will be a gap report"
+      ],
+      "unreadable_sources": [
+        "secret.yaml"
+      ],
+      "permission_error_detected": true
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "case_id": "example-1809.06532",
+  "note": "Internal reproducible ablation: baseline is a naive paragraph-level extractor bundled with this skill, not the platform's base agent. Not an official score.",
+  "baseline_metrics": {
+    "assertion_count": 4,
+    "mean_claim_words": 190.0,
+    "max_claim_words": 293,
+    "overlong_claims_gt50w": 4,
+    "single_relation_ratio": 0.0,
+    "subject_relation_object_ratio": 0.0,
+    "schema_completeness": 0.545,
+    "verbatim_quote_ratio": 1.0,
+    "char_offsets_present_ratio": 0.0,
+    "page_present_ratio": 1.0,
+    "evidence_locatable_ratio": 0.0,
+    "provenance_fields_present": 5,
+    "question_answers_with_evidence": 0,
+    "locator_fields_total": 12,
+    "mean_locator_fields_per_assertion": 3.0,
+    "distinct_evidence_pages": 4
+  },
+  "skill_metrics": {
+    "assertion_count": 124,
+    "mean_claim_words": 23.13,
+    "max_claim_words": 68,
+    "overlong_claims_gt50w": 2,
+    "single_relation_ratio": 1.0,
+    "subject_relation_object_ratio": 1.0,
+    "schema_completeness": 1.0,
+    "verbatim_quote_ratio": 1.0,
+    "char_offsets_present_ratio": 1.0,
+    "page_present_ratio": 1.0,
+    "evidence_locatable_ratio": 1.0,
+    "provenance_fields_present": 5,
+    "question_answers_with_evidence": 5,
+    "locator_fields_total": 992,
+    "mean_locator_fields_per_assertion": 8.0,
+    "distinct_evidence_pages": 7
+  },
+  "comparison": [
+    {
+      "metric": "assertion_count",
+      "baseline": 4,
+      "skill": 124,
+      "delta": 120
+    },
+    {
+      "metric": "mean_claim_words",
+      "baseline": 190.0,
+      "skill": 23.13,
+      "delta": -166.87
+    },
+    {
+      "metric": "max_claim_words",
+      "baseline": 293,
+      "skill": 68,
+      "delta": -225
+    },
+    {
+      "metric": "overlong_claims_gt50w",
+      "baseline": 4,
+      "skill": 2,
+      "delta": -2
+    },
+    {
+      "metric": "single_relation_ratio",
+      "baseline": 0.0,
+      "skill": 1.0,
+      "delta": 1.0
+    },
+    {
+      "metric": "subject_relation_object_ratio",
+      "baseline": 0.0,
+      "skill": 1.0,
+      "delta": 1.0
+    },
+    {
+      "metric": "schema_completeness",
+      "baseline": 0.545,
+      "skill": 1.0,
+      "delta": 0.455
+    },
+    {
+      "metric": "verbatim_quote_ratio",
+      "baseline": 1.0,
+      "skill": 1.0,
+      "delta": 0.0
+    },
+    {
+      "metric": "char_offsets_present_ratio",
+      "baseline": 0.0,
+      "skill": 1.0,
+      "delta": 1.0
+    },
+    {
+      "metric": "page_present_ratio",
+      "baseline": 1.0,
+      "skill": 1.0,
+      "delta": 0.0
+    },
+    {
+      "metric": "evidence_locatable_ratio",
+      "baseline": 0.0,
+      "skill": 1.0,
+      "delta": 1.0
+    },
+    {
+      "metric": "provenance_fields_present",
+      "baseline": 5,
+      "skill": 5,
+      "delta": 0
+    },
+    {
+      "metric": "question_answers_with_evidence",
+      "baseline": 0,
+      "skill": 5,
+      "delta": 5
+    },
+    {
+      "metric": "locator_fields_total",
+      "baseline": 12,
+      "skill": 992,
+      "delta": 980
+    },
+    {
+      "metric": "mean_locator_fields_per_assertion",
+      "baseline": 3.0,
+      "skill": 8.0,
+      "delta": 5.0
+    },
+    {
+      "metric": "distinct_evidence_pages",
+      "baseline": 4,
+      "skill": 7,
+      "delta": 3
+    }
+  ]
+}

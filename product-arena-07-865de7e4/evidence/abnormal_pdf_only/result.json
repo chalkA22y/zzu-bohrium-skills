@@ -1,0 +1,417 @@
+{
+  "schema_version": "latex-doctor/1.0",
+  "case_id": "pdf-only",
+  "input_id": "pdf-only",
+  "status": "partial",
+  "summary": "案例 pdf-only: 输入中未发现 LaTeX 源文件；已保留材料索引与不确定项，状态 partial。",
+  "task": "",
+  "task_interpretation": "在提供的 LaTeX 工程/材料上完成编译修复与可编辑交付，保留来源、修改记录、模板必填项与不确定项；不做无依据的科研数据改写。",
+  "target_artifact": {
+    "main_file": null,
+    "format": "latex-source",
+    "editable": true,
+    "compiled_pdf": null,
+    "project_dir": "editable"
+  },
+  "main_result": {
+    "type": "editable_latex_project",
+    "main_file": null,
+    "compiled_pdf": null,
+    "compile_success": false,
+    "changes": 0,
+    "unresolved_errors": 0,
+    "drafted_from_material": null
+  },
+  "artifacts": [
+    {
+      "path": "changes.diff",
+      "kind": "diff"
+    },
+    {
+      "path": "change_ledger.json",
+      "kind": "change_record"
+    },
+    {
+      "path": "lint_report.json",
+      "kind": "audit"
+    },
+    {
+      "path": "provenance_report.json",
+      "kind": "provenance"
+    },
+    {
+      "path": "table_value_report.json",
+      "kind": "table_value_audit"
+    },
+    {
+      "path": "source_index.json",
+      "kind": "source_index"
+    }
+  ],
+  "compile": {
+    "engine": null,
+    "engine_status": "unavailable",
+    "success": false,
+    "pdf_exists": false,
+    "round_count": 0,
+    "commands": [],
+    "seconds": null,
+    "error_count": null,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": [],
+    "overfull": [],
+    "history": [],
+    "log_file": null
+  },
+  "validation": {
+    "tex_source_delivered": false,
+    "compiles": false,
+    "pdf_rendered": false,
+    "unresolved_refs": 0,
+    "unresolved_citations": 0,
+    "duplicate_labels": 0,
+    "table_column_mismatches": 0,
+    "math_issues": 0,
+    "math_errors": 0,
+    "math_issue_kinds": [],
+    "template_missing_fields": [],
+    "number_match_rate": null,
+    "numbers_unmatched": 0,
+    "table_values_checked": 0,
+    "table_value_match_rate": null,
+    "table_values_unmatched": 0
+  },
+  "deliverable_completeness": {
+    "target_artifact_editable_tex": {
+      "present": false,
+      "detail": null
+    },
+    "compiled_pdf_preview": {
+      "present": false,
+      "detail": null
+    },
+    "change_ledger": {
+      "present": true,
+      "count": 0,
+      "rejected_rounds": 0
+    },
+    "fact_source_map": {
+      "present": false,
+      "count": 0
+    },
+    "number_provenance": {
+      "present": false,
+      "numbers_found": 0,
+      "match_rate": null
+    },
+    "template_required_fields": {
+      "present": true,
+      "required": [],
+      "missing": [],
+      "class_version": null
+    },
+    "citation_reference_audit": {
+      "present": true,
+      "unresolved_refs": 0,
+      "unresolved_citations": 0
+    },
+    "table_audit": {
+      "present": true,
+      "tables": 0,
+      "column_mismatches": 0,
+      "values_checked": 0,
+      "value_match_rate": null,
+      "values_unmatched": 0
+    },
+    "math_audit": {
+      "present": true,
+      "issues": 0,
+      "kinds": []
+    },
+    "uncertainty_and_manual_review": {
+      "present": true,
+      "uncertainty": 1,
+      "manual_review": 0
+    },
+    "reproducibility_record": {
+      "present": false,
+      "engine": null,
+      "rounds": 0,
+      "template_version": null,
+      "package_versions_resolver": null
+    },
+    "supporting_files": {
+      "present": true,
+      "artifacts": 6
+    }
+  },
+  "diagnostics": {
+    "errors_before": null,
+    "errors_after": null,
+    "errors_fixed": null,
+    "baseline_stopped_at_first_error": true,
+    "skill_reports_all_errors": true,
+    "unresolved_refs": [],
+    "unresolved_citations": [],
+    "duplicate_labels": [],
+    "math_issues": [],
+    "math_issue_kinds": []
+  },
+  "changes": [],
+  "change_ledger": "change_ledger.json",
+  "manual_review": [],
+  "uncertainty": [
+    {
+      "kind": "pdf_not_extracted",
+      "file": "material.pdf",
+      "note": null,
+      "action": "安装 pdftotext/pypdf 或提供文本"
+    }
+  ],
+  "limitations": [
+    "输入中未找到可编译的 LaTeX 主文件；只输出材料索引与静态结论。",
+    "当前环境未检测到 latexmk/tectonic/xelatex/lualatex/pdflatex，未做真实编译；结果中 compile.success=false，不冒充编译通过。",
+    "未发现文本材料；内容真实性只能在提供的源文件范围内核对。",
+    "自动修复仅覆盖可解释的安全规则；未知命令、缺宏包、复杂宏错误保留为人工项。"
+  ],
+  "fact_source_map": [],
+  "sources": [
+    {
+      "path": "material.pdf",
+      "kind": "pdf",
+      "chars": 0,
+      "sha256": "bf205fe8d98adc0bd7f66272cdba4174c573d991a3ab7e22f242496bc01a8e23",
+      "lines": 0,
+      "extraction": null,
+      "is_scanned_like": null,
+      "excerpt": ""
+    }
+  ],
+  "source_annotations": [],
+  "reproducibility": {
+    "main_file": null,
+    "engine": null,
+    "commands": [],
+    "rounds": 0,
+    "log_file": null,
+    "pdf": null,
+    "tex_distribution": null,
+    "template_file": null,
+    "template_version": null,
+    "package_versions_resolver": null,
+    "font_resolver": "fc-match",
+    "notes": "Run the recorded commands with the same TeX distribution; refs/bib use multi-pass."
+  },
+  "environment": {
+    "engine": null,
+    "engine_status": "unavailable",
+    "engine_available": [],
+    "engine_hint": "",
+    "versions": {},
+    "template": {
+      "class": {},
+      "class_file": null,
+      "resolved_class_file": null,
+      "class_version": null,
+      "provides_class": null
+    },
+    "package_versions": {
+      "resolver": null,
+      "packages": {}
+    },
+    "fonts": {
+      "fontspec": false,
+      "requested": [],
+      "resolver": "fc-match",
+      "matches": {},
+      "note": null
+    },
+    "python": "3.10.6",
+    "cwd_contract": "/app/work",
+    "output_contract_path": "/app/output/result.json",
+    "work_dir": "/tmp/r2/abn/pdf_only_w",
+    "work_dir_requested": "/tmp/r2/abn/pdf_only_w",
+    "work_dir_fallback": false
+  },
+  "comparison": {
+    "definition": "Deterministic single-pass baseline: same input, same engine, compile once; no repair, no follow-up rounds. Reproducible with scripts/baseline.py.",
+    "baseline": {
+      "success": false,
+      "error_count": null,
+      "pdf_exists": false,
+      "reason": "no latex source",
+      "error_count_reported": 0
+    },
+    "skill": {
+      "success": false,
+      "error_count": null,
+      "pdf_exists": false,
+      "rounds": 0,
+      "changes_applied": 0,
+      "unresolved_refs": 0,
+      "unresolved_cites": 0,
+      "seconds": null
+    },
+    "delta": {
+      "errors_fixed": null,
+      "compile_success_baseline": false,
+      "compile_success_skill": false,
+      "distinct_error_categories_baseline": [],
+      "distinct_error_categories_skill": [],
+      "extra_multi_error_reporting": false,
+      "changes_applied": 0,
+      "template_missing_baseline": [],
+      "template_missing_skill": [],
+      "template_fields_added": 0,
+      "duplicate_labels_baseline": null,
+      "duplicate_labels_skill": 0,
+      "overfull_baseline": null,
+      "overfull_skill": 0,
+      "math_issues_baseline": null,
+      "math_issues_skill": 0,
+      "math_issue_kinds_baseline": [],
+      "math_issue_kinds_skill": []
+    }
+  },
+  "lint_summary": {
+    "labels": 0,
+    "refs": 0,
+    "unresolved_refs": 0,
+    "citations": 0,
+    "bib_entries": 0,
+    "unresolved_citations": 0,
+    "duplicate_labels": 0,
+    "tables": 0,
+    "table_column_mismatches": 0,
+    "math_issues": 0,
+    "math_errors": 0,
+    "math_warnings": 0,
+    "math_issue_kinds": [],
+    "structure_issues": 0,
+    "unescaped_specials": 0,
+    "image_issues": 0
+  },
+  "lint_report": "lint_report.json",
+  "provenance_report": "provenance_report.json",
+  "table_value_audit": {
+    "tables": 0,
+    "values_found": 0,
+    "matched": 0,
+    "unmatched_count": 0,
+    "match_rate": null,
+    "unmatched": [],
+    "records": []
+  },
+  "table_value_report": "table_value_report.json",
+  "diff_file": "changes.diff",
+  "logs": {
+    "pipeline": null,
+    "compile": null
+  },
+  "contract": {},
+  "output_contract": {},
+  "parse": {
+    "status": "partial",
+    "main_file": false,
+    "files": 2,
+    "text_chars": 0,
+    "reason": "no readable main .tex (material only or unextractable input)"
+  },
+  "case_status": "incomplete",
+  "document_structure": {
+    "items": [
+      {
+        "kind": "references",
+        "count": 0,
+        "page": null
+      }
+    ],
+    "counts": {
+      "references": 1
+    },
+    "pdf_pages": null
+  },
+  "answers": [],
+  "missing_information": [],
+  "verification": {
+    "checks": [
+      {
+        "name": "required_fields_nonempty",
+        "status": "pass",
+        "checked": 0,
+        "verified": 0,
+        "detail": "each contract field resolved to a non-empty value"
+      },
+      {
+        "name": "contract_coverage",
+        "status": "pass",
+        "checked": 0,
+        "verified": 0,
+        "detail": "every resolved field is mirrored on the result root"
+      },
+      {
+        "name": "verbatim_quote",
+        "status": "pass",
+        "checked": 0,
+        "verified": 0,
+        "detail": "each answer quote found verbatim in its source file"
+      },
+      {
+        "name": "numeric_traceability",
+        "status": "pass",
+        "checked": 0,
+        "verified": 0,
+        "detail": "every number in an answer value appears in its quote"
+      },
+      {
+        "name": "table_coherence",
+        "status": "pass",
+        "checked": 0,
+        "verified": 0,
+        "detail": "table/row/column/value re-parsed and compared"
+      },
+      {
+        "name": "page_range",
+        "status": "pass",
+        "checked": 0,
+        "verified": 0,
+        "detail": "page numbers present are positive (pdf page count unavailable)"
+      },
+      {
+        "name": "missing_declared",
+        "status": "pass",
+        "checked": 0,
+        "verified": 0,
+        "detail": "every unresolved required field has a missing_information entry"
+      },
+      {
+        "name": "compile_or_degrade",
+        "status": "pass",
+        "checked": 1,
+        "verified": 1,
+        "detail": "no LaTeX source to compile; no PDF claimed"
+      }
+    ],
+    "checked": 1,
+    "verified": 1,
+    "pass": 8,
+    "fail": 0
+  },
+  "output_contract_resolution": [],
+  "_meta": {
+    "started_unix": 1796138270,
+    "seconds": 0.01,
+    "pipeline_version": "1.0",
+    "log": [
+      "[discover] case_id=pdf-only",
+      "[discover] files=2 tex=0 main=None",
+      "[materials] pdf material.pdf chars=0 scanned_like=None",
+      "[engine] chosen=None available=[] versions={}",
+      "[baseline] success=False errors=None pdf=False",
+      "[skill] no LaTeX source found; static/material-only result",
+      "[lint] labels=0 refs_unresolved=0 cites_unresolved=0 table_mismatch=0 math_issues=0",
+      "[provenance] numbers=0 matched=0 unmatched=0 rate=None"
+    ]
+  }
+}

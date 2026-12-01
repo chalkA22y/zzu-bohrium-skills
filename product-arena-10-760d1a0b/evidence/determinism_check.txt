@@ -1,0 +1,6 @@
+two independent runs on the same input
+payload_identical_excluding_timestamp= True
+sha256_of_canonical_payload= 8ca019bc709bb342169544fabc006835d0a38ff94c99a6734bea2de615062617
+node_count= 26 edge_count= 11
+query_count= 7
+case_status= complete parse_status= ok

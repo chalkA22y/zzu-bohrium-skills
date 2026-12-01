@@ -6,7 +6,7 @@ run; RESULTS.md quotes these files.
 
 | file | produced by |
 |-|-|
-| `run_demo.txt`, `run_demo/result.json`, `run_demo/manuscript.edited.md`, `run_demo/references.formatted.md`, `run_demo/references.enw` | `python3 src/reproduce.py --input examples/case_demo --output evidence/run_demo` |
+| `run_demo.txt`, `run_demo/result.json`, `run_demo/manuscript.edited.md`, `run_demo/references.formatted.md`, `run_demo/references.enw.txt` | `python3 src/reproduce.py --input examples/case_demo --output evidence/run_demo` |
 | `eval_demo/comparison.md`, `eval_demo/comparison.json` | `python3 scripts/run_eval.py --input examples/case_demo --output evidence/eval_demo` |
 | `run_demo_online/result.json`, `run_demo_online/online_doi.json` | `python3 src/reproduce.py --input examples/case_demo --output evidence/run_demo_online --online` |
 | `selftest.txt` | `python3 scripts/selftest.py` |

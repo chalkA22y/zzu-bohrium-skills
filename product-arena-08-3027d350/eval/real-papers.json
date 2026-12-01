@@ -1,0 +1,119 @@
+{
+ "reports": [
+  {
+   "file": "bert.pdf",
+   "bytes": 775166,
+   "backend": "pymupdf",
+   "degraded": false,
+   "scale": {
+    "pages": 16,
+    "words": 10144,
+    "lines": 1760,
+    "sections": 21,
+    "table_candidates": 6,
+    "reference_lines": 264,
+    "reference_entries": 78
+   },
+   "reading_order": {
+    "median_line_height": 13.15,
+    "span_p50": 13.1,
+    "span_p95": 14.2,
+    "bridged_lines": 1,
+    "bridged_ratio": 0.0007,
+    "bridged_examples": [
+     {
+      "page": 6,
+      "span": 35.3,
+      "text": "allTheofanalogousthe wordsformulain the paragraph:is used forPithe=endPeS·TijofeS·Tjthe."
+     }
+    ],
+    "columns_by_page": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "rotated_words_dropped": 8,
+    "furniture_removed": 0
+   },
+   "timing_s": {
+    "extract": 0.35,
+    "layout": 0.4,
+    "total": 0.75
+   },
+   "determinism": {
+    "runs": 2,
+    "hashes": [
+     "e717fc0d56c100584e25d0fa8ed4b22b652e331b3a44f2e39159da1dcf6ae2f9",
+     "e717fc0d56c100584e25d0fa8ed4b22b652e331b3a44f2e39159da1dcf6ae2f9"
+    ],
+    "identical": true
+   }
+  },
+  {
+   "file": "roberta.pdf",
+   "bytes": 209675,
+   "backend": "pymupdf",
+   "degraded": false,
+   "scale": {
+    "pages": 13,
+    "words": 7556,
+    "lines": 1354,
+    "sections": 24,
+    "table_candidates": 9,
+    "reference_lines": 70,
+    "reference_entries": 19
+   },
+   "reading_order": {
+    "median_line_height": 10.91,
+    "span_p50": 10.9,
+    "span_p95": 11.5,
+    "bridged_lines": 0,
+    "bridged_ratio": 0.0,
+    "bridged_examples": [],
+    "columns_by_page": [
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     2,
+     3
+    ],
+    "rotated_words_dropped": 5,
+    "furniture_removed": 0
+   },
+   "timing_s": {
+    "extract": 0.19,
+    "layout": 0.34,
+    "total": 0.53
+   },
+   "determinism": {
+    "runs": 2,
+    "hashes": [
+     "a581d292129d1f85cb685b52ec8f364f523bc278b138c02600f0ab9b752dba37",
+     "a581d292129d1f85cb685b52ec8f364f523bc278b138c02600f0ab9b752dba37"
+    ],
+    "identical": true
+   }
+  }
+ ]
+}

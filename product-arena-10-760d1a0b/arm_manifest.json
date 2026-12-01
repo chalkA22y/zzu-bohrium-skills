@@ -1,0 +1,81 @@
+{
+  "skill_name": "lit-kg-evidence",
+  "version": "1.1.0",
+  "entry_point": "src/reproduce.py",
+  "platform_defaults": {
+    "case": "/input/case.json",
+    "out_dir": "/app/output",
+    "result": "/app/output/result.json"
+  },
+  "arms": [
+    {
+      "id": "skill",
+      "label": "Loaded skill (deterministic pipeline)",
+      "entry": "src/reproduce.py",
+      "command": "python src/reproduce.py --case <case.json> --out <out_dir>",
+      "capabilities": [
+        "span-anchored typed entities incl. captions and abbreviation propagation",
+        "cue-constrained directed relations with condition, strength, attribution and passive-voice correction",
+        "cross-paper alias alignment with merge basis",
+        "same-name / generic-term non-merge and edge-conflict records",
+        "7 executed queries: Q1-Q7 incl. no_result and undetermined-relations, plus Q8+ task questions",
+        "incremental update log with stable node ids (verified id-by-id)",
+        "output_contract from case.json or external file; json/dot/mermaid/csv export"
+      ],
+      "model_requests": 0
+    },
+    {
+      "id": "local_proxy_baseline",
+      "label": "Local no-skill proxy baseline (NOT the platform whiteboard)",
+      "entry": "scripts/baseline_naive.py",
+      "command": "python scripts/baseline_naive.py --case <case.json> --out <out_dir>",
+      "capabilities": [
+        "exact-surface nodes without alias merge",
+        "undirected RELATED_TO co-occurrence edges",
+        "single flat entity-listing query",
+        "no alignment, no conflict record, no incremental update"
+      ],
+      "model_requests": 0,
+      "disclaimer": "A reproducible local proxy only; official base-agent comparison is produced by the platform."
+    }
+  ],
+  "metrics": {
+    "script": "scripts/metrics.py",
+    "command": "python scripts/metrics.py --a <skill/result.json> --b <baseline/result.json> --out <comparison.json>",
+    "evidence": "evidence/metrics_comparison.json"
+  },
+  "demo_cases": [
+    {
+      "id": "demo-synthetic-001",
+      "path": "examples/demo_case/input/case.json",
+      "kind": "synthetic demo (not real research)",
+      "evidence": [
+        "evidence/skill_demo_run.txt",
+        "evidence/metrics_comparison.json"
+      ]
+    },
+    {
+      "id": "demo-synthetic-002",
+      "path": "examples/demo_case2/input/case.json",
+      "kind": "synthetic demo, different topic (not real research)",
+      "evidence": [
+        "evidence/case2_run.txt",
+        "evidence/case2_summary.json"
+      ]
+    }
+  ],
+  "reproduce_commands": {
+    "determinism": "run src/reproduce.py twice and compare result.json excluding provenance timestamps",
+    "abnormal_inputs": "see evidence/abnormal_inputs.txt and references/operations.md",
+    "fresh_copy": "copy the whole package to a new directory, run: python src/reproduce.py --case examples/demo_case/input/case.json --out /tmp/fresh_out",
+    "missing_case": "python src/reproduce.py --case /tmp/no-such/case.json --out /tmp/no_case_out  # exit 0, writes failed result.json",
+    "scanned_pdf": "PATH=<dir-with-empty-pdftotext>:$PATH python src/reproduce.py --case scanned/case.json --out out  # parse_error no_extractable_text_possibly_scanned"
+  },
+  "known_limits": [
+    "no access to the platform's hidden fixed cases or official whiteboard",
+    "demo corpora are synthetic",
+    "rule/lexicon based extraction; no semantic model",
+    "paragraph ids are input ids, not PDF page numbers",
+    "incremental recomputes from full input but keeps ids stable"
+  ]
+}

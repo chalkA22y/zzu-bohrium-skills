@@ -1,0 +1,11 @@
+{
+  "case_id": "example-compile-repair",
+  "task": "Repair the LaTeX project so it compiles; preserve content, fix cross-references and citations when unambiguous, and record all changes with sources and uncertainty.",
+  "output_contract": {
+    "required_fields": [
+      "case_id", "status", "main_result", "sources", "changes",
+      "uncertainty", "validation", "compiled_pdf_path", "notes"
+    ]
+  },
+  "materials": ["source_note.md"]
+}

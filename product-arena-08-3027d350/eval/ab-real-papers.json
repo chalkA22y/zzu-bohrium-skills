@@ -1,0 +1,427 @@
+{
+ "method": {
+  "baseline": "PyMuPDF 默认文本顺序（不加载本技能的等价读序）",
+  "skill": "extract_pdf + layout.analyze（递归 XY-cut）",
+  "metrics": {
+   "cross_column_jumps": "同一视觉行内跨中线跳栏次数，|dy0|<3 且横距>20pt",
+   "bridged_lines": "行内纵向跨度 > 1.8×该行自身中位字高"
+  },
+  "caveat": "两个指标都是无人工标注的几何/顺序体检，不是语义正确率；基线是代表性等价，不是平台隐藏案例里基础 Agent 的逐字节输出。"
+ },
+ "reports": [
+  {
+   "file": "bert.pdf",
+   "baseline": {
+    "cross_column_jumps": 18,
+    "bridged_lines": 7,
+    "lines": 2069,
+    "lines_eligible": 531
+   },
+   "skill": {
+    "cross_column_jumps": 0,
+    "bridged_lines": 6,
+    "lines": 1760,
+    "lines_eligible": 1426
+   },
+   "bridged_rate_pct": {
+    "baseline": 1.32,
+    "skill": 0.42
+   },
+   "delta": {
+    "cross_column_jumps": "全部消除",
+    "bridged_lines": "下降 14%"
+   },
+   "pages_with_issues": {
+    "baseline": [
+     {
+      "page": 3,
+      "jumps": 1,
+      "bridged": 0,
+      "jump_marks": [
+       [
+        389.2,
+        600.7,
+        448.0,
+        613.1
+       ]
+      ]
+     },
+     {
+      "page": 5,
+      "jumps": 9,
+      "bridged": 2,
+      "jump_marks": [
+       [
+        339.2,
+        765.1,
+        347.5,
+        773.3
+       ],
+       [
+        205.2,
+        765.1,
+        215.8,
+        773.3
+       ],
+       [
+        117.3,
+        767.1,
+        132.3,
+        774.6
+       ],
+       [
+        338.4,
+        738.4,
+        348.2,
+        748.6
+       ],
+       [
+        204.8,
+        738.4,
+        216.1,
+        748.6
+       ],
+       [
+        338.6,
+        707.9,
+        348.0,
+        721.1
+       ],
+       [
+        205.8,
+        707.9,
+        215.2,
+        721.1
+       ],
+       [
+        338.7,
+        676.2,
+        347.9,
+        689.3
+       ],
+       [
+        205.9,
+        676.2,
+        215.1,
+        689.3
+       ]
+      ]
+     },
+     {
+      "page": 6,
+      "jumps": 6,
+      "bridged": 3,
+      "jump_marks": [
+       [
+        310.0,
+        752.3,
+        323.4,
+        763.1
+       ],
+       [
+        308.8,
+        740.0,
+        324.5,
+        750.8
+       ],
+       [
+        308.8,
+        728.0,
+        324.5,
+        738.8
+       ],
+       [
+        308.8,
+        716.0,
+        324.5,
+        726.9
+       ],
+       [
+        308.8,
+        703.7,
+        324.5,
+        714.5
+       ],
+       [
+        308.8,
+        691.2,
+        324.5,
+        702.9
+       ]
+      ]
+     },
+     {
+      "page": 7,
+      "jumps": 0,
+      "bridged": 2,
+      "jump_marks": []
+     },
+     {
+      "page": 15,
+      "jumps": 2,
+      "bridged": 0,
+      "jump_marks": [
+       [
+        119.9,
+        681.5,
+        130.7,
+        688.1
+       ],
+       [
+        120.9,
+        655.5,
+        129.0,
+        659.1
+       ]
+      ]
+     }
+    ],
+    "skill": [
+     {
+      "page": 6,
+      "jumps": 0,
+      "bridged": 1,
+      "jump_marks": []
+     },
+     {
+      "page": 12,
+      "jumps": 0,
+      "bridged": 1,
+      "jump_marks": []
+     },
+     {
+      "page": 15,
+      "jumps": 0,
+      "bridged": 4,
+      "jump_marks": []
+     }
+    ]
+   }
+  },
+  {
+   "file": "roberta.pdf",
+   "baseline": {
+    "cross_column_jumps": 24,
+    "bridged_lines": 0,
+    "lines": 1677,
+    "lines_eligible": 390
+   },
+   "skill": {
+    "cross_column_jumps": 2,
+    "bridged_lines": 0,
+    "lines": 1354,
+    "lines_eligible": 1057
+   },
+   "bridged_rate_pct": {
+    "baseline": 0.0,
+    "skill": 0.0
+   },
+   "delta": {
+    "cross_column_jumps": "下降 92%",
+    "bridged_lines": "本就没有"
+   },
+   "pages_with_issues": {
+    "baseline": [
+     {
+      "page": 5,
+      "jumps": 2,
+      "bridged": 0,
+      "jump_marks": [
+       [
+        336.7,
+        638.3,
+        355.7,
+        649.2
+       ],
+       [
+        336.7,
+        624.7,
+        355.7,
+        635.6
+       ]
+      ]
+     },
+     {
+      "page": 13,
+      "jumps": 22,
+      "bridged": 0,
+      "jump_marks": [
+       [
+        309.1,
+        526.0,
+        320.0,
+        536.9
+       ],
+       [
+        303.7,
+        512.4,
+        325.4,
+        523.3
+       ],
+       [
+        303.7,
+        498.8,
+        325.4,
+        509.7
+       ],
+       [
+        309.1,
+        485.3,
+        320.0,
+        496.2
+       ],
+       [
+        309.1,
+        471.7,
+        320.0,
+        482.6
+       ],
+       [
+        307.8,
+        458.2,
+        321.4,
+        469.1
+       ],
+       [
+        307.8,
+        444.6,
+        321.4,
+        455.5
+       ],
+       [
+        306.5,
+        431.0,
+        322.7,
+        441.9
+       ],
+       [
+        304.9,
+        417.5,
+        324.2,
+        428.4
+       ],
+       [
+        309.1,
+        403.9,
+        320.0,
+        414.8
+       ]
+      ]
+     }
+    ],
+    "skill": [
+     {
+      "page": 5,
+      "jumps": 2,
+      "bridged": 0,
+      "jump_marks": [
+       [
+        336.7,
+        638.3,
+        355.7,
+        649.2
+       ],
+       [
+        336.7,
+        624.7,
+        355.7,
+        635.6
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "file": "cn-sample.pdf",
+   "baseline": {
+    "cross_column_jumps": 4,
+    "bridged_lines": 0,
+    "lines": 122,
+    "lines_eligible": 0
+   },
+   "skill": {
+    "cross_column_jumps": 4,
+    "bridged_lines": 0,
+    "lines": 114,
+    "lines_eligible": 23
+   },
+   "bridged_rate_pct": {
+    "baseline": null,
+    "skill": 0.0
+   },
+   "delta": {
+    "cross_column_jumps": "下降 0%",
+    "bridged_lines": "本就没有"
+   },
+   "pages_with_issues": {
+    "baseline": [
+     {
+      "page": 2,
+      "jumps": 4,
+      "bridged": 0,
+      "jump_marks": [
+       [
+        308.0,
+        754.8,
+        333.5,
+        766.0
+       ],
+       [
+        308.0,
+        737.8,
+        318.0,
+        749.0
+       ],
+       [
+        308.0,
+        720.8,
+        313.0,
+        732.0
+       ],
+       [
+        308.0,
+        703.8,
+        313.0,
+        715.0
+       ]
+      ]
+     }
+    ],
+    "skill": [
+     {
+      "page": 2,
+      "jumps": 4,
+      "bridged": 0,
+      "jump_marks": [
+       [
+        308.0,
+        754.8,
+        333.5,
+        766.0
+       ],
+       [
+        308.0,
+        737.8,
+        318.0,
+        749.0
+       ],
+       [
+        308.0,
+        720.8,
+        313.0,
+        732.0
+       ],
+       [
+        308.0,
+        703.8,
+        313.0,
+        715.0
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

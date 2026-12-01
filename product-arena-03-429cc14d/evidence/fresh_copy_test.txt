@@ -1,0 +1,65 @@
+== clean-copy verification (round 2m final) ==
+{
+  "case_id": "demo-dl-protein-001",
+  "status": "ok",
+  "metrics": {
+    "input_reference_count": 9,
+    "canonical_reference_count": 7,
+    "merged_group_count": 2,
+    "duplicate_records_merged": 2,
+    "citation_count": 6,
+    "citations_inserted": 4,
+    "citations_synced": 2,
+    "uncited_reference_count": 3,
+    "dangling_citation_count": 0,
+    "numbering_continuous": true,
+    "manuscript_chars": 1630,
+    "claim_pairs_total": 6,
+    "claim_pairs_matched": 5,
+    "claim_pairs_weak": 0,
+    "claim_pairs_unsupported": 1,
+    "reference_errors": 1,
+    "reference_warnings": 1,
+    "cross_reference_definitions": 5,
+    "cross_reference_occurrences": 6,
+    "cross_reference_resolved": 6,
+    "cross_reference_unresolved": 0,
+    "cross_reference_passes": 2,
+    "cross_reference_converged": true,
+    "citation_marker_style_consistent": true,
+    "needs_source_review_count": 0,
+    "needs_source_unmatched_count": 0,
+    "ambiguous_author_year_count": 0,
+    "online_doi_checked": 0,
+    "online_doi_found": 0,
+    "online_title_mismatch": 0,
+    "online_year_mismatch": 0,
+    "fields_filled_count": 1,
+    "key_fields_present": 17,
+    "key_fields_total": 28,
+    "key_fields_lost": 0
+  },
+  "outputs": {
+    "result": "result.json",
+    "manuscript": "manuscript.edited.md",
+    "references_formatted": "references.formatted.md",
+    "references_bibtex": "references.bib",
+    "references_ris": "references.ris.txt",
+    "references_endnote": "references.enw.txt",
+    "online_doi": null,
+    "report": "report.md"
+  },
+  "uncertainty_count": 6
+}
+exit=0
+IDENTICAL result.json
+{
+  "ok": true,
+  "problems": [],
+  "notes": [
+    "files=49 total_bytes=475959 largest=70690",
+    "example result.json deterministic across two runs",
+    "example status=ok citations=6"
+  ]
+}
+check_exit=0

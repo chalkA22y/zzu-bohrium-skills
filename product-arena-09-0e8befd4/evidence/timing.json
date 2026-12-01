@@ -1,0 +1,28 @@
+{
+  "note": "wall-clock seconds, 3 repetitions, same bundled 10-page example",
+  "skill_seconds": [
+    2.719,
+    2.732,
+    2.783
+  ],
+  "skill_median": 2.732,
+  "baseline_seconds": [
+    2.365,
+    2.348,
+    2.329
+  ],
+  "baseline_median": 2.348,
+  "agent_prep_seconds": [
+    0.062,
+    0.062,
+    0.062
+  ],
+  "agent_prep_median": 0.062,
+  "agent_validate_seconds": [
+    0.09,
+    0.081,
+    0.087
+  ],
+  "agent_validate_median": 0.087,
+  "model_requests_in_these_scripts": 0
+}

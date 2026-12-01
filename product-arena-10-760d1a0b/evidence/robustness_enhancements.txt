@@ -1,0 +1,34 @@
+# Robustness / correctness tests (real run, final code)
+
+test1: inline XML/HTML tags stripped
+  parsed='We used support vector machine for classification.' tag_left=False
+test2: initialism inferred + merged; success/5/5/7
+  edges= [('ACHIEVES', 'support vector machine', 'accuracy'), ('OUTPERFORMS', 'support vector machine', 'random forest'), ('SUPPORTS', 'paper_1', 'classification'), ('USED_FOR', 'support vector machine', 'classification'), ('USES', 'paper_1', 'support vector machine')]
+test3: domain phrases; nodes=[('MATERIAL', 'interphase film'), ('METHOD', 'DesalNet'), ('METHOD', 'language model'), ('METRIC', 'stability'), ('PAPER', 'paper_1'), ('TASK', 'classification')]
+test4: passive voice; edges=[('ACHIEVES', 'support vector machine', 'accuracy', 'passive'), ('OUTPERFORMS', 'support vector machine', 'DesalNet', 'passive'), ('SUPPORTS', 'random forest', 'DesalNet', 'passive')]
+test5: edge conflicts=['SUPPORT_VS_CONTRADICT']
+test6: incremental ids preserved 12/12
+test7: abbreviation propagation; edges=[('ACHIEVES', 'support vector machine', 'accuracy', 'p2'), ('SUPPORTS', 'paper_1', 'support vector machine', 'p1'), ('USED_FOR', 'support vector machine', 'text classification', 'p1'), ('USES', 'paper_1', 'support vector machine', 'p1')]
+test8: conclusion 'This study' = ['This study demonstrates that random forest outperforms the b']
+test9: JATS caption paragraphs=['paper_1#p1', 'paper_1#t1']
+test10: external contract filled=['case_id', 'evidence', 'graph', 'queries', 'uncertainty'] missing=[]
+test11: capitalised phrase nodes=[('METHOD', 'language model'), ('METHOD', 'random forest'), ('PAPER', 'paper_1'), ('TASK', 'classification')]
+test12: ambiguous acronym not_merged=[('abc', 'ambiguous_acronym_cross_paper'), ('accuracy', 'generic_term_cross_paper')]
+test13: long paragraph index len=1924 quote_ok=True
+test14: ACHIEVES subject guard edges=[('USED_FOR', 'random forest', 'classification'), ('USES', 'paper_1', 'random forest')]
+test15: coverage gaps entity=['RESEARCHER', 'MATERIAL', 'CONCLUSION'] rel=['BASED_ON', 'OUTPERFORMS', 'COMPARES_WITH', 'SUPPORTS', 'CONTRADICTS', 'PROPOSES', 'EVALUATES_WITH', 'ACHIEVES']
+test16: negation edges=[('ACHIEVES', 'graph neural network', 'accuracy'), ('OUTPERFORMS', 'DesalNet', 'support vector machine'), ('OUTPERFORMS', 'DesalNet', 'graph neural network')] negated=[('OUTPERFORMS', 'DesalNet', 'random forest')]
+test17: Chinese task questions=[('Q8', 'answered', ['METHOD'], 3), ('Q9', 'answered', [], 4), ('Q10', 'answered', ['MATERIAL'], 5)]
+test18: self-ingest nodes=26; resource papers=1
+test19 (manifest1): papers=[('P1', [], False), ('P2', [], False)]
+test19 (manifest2): papers=[('P1', [], False), ('P2', [], False)]
+demo1 26/11/7 ; demo2 18/9/7
+
+test20: parse ok but a required contract field is missing -> case_status blocked
+  parse=ok case_status=blocked legacy_status=partial
+  missing_information=[{'field': 'table_accuracy_answer', 'type': 'not_reported_in_source', 'detail': '合同必填字段 table_accuracy_answer 无法从本批材料与抽取结果给出；未编造。'}]
+  missing_information_declared=[{'check': 'missing_information_declared', 'status': 'pass', 'detail': 'missing=1 declared=1'}]
+
+test21: numbers in answers must appear in the quote
+  answers_with_numbers=[('model v2.0 ACHIEVES accuracy', ['2.0'], True), ('model v2.0 ACHIEVES accuracy', ['2.0'], True), ('model v2.0 USED_FOR classification', ['2.0'], True), ('paper_1 USES model v2.0', ['1', '2.0'], True), ('model v2.0', ['2.0'], True)]
+  number_provenance=[{'check': 'number_provenance', 'status': 'pass', 'detail': 'checked=5 verified=5'}]

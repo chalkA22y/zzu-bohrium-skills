@@ -1,0 +1,171 @@
+{
+  "case_id": "badcase_r2",
+  "status": "failed",
+  "error": "invalid case json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+  "skill": {
+    "name": "intro-related-work",
+    "version": "1.1.0",
+    "pipeline": "scripts/pipeline.py"
+  },
+  "input_summary": {
+    "materials": 0,
+    "references": 0,
+    "facts": 0,
+    "language": "en",
+    "citation_style": "numeric"
+  },
+  "manuscript": {
+    "sections": {}
+  },
+  "provenance": [],
+  "citation_coverage": {
+    "items": [],
+    "orphan_citations": []
+  },
+  "uncertainty": [
+    {
+      "kind": "case_load_failure",
+      "detail": "invalid case json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+      "action": "check /input/case.json exists and is valid JSON"
+    }
+  ],
+  "change_log": [],
+  "human_confirmation": [],
+  "material_gaps": [
+    {
+      "kind": "case_load_failure",
+      "detail": "invalid case json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+    }
+  ],
+  "anomalies": [
+    {
+      "kind": "case_load_failure",
+      "detail": "invalid case json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+    }
+  ],
+  "parse": {
+    "status": "failed",
+    "materials": 0,
+    "facts": 0,
+    "page_count": 1,
+    "read_errors": []
+  },
+  "case_status": "failed",
+  "output_contract_resolution": [],
+  "answers": [],
+  "document_structure": [],
+  "verification": {
+    "checked": 0,
+    "verified": 0,
+    "checks": [
+      {
+        "name": "case_load",
+        "passed": false,
+        "detail": "invalid case json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+      }
+    ],
+    "passed": false
+  },
+  "missing_information": [
+    {
+      "field": "case_input",
+      "type": "parse_failed",
+      "detail": "invalid case json: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+      "action": "check /input/case.json exists and is valid JSON"
+    }
+  ],
+  "notes": "Pipeline could not parse the case input; no content was fabricated.",
+  "quality_checks": {
+    "checks": [
+      {
+        "check": "four_sections_present",
+        "ok": false,
+        "detail": "background / related_work / research_gap / contributions must all exist",
+        "severity": "error"
+      },
+      {
+        "check": "case_id_present",
+        "ok": true,
+        "detail": "case_id='badcase_r2'",
+        "severity": "error"
+      },
+      {
+        "check": "status_present",
+        "ok": true,
+        "detail": "status='failed' case_status='failed'",
+        "severity": "error"
+      },
+      {
+        "check": "case_status_present",
+        "ok": true,
+        "detail": "case_status='failed'",
+        "severity": "error"
+      },
+      {
+        "check": "provenance_rows",
+        "ok": false,
+        "detail": "0 provenance row(s)",
+        "severity": "error"
+      },
+      {
+        "check": "provenance_has_source",
+        "ok": true,
+        "detail": "0 row(s) without a source",
+        "severity": "error"
+      },
+      {
+        "check": "coverage_reported",
+        "ok": true,
+        "detail": "citation coverage items must be reported",
+        "severity": "error"
+      },
+      {
+        "check": "no_orphan_citations",
+        "ok": true,
+        "detail": "0 citation marker(s) had no reference entry",
+        "severity": "warning"
+      },
+      {
+        "check": "sections_nonempty",
+        "ok": false,
+        "detail": "empty sections: ['background', 'related_work', 'research_gap', 'contributions']",
+        "severity": "error"
+      },
+      {
+        "check": "uncertainty_reported",
+        "ok": true,
+        "detail": "1 uncertainty item(s)",
+        "severity": "error"
+      }
+    ],
+    "error_count": 3,
+    "warning_count": 0,
+    "passed": false,
+    "summary": "7/10 checks passed (0 warning, 3 error)"
+  },
+  "metrics": {
+    "sections_present": 0,
+    "sections_present_list": [],
+    "sections_nonempty": 0,
+    "sections_nonempty_list": [],
+    "claim_count": 0,
+    "claims_with_citation": 0,
+    "citation_binding_rate": 0.0,
+    "provenance_rows": 0,
+    "provenance_coverage": 0.0,
+    "reference_count": 0,
+    "cited_reference_count": 0,
+    "reference_coverage": 0.0,
+    "gap_count": 0,
+    "gaps_with_evidence": 0,
+    "gap_evidence_rate": 0.0,
+    "contribution_count": 0,
+    "contributions_with_evidence": 0,
+    "contribution_alignment_rate": 0.0,
+    "uncertainty_items": 1,
+    "anomaly_items": 1,
+    "has_change_log": false,
+    "has_human_confirmation": true,
+    "status": "failed"
+  }
+}

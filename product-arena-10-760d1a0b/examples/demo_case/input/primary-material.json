@@ -1,0 +1,36 @@
+{
+  "notice": "SYNTHETIC DEMO TEXT - not real research data.",
+  "paper": {
+    "doi": "10.9999/synthetic.demo.001",
+    "title": "Synthetic study A: graphene oxide membranes with the DesalNet classifier",
+    "authors": ["Demo Author A", "Demo Author B"],
+    "license": "CC0-1.0 (synthetic demo text)"
+  },
+  "paragraphs": [
+    {
+      "paragraph_id": "demo-p1-001",
+      "section": "Introduction",
+      "text": "Membrane-based desalination is widely studied in this synthetic demonstration. Graphene oxide (GO) and carbon nanotube (CNT) membranes are common materials in the demonstration corpus."
+    },
+    {
+      "paragraph_id": "demo-p1-002",
+      "section": "Methods",
+      "text": "The supervised learner was machine learning (ML). We used DesalNet for classification of water samples collected under low-salinity conditions."
+    },
+    {
+      "paragraph_id": "demo-p1-003",
+      "section": "Results",
+      "text": "We evaluated graphene oxide membranes using accuracy as the primary metric. DesalNet achieved an accuracy of 95.2% on the held-out test set."
+    },
+    {
+      "paragraph_id": "demo-p1-004",
+      "section": "Results",
+      "text": "Graphene oxide outperformed carbon nanotube membranes in stability tests under high-salinity conditions."
+    },
+    {
+      "paragraph_id": "demo-p1-005",
+      "section": "Conclusion",
+      "text": "We conclude that DesalNet improves classification accuracy for graphene oxide membranes under low-salinity conditions."
+    }
+  ]
+}

@@ -1,0 +1,840 @@
+{
+ "skill": "academic-language-polish",
+ "cases": [
+  {
+   "case": "case-01-en-abstract",
+   "exit_code": 0,
+   "stderr": "[polish] case_status=complete parse.status=ok answered 7/7 evidence_verified 7/7 quotes 26/26 numbers 23/23\n[polish] done: 1 materials, 10 edits, 1 rejected, 0.1s",
+   "fields": [
+    {
+     "field": "polished_text",
+     "producer": null,
+     "score": 45.0,
+     "non_empty": true
+    },
+    {
+     "field": "sentence_edits",
+     "producer": null,
+     "score": 54.0,
+     "non_empty": true
+    },
+    {
+     "field": "terminology_table",
+     "producer": null,
+     "score": 55.0,
+     "non_empty": true
+    },
+    {
+     "field": "preservation_check",
+     "producer": null,
+     "score": 49.0,
+     "non_empty": true
+    },
+    {
+     "field": "source_locations",
+     "producer": null,
+     "score": 38.0,
+     "non_empty": true
+    },
+    {
+     "field": "uncertainty_notes",
+     "producer": null,
+     "score": 52.0,
+     "non_empty": true
+    },
+    {
+     "field": "run_status",
+     "producer": null,
+     "score": 36.0,
+     "non_empty": true
+    }
+   ],
+   "missing": [],
+   "edits_field": "sentence_edits",
+   "edits": 10,
+   "example_marked": true,
+   "preservation_pass": true,
+   "preservation_failures": 0,
+   "audit_pass": true
+  },
+  {
+   "case": "case-02-zh-thesis",
+   "exit_code": 0,
+   "stderr": "[polish] case_status=complete parse.status=ok answered 6/6 evidence_verified 6/6 quotes 31/31 numbers 26/26\n[polish] done: 1 materials, 10 edits, 1 rejected, 0.1s",
+   "fields": [
+    {
+     "field": "polished_text",
+     "producer": null,
+     "score": 43.0,
+     "non_empty": true
+    },
+    {
+     "field": "edits",
+     "producer": null,
+     "score": 28.0,
+     "non_empty": true
+    },
+    {
+     "field": "terminology",
+     "producer": null,
+     "score": 40.0,
+     "non_empty": true
+    },
+    {
+     "field": "preservation",
+     "producer": null,
+     "score": 49.0,
+     "non_empty": true
+    },
+    {
+     "field": "uncertainty",
+     "producer": null,
+     "score": 52.0,
+     "non_empty": true
+    },
+    {
+     "field": "metrics",
+     "producer": null,
+     "score": 28.0,
+     "non_empty": true
+    }
+   ],
+   "missing": [],
+   "edits_field": "edits",
+   "edits": 10,
+   "example_marked": true,
+   "preservation_pass": true,
+   "preservation_failures": 0,
+   "audit_pass": true
+  },
+  {
+   "case": "case-03-en-mixed-glossary",
+   "exit_code": 0,
+   "stderr": "[polish] case_status=complete parse.status=ok answered 9/9 evidence_verified 9/9 quotes 61/61 numbers 69/69\n[polish] done: 2 materials, 8 edits, 0 rejected, 0.1s",
+   "fields": [
+    {
+     "field": "polished_manuscript",
+     "producer": null,
+     "score": 37.0,
+     "non_empty": true
+    },
+    {
+     "field": "change_log",
+     "producer": null,
+     "score": 40.0,
+     "non_empty": true
+    },
+    {
+     "field": "glossary_audit",
+     "producer": null,
+     "score": 44.0,
+     "non_empty": true
+    },
+    {
+     "field": "invariants_report",
+     "producer": null,
+     "score": 57.0,
+     "non_empty": true
+    },
+    {
+     "field": "provenance_map",
+     "producer": null,
+     "score": 44.0,
+     "non_empty": true
+    },
+    {
+     "field": "per_paragraph_results",
+     "producer": null,
+     "score": 54.0,
+     "non_empty": true
+    },
+    {
+     "field": "open_questions",
+     "producer": null,
+     "score": 50.0,
+     "non_empty": true
+    },
+    {
+     "field": "run_summary",
+     "producer": null,
+     "score": 26.0,
+     "non_empty": true
+    },
+    {
+     "field": "full_bundle",
+     "producer": null,
+     "score": 11.55,
+     "non_empty": true
+    }
+   ],
+   "missing": [],
+   "edits_field": "change_log",
+   "edits": 8,
+   "example_marked": true,
+   "preservation_pass": true,
+   "preservation_failures": 0,
+   "audit_pass": true
+  },
+  {
+   "case": "case-04-zh-inline",
+   "exit_code": 0,
+   "stderr": "[polish] case_status=complete parse.status=ok answered 7/7 evidence_verified 7/7 quotes 10/10 numbers 7/7\n[polish] done: 1 materials, 2 edits, 1 rejected, 0.1s",
+   "fields": [
+    {
+     "field": "revised_manuscript",
+     "producer": null,
+     "score": 39.0,
+     "non_empty": true
+    },
+    {
+     "field": "per_sentence_edits",
+     "producer": null,
+     "score": 59.0,
+     "non_empty": true
+    },
+    {
+     "field": "human_review_items",
+     "producer": null,
+     "score": 53.0,
+     "non_empty": true
+    },
+    {
+     "field": "evidence_map",
+     "producer": null,
+     "score": 42.0,
+     "non_empty": true
+    },
+    {
+     "field": "requirement_checklist",
+     "producer": null,
+     "score": 43.0,
+     "non_empty": true
+    },
+    {
+     "field": "style_observations",
+     "producer": null,
+     "score": 20.0,
+     "non_empty": true
+    },
+    {
+     "field": "run_summary",
+     "producer": null,
+     "score": 26.0,
+     "non_empty": true
+    }
+   ],
+   "missing": [],
+   "edits_field": "per_sentence_edits",
+   "edits": 2,
+   "example_marked": true,
+   "preservation_pass": true,
+   "preservation_failures": 0
+  }
+ ],
+ "assertions": [
+  {
+   "assertion": "case-01-en-abstract/run",
+   "pass": true,
+   "detail": "退出码 0，10 条修改"
+  },
+  {
+   "assertion": "case-01-en-abstract/contract-coverage",
+   "pass": true,
+   "detail": "声明字段 7 个全部非空"
+  },
+  {
+   "assertion": "case-01-en-abstract/preservation",
+   "pass": true,
+   "detail": "保真检查 全部通过（failures=0）"
+  },
+  {
+   "assertion": "case-01-en-abstract/example-marked",
+   "pass": true,
+   "detail": "输出带 EXAMPLE_OUTPUT 标注（非正式案例结果）"
+  },
+  {
+   "assertion": "case-01-en-abstract/five-fields-present",
+   "pass": true,
+   "detail": "顶层含 parse/case_status/missing_information/answer_evidence/verification/document_structure，除 missing_information（本例应为空）外均非空"
+  },
+  {
+   "assertion": "case-01-en-abstract/case-status-not-optimistic",
+   "pass": true,
+   "detail": "parse.status=ok / case_status=complete（全部 7 个必填字段都有值且通过证据校验才写 complete）"
+  },
+  {
+   "assertion": "case-01-en-abstract/verification-executed",
+   "pass": true,
+   "detail": "实际执行并逐条记录 13 项检查（pass 13 / fail 0），每项含 what_was_run 与实测 detail"
+  },
+  {
+   "assertion": "case-01-en-abstract/evidence-actually-ran",
+   "pass": true,
+   "detail": "实测通过率：逐字引用 checked=26 verified=26；数字溯源 checked=23 traced=23；字段作答 7/7"
+  },
+  {
+   "assertion": "case-01-en-abstract/answer-evidence-complete",
+   "pass": true,
+   "detail": "answer_evidence 7 个字段，每个都带 answered/verified/verification_reason（未过项的字段: 无）"
+  },
+  {
+   "assertion": "case-01-en-abstract/document-structure-locators",
+   "pass": true,
+   "detail": "document_structure：{\"materials\": 1, \"headings\": 1, \"paragraphs\": 4, \"sentences\": 11, \"tables\": 0, \"code_blocks\": 0, \"math_blocks\": 0, \"pages\": 0}；标题/章节/段落逐条带 locator（缺 locator 的材料: 无）"
+  },
+  {
+   "assertion": "case-01-en-abstract/contract-fields-mirrored",
+   "pass": true,
+   "detail": "contract_fields 镜像 7 个契约字段，且 trace 的 field 就是结果顶层真键"
+  },
+  {
+   "assertion": "case-01-en-abstract/needs-hc",
+   "pass": true,
+   "detail": "需作者确认 3 条（absolutist_claim=2, strength_candidate=1），每条带定位与具体问题"
+  },
+  {
+   "assertion": "case-01-en-abstract/fidelity",
+   "pass": true,
+   "detail": "本稿未检出表格、代码块或公式块（0 个），因此没有保真豁免区块；全部正文都在规则可改写范围内。"
+  },
+  {
+   "assertion": "case-01-en-abstract/rejected-ledger",
+   "pass": true,
+   "detail": "拒绝台账 1 条，note.total=1"
+  },
+  {
+   "assertion": "case-01-en-abstract/terminology",
+   "pass": true,
+   "detail": "术语表 1 行（spelling）"
+  },
+  {
+   "assertion": "case-01-en-abstract/artifact-files",
+   "pass": true,
+   "detail": "terminology.json 948 B / rejected_edits.json 834 B（空台账带 empty_reason）"
+  },
+  {
+   "assertion": "case-01-en-abstract/audit",
+   "pass": true,
+   "detail": "独立核验器对 1 份材料判定 全部不变量通过"
+  },
+  {
+   "assertion": "case-02-zh-thesis/run",
+   "pass": true,
+   "detail": "退出码 0，10 条修改"
+  },
+  {
+   "assertion": "case-02-zh-thesis/contract-coverage",
+   "pass": true,
+   "detail": "声明字段 6 个全部非空"
+  },
+  {
+   "assertion": "case-02-zh-thesis/preservation",
+   "pass": true,
+   "detail": "保真检查 全部通过（failures=0）"
+  },
+  {
+   "assertion": "case-02-zh-thesis/example-marked",
+   "pass": true,
+   "detail": "输出带 EXAMPLE_OUTPUT 标注（非正式案例结果）"
+  },
+  {
+   "assertion": "case-02-zh-thesis/five-fields-present",
+   "pass": true,
+   "detail": "顶层含 parse/case_status/missing_information/answer_evidence/verification/document_structure，除 missing_information（本例应为空）外均非空"
+  },
+  {
+   "assertion": "case-02-zh-thesis/case-status-not-optimistic",
+   "pass": true,
+   "detail": "parse.status=ok / case_status=complete（全部 6 个必填字段都有值且通过证据校验才写 complete）"
+  },
+  {
+   "assertion": "case-02-zh-thesis/verification-executed",
+   "pass": true,
+   "detail": "实际执行并逐条记录 13 项检查（pass 13 / fail 0），每项含 what_was_run 与实测 detail"
+  },
+  {
+   "assertion": "case-02-zh-thesis/evidence-actually-ran",
+   "pass": true,
+   "detail": "实测通过率：逐字引用 checked=31 verified=31；数字溯源 checked=26 traced=26；字段作答 6/6"
+  },
+  {
+   "assertion": "case-02-zh-thesis/answer-evidence-complete",
+   "pass": true,
+   "detail": "answer_evidence 6 个字段，每个都带 answered/verified/verification_reason（未过项的字段: 无）"
+  },
+  {
+   "assertion": "case-02-zh-thesis/document-structure-locators",
+   "pass": true,
+   "detail": "document_structure：{\"materials\": 1, \"headings\": 2, \"paragraphs\": 4, \"sentences\": 11, \"tables\": 1, \"code_blocks\": 1, \"math_blocks\": 0, \"pages\": 0}；标题/章节/段落逐条带 locator（缺 locator 的材料: 无）"
+  },
+  {
+   "assertion": "case-02-zh-thesis/contract-fields-mirrored",
+   "pass": true,
+   "detail": "contract_fields 镜像 6 个契约字段，且 trace 的 field 就是结果顶层真键"
+  },
+  {
+   "assertion": "case-02-zh-thesis/needs-hc",
+   "pass": true,
+   "detail": "需作者确认 3 条（absolutist_claim=1, material_anomaly=1, strength_candidate=1），每条带定位与具体问题"
+  },
+  {
+   "assertion": "case-02-zh-thesis/fidelity",
+   "pass": true,
+   "detail": "本稿检出 代码块 1 个、表格 1 个：按保真原则不参与语言改写，原文逐字照搬（2/2 个块逐字一致，由 preservation.non_editable_blocks_verb"
+  },
+  {
+   "assertion": "case-02-zh-thesis/rejected-ledger",
+   "pass": true,
+   "detail": "拒绝台账 1 条，note.total=1"
+  },
+  {
+   "assertion": "case-02-zh-thesis/terminology",
+   "pass": true,
+   "detail": "术语表 20 行（cjk_term, glossary_declared, latin_term, term_pair）"
+  },
+  {
+   "assertion": "case-02-zh-thesis/artifact-files",
+   "pass": true,
+   "detail": "terminology.json 14868 B / rejected_edits.json 947 B（空台账带 empty_reason）"
+  },
+  {
+   "assertion": "case-02-zh-thesis/terminology-zh",
+   "pass": true,
+   "detail": "中文材料的术语表不是占位行：登记 20 项（卷积神经网络, 深度学习, 数据集, 卷积神经网络（CNN）, ResNet-50, 骨干网络, 批量大小, epoch, NVIDIA, V100, GPU, 学习率衰减, 余弦退火, 随机种子, 准确率, 训练曲线, 混淆矩阵, 基线方法, Top-1, Top-5）"
+  },
+  {
+   "assertion": "case-02/mixed-language-fixed",
+   "pass": true,
+   "detail": "中英混用已改为「固定了随机种子」，且无英文动词残留"
+  },
+  {
+   "assertion": "case-02/bracket-style-unified",
+   "pass": true,
+   "detail": "同一句内（a）与（b）风格统一为全角，且括注两侧无多余空格"
+  },
+  {
+   "assertion": "case-02/degree-preserved",
+   "pass": true,
+   "detail": "程度副词「非常」按结论强度守恒原则保留（未被削弱）"
+  },
+  {
+   "assertion": "case-02/anomaly-flagged",
+   "pass": true,
+   "detail": "材料可疑值「训练温度 25℃」已标注为需作者确认，且原文未改"
+  },
+  {
+   "assertion": "case-02-zh-thesis/audit",
+   "pass": true,
+   "detail": "独立核验器对 1 份材料判定 全部不变量通过"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/run",
+   "pass": true,
+   "detail": "退出码 0，8 条修改"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/contract-coverage",
+   "pass": true,
+   "detail": "声明字段 9 个全部非空"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/preservation",
+   "pass": true,
+   "detail": "保真检查 全部通过（failures=0）"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/example-marked",
+   "pass": true,
+   "detail": "输出带 EXAMPLE_OUTPUT 标注（非正式案例结果）"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/five-fields-present",
+   "pass": true,
+   "detail": "顶层含 parse/case_status/missing_information/answer_evidence/verification/document_structure，除 missing_information（本例应为空）外均非空"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/case-status-not-optimistic",
+   "pass": true,
+   "detail": "parse.status=ok / case_status=complete（全部 9 个必填字段都有值且通过证据校验才写 complete）"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/verification-executed",
+   "pass": true,
+   "detail": "实际执行并逐条记录 13 项检查（pass 13 / fail 0），每项含 what_was_run 与实测 detail"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/evidence-actually-ran",
+   "pass": true,
+   "detail": "实测通过率：逐字引用 checked=61 verified=61；数字溯源 checked=69 traced=69；字段作答 9/9"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/answer-evidence-complete",
+   "pass": true,
+   "detail": "answer_evidence 9 个字段，每个都带 answered/verified/verification_reason（未过项的字段: 无）"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/document-structure-locators",
+   "pass": true,
+   "detail": "document_structure：{\"materials\": 2, \"headings\": 2, \"paragraphs\": 6, \"sentences\": 14, \"tables\": 0, \"code_blocks\": 0, \"math_blocks\": 0, \"pages\": 0}；标题/章节/段落逐条带 locator（缺 locator 的材料: 无）"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/contract-fields-mirrored",
+   "pass": true,
+   "detail": "contract_fields 镜像 9 个契约字段，且 trace 的 field 就是结果顶层真键"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/needs-hc",
+   "pass": true,
+   "detail": "需作者确认 1 条（absolutist_claim=1），每条带定位与具体问题"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/fidelity",
+   "pass": true,
+   "detail": "本稿未检出表格、代码块或公式块（0 个），因此没有保真豁免区块；全部正文都在规则可改写范围内。"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/rejected-ledger",
+   "pass": true,
+   "detail": "拒绝台账 0 条，note.total=0（空台账必须写明理由，不许留空壳）"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/terminology",
+   "pass": true,
+   "detail": "术语表 7 行（cjk_term, glossary_declared, latin_term）"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/artifact-files",
+   "pass": true,
+   "detail": "terminology.json 6016 B / rejected_edits.json 354 B（空台账带 empty_reason）"
+  },
+  {
+   "assertion": "case-03-en-mixed-glossary/audit",
+   "pass": true,
+   "detail": "独立核验器对 2 份材料判定 全部不变量通过"
+  },
+  {
+   "assertion": "case-04-zh-inline/run",
+   "pass": true,
+   "detail": "退出码 0，2 条修改"
+  },
+  {
+   "assertion": "case-04-zh-inline/contract-coverage",
+   "pass": true,
+   "detail": "声明字段 7 个全部非空"
+  },
+  {
+   "assertion": "case-04-zh-inline/preservation",
+   "pass": true,
+   "detail": "保真检查 全部通过（failures=0）"
+  },
+  {
+   "assertion": "case-04-zh-inline/example-marked",
+   "pass": true,
+   "detail": "输出带 EXAMPLE_OUTPUT 标注（非正式案例结果）"
+  },
+  {
+   "assertion": "case-04-zh-inline/five-fields-present",
+   "pass": true,
+   "detail": "顶层含 parse/case_status/missing_information/answer_evidence/verification/document_structure，除 missing_information（本例应为空）外均非空"
+  },
+  {
+   "assertion": "case-04-zh-inline/case-status-not-optimistic",
+   "pass": true,
+   "detail": "parse.status=ok / case_status=complete（全部 7 个必填字段都有值且通过证据校验才写 complete）"
+  },
+  {
+   "assertion": "case-04-zh-inline/verification-executed",
+   "pass": true,
+   "detail": "实际执行并逐条记录 13 项检查（pass 13 / fail 0），每项含 what_was_run 与实测 detail"
+  },
+  {
+   "assertion": "case-04-zh-inline/evidence-actually-ran",
+   "pass": true,
+   "detail": "实测通过率：逐字引用 checked=10 verified=10；数字溯源 checked=7 traced=7；字段作答 7/7"
+  },
+  {
+   "assertion": "case-04-zh-inline/answer-evidence-complete",
+   "pass": true,
+   "detail": "answer_evidence 7 个字段，每个都带 answered/verified/verification_reason（未过项的字段: 无）"
+  },
+  {
+   "assertion": "case-04-zh-inline/document-structure-locators",
+   "pass": true,
+   "detail": "document_structure：{\"materials\": 1, \"headings\": 0, \"paragraphs\": 1, \"sentences\": 4, \"tables\": 0, \"code_blocks\": 0, \"math_blocks\": 0, \"pages\": 0}；标题/章节/段落逐条带 locator（缺 locator 的材料: 无）"
+  },
+  {
+   "assertion": "case-04-zh-inline/contract-fields-mirrored",
+   "pass": true,
+   "detail": "contract_fields 镜像 7 个契约字段，且 trace 的 field 就是结果顶层真键"
+  },
+  {
+   "assertion": "case-04-zh-inline/needs-hc",
+   "pass": true,
+   "detail": "需作者确认 2 条（degree_strength=1, strength_candidate=1），每条带定位与具体问题"
+  },
+  {
+   "assertion": "case-04-zh-inline/fidelity",
+   "pass": true,
+   "detail": "本稿未检出表格、代码块或公式块（0 个），因此没有保真豁免区块；全部正文都在规则可改写范围内。"
+  },
+  {
+   "assertion": "case-04-zh-inline/rejected-ledger",
+   "pass": true,
+   "detail": "拒绝台账 1 条，note.total=1"
+  },
+  {
+   "assertion": "case-04-zh-inline/terminology",
+   "pass": true,
+   "detail": "术语表 3 行（variable_label）"
+  },
+  {
+   "assertion": "case-04-zh-inline/artifact-files",
+   "pass": true,
+   "detail": "terminology.json 2393 B / rejected_edits.json 947 B（空台账带 empty_reason）"
+  },
+  {
+   "assertion": "case-04-zh-inline/terminology-zh",
+   "pass": true,
+   "detail": "中文材料的术语表不是占位行：登记 3 项（A, B, C）"
+  },
+  {
+   "assertion": "blocked/run",
+   "pass": true,
+   "detail": "退出码 0（运行本身成功；被阻塞的是案例，不是运行）"
+  },
+  {
+   "assertion": "blocked/parse-status-ok",
+   "pass": true,
+   "detail": "parse.status=ok（输入读得了）；case_json=True task.md=True 材料 1 份"
+  },
+  {
+   "assertion": "blocked/case-status-blocked",
+   "pass": true,
+   "detail": "case_status=blocked —— 不是 ok、不是 complete，也不是 failed（读得了但没答完）"
+  },
+  {
+   "assertion": "blocked/statuses-are-two-fields",
+   "pass": true,
+   "detail": "同一份 result.json 里 parse.status=ok 且 case_status=blocked，两个字段互不替代"
+  },
+  {
+   "assertion": "blocked/missing-declared",
+   "pass": true,
+   "detail": "missing_information 2 条，kind=['not_reported_in_source', 'object_not_present']，每条含 field/kind/detail/hint"
+  },
+  {
+   "assertion": "blocked/missing-kinds-classified",
+   "pass": true,
+   "detail": "缺项被区分为 2 类：['not_reported_in_source', 'object_not_present']（匹配不到任何生产者=object_not_present；匹配到但本次无产出=not_reported_in_source）"
+  },
+  {
+   "assertion": "blocked/evidence-marks-unanswered",
+   "pass": true,
+   "detail": "answer_evidence 中 2 个字段 answered=false 且 verified=false，与 missing_information 一一对应"
+  },
+  {
+   "assertion": "blocked/verification-reports-the-gap",
+   "pass": true,
+   "detail": "verification 如实报出 contract.required_fields_non_empty=FAIL 且 status.missing_information_consistent=PASS（缺项与 blocked 一致）"
+  },
+  {
+   "assertion": "blocked/pages-real-not-invented",
+   "pass": true,
+   "detail": "输入带显式分页标记 -> page_scheme=['explicit_markers']，证据里拿到真实页码 [1, 2]（无标记时该字段为 null）"
+  },
+  {
+   "assertion": "blocked/exit-code-is-zero",
+   "pass": true,
+   "detail": "退出码 0：案例被 blocked 不等于运行失败，CLI 仍返回 0"
+  },
+  {
+   "assertion": "negative-control/rejected",
+   "pass": true,
+   "detail": "退出码 2，抓到不通过项 ['residual_rules', 'protected_tokens', 'numbers', 'measurements', 'hedge', 'booster', 'causal']"
+  },
+  {
+   "assertion": "negative-zh/rejected",
+   "pass": true,
+   "detail": "退出码 2，抓到不通过项 ['residual_rules', 'degree', 'mixed_language', 'bracket_style']"
+  },
+  {
+   "assertion": "negative-zh/specific-defects",
+   "pass": true,
+   "detail": "中英混用/括号风格/程度副词三项必须各自被抓到；实际命中 ['bracket_style', 'degree', 'mixed_language']"
+  },
+  {
+   "assertion": "contract/unseen-field-names",
+   "pass": true,
+   "detail": "8 个未见过的字段名必须各自解析到正确 producer；实际 {\"invariant_audit\": \"preservation\", \"citation_map\": \"sources\", \"open_items\": \"uncertainty\", \"modification_records\": \"edits\", \"clean_manuscript\": \"polished_text\", \"term_base\": \"terminology\", \"run_meta\": \"status\", \"change_log\": \"edits\"}"
+  },
+  {
+   "assertion": "contract/no-empty-placeholder",
+   "pass": true,
+   "detail": "解析结果不得出现空列表/空字符串占位（未命中必须是带 reason 的 not_found 对象）"
+  },
+  {
+   "assertion": "contract/material-key-forms",
+   "pass": true,
+   "detail": "manuscript_text / source_text 等复合键必须被识别为稿件正文"
+  },
+  {
+   "assertion": "contract/material-key-excludes-metadata",
+   "pass": true,
+   "detail": "task_text / output_contract / case_id / glossary 不得被当作稿件正文"
+  },
+  {
+   "assertion": "contract/case-id-salvage",
+   "pass": true,
+   "detail": "截断的 case.json 仍须报出 case_id；实际 'truncated-42'（来源 正则抢救自 case.json 原文（JSON 未成功解析））"
+  },
+  {
+   "assertion": "contract/keywalk-not-aborted",
+   "pass": true,
+   "detail": "扫描不得因先遇到 output_contract 就整体中断；contract=1 字段, materials=1 份"
+  },
+  {
+   "assertion": "package/no-host-paths",
+   "pass": true,
+   "detail": "运行产物中不得出现本机绝对路径；命中 无"
+  },
+  {
+   "assertion": "spec/compliant",
+   "pass": true,
+   "detail": "退出码 0；{\"files\": 50, \"text_files\": 50, \"total_bytes\": 810780, \"total_kb\": 791.8}"
+  }
+ ],
+ "outdir": "<run-outdir>",
+ "package_root": "<skill-root>",
+ "blocked_case": {
+  "parse_status": "ok",
+  "case_status": "blocked",
+  "missing_fields": [
+   "reviewer_response_letter",
+   "funding_ethics_certificate_id"
+  ],
+  "missing_kinds": [
+   "not_reported_in_source",
+   "object_not_present"
+  ],
+  "page_scheme": [
+   "explicit_markers"
+  ],
+  "verification": {
+   "executed": 13,
+   "passed": 12,
+   "failed": 1
+  }
+ },
+ "negative": {
+  "exit_code": 2,
+  "failed_items": [
+   "residual_rules",
+   "protected_tokens",
+   "numbers",
+   "measurements",
+   "hedge",
+   "booster",
+   "causal"
+  ]
+ },
+ "negative_zh": {
+  "exit_code": 2,
+  "failed_items": [
+   "residual_rules",
+   "degree",
+   "mixed_language",
+   "bracket_style"
+  ]
+ },
+ "spec": {
+  "root": "<skill-root>",
+  "limits": {
+   "max_files": 50,
+   "max_file_bytes": 512000,
+   "max_total_bytes": 2097152
+  },
+  "counts": {
+   "files": 50,
+   "text_files": 50,
+   "total_bytes": 810780,
+   "total_kb": 791.8
+  },
+  "excluded_count": 1,
+  "frontmatter": {
+   "present": true,
+   "keys": [
+    "name",
+    "description"
+   ],
+   "error": null,
+   "name": "academic-language-polish",
+   "description": "学术语言润色（确定性引擎 + 守门 + 保真核验）。当任务要求对论文/学位论文/期刊稿件做语言润色、语法与主谓一致修正、术语一致化、中英表达规范化、学术语气调整，或要求\"只改语言不改结论\"的最小编辑，并需要逐条修改记录、原文定位与可核验的保真证据时使用。输入为含 case.json / task.md / 稿件的目录；输出 result.json（严格按 output_contract 动态字段名生成）＋落盘产物。不生成机器翻译，不做需要语义判断的重写（这些以清单形式交回人工/模型并用核验器复核）。"
+  },
+  "largest": [
+   {
+    "path": "evidence/case-02/result.json",
+    "bytes": 229303,
+    "symlink": false,
+    "binary_like": false
+   },
+   {
+    "path": "scripts/pl_analysis.py",
+    "bytes": 100068,
+    "symlink": false,
+    "binary_like": false
+   },
+   {
+    "path": "evidence/h12-truncated-result.json",
+    "bytes": 75228,
+    "symlink": false,
+    "binary_like": false
+   },
+   {
+    "path": "scripts/polish.py",
+    "bytes": 65749,
+    "symlink": false,
+    "binary_like": false
+   },
+   {
+    "path": "scripts/pl_engine.py",
+    "bytes": 32473,
+    "symlink": false,
+    "binary_like": false
+   }
+  ],
+  "checks": [
+   {
+    "item": "SKILL.md 存在且 frontmatter 合法",
+    "pass": true,
+    "detail": "name='academic-language-polish' description=252 字符"
+   },
+   {
+    "item": "文件数 <= 50",
+    "pass": true,
+    "detail": "实际 50 个文件"
+   },
+   {
+    "item": "单文件 <= 500KB",
+    "pass": true,
+    "detail": "最大 229303 字节 (evidence/case-02/result.json)"
+   },
+   {
+    "item": "总字节 <= 2MB",
+    "pass": true,
+    "detail": "实际 810780 字节 (791.8 KB)"
+   },
+   {
+    "item": "无符号链接",
+    "pass": true,
+    "detail": "发现 0 个"
+   },
+   {
+    "item": "Python 脚本可编译",
+    "pass": true,
+    "detail": "10 个脚本全部通过"
+   }
+  ],
+  "pass": true
+ },
+ "pass": true
+}

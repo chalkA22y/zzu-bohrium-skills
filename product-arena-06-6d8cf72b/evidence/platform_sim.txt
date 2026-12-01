@@ -1,0 +1,8 @@
+# platform-path simulation: skill installed at /skills/weekly-skill, inputs in /input,
+# run with NO arguments from a foreign cwd (/tmp), output must land in /app/output.
+wrote extraction.json (pages=1, blocks=10)
+wrote /app/output/result.json (status=success, evidence=19)
+run1_exit=0
+checked=19 verified=19 position_ok=19 failures=0
+validate_exit=0
+deterministic_rerun_equal= True status= success evidence= 19

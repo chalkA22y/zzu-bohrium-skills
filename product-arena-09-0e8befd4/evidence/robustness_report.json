@@ -1,0 +1,158 @@
+{
+  "tmp": "/tmp/nanopub_robust_r00ayh2_",
+  "cases": [
+    {
+      "case": "repeated_run_identical",
+      "exit": [
+        0,
+        0
+      ],
+      "text_hash_equal": true,
+      "assertion_ids_equal": true,
+      "quotes_equal": true,
+      "assertions": 124,
+      "ok": true
+    },
+    {
+      "case": "markdown_with_figures",
+      "exit": 0,
+      "status": "success",
+      "assertions": 9,
+      "sections": [
+        "abstract",
+        "introduction",
+        "results",
+        "conclusion"
+      ],
+      "caption_leaked_into_claims": [],
+      "ok": true
+    },
+    {
+      "case": "long_document",
+      "exit": 0,
+      "status": "success",
+      "pages": 1,
+      "sentences": 240,
+      "assertions": 240,
+      "run_seconds": 0.197,
+      "ok": true
+    },
+    {
+      "case": "missing_metadata_fields",
+      "exit": 0,
+      "status": "partial",
+      "not_reported": [
+        "authors",
+        "year",
+        "doi"
+      ],
+      "title": "A Study of Treatment Effects",
+      "ok": true
+    },
+    {
+      "case": "journal_style_variants",
+      "exit": 0,
+      "status": "success",
+      "sections": [
+        "introduction",
+        "materials and methods",
+        "results and discussion",
+        "conclusions"
+      ],
+      "assertions": 6,
+      "caption_leaked_into_claims": [],
+      "ok": true
+    },
+    {
+      "case": "unsupported_format",
+      "exit": 0,
+      "status": "failed",
+      "reason": "No readable PDF or text material was found in the case input.",
+      "ok": true
+    },
+    {
+      "case": "malformed_case_json",
+      "exit": 0,
+      "status": "success",
+      "has_result": true,
+      "ok": true
+    },
+    {
+      "case": "malformed_override_json",
+      "exit": 0,
+      "status": "success",
+      "override_report_present": false,
+      "ok": true
+    },
+    {
+      "case": "content_addressed_identity",
+      "same_content_same_source_hash": true,
+      "same_content_same_version": true,
+      "same_content_same_text_hash": true,
+      "same_content_same_ids": true,
+      "changed_content_changes_source_hash": true,
+      "changed_content_changes_text_hash": true,
+      "ok": true
+    },
+    {
+      "case": "duplicate_merge",
+      "exit": [
+        0,
+        0
+      ],
+      "auto_assertions": 1,
+      "auto_merged_assertions": 1,
+      "override_accepted": 2,
+      "override_kept": 1,
+      "override_duplicates_skipped": 1,
+      "ok": true
+    },
+    {
+      "case": "replace_degraded_on_rejection",
+      "exit": 0,
+      "requested_mode": "replace",
+      "effective_mode": "augment",
+      "accepted": 1,
+      "rejected": 1,
+      "pipeline_assertions_replaced": 0,
+      "assertions": 10,
+      "degraded_reason": "replace requested but 1 override(s) were rejected; kept the deterministic claims to avoid silent recall loss",
+      "ok": true
+    },
+    {
+      "case": "embedded_text_no_file",
+      "exit": 0,
+      "status": "success",
+      "source_kind": "inline_text",
+      "assertions": 9,
+      "ok": true
+    },
+    {
+      "case": "unreachable_url_material",
+      "exit": 0,
+      "status": "failed",
+      "reason": "No readable PDF or text material was found in the case input.",
+      "ok": true
+    },
+    {
+      "case": "adversarial_overrides",
+      "exit": 0,
+      "status": "success",
+      "accepted": 5,
+      "rejected": 1,
+      "flag_counts": {
+        "QC_OVERBROAD": 2,
+        "QC_EVIDENCE_CONFLICT": 1,
+        "QC_EVIDENCE_FIGURE_TABLE": 1,
+        "QC_RELATION_TYPE_REVIEW": 1,
+        "QC_SUBJECT_CONFLICT": 1,
+        "QC_OBJECT_CONFLICT": 1
+      },
+      "rejected_reasons": [
+        "quote not a verbatim substring of source text"
+      ],
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}

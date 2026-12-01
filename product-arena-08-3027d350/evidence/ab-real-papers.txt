@@ -1,0 +1,15 @@
+# ab_compare.py 真实运行输出\n# 运行时间: 2026-12-01 13:29:07\n# 命令: python3 scripts/ab_compare.py --pdf bert.pdf --pdf roberta.pdf --pdf cn-sample.pdf\n\nfile                 arm          jumps  bridged   lines      可判定
+-----------------------------------------------------------------
+bert.pdf             baseline        18        7    2069      531
+bert.pdf             skill            0        6    1760     1426
+                     ->变化          全部消除   下降 14%
+
+roberta.pdf          baseline        24        0    1677      390
+roberta.pdf          skill            2        0    1354     1057
+                     ->变化        下降 92%     本就没有
+
+cn-sample.pdf        baseline         4        0     122        0
+cn-sample.pdf        skill            4        0     114       23
+                     ->变化         下降 0%     本就没有
+
+wrote E:\workspace\bohr\work\zzu-p1\build\product-arena-08-3027d350\eval\ab-real-papers.json

@@ -1,0 +1,4 @@
+warning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+wrote extraction.json (pages=0, blocks=0)
+wrote /tmp/degout_corrupt/result.json (status=unable, evidence=0)
+SUMMARY status=unable uncertainty=['low_text'] reason=抽取到的文本极少（0 字符，其中字母/汉字 0）。可能是扫描件、加密 PDF、纯图像文档或解析后端不

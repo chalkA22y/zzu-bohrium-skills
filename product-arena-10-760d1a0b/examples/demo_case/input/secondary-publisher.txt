@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<article xmlns:xlink="http://www.w3.org/1999/xlink" article-type="research-article">
+  <front>
+    <journal-meta>
+      <journal-title>Synthetic Demo Journal (not real)</journal-title>
+    </journal-meta>
+    <article-meta>
+      <article-id pub-id-type="doi">10.9999/synthetic.demo.002</article-id>
+      <title-group>
+        <article-title>Synthetic study B: carbon nanotube membranes and cross-paper comparison</article-title>
+      </title-group>
+      <contrib-group>
+        <contrib contrib-type="author"><name><surname>Author</surname><given-names>Demo C</given-names></name></contrib>
+        <contrib contrib-type="author"><name><surname>Author</surname><given-names>Demo D</given-names></name></contrib>
+        <contrib contrib-type="author"><name><surname>Author</surname><given-names>Demo E</given-names></name></contrib>
+      </contrib-group>
+      <permissions>
+        <license>CC0-1.0 (synthetic demo text)</license>
+      </permissions>
+    </article-meta>
+  </front>
+  <body>
+    <sec>
+      <title>Introduction</title>
+      <p id="demo-p2-001">In this independent synthetic study, carbon nanotube (CNT) membranes are compared with graphene oxide (GO) membranes for water treatment.</p>
+      <p id="demo-p2-002">We employed DesalNet for prediction of salinity in a separate dataset.</p>
+    </sec>
+    <sec>
+      <title>Results</title>
+      <p id="demo-p2-003">DesalNet was compared with random forest on the new dataset. The random forest model achieved an accuracy of 91.0%.</p>
+      <p id="demo-p2-004">The membrane layer (ML) was measured separately. Graphene oxide contradicts the earlier stability ranking of carbon nanotube.</p>
+    </sec>
+    <sec>
+      <title>Conclusion</title>
+      <p id="demo-p2-005">We conclude that carbon nanotube membranes are consistent with the stability reported in the first study.</p>
+      <p id="demo-p2-006">No membrane burst was observed in any of the synthetic runs.</p>
+    </sec>
+  </body>
+</article>

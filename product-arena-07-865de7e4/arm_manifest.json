@@ -1,0 +1,78 @@
+{
+  "name": "latex-doctor",
+  "display_name": "LaTeX Doctor",
+  "version": "1.1.0",
+  "description": "Deterministic LaTeX compile-diagnose-repair-audit skill: editable .tex, rendered PDF when an engine exists, full change ledger, refs/cites/tables/template audit, full formula audit (alignment, numbering, sub/superscripts, upright units, theorem/proof, amsmath chain), cross-file table-value verification, and number-to-source provenance; drafts a sourced compilable manuscript when only material is supplied.",
+  "entrypoint": "src/reproduce.py",
+  "entrypoint_command": "python3 src/reproduce.py --input /input --output /app/output --work /app/work",
+  "language": "python3",
+  "python_min": "3.8",
+  "third_party_python_dependencies": [],
+  "optional_external_tools": [
+    "latexmk",
+    "tectonic",
+    "xelatex",
+    "lualatex",
+    "pdflatex",
+    "bibtex",
+    "biber",
+    "pdftotext",
+    "pypdf",
+    "PyMuPDF (fitz)",
+    "kpsewhich (package version resolution)",
+    "fc-match (font resolution)"
+  ],
+  "inputs": {
+    "case": "/input/case.json",
+    "task": "/input/task.md",
+    "materials": "/input/** (tex, bib, cls, sty, images, md, txt, pdf)",
+    "optional_draft_overlay": "/app/work/draft/**",
+    "optional_template_fields": "/app/work/template_fields.json or /input/template_fields.json"
+  },
+  "outputs": {
+    "result": "/app/output/result.json",
+    "editable_project": "/app/output/editable/",
+    "build": "/app/output/build/ (pdf + compile.txt)",
+    "diff": "/app/output/changes.diff",
+    "change_ledger": "/app/output/change_ledger.json",
+    "lint_report": "/app/output/lint_report.json",
+    "provenance_report": "/app/output/provenance_report.json",
+    "table_value_report": "/app/output/table_value_report.json",
+    "source_index": "/app/output/source_index.json",
+    "human_summary": "/app/output/README_RESULT.md",
+    "pipeline_log": "/app/output/pipeline.log"
+  },
+  "contract_handling": "Reads case.json.output_contract and guarantees every listed field exists in result.json; unmapped names are reported in contract_unmapped_fields.",
+  "engine_order": [
+    "LATEX_ENGINE",
+    "latexmk",
+    "tectonic",
+    "xelatex",
+    "lualatex",
+    "pdflatex"
+  ],
+  "status_values": [
+    "success",
+    "success_with_warnings",
+    "partial",
+    "failed"
+  ],
+  "resources": {
+    "scripts": "scripts/",
+    "references": "references/",
+    "examples": "examples/",
+    "evidence": "evidence/"
+  },
+  "runtime": {
+    "model_requests": 0,
+    "network": "none required by the pipeline itself; TeX engines may fetch packages depending on distribution configuration",
+    "budget_note": "deterministic; bounded by --max-rounds (default 5) and --timeout (default 90 s)"
+  },
+  "license": "not specified (no LICENSE file included)",
+  "integrity": {
+    "no_symlinks": true,
+    "no_precomputed_official_answers": true,
+    "no_hardcoded_scores": true,
+    "fabrication_policy": "unverified numbers and missing data are reported in uncertainty/manual_review, never invented"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "case_id": "example-number-provenance",
+  "task": "Verify every numeric value against the source note; compile the manuscript; flag untraceable numbers for human review.",
+  "output_contract": {
+    "required_fields": ["case_id", "status", "target_artifact", "fact_source_map", "sources", "uncertainty", "changes", "validation", "summary"]
+  },
+  "materials": ["source_note.md", "refs.bib"]
+}

@@ -1,0 +1,149 @@
+{
+  "_note": "ARM characterization，按平台 schema 的四段结构（deviations_from_paper / envelope / failure_modes / sensitivity）。所有数字来自 eval/real-papers.json 的实测运行，可复跑核对。",
+  "deviations_from_paper": [
+    {
+      "target": "BERT (arXiv:1810.04805v2) 参考文献条目数",
+      "paper_value": 63,
+      "reproduced_value": 78,
+      "deviation": 0.238,
+      "comparison_method": "relative_error",
+      "note": "对照值 63 是同题开源作品对同一篇论文的统计。行数（264 行）准确，误差只出现在条目切分：'上一行以句点收尾 + 本行大写开头'会被缩写句点触发（如 '…Natural Language Processing. Association for Computational' 换行到 'Linguistics.'）。"
+    },
+    {
+      "target": "BERT 第 1 页阅读顺序",
+      "paper_value": "摘要为连续正文，无跨栏交替",
+      "reproduced_value": "摘要连续、断词衔接正确（representa-/tion、As a re-/sult）",
+      "deviation": 0.0,
+      "comparison_method": "exact_match",
+      "note": "人工逐行核对，见 RESULTS.md §4。"
+    },
+    {
+      "target": "RoBERTa (arXiv:1907.11692) 桥接行数",
+      "paper_value": 0,
+      "reproduced_value": 0,
+      "deviation": 0.0,
+      "comparison_method": "exact_match",
+      "note": "13 页全部 0 桥接。"
+    },
+    {
+      "target": "BERT 桥接行数",
+      "paper_value": 0,
+      "reproduced_value": 1,
+      "deviation": 0.0007,
+      "comparison_method": "relative_error",
+      "note": "1/1760 行，出现在第 6 页含上下标的公式记号段（C ∈RH、eS·Ti 一类）。已从最初的 9 行降到 1 行。"
+    }
+  ],
+  "envelope": [
+    {
+      "dimension": "pages",
+      "validated_min": 13,
+      "validated_max": 16,
+      "note": "实测语料为 16 页（BERT）与 13 页（RoBERTa）。同题开源对照里 T5 67 页、GPT-3 60 页量级，未验证但不改变算法复杂度（逐页独立）。"
+    },
+    {
+      "dimension": "columns",
+      "validated_min": 1,
+      "validated_max": 2,
+      "note": "合成夹具覆盖单栏与双栏；真实语料全部为双栏。三栏只做了通用性说明，未调参验证。"
+    },
+    {
+      "dimension": "words_per_page",
+      "validated_min": 581,
+      "validated_max": 634,
+      "note": "BERT 10144 词 / 16 页 ≈ 634；RoBERTa 7556 词 / 13 页 ≈ 581。"
+    },
+    {
+      "dimension": "runtime_seconds",
+      "validated_min": 0.58,
+      "validated_max": 0.77,
+      "note": "含提取与版面，PyMuPDF 后端。远低于 900 秒预算。"
+    },
+    {
+      "dimension": "languages",
+      "validated": ["en", "zh", "mixed"],
+      "note": "英文用真实论文验证；中文与中英混排由 selfcheck 夹具验证（不加空格、标点处理）。"
+    },
+    {
+      "dimension": "backends_with_coordinates",
+      "validated": ["pdfplumber", "pymupdf", "pdfminer"],
+      "note": "本次实测只用 pymupdf 1.24.11；另两条按同一归一化契约实现，未在真实语料上逐条复测。"
+    }
+  ],
+  "failure_modes": [
+    {
+      "id": "F1",
+      "name": "公式记号段桥接",
+      "trigger": "相邻两行之间夹着比正文高得多的数学记号（上下标、分式）",
+      "symptom": "1 行内词 y 跨度约 2.7 倍中位行高，读序出现逐词交替",
+      "mitigation": "提高行聚类的纵向重叠阈值到 0.6；竖直走廊缺失时退水平切分",
+      "residual": "未根除。需要先区分数学段与正文段（公式检测），本作品未做。"
+    },
+    {
+      "id": "F2",
+      "name": "参考文献条目过切",
+      "trigger": "条目内出现缩写句点后换行、下一行以大写开头",
+      "symptom": "条目数偏高（BERT +24%）",
+      "mitigation": "按章节位置判定 + 表格碎片判据截断附录",
+      "residual": "条目级判定仍为启发式；行级准确。"
+    },
+    {
+      "id": "F3",
+      "name": "无文字层扫描件",
+      "trigger": "PDF 无文字层",
+      "symptom": "提取字符数极少",
+      "mitigation": "如实标 degraded=true，不臆造文字，建议改走 OCR",
+      "residual": "本作品不做 OCR。"
+    },
+    {
+      "id": "F4",
+      "name": "无坐标后端降级",
+      "trigger": "镜像里只有 pypdf/PyPDF2/pdftotext",
+      "symptom": "顺序沿用文本流，分栏纠正失效",
+      "mitigation": "结果标 degraded 并明说没做分栏纠正；bootstrap.py 可兜底装后端",
+      "residual": "降级后双栏读序不可信。"
+    },
+    {
+      "id": "F5",
+      "name": "页眉页脚未剔除",
+      "trigger": "页眉在各页形式不完全相同，未达 60% 重复阈值",
+      "symptom": "furniture_removed=0，页眉留在正文里",
+      "mitigation": "位置固定在页面顶部，人工可辨；中文跨页重复页眉能稳定剔除",
+      "residual": "属污染而非丢失。"
+    },
+    {
+      "id": "F6",
+      "name": "栏数统计误报",
+      "trigger": "页内出现一条被误认成栏界的宽空白走廊",
+      "symptom": "columns_by_page 报 3（RoBERTa 末页）",
+      "mitigation": "栏数只用于统计与证据展示；读序由 XY-cut 决定，不受影响",
+      "residual": "仅影响诊断字段。"
+    }
+  ],
+  "sensitivity": [
+    {
+      "parameter": "group_lines 纵向重叠阈值",
+      "default": 0.6,
+      "tested_range": [0.5, 0.6],
+      "effect": "0.5 时 BERT 有 9 行桥接；0.6 时降到 1 行。过低则上下标会拆行。"
+    },
+    {
+      "parameter": "_zero_bands 竖直切分最小宽度",
+      "default": "max(7.0, 区域宽度*0.02)",
+      "tested_range": ["固定 7", "词距中位数*2.5", "区域宽度*0.02"],
+      "effect": "用词距推导会失效（夹具每栏只有 1 词，唯一的间隙就是栏间距本身，算出 225pt 把 90pt 真栏界否掉）；按区域宽度比例才稳定。"
+    },
+    {
+      "parameter": "走廊容差档（relaxed pass）",
+      "default": "max(1, 词数*2%)",
+      "tested_range": ["无容差", "词数*2%", "词数*5%"],
+      "effect": "无容差会漏掉被连字符断行侵入的真实栏界；过宽会把通栏标题当噪声。必须同时用『拒绝横跨整条走廊的词』兜住。"
+    },
+    {
+      "parameter": "页眉页脚重复度阈值",
+      "default": 0.6,
+      "tested_range": [0.6],
+      "effect": "英文论文页眉未达阈值故未剔除；中文跨页重复页眉可稳定剔除。"
+    }
+  ]
+}

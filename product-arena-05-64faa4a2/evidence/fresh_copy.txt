@@ -1,0 +1,27 @@
+FRESH_EXIT=0
+{
+  "case_id": "example-methods-001",
+  "status": "partial",
+  "result_json": "/tmp/fresh_out/result.json",
+  "artifacts": [
+    "/tmp/fresh_out/manuscript.md",
+    "/tmp/fresh_out/parameter_table.csv",
+    "/tmp/fresh_out/parameter_table.md",
+    "/tmp/fresh_out/elements.csv",
+    "/tmp/fresh_out/source_map.json",
+    "/tmp/fresh_out/gaps.json"
+  ],
+  "parameters": 14,
+  "traced_facts": 86,
+  "gaps": 6,
+  "conflicts": 2,
+  "missing_fields": [],
+  "model_requests": 0,
+  "elapsed_seconds": 0.092
+}
+semantic_equal_ignoring_paths_and_runtime= True
+manuscript.md 7b17d77eae0df1a2 7b17d77eae0df1a2 same=True
+parameter_table.csv 16b15bc641688797 16b15bc641688797 same=True
+source_map.json 6bca17d7a9db3b9a 6bca17d7a9db3b9a same=True
+gaps.json 8fe4fa7e6d083fdf 8fe4fa7e6d083fdf same=True
+fresh_status= partial fresh_case= example-methods-001

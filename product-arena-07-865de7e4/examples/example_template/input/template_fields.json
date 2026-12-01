@@ -1,0 +1,8 @@
+{
+  "title": {"value": "A Study of Example Systems", "source": "source_note.md#L3"},
+  "author": {"value": "Jane Smith", "source": "source_note.md#L4"},
+  "date": {"value": "2024", "source": "source_note.md#L5"},
+  "maketitle": {"value": "", "source": "source_note.md#L3"},
+  "abstract": {"value": "We study example systems and report calibration and recovery measurements.", "source": "source_note.md#L7"},
+  "keywords": {"value": "reproducibility; calibration", "source": "source_note.md#L6"}
+}

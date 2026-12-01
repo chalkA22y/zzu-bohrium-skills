@@ -1,0 +1,20 @@
+{
+  "case_id": "example-methods-001",
+  "status": "partial",
+  "result_json": "evidence/example_run/result.json",
+  "artifacts": [
+    "evidence/example_run/manuscript.md",
+    "evidence/example_run/parameter_table.csv",
+    "evidence/example_run/parameter_table.md",
+    "evidence/example_run/elements.csv",
+    "evidence/example_run/source_map.json",
+    "evidence/example_run/gaps.json"
+  ],
+  "parameters": 14,
+  "traced_facts": 86,
+  "gaps": 6,
+  "conflicts": 2,
+  "missing_fields": [],
+  "model_requests": 0,
+  "elapsed_seconds": 0.094
+}

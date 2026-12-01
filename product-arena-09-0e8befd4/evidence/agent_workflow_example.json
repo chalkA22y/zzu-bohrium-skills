@@ -1,0 +1,1082 @@
+{
+  "purpose": "Raw outputs for the mandatory Agent decomposition pass on the bundled example. The 20 Agent-style claims are hand-written example claims; they are not a model-run log and no official score is claimed. The example covers the evidence for all five example questions.",
+  "commands": [
+    "python3 scripts/agent_prep.py --result examples/expected/result.example.json --out /tmp/worklist.json",
+    "python3 scripts/agent_validate.py --result examples/expected/result.example.json --claims examples/agent/claims_override.example.json --out /tmp/agent_validate.json",
+    "python3 src/reproduce.py --input-dir examples --case examples/case.json --task examples/task.md --out /tmp/agent_result.json --workdir /tmp/agent_work --overrides examples/agent/claims_override.example.json",
+    "python3 scripts/verify.py --result /tmp/agent_result.json --input-dir examples --out /tmp/agent_verify.json",
+    "python3 scripts/schema_check.py --result /tmp/agent_result.json --out /tmp/agent_schema.json",
+    "python3 scripts/compare_runs.py --left examples/expected/result.example.json --right /tmp/agent_result.json --left-label skill_auto --right-label skill_plus_agent --out /tmp/cmp_agent.json",
+    "python3 scripts/compare_runs.py --left evidence/baseline_example.json --right /tmp/agent_result.json --left-label naive_paragraph --right-label skill_plus_agent --out /tmp/cmp_base_agent.json"
+  ],
+  "worklist": {
+    "case_id": "example-1809.06532",
+    "candidate_sentence_count": 169,
+    "candidate_word_count": 4432,
+    "batch_count": 12,
+    "request_budget": {
+      "decomposition_requests": 12,
+      "overhead": {
+        "plan_and_selection": 1,
+        "question_answering": 1,
+        "retry_and_repair": 4,
+        "validation_and_fixes": 2
+      },
+      "total_model_requests": 20,
+      "hard_limit": 64,
+      "fits": true
+    },
+    "model_calls_made_by_this_script": 0,
+    "batch_word_counts": [
+      {
+        "batch_id": "B001",
+        "sentences": 15,
+        "word_count": 419
+      },
+      {
+        "batch_id": "B002",
+        "sentences": 15,
+        "word_count": 465
+      },
+      {
+        "batch_id": "B003",
+        "sentences": 15,
+        "word_count": 513
+      },
+      {
+        "batch_id": "B004",
+        "sentences": 15,
+        "word_count": 399
+      },
+      {
+        "batch_id": "B005",
+        "sentences": 15,
+        "word_count": 298
+      },
+      {
+        "batch_id": "B006",
+        "sentences": 15,
+        "word_count": 322
+      },
+      {
+        "batch_id": "B007",
+        "sentences": 15,
+        "word_count": 330
+      },
+      {
+        "batch_id": "B008",
+        "sentences": 15,
+        "word_count": 382
+      },
+      {
+        "batch_id": "B009",
+        "sentences": 15,
+        "word_count": 364
+      },
+      {
+        "batch_id": "B010",
+        "sentences": 15,
+        "word_count": 407
+      },
+      {
+        "batch_id": "B011",
+        "sentences": 15,
+        "word_count": 383
+      },
+      {
+        "batch_id": "B012",
+        "sentences": 4,
+        "word_count": 150
+      }
+    ],
+    "first_batch": {
+      "batch_id": "B001",
+      "word_count": 419,
+      "sentences": [
+        {
+          "sentence_id": "S0002",
+          "page": 1,
+          "section": "abstract",
+          "paragraph_id": "P0002",
+          "char_start": 1539,
+          "char_end": 1671,
+          "text": "Nanopublications are a Linked Data format for scholarly data publishing that has received considerable uptake in the last few years."
+        },
+        {
+          "sentence_id": "S0003",
+          "page": 1,
+          "section": "abstract",
+          "paragraph_id": "P0002",
+          "char_start": 1672,
+          "char_end": 1903,
+          "text": "In contrast to the common Linked Data publishing practice, nanopublications work at the granular level of atomic information snippets and provide a consistent container format to attach provenance and metadata at this atomic level."
+        },
+        {
+          "sentence_id": "S0004",
+          "page": 1,
+          "section": "abstract",
+          "paragraph_id": "P0002",
+          "char_start": 1904,
+          "char_end": 2154,
+          "text": "While the nanopublications format is domain-independent, the datasets that have become available in this format are mostly from Life Science domains, including data about diseases, genes, proteins, drugs, biological pathways, and biotic interactions."
+        },
+        {
+          "sentence_id": "S0005",
+          "page": 1,
+          "section": "abstract",
+          "paragraph_id": "P0002",
+          "char_start": 2155,
+          "char_end": 2413,
+          "text": "More than 10 million such nanopublications have been published, which now form a valuable resource for studies on the domain level of the given Life Science domains as well as on the more technical levels of provenance modeling and heterogeneous Linked Data."
+        },
+        {
+          "sentence_id": "S0006",
+          "page": 1,
+          "section": "abstract",
+          "paragraph_id": "P0002",
+          "char_start": 2414,
+          "char_end": 2579,
+          "text": "We provide here an overview of this combined nanopublication dataset, show the results of some overarching analyses, and describe how it can be accessed and queried."
+        },
+        {
+          "sentence_id": "S0007",
+          "page": 1,
+          "section": "introduction",
+          "paragraph_id": "P0003",
+          "char_start": 2581,
+          "char_end": 2777,
+          "text": "Provenance has been identified as a crucial aspect to enable trust in Linked Data environments in general and eScience in particular [28], and has led to the now widely adopted PROV ontology [23]."
+        },
+        {
+          "sentence_id": "S0008",
+          "page": 1,
+          "section": "introduction",
+          "paragraph_id": "P0003",
+          "char_start": 2778,
+          "char_end": 2954,
+          "text": "However, there is still a lack of proven methods on how to represent and publish such provenance information for scientific data in a general, reliable, and agreed-upon manner."
+        },
+        {
+          "sentence_id": "S0009",
+          "page": 1,
+          "section": "introduction",
+          "paragraph_id": "P0003",
+          "char_start": 2955,
+          "char_end": 3157,
+          "text": "Nanopublications [14], [27] have been proposed as a solution to this problem by providing a granular and principled way of publishing scientific (and other types of) data in a provenance-centric manner."
+        },
+        {
+          "sentence_id": "S0010",
+          "page": 1,
+          "section": "introduction",
+          "paragraph_id": "P0003",
+          "char_start": 3158,
+          "char_end": 3541,
+          "text": "Such a nanopublication consists of an atomic snippet of a formal statement (called \"assertion\") that comes with information about where this knowledge came from (the provenance of the assertion, i.e. how it was discovered) and with metadata about the nanopublication as a whole (the provenance of the nanopublication, i.e. how it was created; this part is called \"publication info\")."
+        },
+        {
+          "sentence_id": "S0011",
+          "page": 1,
+          "section": "introduction",
+          "paragraph_id": "P0003",
+          "char_start": 3542,
+          "char_end": 3688,
+          "text": "All these three parts are represented as Linked Data (in RDF) and together they constitute a self-contained entity that we call a nanopublication."
+        },
+        {
+          "sentence_id": "S0012",
+          "page": 1,
+          "section": "introduction",
+          "paragraph_id": "P0003",
+          "char_start": 3689,
+          "char_end": 3918,
+          "text": "On the technical level, nanopublications are implemented with the help of named RDF graphs [8], with one graph for each of assertion, provenance, and publication info, plus an additional head graph that holds everything together."
+        },
+        {
+          "sentence_id": "S0013",
+          "page": 1,
+          "section": "introduction",
+          "paragraph_id": "P0003",
+          "char_start": 3919,
+          "char_end": 4143,
+          "text": "Here, we present a growing dataset of such nanopublications, currently consisting of more than 10 million nanopublications containing diverse data (mostly from the Life Sciences so far) coming from a variety of contributors."
+        },
+        {
+          "sentence_id": "S0015",
+          "page": 1,
+          "section": "introduction",
+          "paragraph_id": "P0003",
+          "char_start": 4236,
+          "char_end": 4293,
+          "text": "It shows the three arXiv:1809.06532v1 [cs.DL] 18 Sep 2018"
+        },
+        {
+          "sentence_id": "S0029",
+          "page": 2,
+          "section": "introduction",
+          "paragraph_id": "P0013",
+          "char_start": 4841,
+          "char_end": 4888,
+          "text": "Arthropod food of some forest-inhabiting birds."
+        },
+        {
+          "sentence_id": "S0030",
+          "page": 2,
+          "section": "introduction",
+          "paragraph_id": "P0013",
+          "char_start": 4889,
+          "char_end": 4942,
+          "text": "Canadian Entomologist 117:971-990.\" . } sub:Pubinfo {"
+        }
+      ]
+    }
+  },
+  "agent_validate": {
+    "summary": {
+      "submitted": 20,
+      "accepted": 20,
+      "needs_repair": 0,
+      "rejected": 0,
+      "mean_claim_words": 11.0,
+      "single_relation_ratio": 1.0,
+      "verbatim_quote_ratio": 1.0,
+      "minimal_sufficient_ratio": 1.0,
+      "verdict": "pass"
+    },
+    "per_item": [
+      {
+        "index": 1,
+        "status": "accepted",
+        "word_count": 10,
+        "relation_id": "IS_A",
+        "page": 1,
+        "sentence_id": "S0002",
+        "char_start": 1539,
+        "char_end": 1610,
+        "warnings": []
+      },
+      {
+        "index": 2,
+        "status": "accepted",
+        "word_count": 15,
+        "relation_id": "PROVIDES",
+        "page": 1,
+        "sentence_id": "S0003",
+        "char_start": 1810,
+        "char_end": 1902,
+        "warnings": []
+      },
+      {
+        "index": 3,
+        "status": "accepted",
+        "word_count": 13,
+        "relation_id": "HAS_PROPERTY",
+        "page": 1,
+        "sentence_id": "S0004",
+        "char_start": 1961,
+        "char_end": 2052,
+        "warnings": []
+      },
+      {
+        "index": 4,
+        "status": "accepted",
+        "word_count": 9,
+        "relation_id": "HAS_VALUE",
+        "page": 1,
+        "sentence_id": "S0005",
+        "char_start": 2155,
+        "char_end": 2217,
+        "warnings": []
+      },
+      {
+        "index": 5,
+        "status": "accepted",
+        "word_count": 12,
+        "relation_id": "ENABLES",
+        "page": 1,
+        "sentence_id": "S0007",
+        "char_start": 2581,
+        "char_end": 2675,
+        "warnings": []
+      },
+      {
+        "index": 6,
+        "status": "accepted",
+        "word_count": 10,
+        "relation_id": "CAUSES",
+        "page": 1,
+        "sentence_id": "S0007",
+        "char_start": 2724,
+        "char_end": 2776,
+        "warnings": []
+      },
+      {
+        "index": 7,
+        "status": "accepted",
+        "word_count": 11,
+        "relation_id": "HAS_PROPERTY",
+        "page": 1,
+        "sentence_id": "S0010",
+        "char_start": 3158,
+        "char_end": 3232,
+        "warnings": []
+      },
+      {
+        "index": 8,
+        "status": "accepted",
+        "word_count": 11,
+        "relation_id": "HAS_PROPERTY",
+        "page": 1,
+        "sentence_id": "S0011",
+        "char_start": 3542,
+        "char_end": 3603,
+        "warnings": []
+      },
+      {
+        "index": 9,
+        "status": "accepted",
+        "word_count": 7,
+        "relation_id": "USES",
+        "page": 1,
+        "sentence_id": "S0012",
+        "char_start": 3713,
+        "char_end": 3783,
+        "warnings": []
+      },
+      {
+        "index": 10,
+        "status": "accepted",
+        "word_count": 10,
+        "relation_id": "HAS_VALUE",
+        "page": 1,
+        "sentence_id": "S0013",
+        "char_start": 3980,
+        "char_end": 4041,
+        "warnings": []
+      },
+      {
+        "index": 11,
+        "status": "accepted",
+        "word_count": 8,
+        "relation_id": "HAS_PROPERTY",
+        "page": 1,
+        "sentence_id": "S0013",
+        "char_start": 4105,
+        "char_end": 4142,
+        "warnings": []
+      },
+      {
+        "index": 12,
+        "status": "accepted",
+        "word_count": 8,
+        "relation_id": "HAS_VALUE",
+        "page": 3,
+        "sentence_id": "S0063",
+        "char_start": 11210,
+        "char_end": 11260,
+        "warnings": []
+      },
+      {
+        "index": 13,
+        "status": "accepted",
+        "word_count": 11,
+        "relation_id": "HAS_VALUE",
+        "page": 3,
+        "sentence_id": "S0083",
+        "char_start": 14966,
+        "char_end": 15047,
+        "warnings": []
+      },
+      {
+        "index": 14,
+        "status": "accepted",
+        "word_count": 17,
+        "relation_id": "IS_A",
+        "page": 3,
+        "sentence_id": "S0077",
+        "char_start": 14096,
+        "char_end": 14196,
+        "warnings": []
+      },
+      {
+        "index": 15,
+        "status": "accepted",
+        "word_count": 13,
+        "relation_id": "HAS_VALUE",
+        "page": 2,
+        "sentence_id": "S0047",
+        "char_start": 8004,
+        "char_end": 8070,
+        "warnings": []
+      },
+      {
+        "index": 16,
+        "status": "accepted",
+        "word_count": 12,
+        "relation_id": "CONTRADICTS",
+        "page": 3,
+        "sentence_id": "S0062",
+        "char_start": 10921,
+        "char_end": 11006,
+        "warnings": []
+      },
+      {
+        "index": 17,
+        "status": "accepted",
+        "word_count": 7,
+        "relation_id": "HAS_VALUE",
+        "page": 4,
+        "sentence_id": "S0129",
+        "char_start": 21931,
+        "char_end": 21959,
+        "warnings": []
+      },
+      {
+        "index": 18,
+        "status": "accepted",
+        "word_count": 9,
+        "relation_id": "HAS_VALUE",
+        "page": 4,
+        "sentence_id": "S0131",
+        "char_start": 22209,
+        "char_end": 22263,
+        "warnings": []
+      },
+      {
+        "index": 19,
+        "status": "accepted",
+        "word_count": 15,
+        "relation_id": "HAS_VALUE",
+        "page": 4,
+        "sentence_id": "S0137",
+        "char_start": 22879,
+        "char_end": 22962,
+        "warnings": []
+      },
+      {
+        "index": 20,
+        "status": "accepted",
+        "word_count": 12,
+        "relation_id": "PROVIDES",
+        "page": 6,
+        "sentence_id": "S0175",
+        "char_start": 44111,
+        "char_end": 44238,
+        "warnings": []
+      }
+    ]
+  },
+  "agent_result": {
+    "status": "success",
+    "case_status": "complete",
+    "parse": {
+      "status": "ok",
+      "pdf_engine": "pypdf",
+      "pages": 10
+    },
+    "assertions": 20,
+    "metrics": {
+      "assertion_count": 20,
+      "mean_claim_words": 11.0,
+      "max_claim_words": 17,
+      "single_relation_ratio": 1.0,
+      "direct_evidence_ratio": 1.0,
+      "verbatim_quote_ratio": 1.0,
+      "minimal_sufficient_ratio": 1.0,
+      "provenance_fields_present": "5/6",
+      "question_coverage": "5/5",
+      "question_answers_with_assertion_support": 5,
+      "evidence_pages": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "override_assertion_count": 20,
+      "override_accepted_total": 20,
+      "pipeline_assertions_replaced": 124
+    },
+    "override_report": {
+      "mode": "replace",
+      "requested_mode": "replace",
+      "effective_mode": "replace",
+      "degraded_reason": null,
+      "submitted": 20,
+      "accepted": 20,
+      "kept": 20,
+      "duplicates_skipped": 0,
+      "rejected": 0,
+      "pipeline_assertions_replaced": 124,
+      "note": "Only verbatim-quote overrides with a resolvable relation are accepted; rejected items are listed, not used. In 'replace' mode the deterministic claims are set aside and the verified Agent claims become the assertion set."
+    },
+    "quality_flag_counts": {},
+    "first_assertion": {
+      "id": "NP-OV-0001",
+      "nanopublication_id": "urn:nanopub:sha256:fc3cbe7a82ee989198c8a2b4e5e4e5d52ca6c0dcf1aea5d44eed24bdb4018a68",
+      "assertion": {
+        "text": "Nanopublications are a Linked Data format for scholarly data publishing.",
+        "subject": {
+          "label": "Nanopublications",
+          "entity_id": null
+        },
+        "relation": {
+          "id": "IS_A",
+          "label": "is a / defined as",
+          "category": "definition",
+          "direction": "forward",
+          "vocabulary": "nanopub-relations/1.0.0"
+        },
+        "object": {
+          "label": "a Linked Data format for scholarly data publishing",
+          "entity_id": null
+        },
+        "qualifiers": {},
+        "polarity": "positive",
+        "claim_type": "direct",
+        "attributed_to_study": false
+      },
+      "evidence": {
+        "source_id": "SRC-1",
+        "quote": "Nanopublications are a Linked Data format for scholarly data publishing",
+        "char_start": 1539,
+        "char_end": 1610,
+        "page": 1,
+        "section": "abstract",
+        "paragraph_id": "P0002",
+        "sentence_id": "S0002",
+        "sentence_quote": "Nanopublications are a Linked Data format for scholarly data publishing",
+        "evidence_type": "direct",
+        "minimal_sufficient": true,
+        "support_rationale": "Agent-supplied claim; quote verified verbatim in source."
+      },
+      "confidence": {
+        "score": 0.54,
+        "basis": "+0.05 abstract; +0.04 no quality flags"
+      },
+      "source": {
+        "source_id": "SRC-1",
+        "title": "Nanopublications: A Growing Resource of Provenance-Centric Scientiﬁc Linked Data",
+        "authors": [
+          "Tobias Kuhn",
+          "Albert Mero˜no-Pe˜nuela",
+          "Alexander Malic",
+          "Jorrit H. Poelen",
+          "Allen H. Hurlbert",
+          "Emilio Centeno Ortiz",
+          "Laura I. Furlong",
+          "N´uria Queralt-Rosinach",
+          "Christine Chichester",
+          "Juan M. Banda",
+          "Egon Willighagen",
+          "Friederike Ehrhart",
+          "Chris Evelo",
+          "Tareq B. Malas",
+          "Michel Dumontier"
+        ],
+        "year": 2018,
+        "doi": null,
+        "version": "sha256:1fc89a328f14",
+        "source_sha256": "1fc89a328f149cba9509ff05b24c314abb73611d896f9d5a5f137affa998da7c"
+      },
+      "provenance_chain": [
+        "SRC-1",
+        "sha256:1fc89a328f14",
+        "page:1",
+        "paragraph:P0002",
+        "chars:1539-1610",
+        "override"
+      ],
+      "quality_flags": [],
+      "merged_from": []
+    },
+    "agent_workflow": {
+      "phase1_scaffold": true,
+      "phase2_agent_decomposition": true,
+      "required": false,
+      "mode": "replace",
+      "accepted_agent_claims": 20
+    },
+    "confidence_scores": [
+      0.54,
+      0.54,
+      0.54,
+      0.72,
+      0.49,
+      0.67,
+      0.49,
+      0.49,
+      0.61,
+      0.67,
+      0.49,
+      0.67,
+      0.67,
+      0.49,
+      0.55,
+      0.49,
+      0.67,
+      0.67,
+      0.67,
+      0.61
+    ],
+    "assertions_with_qualifiers": 7,
+    "assertions_attributed_to_study": 0,
+    "question_answers": [
+      {
+        "question_id": "Q01",
+        "has_assertion_support": true,
+        "supporting_assertion_ids": [
+          "NP-OV-0010",
+          "NP-OV-0011",
+          "NP-OV-0012"
+        ]
+      },
+      {
+        "question_id": "Q02",
+        "has_assertion_support": true,
+        "supporting_assertion_ids": [
+          "NP-OV-0017"
+        ]
+      },
+      {
+        "question_id": "Q03",
+        "has_assertion_support": true,
+        "supporting_assertion_ids": [
+          "NP-OV-0018"
+        ]
+      },
+      {
+        "question_id": "Q04",
+        "has_assertion_support": true,
+        "supporting_assertion_ids": [
+          "NP-OV-0019"
+        ]
+      },
+      {
+        "question_id": "Q05",
+        "has_assertion_support": true,
+        "supporting_assertion_ids": [
+          "NP-OV-0020",
+          "NP-OV-0007"
+        ]
+      }
+    ],
+    "verification": [
+      {
+        "check": "required_fields_present",
+        "status": "pass",
+        "detail": "resolved 3/3 required contract fields"
+      },
+      {
+        "check": "contract_mirrored_at_root",
+        "status": "pass",
+        "detail": "3 resolved fields mirrored on result root"
+      },
+      {
+        "check": "page_range",
+        "status": "pass",
+        "detail": "124/124 assertion pages are within 1..10"
+      },
+      {
+        "check": "verbatim_quote",
+        "status": "pass",
+        "detail": "124/124 evidence quotes match text[char_start:char_end]"
+      },
+      {
+        "check": "answer_evidence",
+        "status": "pass",
+        "detail": "5/5 extractive answers have a verbatim page+quote"
+      },
+      {
+        "check": "numbers_in_quote",
+        "status": "pass",
+        "detail": "5/5 answers with numbers have every number in the quote"
+      },
+      {
+        "check": "table_alignment",
+        "status": "pass",
+        "detail": "0 table answers produced; table row/column/value check not applicable"
+      },
+      {
+        "check": "missing_declared",
+        "status": "pass",
+        "detail": "0 missing field(s) declared in missing_information"
+      }
+    ]
+  },
+  "agent_verification": {
+    "case_id": "example-1809.06532",
+    "canonical_text_present": true,
+    "declared_text_sha256": "79fd34be524d2571cc7eedb6d4d76342b514be3ce7a223a9be79f858d9520501",
+    "computed_text_sha256": "79fd34be524d2571cc7eedb6d4d76342b514be3ce7a223a9be79f858d9520501",
+    "text_hash_match": true,
+    "source_reproduced": true,
+    "source_sha256_match": true,
+    "material": "examples/input/paper.pdf",
+    "assertions": 20,
+    "quote_found": 20,
+    "offset_match": 20,
+    "page_match": 20,
+    "failures": [],
+    "support": {
+      "checked_assertions": 20,
+      "subject_in_context": 20,
+      "object_in_context": 20,
+      "relation_consistent": 20,
+      "subject_checks": 20,
+      "object_checks": 20,
+      "relation_checks": 20,
+      "warnings": [],
+      "verdict": "pass"
+    },
+    "source_extractor": "pypdf",
+    "all_quotes_found": true,
+    "all_offsets_match": true,
+    "all_pages_match": true,
+    "verdict": "pass"
+  },
+  "agent_schema_check": {
+    "case_id": "example-1809.06532",
+    "assertions": 20,
+    "question_answers": 5,
+    "errors": [],
+    "warnings": [],
+    "verdict": "pass"
+  },
+  "comparison_auto_vs_agent": {
+    "case_id": "example-1809.06532",
+    "left_label": "skill_auto",
+    "right_label": "skill_plus_agent",
+    "fairness": {
+      "same_case_id": true,
+      "same_document": true,
+      "same_document_sha256": true,
+      "same_source_sha256": true,
+      "fair": true
+    },
+    "note": "Same-input comparison harness. Fairness is checked from case_id, document.text_sha256 and provenance.source_sha256. This is an internal reproducible comparison; only the platform can run the official base-Agent vs. skill-Agent contrast.",
+    "metrics": {
+      "left": {
+        "assertion_count": 124,
+        "mean_claim_words": 23.13,
+        "max_claim_words": 68,
+        "overlong_claims_gt50w": 2,
+        "single_relation_ratio": 1.0,
+        "subject_relation_object_ratio": 1.0,
+        "schema_completeness": 1.0,
+        "verbatim_quote_ratio": 1.0,
+        "char_offsets_present_ratio": 1.0,
+        "page_present_ratio": 1.0,
+        "evidence_locatable_ratio": 1.0,
+        "provenance_fields_present": 5,
+        "question_answers_with_evidence": 5,
+        "locator_fields_total": 992,
+        "mean_locator_fields_per_assertion": 8.0,
+        "distinct_evidence_pages": 7
+      },
+      "right": {
+        "assertion_count": 20,
+        "mean_claim_words": 11.0,
+        "max_claim_words": 17,
+        "overlong_claims_gt50w": 0,
+        "single_relation_ratio": 1.0,
+        "subject_relation_object_ratio": 1.0,
+        "schema_completeness": 1.0,
+        "verbatim_quote_ratio": 1.0,
+        "char_offsets_present_ratio": 1.0,
+        "page_present_ratio": 1.0,
+        "evidence_locatable_ratio": 1.0,
+        "provenance_fields_present": 5,
+        "question_answers_with_evidence": 5,
+        "locator_fields_total": 160,
+        "mean_locator_fields_per_assertion": 8.0,
+        "distinct_evidence_pages": 5
+      },
+      "rows": [
+        {
+          "metric": "assertion_count",
+          "left": 124,
+          "right": 20,
+          "delta_right_minus_left": -104
+        },
+        {
+          "metric": "mean_claim_words",
+          "left": 23.13,
+          "right": 11.0,
+          "delta_right_minus_left": -12.13
+        },
+        {
+          "metric": "max_claim_words",
+          "left": 68,
+          "right": 17,
+          "delta_right_minus_left": -51
+        },
+        {
+          "metric": "overlong_claims_gt50w",
+          "left": 2,
+          "right": 0,
+          "delta_right_minus_left": -2
+        },
+        {
+          "metric": "single_relation_ratio",
+          "left": 1.0,
+          "right": 1.0,
+          "delta_right_minus_left": 0.0
+        },
+        {
+          "metric": "subject_relation_object_ratio",
+          "left": 1.0,
+          "right": 1.0,
+          "delta_right_minus_left": 0.0
+        },
+        {
+          "metric": "schema_completeness",
+          "left": 1.0,
+          "right": 1.0,
+          "delta_right_minus_left": 0.0
+        },
+        {
+          "metric": "verbatim_quote_ratio",
+          "left": 1.0,
+          "right": 1.0,
+          "delta_right_minus_left": 0.0
+        },
+        {
+          "metric": "char_offsets_present_ratio",
+          "left": 1.0,
+          "right": 1.0,
+          "delta_right_minus_left": 0.0
+        },
+        {
+          "metric": "page_present_ratio",
+          "left": 1.0,
+          "right": 1.0,
+          "delta_right_minus_left": 0.0
+        },
+        {
+          "metric": "evidence_locatable_ratio",
+          "left": 1.0,
+          "right": 1.0,
+          "delta_right_minus_left": 0.0
+        },
+        {
+          "metric": "provenance_fields_present",
+          "left": 5,
+          "right": 5,
+          "delta_right_minus_left": 0
+        },
+        {
+          "metric": "question_answers_with_evidence",
+          "left": 5,
+          "right": 5,
+          "delta_right_minus_left": 0
+        },
+        {
+          "metric": "locator_fields_total",
+          "left": 992,
+          "right": 160,
+          "delta_right_minus_left": -832
+        },
+        {
+          "metric": "mean_locator_fields_per_assertion",
+          "left": 8.0,
+          "right": 8.0,
+          "delta_right_minus_left": 0.0
+        },
+        {
+          "metric": "distinct_evidence_pages",
+          "left": 7,
+          "right": 5,
+          "delta_right_minus_left": -2
+        }
+      ]
+    },
+    "metric_definitions": {
+      "assertion_count": "number of assertion objects in result.json",
+      "mean_claim_words": "mean whitespace tokens in assertion.text",
+      "max_claim_words": "maximum whitespace tokens in assertion.text",
+      "overlong_claims_gt50w": "number of assertions whose text has > 50 words",
+      "single_relation_ratio": "share of assertions that do not split into >1 relation-bearing clause",
+      "subject_relation_object_ratio": "share of assertions with non-empty subject, relation and object",
+      "schema_completeness": "share of required assertion fields (text, subject, relation, object, quote, page, offsets, confidence score+basis, source title) that are non-empty",
+      "verbatim_quote_ratio": "share of evidence.quote strings that are exact substrings of document.text",
+      "char_offsets_present_ratio": "share of assertions with integer char_start and char_end",
+      "page_present_ratio": "share of assertions with a non-null page",
+      "evidence_locatable_ratio": "share of assertions whose quote is in the text AND page and offsets are present",
+      "provenance_fields_present": "count of non-null provenance fields among title, authors, year, doi, source_sha256, version",
+      "question_answers_with_evidence": "number of question answers with both an answer and evidence candidates",
+      "locator_fields_total": "total number of auto-filled evidence-locator fields across all assertions (quote, char_start, char_end, page, section, paragraph_id, sentence_id, source_id)",
+      "mean_locator_fields_per_assertion": "locator_fields_total divided by assertion_count; a proxy for manual field-entry work removed",
+      "distinct_evidence_pages": "number of distinct pages that evidence spans point to"
+    },
+    "markdown_table": "| metric | skill_auto | skill_plus_agent | delta |\n|-|-|-|-|\n| assertion_count | 124 | 20 | -104 |\n| mean_claim_words | 23.13 | 11.0 | -12.13 |\n| max_claim_words | 68 | 17 | -51 |\n| overlong_claims_gt50w | 2 | 0 | -2 |\n| single_relation_ratio | 1.0 | 1.0 | 0.0 |\n| subject_relation_object_ratio | 1.0 | 1.0 | 0.0 |\n| schema_completeness | 1.0 | 1.0 | 0.0 |\n| verbatim_quote_ratio | 1.0 | 1.0 | 0.0 |\n| char_offsets_present_ratio | 1.0 | 1.0 | 0.0 |\n| page_present_ratio | 1.0 | 1.0 | 0.0 |\n| evidence_locatable_ratio | 1.0 | 1.0 | 0.0 |\n| provenance_fields_present | 5 | 5 | 0 |\n| question_answers_with_evidence | 5 | 5 | 0 |\n| locator_fields_total | 992 | 160 | -832 |\n| mean_locator_fields_per_assertion | 8.0 | 8.0 | 0.0 |\n| distinct_evidence_pages | 7 | 5 | -2 |"
+  },
+  "comparison_baseline_vs_agent": {
+    "case_id": "example-1809.06532",
+    "left_label": "naive_paragraph",
+    "right_label": "skill_plus_agent",
+    "fairness": {
+      "same_case_id": true,
+      "same_document": true,
+      "same_document_sha256": false,
+      "same_source_sha256": true,
+      "fair": true
+    },
+    "note": "Same-input comparison harness. Fairness is checked from case_id, document.text_sha256 and provenance.source_sha256. This is an internal reproducible comparison; only the platform can run the official base-Agent vs. skill-Agent contrast.",
+    "metrics": {
+      "left": {
+        "assertion_count": 4,
+        "mean_claim_words": 190.0,
+        "max_claim_words": 293,
+        "overlong_claims_gt50w": 4,
+        "single_relation_ratio": 0.0,
+        "subject_relation_object_ratio": 0.0,
+        "schema_completeness": 0.545,
+        "verbatim_quote_ratio": 1.0,
+        "char_offsets_present_ratio": 0.0,
+        "page_present_ratio": 1.0,
+        "evidence_locatable_ratio": 0.0,
+        "provenance_fields_present": 5,
+        "question_answers_with_evidence": 0,
+        "locator_fields_total": 12,
+        "mean_locator_fields_per_assertion": 3.0,
+        "distinct_evidence_pages": 4
+      },
+      "right": {
+        "assertion_count": 20,
+        "mean_claim_words": 11.0,
+        "max_claim_words": 17,
+        "overlong_claims_gt50w": 0,
+        "single_relation_ratio": 1.0,
+        "subject_relation_object_ratio": 1.0,
+        "schema_completeness": 1.0,
+        "verbatim_quote_ratio": 1.0,
+        "char_offsets_present_ratio": 1.0,
+        "page_present_ratio": 1.0,
+        "evidence_locatable_ratio": 1.0,
+        "provenance_fields_present": 5,
+        "question_answers_with_evidence": 5,
+        "locator_fields_total": 160,
+        "mean_locator_fields_per_assertion": 8.0,
+        "distinct_evidence_pages": 5
+      },
+      "rows": [
+        {
+          "metric": "assertion_count",
+          "left": 4,
+          "right": 20,
+          "delta_right_minus_left": 16
+        },
+        {
+          "metric": "mean_claim_words",
+          "left": 190.0,
+          "right": 11.0,
+          "delta_right_minus_left": -179.0
+        },
+        {
+          "metric": "max_claim_words",
+          "left": 293,
+          "right": 17,
+          "delta_right_minus_left": -276
+        },
+        {
+          "metric": "overlong_claims_gt50w",
+          "left": 4,
+          "right": 0,
+          "delta_right_minus_left": -4
+        },
+        {
+          "metric": "single_relation_ratio",
+          "left": 0.0,
+          "right": 1.0,
+          "delta_right_minus_left": 1.0
+        },
+        {
+          "metric": "subject_relation_object_ratio",
+          "left": 0.0,
+          "right": 1.0,
+          "delta_right_minus_left": 1.0
+        },
+        {
+          "metric": "schema_completeness",
+          "left": 0.545,
+          "right": 1.0,
+          "delta_right_minus_left": 0.455
+        },
+        {
+          "metric": "verbatim_quote_ratio",
+          "left": 1.0,
+          "right": 1.0,
+          "delta_right_minus_left": 0.0
+        },
+        {
+          "metric": "char_offsets_present_ratio",
+          "left": 0.0,
+          "right": 1.0,
+          "delta_right_minus_left": 1.0
+        },
+        {
+          "metric": "page_present_ratio",
+          "left": 1.0,
+          "right": 1.0,
+          "delta_right_minus_left": 0.0
+        },
+        {
+          "metric": "evidence_locatable_ratio",
+          "left": 0.0,
+          "right": 1.0,
+          "delta_right_minus_left": 1.0
+        },
+        {
+          "metric": "provenance_fields_present",
+          "left": 5,
+          "right": 5,
+          "delta_right_minus_left": 0
+        },
+        {
+          "metric": "question_answers_with_evidence",
+          "left": 0,
+          "right": 5,
+          "delta_right_minus_left": 5
+        },
+        {
+          "metric": "locator_fields_total",
+          "left": 12,
+          "right": 160,
+          "delta_right_minus_left": 148
+        },
+        {
+          "metric": "mean_locator_fields_per_assertion",
+          "left": 3.0,
+          "right": 8.0,
+          "delta_right_minus_left": 5.0
+        },
+        {
+          "metric": "distinct_evidence_pages",
+          "left": 4,
+          "right": 5,
+          "delta_right_minus_left": 1
+        }
+      ]
+    },
+    "metric_definitions": {
+      "assertion_count": "number of assertion objects in result.json",
+      "mean_claim_words": "mean whitespace tokens in assertion.text",
+      "max_claim_words": "maximum whitespace tokens in assertion.text",
+      "overlong_claims_gt50w": "number of assertions whose text has > 50 words",
+      "single_relation_ratio": "share of assertions that do not split into >1 relation-bearing clause",
+      "subject_relation_object_ratio": "share of assertions with non-empty subject, relation and object",
+      "schema_completeness": "share of required assertion fields (text, subject, relation, object, quote, page, offsets, confidence score+basis, source title) that are non-empty",
+      "verbatim_quote_ratio": "share of evidence.quote strings that are exact substrings of document.text",
+      "char_offsets_present_ratio": "share of assertions with integer char_start and char_end",
+      "page_present_ratio": "share of assertions with a non-null page",
+      "evidence_locatable_ratio": "share of assertions whose quote is in the text AND page and offsets are present",
+      "provenance_fields_present": "count of non-null provenance fields among title, authors, year, doi, source_sha256, version",
+      "question_answers_with_evidence": "number of question answers with both an answer and evidence candidates",
+      "locator_fields_total": "total number of auto-filled evidence-locator fields across all assertions (quote, char_start, char_end, page, section, paragraph_id, sentence_id, source_id)",
+      "mean_locator_fields_per_assertion": "locator_fields_total divided by assertion_count; a proxy for manual field-entry work removed",
+      "distinct_evidence_pages": "number of distinct pages that evidence spans point to"
+    },
+    "markdown_table": "| metric | naive_paragraph | skill_plus_agent | delta |\n|-|-|-|-|\n| assertion_count | 4 | 20 | 16 |\n| mean_claim_words | 190.0 | 11.0 | -179.0 |\n| max_claim_words | 293 | 17 | -276 |\n| overlong_claims_gt50w | 4 | 0 | -4 |\n| single_relation_ratio | 0.0 | 1.0 | 1.0 |\n| subject_relation_object_ratio | 0.0 | 1.0 | 1.0 |\n| schema_completeness | 0.545 | 1.0 | 0.455 |\n| verbatim_quote_ratio | 1.0 | 1.0 | 0.0 |\n| char_offsets_present_ratio | 0.0 | 1.0 | 1.0 |\n| page_present_ratio | 1.0 | 1.0 | 0.0 |\n| evidence_locatable_ratio | 0.0 | 1.0 | 1.0 |\n| provenance_fields_present | 5 | 5 | 0 |\n| question_answers_with_evidence | 0 | 5 | 5 |\n| locator_fields_total | 12 | 160 | 148 |\n| mean_locator_fields_per_assertion | 3.0 | 8.0 | 5.0 |\n| distinct_evidence_pages | 4 | 5 | 1 |"
+  }
+}

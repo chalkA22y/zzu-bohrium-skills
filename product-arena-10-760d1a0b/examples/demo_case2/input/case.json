@@ -1,0 +1,6 @@
+{
+  "case_id": "demo-synthetic-002",
+  "title": "SYNTHETIC DEMO 2: NLP knowledge-graph interface test (different topic)",
+  "note": "Synthetic text authored only to test cross-topic generalisation. Not real research; DOIs are placeholders.",
+  "output_contract": {"case_id": "string", "status": "string", "graph": "object", "queries": "list", "evidence": "object", "uncertainty": "list"}
+}

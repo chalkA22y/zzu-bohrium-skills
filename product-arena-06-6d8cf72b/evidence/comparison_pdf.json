@@ -1,0 +1,58 @@
+{
+  "case": "pdf-synthetic-demo",
+  "note": "deterministic proxy baseline, NOT the platform base Agent",
+  "baseline": {
+    "case_id": "example-synthetic-001",
+    "status": "success",
+    "field_coverage": 1.0,
+    "fields_present": [
+      "research_question",
+      "data",
+      "methods",
+      "findings",
+      "conclusions",
+      "limitations"
+    ],
+    "distinct_field_ratio": 0.167,
+    "source_headings": 9,
+    "outline_sections": 0,
+    "section_alignment": 0.0,
+    "evidence_items": 0,
+    "figure_table_anchors": 0,
+    "anchor_verified_rate": 0.0,
+    "card_items": 6,
+    "card_item_anchored": 0.0,
+    "traceable_claims": 0.0
+  },
+  "skill": {
+    "case_id": "example-synthetic-001",
+    "status": "success",
+    "field_coverage": 1.0,
+    "fields_present": [
+      "research_question",
+      "data",
+      "methods",
+      "findings",
+      "conclusions",
+      "limitations"
+    ],
+    "distinct_field_ratio": 1.0,
+    "source_headings": 9,
+    "outline_sections": 9,
+    "section_alignment": 1.0,
+    "evidence_items": 20,
+    "figure_table_anchors": 0,
+    "anchor_verified_rate": 1.0,
+    "card_items": 20,
+    "card_item_anchored": 1.0,
+    "traceable_claims": 1.0
+  },
+  "delta": {
+    "field_coverage": 0.0,
+    "distinct_field_ratio": 0.833,
+    "section_alignment": 1.0,
+    "anchor_verified_rate": 1.0,
+    "card_item_anchored": 1.0,
+    "traceable_claims": 1.0
+  }
+}

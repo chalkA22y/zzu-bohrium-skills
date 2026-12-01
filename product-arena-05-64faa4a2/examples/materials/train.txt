@@ -1,0 +1,11 @@
+2026-01-12 09:02:11 INFO starting run id=run7 seed=42
+2026-01-12 09:02:11 INFO config loaded config=config.yaml
+2026-01-12 09:02:12 INFO batch_size=64 note=auto_tuned_by_engine
+2026-01-12 09:02:12 INFO learning_rate=0.0003 optimizer=adamw
+2026-01-12 09:03:40 INFO epoch=1 train_loss=1.842 val_accuracy=0.612
+2026-01-12 09:18:05 INFO epoch=25 train_loss=0.541 val_accuracy=0.871
+2026-01-12 09:35:22 INFO epoch=50 train_loss=0.301 val_accuracy=0.903
+2026-01-12 09:36:01 INFO test_accuracy=0.912 test_macro_f1=0.909
+2026-01-12 09:36:02 INFO baseline=resnet18_from_scratch test_accuracy=0.861
+2026-01-12 09:36:02 WARNING early stopping not triggered; fixed 50 epochs
+2026-01-12 09:36:03 INFO run finished total_time=34m12s

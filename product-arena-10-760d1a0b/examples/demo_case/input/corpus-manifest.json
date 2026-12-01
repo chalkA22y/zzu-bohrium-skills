@@ -1,0 +1,23 @@
+{
+  "notice": "SYNTHETIC DEMO CORPUS. DOIs are placeholders (10.9999/...) and the content is authored only to test the skill. Not real research.",
+  "papers": [
+    {
+      "doi": "10.9999/synthetic.demo.001",
+      "title": "Synthetic study A: graphene oxide membranes with the DesalNet classifier",
+      "authors": ["Demo Author A", "Demo Author B"],
+      "source_hash": "sha256:synthetic-demo-primary",
+      "license": "CC0-1.0 (synthetic demo text)",
+      "file": "primary-material.json",
+      "role": "primary"
+    },
+    {
+      "doi": "10.9999/synthetic.demo.002",
+      "title": "Synthetic study B: carbon nanotube membranes and cross-paper comparison",
+      "authors": ["Demo Author C", "Demo Author D", "Demo Author E"],
+      "source_hash": "sha256:synthetic-demo-secondary",
+      "license": "CC0-1.0 (synthetic demo text)",
+      "file": "secondary-publisher.txt",
+      "role": "secondary"
+    }
+  ]
+}

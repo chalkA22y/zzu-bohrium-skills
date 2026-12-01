@@ -1,0 +1,14 @@
+{
+  "paper_card": {
+    "findings": [
+      {"text": "Anchoring rate rose from 0.31 to 0.82 under the template.", "quote": "The anchored-claim proportion was 0.82 in the intervention group and 0.31 in the control group.", "block_id": "B0005", "confidence": "high"},
+      {"text": "The authors used a quantum telescope to observe notes.", "quote": "The authors used a quantum telescope.", "block_id": "B0005", "confidence": "low"}
+    ],
+    "preconditions": [
+      {"text": "The benefit is bounded by a single discipline and a bundled design.", "quote": "the sample was drawn from a single discipline and a single university, so generalization to other fields is uncertain", "block_id": "B0007", "confidence": "medium"}
+    ]
+  },
+  "section_notes": [
+    {"title": "3 Results", "summary": "Template group covered more fields and had a higher anchored-claim proportion.", "support": ["The anchored-claim proportion was 0.82 in the intervention group and 0.31 in the control group."]}
+  ]
+}

@@ -65,7 +65,7 @@ table.
 ## Efficiency gain (honest)
 
 The deterministic layer runs in ~0.08 s and costs **0** model requests
-(`evidence/06_timing.log`); the baseline loop must keep the whole document in
+(`evidence/06_timing.txt`); the baseline loop must keep the whole document in
 context and re-derive terminology by hand. Each result's `efficiency` block
 records the concrete work the skill does without model help on that case
 (example: 10 locked-term occurrences, 23 protected tokens, 13 segments), so the

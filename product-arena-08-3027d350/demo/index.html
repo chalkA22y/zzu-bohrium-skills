@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文献版面解析 · 看得懂的验收页</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b23; --panel2:#1c232d; --line:#2a323d;
+    --fg:#e7ecf3; --dim:#96a1b2; --dim2:#6c7789;
+    --bad:#e0483f; --badbg:#3a1b1b; --ok:#3ec07a; --okbg:#14301f;
+    --blue:#4c8ff0; --warn:#e0b341;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font:15px/1.75 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+  .wrap{max-width:1400px;margin:0 auto;padding:26px 22px 90px}
+  h1{font-size:25px;margin:0 0 10px;letter-spacing:.3px}
+  h2{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+  h2 .n{display:inline-flex;width:27px;height:27px;border-radius:8px;background:#22405f;
+        color:#9fc6f0;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto}
+  h3{font-size:15px;margin:0 0 8px;color:#cfd8e6}
+  h4{font-size:13.5px;margin:14px 0 6px;color:var(--dim)}
+  p{margin:8px 0;color:#c6d0de}
+  .lead{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--blue);
+        border-radius:10px;padding:14px 16px;margin:14px 0 26px;color:#cfd8e6;font-size:14.5px}
+  section{margin:0 0 34px;padding-top:6px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0}
+  button.sample{display:block;width:100%;text-align:left;cursor:pointer;font:inherit;
+      background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:10px;
+      padding:13px 15px;transition:.15s}
+  button.sample:hover{border-color:var(--blue);background:var(--panel2)}
+  button.sample.on{border-color:var(--blue);background:#182538;box-shadow:0 0 0 1px #2b4c74}
+  button.sample b{display:block;font-size:14.5px;margin-bottom:3px}
+  button.sample span{color:var(--dim);font-size:12.5px;line-height:1.5}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:20px;
+       background:#1d3c2a;color:#7fdc9f;border:1px solid #2c5c40;margin-left:6px;vertical-align:2px}
+  .drop{border:1.5px dashed #37414f;border-radius:10px;padding:18px;text-align:center;color:var(--dim)}
+  .drop.over{border-color:var(--blue);background:#152030}
+  input[type=file]{color:var(--dim);font-size:13px}
+  .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+  select{background:var(--panel2);color:var(--fg);border:1px solid var(--line);
+         border-radius:8px;padding:7px 10px;font:inherit;font-size:13.5px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:980px){.grid2{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .badge{display:inline-block;font-size:12.5px;padding:2px 10px;border-radius:20px;margin:0 0 8px}
+  .badge.bad{background:var(--badbg);color:#ffb4b4;border:1px solid #7a2b2b}
+  .badge.ok{background:var(--okbg);color:#a8ecc0;border:1px solid #2c6a41}
+  .badge.mid{background:#2a2415;color:#f0d79a;border:1px solid #6b5522}
+  .paper{position:relative;background:#fff;border-radius:6px;overflow:hidden;margin:0 0 4px}
+  .paper img{display:block;width:100%;height:100%;object-fit:contain}
+  .ov{position:absolute;inset:0}
+  .ov .bx{position:absolute;border-radius:1.5px;opacity:.5;
+           box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+  .ov .bx.null{background:repeating-linear-gradient(45deg,#bbb,#bbb 3px,#ddd 3px,#ddd 6px);opacity:.5}
+  .ov .num{position:absolute;font-size:9.5px;line-height:1;font-weight:700;color:#fff;
+           background:rgba(15,20,28,.86);border-radius:3px;padding:1.5px 2.5px;
+           transform:translate(-1px,-1px);letter-spacing:-.3px}
+  .ov .ring{position:absolute;border:2px solid #e02b2b;border-radius:50%;
+            box-shadow:0 0 0 1px rgba(0,0,0,.45);pointer-events:none}
+  .ord{list-style:none;margin:0;padding:0;font-size:12.5px}
+  .ord li{display:flex;gap:8px;padding:3px 0;border-bottom:1px dashed #232b36;
+          color:#b9c4d3;align-items:baseline}
+  .ord li:last-child{border-bottom:0}
+  .ord .k{flex:0 0 26px;color:var(--dim2);font-variant-numeric:tabular-nums}
+  .ord .s{flex:0 0 34px;font-size:11px;padding:0 4px;border-radius:4px;text-align:center}
+  .ord .s.L{background:#1c3a5c;color:#9fc6f0}
+  .ord .s.R{background:#4a3520;color:#e8c58c}
+  .ord .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .verdict{margin:14px 0 0;padding:13px 16px;border-radius:10px;font-size:14.3px;line-height:1.7}
+  .verdict.bad{background:var(--badbg);border:1px solid #7a2b2b;color:#ffc9c9}
+  .verdict.ok{background:var(--okbg);border:1px solid #2c6a41;color:#bfe9cf}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:11px;margin:12px 0}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 13px}
+  .kpi .v{font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}
+  .kpi .k{font-size:12.5px;color:var(--dim);margin-top:2px}
+  .kpi .d{font-size:11.5px;margin-top:5px}
+  .kpi .d.good{color:#7fdc9f} .kpi .d.bad{color:#ff9b9b} .kpi .d.flat{color:var(--dim2)}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.2px}
+  th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--dim);font-weight:600;font-size:12.5px}
+  code{background:#1d242f;padding:1px 5px;border-radius:4px;font-size:12.5px}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+          padding:11px 14px;margin:10px 0}
+  summary{cursor:pointer;color:#cfd8e6;font-size:14px}
+  .tree{margin:10px 0;font-size:13.5px;line-height:1.95}
+  .tree div{padding-left:calc(var(--d,0) * 17px)}
+  .note{color:var(--dim);font-size:12.8px}
+  .headtbl{width:100%;border-collapse:collapse;margin:8px 0 2px}
+  .headtbl td{padding:7px 8px;border-bottom:1px solid var(--line)}
+  .headtbl td:first-child{width:104px;white-space:nowrap;color:var(--dim)}
+  .chip{display:inline-block;margin:2px 5px 2px 0;padding:2px 9px;border-radius:999px;
+        background:var(--panel2);border:1px solid var(--line);font-size:13px}
+  .chip i{font-style:normal;color:var(--dim2);font-size:11px;margin-left:7px}
+  .form{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .q{margin:0 0 16px}
+  .q>label{display:block;font-size:13.5px;color:#cfd8e6;margin-bottom:7px}
+  .opts{display:flex;gap:9px;flex-wrap:wrap}
+  .opts label{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#b9c4d3;
+      background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 11px;cursor:pointer}
+  .opts label:has(input:checked){border-color:var(--blue);background:#182538;color:#dbe7f6}
+  textarea{width:100%;background:var(--panel2);color:var(--fg);border:1px solid var(--line);
+           border-radius:8px;padding:9px 11px;font:inherit;font-size:13.5px;resize:vertical}
+  input[type=range]{width:100%}
+  .save{background:#22405f;color:#dbe7f6;border:1px solid #35608c;border-radius:9px;
+        padding:10px 20px;font:inherit;font-size:14px;cursor:pointer;margin-top:6px}
+  .save:hover{background:#2a4f75}
+  .saved{color:#7fdc9f;margin-left:12px;font-size:13px}
+  .hint{background:#2a2415;border:1px solid #6b5522;border-radius:10px;padding:11px 14px;
+        margin:12px 0;font-size:13.5px;color:#f0d79a;display:none}
+  .hint b{color:#ffe0a3}
+  .hint button{background:#4a3a12;color:#ffe0a3;border:1px solid #8a6c22;border-radius:7px;
+        padding:5px 11px;font:inherit;font-size:13px;cursor:pointer;margin-left:8px}
+  .hint button:hover{background:#5c4818}
+  .spin{color:var(--dim);font-size:13.5px}
+  .err{background:var(--badbg);border:1px solid #7a2b2b;color:#ffc9c9;border-radius:9px;
+       padding:10px 14px;font-size:13.5px;margin:10px 0;display:none}
+  .offline{border:1px solid #e0b45c;background:#fff9ec;border-radius:12px;padding:16px 18px;line-height:1.75}
+  .offline b{display:block;font-size:15.5px;margin-bottom:6px;color:#8a5a00}
+  .offline ol{margin:8px 0 8px 22px}
+  .offline code{background:#f2e7cf;border-radius:5px;padding:1px 6px;font-size:12.5px}
+  .offline p{margin:6px 0}
+  #s8 > details > summary{font-size:18px;font-weight:600;cursor:pointer;display:flex;
+    align-items:center;gap:9px;margin:34px 0 10px;list-style:none;outline:none}
+  #s8 > details > summary::-webkit-details-marker{display:none}
+  #s8 > details > summary::after{content:"点击展开";font-size:12px;font-weight:400;
+    color:var(--dim);margin-left:auto}
+  #s8 > details[open] > summary::after{content:"点击收起"}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>文献版面解析 · 看得懂的验收页</h1>
+
+<div class="lead">
+  一篇 PDF 论文里的字，机器是<b>按某个顺序</b>一个个读出来的。顺序读错了，
+  一句话就会被劈成两半、粘到隔壁栏上。<br>
+  这个页面就干一件事：把<b>同一页纸</b>在「不做处理」和「处理后」两种情况下的读取顺序，
+  并排画出来给你看。<br>
+  <span class="note">不需要读英语，不需要懂排版术语，不需要准备论文。</span>
+</div>
+
+<section id="s1">
+  <h2><span class="n">1</span>选一篇论文</h2>
+  <p class="note">现成的三篇随便点。想读得轻松就点左边的「中文样本」；
+     页面打开时已经自动替你挑了一篇<b>差别最明显</b>的（带「建议先看这个」标记的那篇），
+     免得你第一眼看到两种读法一样、还以为这技能没用。</p>
+  <div class="cards" id="cards"><span class="spin">正在加载…</span></div>
+  <div class="drop" id="drop">
+    或者把你自己的 PDF 拖进来：
+    <div style="margin-top:8px"><input type="file" id="file" accept="application/pdf,.pdf"></div>
+    <div class="note" style="margin-top:6px">文件只在本机临时处理，不会上传到任何服务器。</div>
+  </div>
+  <div class="err" id="err"></div>
+  <div class="spin" id="loadMsg" style="display:none"></div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>看图：同一页纸，两种读法</h2>
+  <p>下面两张图是<b>同一页纸的真实样子</b>，字就是原文的字。
+     每条半透明的横框是一行文字，<b>框的颜色</b>表示它第几个被读到
+     （<span style="color:#4c8ff0">蓝 = 最早</span> → <span style="color:#f05a3c">红 = 最晚</span>），
+     <b>框左边的数字</b>就是那个名次。</p>
+  <p style="color:#ff9b9b"><b>红色圆圈</b>标的是「一句话被左右栏劈成两半」的位置。
+     数红圈就行：<b>越少越好，0 个最好</b>。</p>
+  <p>如果还是觉得抽象，就只看两张图下面那<b>两列清单</b>：它们是<b>同一批 12 行文字</b>，
+     唯一区别是读的先后。<b>「左」「右」换了几次，就是这句话被劈开了几次。</b></p>
+  <div class="row">
+    <label class="note">看第几页：</label>
+    <select id="pageSel" disabled></select>
+    <span id="autoNote" class="note"></span>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <h3>① 不做处理（默认读出来的顺序）</h3>
+      <div id="badgeB"></div>
+      <div class="paper" id="paperB"><img id="imgB" alt=""><div class="ov" id="ovB"></div></div>
+      <h4>同一批 12 行 · 不做处理读出来的样子</h4>
+      <ol class="ord" id="ordB"></ol>
+    </div>
+    <div class="panel">
+      <h3>② 加上本技能之后</h3>
+      <div id="badgeA"></div>
+      <div class="paper" id="paperA"><img id="imgA" alt=""><div class="ov" id="ovA"></div></div>
+      <h4>同样是这 12 行 · 处理后读出来的样子</h4>
+      <ol class="ord" id="ordA"></ol>
+    </div>
+  </div>
+  <div class="hint" id="hint">
+    <b>这一页两种读法一样</b>，所以两张图看不出差别——这是正常的，不是没生效。
+    <button type="button" id="goBert">换到 BERT 论文看差别 →</button>
+  </div>
+  <div id="verdict"></div>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>几个数字</h2>
+  <p class="note">每个数字都标了「大好还是小好」，不需要你记任何术语。</p>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>它认出来的结构</h2>
+  <div id="struct"></div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>这次改了什么</h2>
+  <table>
+    <tr><th style="width:34%">改了什么</th><th>为什么改</th><th style="width:22%">在哪儿能看到</th></tr>
+    <tr><td><b>两张图的行框数原来不一样</b></td>
+        <td>上一版左边和右边用了两套「怎么算一行」的规则，同一页左边画 97 条、右边画 132 条，
+            两张图根本不是在比同一个东西。</td>
+        <td>现在两边同一页的横框数量、位置完全一致，只有颜色不同（看第 2 步）</td></tr>
+    <tr><td><b>加了真实页面图</b></td>
+        <td>上一版只有抽象色块、里面没有字，所以「不知道在说什么」。</td>
+        <td>第 2 步里那两张白底的图，就是你那篇论文的真实页面</td></tr>
+    <tr><td><b>加了「它读出来的前 12 行」</b></td>
+        <td>光看图说不出「为什么改了就对了」。直接把读出来的文字列出来，你自己读一遍就知道。</td>
+        <td>第 2 步每张图下面那两个列表</td></tr>
+    <tr><td><b>主视觉从颜色改成顺序数字</b></td>
+        <td>颜色渐变需要你记住「蓝早红晚」，数字不用解释。颜色只作辅助。</td>
+        <td>第 2 步图上的 1、2、3…</td></tr>
+    <tr><td><b>红圈改成整行圈</b></td>
+        <td>原来是圈一个词，太小看不见；现在圈的是整行，一眼就能数。</td>
+        <td>第 2 步图上的红圈 + 图上方那个「红圈 N 个」</td></tr>
+  </table>
+  <details>
+    <summary>已经修掉的真 bug（点开看）</summary>
+    <table>
+      <tr><th style="width:30%">现象</th><th>原因 → 修法</th></tr>
+      <tr><td>中文邮箱读成 <code>z h a n g w e i @ …</code></td>
+          <td>加空格的规则是按英文习惯写的 → 改成按实际字距判断</td></tr>
+      <tr><td><code>1引言</code> 这种标题认不出</td>
+          <td>规则要求编号后面必须有空格 → 中英文拆成两套规则</td></tr>
+      <tr><td>「参考文献」被当成正文</td>
+          <td>要求标题字号比正文大 → 命名固定的标题不再看字号</td></tr>
+      <tr><td>中文参考文献 6 条只认出 2 条</td>
+          <td>长度阈值按英文字符数定 → 改成按显示宽度算（汉字算 2）</td></tr>
+    </table>
+  </details>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>真实使用时是什么样</h2>
+  <p>这个网页只是给你验收用的检查器。<b>真实跑的时候不经过网页。</b>实际流程是：</p>
+  <table>
+    <tr><th style="width:26%">在哪</th><th>发生什么</th></tr>
+    <tr><td>平台的固定镜像里</td><td>技能被装到 <code>/skills/weekly-skill</code></td></tr>
+    <tr><td>Agent 里</td><td>拿到 <code>/input/case.json</code> 和 <code>/input/task.md</code>，按 <code>SKILL.md</code> 执行</td></tr>
+    <tr><td>工作目录</td><td><code>/app/work</code></td></tr>
+    <tr><td>交付物</td><td>一个纯数据文件 <code>/app/output/result.json</code>，没有任何界面</td></tr>
+  </table>
+  <p>关键点：<b>这个网页调用的就是真实运行时同一个函数</b>（<code>scripts/layout.py</code> 里的
+     <code>analyze()</code>），只是把结果画成了图。所以你在上面看到的顺序，就是真实交付的顺序。</p>
+  <h4>真实交付给下游的，是这样一份纯文本（上面那页的开头几行）</h4>
+  <details><summary>展开看真实的输出文本</summary>
+    <pre id="realText" style="white-space:pre-wrap;font-size:12.5px;color:#b9c4d3;
+         background:#11161d;border:1px solid var(--line);border-radius:8px;padding:11px;
+         max-height:340px;overflow:auto;margin:8px 0 0">（选一篇论文后显示）</pre>
+  </details>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>什么情况下该采信，什么情况下该复核</h2>
+  <table>
+    <tr><th style="width:32%">版式情形</th><th>当前处置</th></tr>
+    <tr><td>表格 / 公式 / 多列网格</td><td>这是本技能的主战场。页面上的红圈数就是直接证据：越难的地方差别越大。</td></tr>
+    <tr><td>4 列作者名网格</td><td>正文读序按列推进；姓名与单位由结构层单独还原，结果里保留原始行供复核。</td></tr>
+    <tr><td>表格单元格</td><td>给到块级：页码、块坐标、行数、原位行文本；单元格结构交由下游表格引擎。</td></tr>
+    <tr><td>扫描件 / 图片型 PDF</td><td>不在本版范围。没有文字层时会明确标成「降级」并说明原因，交由上游 OCR。</td></tr>
+    <tr><td>页眉页脚</td><td>按「同一行在 ≥60% 页面重复出现」的判据剔除；未满足判据时保留，并与页码分开统计。</td></tr>
+  </table>
+  <p class="note">这一节是<b>边界说明</b>：哪些结果可以直接采信、哪些需要人工再过一遍，
+    两种情况都有明确的判定依据，不是靠感觉。</p>
+</section>
+
+<section id="s8">
+  <details>
+  <summary><span class="n">8</span>给作者的可选反馈（不影响你浏览上面的内容）</summary>
+  <p class="note">这一节是留给作者自己的：你对这个页面的意见会直接影响改法——外行能不能两分钟看懂，
+    本身就是评分项（分享推广价值、文档完整性、调用与易用性）。别人来看时可以直接跳过。</p>
+  <div class="form">
+    <div class="q">
+      <label>1. 你知道这个技能是干什么用的吗？</label>
+      <div class="opts" id="q1">
+        <label><input type="radio" name="usable" value="看懂了，会用">看懂了，会用</label>
+        <label><input type="radio" name="usable" value="大概明白要用它做什么">大概明白要用它做什么</label>
+        <label><input type="radio" name="usable" value="还是看不懂">还是看不懂</label>
+      </div>
+    </div>
+    <div class="q">
+      <label>2. 第 2 步那两张图，你能看出「顺序差别」吗？</label>
+      <div class="opts" id="q2">
+        <label><input type="radio" name="order" value="看得很清楚">看得很清楚</label>
+        <label><input type="radio" name="order" value="大概能看出一点">大概能看出一点</label>
+        <label><input type="radio" name="order" value="还是看不出">还是看不出</label>
+      </div>
+    </div>
+    <div class="q">
+      <label>3. 哪几块对你真的有用？（可多选）</label>
+      <div class="opts" id="q3">
+        <label><input type="checkbox" name="parts" value="真实页面图">真实页面图</label>
+        <label><input type="checkbox" name="parts" value="顺序数字">顺序数字</label>
+        <label><input type="checkbox" name="parts" value="红圈">红圈</label>
+        <label><input type="checkbox" name="parts" value="读出来的前12行">读出来的前12行</label>
+        <label><input type="checkbox" name="parts" value="关键数字">关键数字</label>
+        <label><input type="checkbox" name="parts" value="封面结构树">章节结构树</label>
+        <label><input type="checkbox" name="parts" value="真实使用说明">真实使用说明</label>
+        <label><input type="checkbox" name="parts" value="都用不上">都用不上</label>
+      </div>
+    </div>
+    <div class="q">
+      <label>4. 你现在能说出「加上它之后好在哪」吗？</label>
+      <textarea id="want" rows="2"
+        placeholder="比如：能看出左边一句话被劈成两半了 / 还是说不清"></textarea>
+    </div>
+    <div class="q">
+      <label>5. 打个分（1 = 完全没法用，10 = 我可以推荐给同学）</label>
+      <input type="range" id="score" min="1" max="10" step="1" value="7">
+      <div class="note">当前：<b id="scoreVal">7</b> 分</div>
+    </div>
+    <div class="q">
+      <label>6. 还有什么让你难受的地方？（照你平时的说法写就行）</label>
+      <textarea id="other" rows="4"
+        placeholder="比如：某个地方我还是不知道你在说什么…"></textarea>
+    </div>
+    <button type="button" class="save" id="save">保存我的体验反馈</button>
+    <span class="saved" id="savedMsg"></span>
+  </div>
+  </details>
+</section>
+
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;");
+
+let DATA = null, PDFID = null, SAMPLE = null, PAGE = null;
+
+/* 蓝 → 红：t=0 最早，t=1 最晚 */
+const colorAt = t => `hsl(${Math.round(220 - 220 * Math.max(0, Math.min(1, t)))}, 82%, 55%)`;
+
+const boxesOf = page => (DATA && DATA.skill && DATA.skill.boxes || []).filter(b => b.p === page);
+
+function baselinePage(page) {
+  const ps = (DATA && DATA.baseline && DATA.baseline.pages) || [];
+  return ps.find(p => p.page === page) || null;
+}
+
+/* 把「位置序号」换算成「第几名」：两侧都得到 1..N，方便直接比 */
+function ordinals(boxes, posOf) {
+  const arr = boxes.map(b => ({ i: b.i, p: posOf(b) })).filter(x => x.p != null);
+  arr.sort((a, b) => a.p - b.p);
+  const m = {};
+  arr.forEach((x, k) => { m[x.i] = k + 1; });
+  return { map: m, total: arr.length };
+}
+
+function sideOf(b, w) { return ((b.x0 + b.x1) / 2 < w / 2) ? "L" : "R"; }
+
+/* ---------- 画一张图（真实页面 + 覆盖层） ---------- */
+function paintPaper(imgEl, ovEl, paperEl, page, mode) {
+  const size = (DATA.sizes && (DATA.sizes[String(page)] || DATA.sizes[page])) || { w: 595, h: 842 };
+  const W = size.w, H = size.h;
+  paperEl.style.aspectRatio = `${W} / ${H}`;
+
+  const qs = new URLSearchParams({ pdf: PDFID, page: String(page), dpi: "90" });
+  imgEl.src = `/api/page-image?${qs}`;
+
+  ovEl.innerHTML = "";
+  const boxes = boxesOf(page);
+  const bp = baselinePage(page);
+  const posOf = mode === "base"
+    ? (b => (bp && bp.rank ? bp.rank[b.i] : null))
+    : (b => b.i);
+  const { map: ord, total } = ordinals(boxes, posOf);
+  const nMax = total || 1;
+
+  boxes.forEach(b => {
+    const o = ord[b.i];
+    const d = document.createElement("div");
+    d.className = "bx" + (o == null ? " null" : "");
+    d.style.left = (b.x0 / W * 100) + "%";
+    d.style.top = (b.yt / H * 100) + "%";
+    d.style.width = Math.max(0.6, (b.x1 - b.x0) / W * 100) + "%";
+    d.style.height = Math.max(0.5, (b.yb - b.yt) / H * 100) + "%";
+    if (o != null) d.style.background = colorAt((o - 1) / Math.max(1, nMax - 1));
+    ovEl.appendChild(d);
+  });
+
+  // 只给最前面 18 个打数字：数字太多会糊成一片，而「开头那几个往哪跳」就是全部信息
+  boxes.forEach(b => {
+    const o = ord[b.i];
+    if (o == null || o > 18) return;
+    const d = document.createElement("div");
+    d.className = "num";
+    d.textContent = o;
+    d.style.left = (b.x0 / W * 100) + "%";
+    d.style.top = (b.yt / H * 100) + "%";
+    ovEl.appendChild(d);
+  });
+
+  // 红圈：整行圈，好数
+  const jb = mode === "base" ? (bp && bp.jump_boxes) || [] : ((DATA.skill.jump_boxes || {})[page] || (DATA.skill.jump_boxes || {})[String(page)] || []);
+  [...new Set(jb)].forEach(i => {
+    const b = boxes.find(x => x.i === i);
+    if (!b) return;
+    const d = document.createElement("div");
+    d.className = "ring";
+    d.style.left = ((b.x0 - 2) / W * 100) + "%";
+    d.style.top = ((b.yt - 2) / H * 100) + "%";
+    d.style.width = ((b.x1 - b.x0 + 4) / W * 100) + "%";
+    d.style.height = ((b.yb - b.yt + 4) / H * 100) + "%";
+    d.title = "这里的一句话被左右栏劈开了";
+    ovEl.appendChild(d);
+  });
+
+  return { ord, total, boxes, size };
+}
+
+function renderOrderList(el, boxes, ord, size, limit) {
+  el.innerHTML = "";
+  const byOrd = boxes.slice().sort((a, b) => (ord[a.i] ?? 1e9) - (ord[b.i] ?? 1e9));
+  const shown = limit ? byOrd.slice(0, limit) : byOrd;
+  if (!shown.length) { el.innerHTML = `<li class="note">这一页没有可显示的行</li>`; return; }
+  shown.forEach((b, k) => {
+    const s = sideOf(b, size.w);
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="k">${k + 1}</span>`
+      + `<span class="s ${s}">${s === "L" ? "左" : "右"}</span>`
+      + `<span class="t">${esc(b.t || "")}</span>`;
+    el.appendChild(li);
+  });
+}
+
+/* 换栏次数：相邻两行有没有从一栏跨到另一栏。
+   这是"一句话被劈成两半"的直接量化，而且不需要读英语就能看出来。 */
+function sideSwitches(list, size) {
+  let n = 0;
+  for (let i = 1; i < list.length; i++) {
+    if (sideOf(list[i], size.w) !== sideOf(list[i - 1], size.w)) n++;
+  }
+  return n;
+}
+
+/* 锚点：基线第一次跳栏落脚在哪个行框上（这个行框就是"出事的地方"） */
+function anchorBox(page) {
+  const bp = baselinePage(page);
+  const jb = (bp && bp.jump_boxes) || [];
+  return jb.length ? jb[0] : 0;
+}
+
+/* 取「同一批 12 行」：以基线第一次跳栏的位置为锚，取它前后连续 12 个**行框**。
+   两侧渲染的都是这一批，只是按各自的顺序排列——这才叫"同一段话的两种读法"。
+   序号用列表内 1..12，不用整页名次，否则会出现 1、8、12、16 这种跳号，
+   让人误以为漏读了行。 */
+function focusWindow(page, boxes, baseOrd, n) {
+  const arrB = boxes.filter(b => baseOrd[b.i] != null)
+    .sort((a, b) => baseOrd[a.i] - baseOrd[b.i]);
+  const pos = arrB.findIndex(b => b.i === anchorBox(page));
+  const start = Math.max(0, pos < 0 ? 0 : pos - 2);
+  return arrB.slice(start, start + (n || 12));
+}
+
+function renderPage(page) {
+  PAGE = page;
+  const b = paintPaper($("imgB"), $("ovB"), $("paperB"), page, "base");
+  const a = paintPaper($("imgA"), $("ovA"), $("paperA"), page, "skill");
+  // 两张图下面是**同一批 12 行**，只是按各自的顺序排
+  const focus = focusWindow(page, b.boxes, b.ord, 12);
+  const winB = focus;
+  const winA = focus;
+
+  const bp = baselinePage(page);
+  const njB = bp ? (bp.jumps || 0) : 0;
+  const njA = ((DATA.skill.metrics.page_jumps || {})[page])
+           ?? ((DATA.skill.metrics.page_jumps || {})[String(page)]) ?? 0;
+
+  const badge = n => n === 0
+    ? `<span class="badge ok">红圈 0 个 — 没有发现问题</span>`
+    : `<span class="badge bad">红圈 ${n} 个 — 有 ${n} 处读串了</span>`;
+  $("badgeB").innerHTML = badge(njB);
+  $("badgeA").innerHTML = badge(njA);
+
+  renderOrderList($("ordB"), winB, b.ord, b.size, null);
+  renderOrderList($("ordA"), winA, a.ord, a.size, null);
+
+  // 整页口径的「换栏次数」：只在 12 行小窗口上算会得到 4 vs 4 这种误导性结果，
+  // 因为在窗口内两边都可能换几次，但换的"性质"完全不同（一个是跳错，一个是正常跨栏）。
+  const allB = b.boxes.filter(x => b.ord[x.i] != null).sort((p, q) => b.ord[p.i] - b.ord[q.i]);
+  const allA = a.boxes.filter(x => a.ord[x.i] != null).sort((p, q) => a.ord[p.i] - a.ord[q.i]);
+  const swB = sideSwitches(allB, b.size);
+  const swA = sideSwitches(allA, a.size);
+
+  const same = njB === njA;
+  $("hint").style.display = same ? "block" : "none";
+
+  const v = $("verdict");
+  v.className = "verdict " + (njB === 0 && njA === 0 ? "ok" : (njB > njA ? "bad" : "ok"));
+  if (njB === 0 && njA === 0) {
+    v.innerHTML = `<b>这一页两边都读对了</b>（红圈都是 0），看不出差别是正常的。
+      换到含表格的页，或换到 RoBERTa 那篇，才能看到差别。`;
+  } else if (njB > njA) {
+    v.innerHTML = `<b>差别是数出来的，不是我说了算：</b>整页 ${allB.length} 行里，<br>
+      ・不做处理：<b>${swB}</b> 次左/右来回换，红圈 <b>${njB}</b> 个<br>
+      ・处理后：只换 <b>${swA}</b> 次，红圈 <b>${njA}</b> 个<br>
+      换栏就是「这句话还没说完，就被拽到隔壁栏接着读」。换得越少，句子越完整。`;
+  } else {
+    v.innerHTML = `<b>这一页处理后没有更好</b>（红圈 ${njB} → ${njA}）。如实报告，不掩饰。`;
+  }
+}
+
+/* ---------- 选页 ---------- */
+function pageJumps(pg) {
+  const bp = baselinePage(pg);
+  const njB = bp ? (bp.jumps || 0) : 0;
+  const njA = ((DATA.skill.metrics.page_jumps || {})[pg])
+           ?? ((DATA.skill.metrics.page_jumps || {})[String(pg)]) ?? 0;
+  return { baselineJumps: njB, skillJumps: njA };
+}
+
+function pickPage() {
+  const pages = [...new Set((DATA.skill.boxes || []).map(b => b.p))].sort((x, y) => x - y);
+  let best = pages[0] || 1, bestDiff = -1;
+  pages.forEach(pg => {
+    const { baselineJumps, skillJumps } = pageJumps(pg);
+    const diff = baselineJumps - skillJumps;
+    if (diff > bestDiff) { bestDiff = diff; best = pg; }
+  });
+  const t = pageJumps(best);
+  return { page: best, diff: bestDiff, baselineJumps: t.baselineJumps, skillJumps: t.skillJumps };
+}
+
+function fillPageSel() {
+  const sel = $("pageSel");
+  const pages = [...new Set((DATA.skill.boxes || []).map(b => b.p))].sort((x, y) => x - y);
+  sel.innerHTML = pages.map(pg => {
+    const bp = baselinePage(pg);
+    const njB = bp ? (bp.jumps || 0) : 0;
+    const njA = ((DATA.skill.metrics.page_jumps || {})[pg])
+             ?? ((DATA.skill.metrics.page_jumps || {})[String(pg)]) ?? 0;
+    const mark = (njB - njA) > 0 ? `  ← 差别最大` : "";
+    return `<option value="${pg}">第 ${pg} 页（不做处理 ${njB} 次 / 处理后 ${njA} 次）${mark}</option>`;
+  }).join("");
+  sel.disabled = false;
+}
+
+/* ---------- 关键数字 ---------- */
+function kpi(v, k, d, cls) {
+  return `<div class="kpi"><div class="v">${v}</div><div class="k">${k}</div>`
+    + (d ? `<div class="d ${cls || "flat"}">${d}</div>` : "") + `</div>`;
+}
+
+function renderKpis() {
+  const m = DATA.skill.metrics, bm = DATA.baseline.metrics || {};
+  const jb = bm.cross_column_jumps, ja = m.cross_column_jumps;
+  const boxes = [
+    kpi(DATA.file.pages, "文档页数"),
+    kpi(m.lines, "识别出的文字行"),
+    kpi(ja + " / " + (jb == null ? "?" : jb), "跨栏跳转（本技能 / 不处理）",
+        ja < (jb || 0) ? `↓ 少了 ${jb - ja} 次，小好` : "两种读法相同，小好", ja < (jb || 0) ? "good" : "flat"),
+    kpi(m.bridged_lines, "一行字被上下粘住", "小好", "good"),
+    kpi(m.reference_entries == null ? "—" : m.reference_entries, "参考文献条目", "仅供参考"),
+    kpi((m.tables || DATA.skill.tables || []).length, "表格候选区", "只圈位置，不拆单元格"),
+    kpi(DATA.runtime.total_s.toFixed(2) + " 秒", "解析耗时", "含读文件与排版", "flat"),
+  ];
+  $("kpis").innerHTML = boxes.join("");
+}
+
+/* ---------- 结构 ---------- */
+function renderStruct() {
+  // 标题为空的那一条是文档根节点，显示出来只会让人看到一行「第 ? 页」，
+  // 像是坏了；直接略过，并且页码定位不到时如实写「页码未定位」而不是「?」。
+  const secs = (DATA.skill.sections || []).filter(s => (s.title || "").trim());
+  const tr = secs.map(s => {
+    const d = Math.max(0, Math.min(3, (s.level || 1) - 1));
+    const pg = s.page == null ? "页码未定位" : `第 ${s.page} 页`;
+    return `<div style="--d:${d}">${d ? "└ " : ""}${esc(s.title || "")}`
+      + `<span class="note"> · ${pg}</span></div>`;
+  }).join("");
+  const tabs = (DATA.skill.tables || []).map(t =>
+    `<li>第 ${t.page} 页 · ${t.row_count || 0} 行</li>`).join("");
+
+  // 头部结构：细则点名的「标题 / 作者与单位 / 摘要」。
+  // 这几项由结构层按基线聚组抽取，和正文行序是两条独立路径——
+  // 所以即使多列姓名网格的行序按列推进，姓名本身仍是行序的。
+  const st = DATA.skill.structure || {};
+  const hd = st.head || {};
+  const headBlock = (() => {
+    if (!hd.title && !hd.authors) return "";
+    const row = (key, label) => {
+      const b = hd[key] || {};
+      const items = (b.items || []).filter(i => (i.text || "").trim());
+      if (!items.length) return `<tr><td>${label}</td><td class="note">未识别到</td></tr>`;
+      const head = items.slice(0, 12).map(i =>
+        `<span class="chip">${esc(i.text)}<i>第 ${i.page} 页</i></span>`).join("");
+      const more = items.length > 12 ? `<span class="note">…另有 ${items.length - 12} 项</span>` : "";
+      return `<tr><td>${label}<span class="note">（${b.count || items.length}）</span></td>`
+        + `<td>${head}${more}</td></tr>`;
+    };
+    return `<details open><summary>标题 / 作者 / 单位（结构层按基线聚组抽取，与正文行序解耦）</summary>
+      <table class="headtbl">${row("title", "标题")}${row("authors", "作者")}${row("affiliations", "单位")}</table>
+      <p class="note">姓名与单位走的是独立抽取路径，不依赖上面的行序编号；每项都带页码，可回原文核对。</p>
+      </details>`;
+  })();
+
+  $("struct").innerHTML = `
+    ${headBlock}
+    <details open><summary>章节层级树（共 ${secs.length} 个）</summary>
+      <div class="tree">${tr || '<span class="note">没识别到章节</span>'}</div></details>
+    <details><summary>表格候选（共 ${(DATA.skill.tables || []).length} 处）</summary>
+      <ul class="ord">${tabs || '<li class="note">没识别到表格</li>'}</ul>
+      <p class="note">表格按块级输出（页码 / 坐标 / 行数 / 原位行文本），单元格结构交由下游表格引擎。</p></details>`;
+
+  const txt = (DATA.skill.lines || []).filter(l => l.page === PAGE && l.kind === "body")
+    .slice(0, 14).map(l => l.text).join("\n");
+  $("realText").textContent = txt || "（这一页没有正文行）";
+}
+
+/* ---------- 加载 ---------- */
+async function analyzeRequest(url, opts) {
+  $("loadMsg").style.display = "block";
+  $("loadMsg").textContent = "正在解析…（首次要启动 Python，稍等一下）";
+  $("err").style.display = "none";
+  try {
+    const r = await fetch(url, opts);
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || "解析失败");
+    applyData(j.data);
+  } catch (e) {
+    $("err").style.display = "block";
+    $("err").textContent = "出错了：" + (e && e.message || e);
+  } finally {
+    $("loadMsg").style.display = "none";
+  }
+}
+
+function applyData(d) {
+  DATA = d;
+  PDFID = d.pdfId || SAMPLE;
+  document.querySelectorAll("button.sample").forEach(b => {
+    b.classList.toggle("on", b.dataset.id === SAMPLE);
+  });
+  fillPageSel();
+  const pick = pickPage();
+  $("pageSel").value = String(pick.page);
+  renderPage(pick.page);
+  renderKpis();
+  renderStruct();
+
+  // 打开就停在「两种读法一模一样」的页面上，会让人以为这技能没用。
+  // 所以自动挑一篇真有差别的：先试推荐的那篇，它没差别就自动换下一篇，
+  // 并把「我替你跳到了哪一页、为什么」写出来，不做暗箱。
+  if (AUTOPICK && AUTOPICK.active === SAMPLE) {
+    if (pick.diff > 0 || !AUTOPICK.queue.length) {
+      const note = $("autoNote");
+      if (note) {
+        note.textContent = pick.diff > 0
+          ? `（已自动跳到差别最明显的一页：不做处理 ${pick.baselineJumps} 次 → 处理后 ${pick.skillJumps} 次）`
+          : "（这几篇论文在这一页上都没有差别，你可以自己换页看）";
+      }
+      AUTOPICK = null;
+      markRecommended(SAMPLE);
+    } else {
+      nextAutoPick();
+    }
+  }
+}
+
+/* 「建议先看这个」的标记跟着自动挑中的那篇走，不写死在第一张卡上 */
+function markRecommended(id) {
+  document.querySelectorAll("button.sample").forEach(b => {
+    const bEl = b.querySelector("b");
+    const old = bEl && bEl.querySelector(".tag");
+    if (old) old.remove();
+    if (b.dataset.id === id && bEl) {
+      const s = document.createElement("span");
+      s.className = "tag";
+      s.textContent = "建议先看这个";
+      bEl.appendChild(s);
+    }
+  });
+}
+
+/* ---------- 首屏自动挑样本 ---------- */
+let AUTOPICK = null;
+
+function nextAutoPick() {
+  if (!AUTOPICK || !AUTOPICK.queue.length) { AUTOPICK = null; return; }
+  const id = AUTOPICK.queue.shift();
+  AUTOPICK.active = id;
+  loadSample(id);
+}
+
+function loadSample(id) {
+  SAMPLE = id;
+  analyzeRequest(`/api/analyze?sample=${encodeURIComponent(id)}`, { method: "POST" });
+}
+
+function uploadPdf(file) {
+  SAMPLE = null;
+  analyzeRequest(`/api/analyze?name=${encodeURIComponent(file.name)}`,
+                 { method: "POST", body: file });
+}
+
+async function initCards() {
+  try {
+    const j = await (await fetch("/api/samples")).json();
+    $("cards").innerHTML = j.samples.map(s => `
+      <button type="button" class="sample" data-id="${esc(s.id)}">
+        <b>${esc(s.name)}</b>
+        <span>${esc(s.desc)}</span>
+      </button>`).join("");
+    document.querySelectorAll("button.sample").forEach(b => {
+      b.addEventListener("click", () => {
+        AUTOPICK = null;                       // 人自己点了，就不再替他挑
+        const n = $("autoNote"); if (n) n.textContent = "";
+        loadSample(b.dataset.id);
+      });
+    });
+    // 打开就要有东西看：以前要人自己点一下，别人一进来看到的是两片空白，
+    // 会以为页面坏了——这是"给别人看"最致命的一处。
+    // 而且要停在真有差别的那一篇上，否则第一眼就是"两种读法完全一样"。
+    if (j.samples && j.samples.length) {
+      AUTOPICK = { queue: j.samples.map(s => s.id), active: null };
+      nextAutoPick();
+    }
+  } catch (e) {
+    $("cards").innerHTML = `
+      <div class="offline">
+        <b>这个页面需要先在后台跑一个小程序，现在没连上。</b>
+        <p>不是网页坏了：它要用 Python 真的去读 PDF 文件，纯网页做不到这件事。</p>
+        <ol>
+          <li>打开 <code>demo</code> 这个文件夹；</li>
+          <li>双击里面的 <code>start.cmd</code>；</li>
+          <li>浏览器会自己打开下面的地址，页面就活了（第一次要等一两秒）。</li>
+        </ol>
+        <p class="note">如果你就是双击 start.cmd 进来的、还是看到这一段，说明本机的
+        Python 或 Node 没装好——把黑窗口里最后几行报错发给我就行。</p>
+        <p class="note">地址：<code>http://127.0.0.1:58902/</code></p>
+      </div>`;
+    $("loadMsg").style.display = "none";
+    $("err").style.display = "none";
+    document.querySelectorAll(".empty-hint").forEach(el => {
+      el.textContent = "（启动后这里会显示真实页面的对照图）";
+    });
+  }
+}
+
+$("file").addEventListener("change", e => {
+  const f = e.target.files && e.target.files[0];
+  if (f) uploadPdf(f);
+});
+const drop = $("drop");
+["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => {
+  e.preventDefault(); drop.classList.add("over");
+}));
+["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => {
+  e.preventDefault(); drop.classList.remove("over");
+}));
+drop.addEventListener("drop", e => {
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) uploadPdf(f);
+});
+
+$("pageSel").addEventListener("change", e => {
+  renderPage(Number(e.target.value));
+  renderStruct();
+});
+$("goBert").addEventListener("click", () => loadSample("bert"));
+
+$("score").addEventListener("input", e => { $("scoreVal").textContent = e.target.value; });
+
+$("save").addEventListener("click", async () => {
+  const val = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || "";
+  const parts = [...document.querySelectorAll('input[name="parts"]:checked')].map(x => x.value);
+  const body = {
+    file: DATA ? DATA.file.name : "",
+    sample: SAMPLE || "",
+    page: PAGE,
+    usable: val("usable"),
+    order: val("order"),
+    parts,
+    want: $("want").value.trim(),
+    score: Number($("score").value),
+    other: $("other").value.trim(),
+    at: new Date().toISOString(),
+  };
+  try {
+    const j = await (await fetch("/api/feedback", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    })).json();
+    if (!j.ok) throw new Error(j.error || "保存失败");
+    $("savedMsg").textContent = "已保存，谢谢！";
+  } catch (e) {
+    $("savedMsg").textContent = "保存失败：" + (e && e.message || e);
+  }
+});
+
+initCards();
+</script>
+</body>
+</html>

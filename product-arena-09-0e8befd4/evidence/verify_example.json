@@ -1,0 +1,31 @@
+{
+  "case_id": "example-1809.06532",
+  "canonical_text_present": true,
+  "declared_text_sha256": "79fd34be524d2571cc7eedb6d4d76342b514be3ce7a223a9be79f858d9520501",
+  "computed_text_sha256": "79fd34be524d2571cc7eedb6d4d76342b514be3ce7a223a9be79f858d9520501",
+  "text_hash_match": true,
+  "source_reproduced": true,
+  "source_sha256_match": true,
+  "material": "examples/input/paper.pdf",
+  "assertions": 124,
+  "quote_found": 124,
+  "offset_match": 124,
+  "page_match": 124,
+  "failures": [],
+  "support": {
+    "checked_assertions": 124,
+    "subject_in_context": 118,
+    "object_in_context": 123,
+    "relation_consistent": 124,
+    "subject_checks": 118,
+    "object_checks": 123,
+    "relation_checks": 124,
+    "warnings": [],
+    "verdict": "pass"
+  },
+  "source_extractor": "pypdf",
+  "all_quotes_found": true,
+  "all_offsets_match": true,
+  "all_pages_match": true,
+  "verdict": "pass"
+}

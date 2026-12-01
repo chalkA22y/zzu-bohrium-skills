@@ -1,0 +1,24 @@
+# Runtime declaration for lit-kg-evidence.
+# The pipeline uses only the Python standard library.
+runtime:
+  language: python
+  minimum_version: "3.8"
+  tested_version: "3.10.6"
+  dependencies: []          # no pip packages required
+  network: false
+  model_requests: 0
+  entry_point: src/reproduce.py
+  bundled_resources:
+    - scripts/
+    - references/
+    - examples/
+  optional_system_tools:
+    - name: pdftotext
+      required: false
+      used_for: "best-effort PDF text extraction; absent -> explicit partial status"
+  input_contract:
+    case: /input/case.json
+    materials: "same directory as case.json (JSON / JATS XML / TXT / MD / PDF)"
+  output_contract:
+    result: /app/output/result.json
+    extra_exports: [graph.json, nodes.csv, edges.csv, graph.dot, graph.mmd, graph_report.md]

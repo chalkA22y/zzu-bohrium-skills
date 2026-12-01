@@ -1,0 +1,103 @@
+%0 Journal Article
+%A Jumper, John
+%A Evans, Richard
+%A Pritzel, Alexander
+%T Highly accurate protein structure prediction with AlphaFold
+%J Nature
+%B Nature
+%D 2021
+%V 596
+%N 7873
+%P 583-589
+%R 10.1038/s41586-021-03819-2
+%U https://www.biorxiv.org/content/10.1101/2021.06.14.448402v1
+%X AlphaFold2 reaches near experimental accuracy at CASP14 for protein structure prediction using deep learning.
+%K AlphaFold2
+%K CASP14
+%K protein structure prediction
+%K deep learning
+%K 蛋白质结构预测
+%K 深度学习
+
+%0 Conference Proceedings
+%A He, Kaiming
+%A Zhang, Xiangyu
+%A Ren, Shaoqing
+%A Sun, Jian
+%T Deep residual learning for image recognition
+%J Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition
+%B Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition
+%D 2016
+%P 770-778
+%R 10.1109/cvpr.2016.90
+%X Residual networks ease the training of very deep networks and mitigate gradient vanishing.
+%K residual network
+%K deep learning
+%K image recognition
+%K 残差网络
+%K 梯度消失
+
+%0 Journal Article
+%A Baek, Minkyung
+%A DiMaio, Frank
+%A Anishchenko, Ivan
+%T Accurate prediction of protein structures and interactions using a three-track neural network
+%J Science
+%B Science
+%D 2021
+%V 373
+%N 6557
+%P 871-876
+%R 10.1126/science.abj8754
+%X RoseTTAFold uses a three-track network for fast and accurate protein structure prediction and reaches strong CASP14 performance.
+%K RoseTTAFold
+%K CASP14
+%K protein structure prediction
+%K deep learning
+%K 蛋白质结构预测
+%K 深度学习
+
+%0 Conference Proceedings
+%A Vaswani, Ashish
+%A Shazeer, Noam
+%T Attention is all you need
+%J Advances in Neural Information Processing Systems
+%B Advances in Neural Information Processing Systems
+%D 2017
+%V 30
+%P 5998-6008
+%R 10.5555/3295222.3295349
+%X The Transformer architecture relies entirely on attention mechanisms and removes recurrence.
+%K attention
+%K transformer
+%K 注意力机制
+
+%0 Journal Article
+%T Deep learning for everything
+%J Journal of Unverifiable Results
+%B Journal of Unverifiable Results
+%D 2020
+%R 10.xxxx/fake.2020
+%X This record is deliberately malformed to test metadata verification.
+
+%0 Journal Article
+%A Jumper, John
+%T Protein structure prediction using deep learning: a review
+%J Annual Review of Biochemistry
+%B Annual Review of Biochemistry
+%D 2021
+%V 90
+%P 1-30
+%R 10.1146/annurev-biochem-000000
+%X A review of deep learning methods for protein structure prediction; distinct from the AlphaFold research article.
+%K review
+%K protein structure prediction
+%K deep learning
+
+%0 Web Page
+%A DeepMind
+%A EMBL-EBI
+%T AlphaFold Protein Structure Database
+%D 2022
+%U https://alphafold.ebi.ac.uk/
+%X Public database of AlphaFold protein structure predictions.

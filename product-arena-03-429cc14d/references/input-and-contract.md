@@ -65,5 +65,5 @@ rather than silently omitted.
 
 ## Artifacts written next to result.json
 `manuscript.edited.md`, `references.formatted.md`, `references.bib`,
-`references.ris`, `references.enw`, `report.md`. All are real files derived from
+`references.ris.txt`, `references.enw.txt`, `report.md`. All are real files derived from
 the same run.
