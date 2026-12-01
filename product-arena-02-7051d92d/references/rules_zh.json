@@ -1,0 +1,221 @@
+{
+  "schema": "dsh-academic-polish/rules/v1",
+  "language": "zh",
+  "notes": "Auto-applied Chinese rules. Applied only to paragraphs detected as Chinese (CJK ratio >= 0.25).",
+  "rules": [
+    {
+      "id": "ZH_DUPLICATED_DE",
+      "category": "grammar",
+      "category_zh": "语法",
+      "pattern": "的的",
+      "repl": "的",
+      "reason_zh": "删除重复结构助词\"的的\"。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "ZH_DUPLICATED_LE",
+      "category": "grammar",
+      "category_zh": "语法",
+      "pattern": "了了",
+      "repl": "了",
+      "reason_zh": "删除重复体标记\"了了\"。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "ZH_DUP_PUNCT",
+      "category": "punctuation",
+      "category_zh": "标点",
+      "pattern": "([，。；：、！？])\\1+",
+      "repl": "\\1",
+      "reason_zh": "连续重复的中文标点压缩为一个。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "ZH_ELLIPSIS",
+      "category": "punctuation",
+      "category_zh": "标点",
+      "pattern": "\\.{3,}",
+      "repl": "……",
+      "reason_zh": "中文文本中的英文省略号改为中文省略号。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "ZH_SPACE_AROUND_PUNCT",
+      "category": "punctuation",
+      "category_zh": "标点",
+      "pattern": "\\s+([，。；：、！？）】」])",
+      "repl": "\\1",
+      "reason_zh": "中文标点前不留空格。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "ZH_SPACE_AFTER_PUNCT",
+      "category": "punctuation",
+      "category_zh": "标点",
+      "pattern": "([，。；：、！？])[ \\t]+(?=[\\u4e00-\\u9fff])",
+      "repl": "\\1",
+      "reason_zh": "中文标点后不加空格（统一排版）。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "ZH_ZHONG_SUO_ZHOU_ZHI",
+      "category": "register",
+      "category_zh": "语域",
+      "pattern": "众所周知[，,][ ]*",
+      "repl": "",
+      "reason_zh": "\"众所周知\"属空泛开场，学术文本直接陈述即可。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "ZH_DEGREE_ADVERB_PROPOSAL",
+      "category": "register",
+      "category_zh": "语域/结论强度",
+      "pattern": "(非常|十分|极其|极为|相当|格外|尤为)(?=[\\u4e00-\\u9fff])",
+      "repl": "",
+      "reason_zh": "候选：删除程度副词以收缩评价性表述。该改动会削弱结论强度，属作者判断范围。",
+      "human_action_zh": "确认该处程度副词是否有数据/引用支撑：有依据则保留原强度（引擎默认保留），无依据且作者同意收缩时才可手改；引擎不自动删除。",
+      "risk": "high",
+      "confidence": "medium",
+      "propose_only": true
+    },
+    {
+      "id": "ZH_ABSOLUTIST_SOFTEN",
+      "category": "register",
+      "category_zh": "语域/绝对化",
+      "pattern": "(证明了|证实了)",
+      "repl": "表明",
+      "reason_zh": "候选：把绝对化断言「证明了/证实了」降级为可核验的「表明」。会削弱结论强度、并可能把因果写成相关，属作者判断范围。",
+      "human_action_zh": "确认该断言是否有对照实验或统计检验支撑；无支撑时按审稿意见改写，并同步修改讨论部分的结论措辞。",
+      "risk": "high",
+      "confidence": "medium",
+      "propose_only": true
+    },
+    {
+      "id": "ZH_DAYI",
+      "category": "concision",
+      "category_zh": "冗余",
+      "pattern": "大量的",
+      "repl": "大量",
+      "reason_zh": "删除冗赘的\"的\"。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "ZH_BENWEN_MUDE",
+      "category": "register",
+      "category_zh": "语域",
+      "pattern": "本文的主要(?:目的|目标)是",
+      "repl": "本文旨在",
+      "reason_zh": "\"本文的主要目的是\"冗长，改为\"本文旨在\"，信息不变。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "ZH_JINXING_YANJIU",
+      "category": "concision",
+      "category_zh": "冗余",
+      "pattern": "进行(了)?(?:深入的|系统的|全面的)?(研究|分析|探讨|调查|验证|评估)",
+      "repl": "\\3\\1",
+      "reason_zh": "去除\"进行 + 名词\"的冗余动名词结构，保留原动词与体标记。",
+      "risk": "medium",
+      "confidence": "medium",
+      "enabled": false,
+      "note": "默认关闭：当动词带宾语时（\"对数据进行了分析\"）自动改写会生成不自然的\"对数据分析了\"。该现象改由 style_observations 的\"名词化\"条目报告，交作者判断。"
+    },
+    {
+      "id": "ZH_LATIN_MIXED_VERB",
+      "category": "language",
+      "category_zh": "语言/中英混用",
+      "pattern": "(?<=[\\u4e00-\\u9fff])[ \\t]?(fix|use|test|check|add|run|train|update|show|propose|design|build|implement|evaluate|compare|verify|improve|reduce|increase|report|adopt|apply|deploy|optimize|adjust|set|save|load|compute|measure|remove|replace)(?=[\\u4e00-\\u9fff])",
+      "repl": "{map1}",
+      "repl_map": {
+        "fix": "固定",
+        "use": "使用",
+        "test": "测试",
+        "check": "检查",
+        "add": "添加",
+        "run": "运行",
+        "train": "训练",
+        "update": "更新",
+        "show": "显示",
+        "propose": "提出",
+        "design": "设计",
+        "build": "构建",
+        "implement": "实现",
+        "evaluate": "评估",
+        "compare": "比较",
+        "verify": "验证",
+        "improve": "改进",
+        "reduce": "降低",
+        "increase": "提高",
+        "report": "报告",
+        "adopt": "采用",
+        "apply": "应用",
+        "deploy": "部署",
+        "optimize": "优化",
+        "adjust": "调整",
+        "set": "设置",
+        "save": "保存",
+        "load": "加载",
+        "compute": "计算",
+        "measure": "测量",
+        "remove": "删除",
+        "replace": "替换"
+      },
+      "reason_zh": "中文正文夹用英文动词（中英混用），替换为对应中文动词；括号内的专有名词、缩写、单位与代码片段不受影响（受保护片段一律不动）。",
+      "risk": "low",
+      "confidence": "medium",
+      "note": "两侧必须都是汉字：这样 `python run.py`、`ResNet-50`、`Top-1` 这类代码/专有名词不会被误改；未收录的英文动词不自动改，改由 needs_human_confirmation 列出。"
+    },
+    {
+      "id": "ZH_REDUNDANT_YUANYIN",
+      "category": "concision",
+      "category_zh": "冗余",
+      "pattern": "由于([^。，；！？\\n]{1,30}?)的原因",
+      "repl": "由于\\1",
+      "reason_zh": "\"由于……的原因\"语义重复，删去\"的原因\"，因果关系不变。",
+      "risk": "low",
+      "confidence": "high"
+    },
+    {
+      "id": "ZH_REDUNDANT_ZUOYOU",
+      "category": "concision",
+      "category_zh": "冗余",
+      "pattern": "(大约|约)([^。，；！？\\n]{1,20}?)左右",
+      "repl": "约\\2",
+      "reason_zh": "\"大约……左右\"重复表约数，合并为\"约……\"：数量范围不变，句内仍保留限定词（规则级申报例外，见 edits.guard_relax_applied）。",
+      "risk": "low",
+      "confidence": "high",
+      "guard_relax": {
+        "hedge": "allow_if_nonzero"
+      }
+    },
+    {
+      "id": "ZH_ASCII_QUOTES",
+      "category": "punctuation",
+      "category_zh": "标点",
+      "pattern": "\"([^\"\\n]{1,60})\"",
+      "repl": "“\\1”",
+      "reason_zh": "中文行文中的英文直引号改为中文弯引号。",
+      "risk": "low",
+      "confidence": "medium"
+    },
+    {
+      "id": "ZH_DANSHI_DANSHI",
+      "category": "grammar",
+      "category_zh": "语法",
+      "pattern": "(但是|然而|因此|所以|并且|而且)[，,]\\s*\\1",
+      "repl": "\\1",
+      "reason_zh": "删除重复连词。",
+      "risk": "low",
+      "confidence": "high"
+    }
+  ]
+}
