@@ -1,0 +1,288 @@
+{
+  "case_id": "demo-dl-protein-001",
+  "target_style": "GB/T 7714-2015",
+  "language": "zh",
+  "manuscript": "manuscript.md",
+  "output_contract": [
+    "case_id",
+    "status",
+    "manuscript",
+    "references",
+    "citations",
+    "changes",
+    "uncertainty",
+    "evidence"
+  ],
+  "references": [
+    {
+      "id": "alphafold2021",
+      "type": "article",
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "author": [
+        {
+          "family": "Jumper",
+          "given": "John"
+        },
+        {
+          "family": "Evans",
+          "given": "Richard"
+        },
+        {
+          "family": "Pritzel",
+          "given": "Alexander"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2021
+          ]
+        ]
+      },
+      "container-title": "Nature",
+      "volume": "596",
+      "issue": "7873",
+      "page": "583-589",
+      "DOI": "10.1038/s41586-021-03819-2",
+      "abstract": "AlphaFold2 reaches near experimental accuracy at CASP14 for protein structure prediction using deep learning.",
+      "keyword": [
+        "AlphaFold2",
+        "CASP14",
+        "protein structure prediction",
+        "deep learning",
+        "蛋白质结构预测",
+        "深度学习"
+      ]
+    },
+    {
+      "id": "alphafold_preprint",
+      "type": "article",
+      "title": "Highly accurate protein structure prediction with AlphaFold",
+      "author": [
+        {
+          "family": "Jumper",
+          "given": "J."
+        },
+        {
+          "family": "Evans",
+          "given": "R."
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2021
+          ]
+        ]
+      },
+      "container-title": "bioRxiv",
+      "DOI": "10.1101/2021.06.14.448402",
+      "url": "https://www.biorxiv.org/content/10.1101/2021.06.14.448402v1",
+      "abstract": "Preprint version of the AlphaFold2 protein structure prediction work evaluated at CASP14."
+    },
+    {
+      "id": "he2016resnet",
+      "type": "inproceedings",
+      "title": "Deep residual learning for image recognition",
+      "author": [
+        {
+          "family": "He",
+          "given": "Kaiming"
+        },
+        {
+          "family": "Zhang",
+          "given": "Xiangyu"
+        },
+        {
+          "family": "Ren",
+          "given": "Shaoqing"
+        },
+        {
+          "family": "Sun",
+          "given": "Jian"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2016
+          ]
+        ]
+      },
+      "container-title": "Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition",
+      "page": "770-778",
+      "DOI": "10.1109/CVPR.2016.90",
+      "abstract": "Residual networks ease the training of very deep networks and mitigate gradient vanishing.",
+      "keyword": [
+        "residual network",
+        "deep learning",
+        "image recognition",
+        "残差网络",
+        "梯度消失"
+      ]
+    },
+    {
+      "id": "rosettafold2021",
+      "type": "article",
+      "title": "Accurate prediction of protein structures and interactions using a three-track neural network",
+      "author": [
+        {
+          "family": "Baek",
+          "given": "Minkyung"
+        },
+        {
+          "family": "DiMaio",
+          "given": "Frank"
+        },
+        {
+          "family": "Anishchenko",
+          "given": "Ivan"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2021
+          ]
+        ]
+      },
+      "container-title": "Science",
+      "volume": "373",
+      "issue": "6557",
+      "page": "871-876",
+      "DOI": "10.1126/science.abj8754",
+      "abstract": "RoseTTAFold uses a three-track network for fast and accurate protein structure prediction and reaches strong CASP14 performance.",
+      "keyword": [
+        "RoseTTAFold",
+        "CASP14",
+        "protein structure prediction",
+        "deep learning",
+        "蛋白质结构预测",
+        "深度学习"
+      ]
+    },
+    {
+      "id": "vaswani2017",
+      "type": "inproceedings",
+      "title": "Attention is all you need",
+      "author": [
+        {
+          "family": "Vaswani",
+          "given": "Ashish"
+        },
+        {
+          "family": "Shazeer",
+          "given": "Noam"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2017
+          ]
+        ]
+      },
+      "container-title": "Advances in Neural Information Processing Systems",
+      "volume": "30",
+      "page": "5998-6008",
+      "DOI": "10.5555/3295222.3295349",
+      "abstract": "The Transformer architecture relies entirely on attention mechanisms and removes recurrence.",
+      "keyword": [
+        "attention",
+        "transformer",
+        "注意力机制"
+      ]
+    },
+    {
+      "id": "fake_entry_2020",
+      "type": "article",
+      "title": "Deep learning for everything",
+      "issued": {
+        "date-parts": [
+          [
+            2020
+          ]
+        ]
+      },
+      "container-title": "Journal of Unverifiable Results",
+      "DOI": "10.xxxx/fake.2020",
+      "abstract": "This record is deliberately malformed to test metadata verification."
+    },
+    {
+      "id": "jumper_review_2021",
+      "type": "article",
+      "title": "Protein structure prediction using deep learning: a review",
+      "author": [
+        {
+          "family": "Jumper",
+          "given": "John"
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2021
+          ]
+        ]
+      },
+      "container-title": "Annual Review of Biochemistry",
+      "volume": "90",
+      "page": "1-30",
+      "DOI": "10.1146/annurev-biochem-000000",
+      "abstract": "A review of deep learning methods for protein structure prediction; distinct from the AlphaFold research article.",
+      "keyword": [
+        "review",
+        "protein structure prediction",
+        "deep learning"
+      ]
+    },
+    {
+      "id": "transformer_cn",
+      "type": "article",
+      "title": "注意力机制综述",
+      "title_zh": "Attention is all you need",
+      "author": [
+        {
+          "family": "Vaswani",
+          "given": "A."
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2017
+          ]
+        ]
+      },
+      "container-title": "计算机学报",
+      "keyword": [
+        "注意力机制",
+        " transformer"
+      ]
+    },
+    {
+      "id": "alphafold_db",
+      "type": "web",
+      "title": "AlphaFold Protein Structure Database",
+      "author": [
+        {
+          "family": "DeepMind",
+          "given": ""
+        },
+        {
+          "family": "EMBL-EBI",
+          "given": ""
+        }
+      ],
+      "issued": {
+        "date-parts": [
+          [
+            2022
+          ]
+        ]
+      },
+      "url": "https://alphafold.ebi.ac.uk/",
+      "abstract": "Public database of AlphaFold protein structure predictions."
+    }
+  ]
+}
