@@ -1,0 +1,57 @@
+{
+  "schema": "academic-language-polish/domain-anomalies@1",
+  "notes": "材料自身可疑值的声明式检查。引擎只做三件事：定位、给出可读的疑点说明、生成一条需要作者确认的问题；绝不修改任何数值或单位。检查项声明式写在 checks[] 里，pattern 的第 1 个捕获组是数值，value_range 支持 gt/ge/lt/le，require_context 要求同句出现任一关键词（用于限定语义域）。宁缺勿滥：只收录「不看实验记录就能判定可疑」的模式，避免把正常数据报成异常。",
+  "checks": [
+    {
+      "id": "TEMP_IN_ML_TRAINING",
+      "pattern": "(?:温度|temperature)[^。；\\n]{0,12}?(\\d+(?:\\.\\d+)?)\\s*(?:℃|°C|摄氏度)",
+      "require_context": [
+        "训练",
+        "模型",
+        "网络",
+        "epoch",
+        "GPU",
+        "损失",
+        "training",
+        "model"
+      ],
+      "severity": "warn",
+      "message_zh": "材料出现「{matched}」：模型训练过程通常没有「温度」这个可控制量（知识蒸馏的温度是无量纲系数，不带 ℃）。",
+      "confirm_zh": "请作者确认该数值的物理含义与单位（是否为环境温度/显卡温度，而非训练超参数）；引擎按原样保留，未改动数字与单位。"
+    },
+    {
+      "id": "PERCENT_OUT_OF_RANGE",
+      "pattern": "(?<![\\d.])(\\d{3,}(?:\\.\\d+)?)\\s*[%％]",
+      "value_range": {
+        "gt": 100
+      },
+      "severity": "warn",
+      "message_zh": "百分比数值超过 100：「{matched}」。",
+      "confirm_zh": "请作者确认是百分比还是百分点/倍数，或分母口径不同（如相对提升 250%）；引擎原样保留。"
+    },
+    {
+      "id": "LEARNING_RATE_OUT_OF_RANGE",
+      "pattern": "学习率[^。；\\n]{0,14}?(\\d+(?:\\.\\d+)?)",
+      "value_range": {
+        "ge": 1
+      },
+      "require_context": [
+        "训练",
+        "模型"
+      ],
+      "severity": "warn",
+      "message_zh": "学习率数值量级异常：「{matched}」（常见取值在 1e-5 ~ 1e-1 之间）。",
+      "confirm_zh": "请作者确认数量级或单位（是否漏写 10 的负幂次）；引擎原样保留。"
+    },
+    {
+      "id": "PROBABILITY_OUT_OF_RANGE",
+      "pattern": "\\bp\\s*[<>=]\\s*(\\d+(?:\\.\\d+)?)",
+      "value_range": {
+        "gt": 1
+      },
+      "severity": "warn",
+      "message_zh": "概率型统计量大于 1：「{matched}」。",
+      "confirm_zh": "请作者确认这是 p 值还是其他统计量（如 t 值/样本量）；引擎原样保留。"
+    }
+  ]
+}
