@@ -1,0 +1,21 @@
+{
+  "schema": "dsh-academic-polish/style-observations/v1",
+  "notes": "Advisory only: these never modify text automatically. Each hit becomes an observation with exact location so a human can decide. severity: info=风格提示, suggest=建议改, warn=可能影响学术严谨性。",
+  "observations": [
+    { "id": "STY_COLLOQUIAL_EN", "lang": "en", "category": "register", "category_zh": "语域/口语化", "pattern": "\\b(a lot of|lots of|kind of|sort of|pretty much|a bit|too much)\\b", "severity": "suggest", "advice_zh": "口语化量词/程度词，期刊与学位论文宜改为 many / somewhat 等书面表达。" },
+    { "id": "STY_CONTRACTION_EN", "lang": "en", "category": "register", "category_zh": "语域/缩写形式", "pattern": "\\b\\w+(?:n't|'re|'ve|'ll|'d)\\b", "severity": "warn", "advice_zh": "学术文本不使用缩写形式（isn't/don't/we've），应展开。" },
+    { "id": "STY_PROMOTIONAL_EN", "lang": "en", "category": "register", "category_zh": "语域/宣传化", "pattern": "\\b(groundbreaking|revolutionary|unprecedented|world-class|state-of-the-art and|remarkable|excellent|best-in-class)\\b", "severity": "warn", "advice_zh": "宣传化形容词缺少可核验依据，宜改为可量化的客观描述。" },
+    { "id": "STY_ABSOLUTIST_EN", "lang": "en", "category": "register", "category_zh": "语域/绝对化", "pattern": "\\b(always|never|completely|totally|undoubtedly|certainly|obviously|clearly|of course|proves?|proof that)\\b", "severity": "warn", "advice_zh": "绝对化/断言化表述超出数据支持范围；注意限定强度（hedging），避免把相关性写成因果或把倾向写成规律。" },
+    { "id": "STY_VAGUE_SOURCE_EN", "lang": "en", "category": "evidence", "category_zh": "证据/来源模糊", "pattern": "\\b(it is (?:well )?known that|some studies|many researchers|previous studies have shown|it has been reported)\\b", "severity": "warn", "advice_zh": "来源模糊的断言，应补具体引用编号或改为本文数据支持的表述。" },
+    { "id": "STY_ETC_EN", "lang": "en", "category": "evidence", "category_zh": "证据/开放列举", "pattern": "\\b(etc\\.|and so on|and others)\\b", "severity": "suggest", "advice_zh": "正式学术写作慎用 etc.，宜给出完整列表或明确\"such as\"范围。" },
+    { "id": "STY_NOMINALIZATION_EN", "lang": "en", "category": "style", "category_zh": "风格/名词化", "pattern": "\\bthe (?:implementation|utilization|application|performance|improvement|evaluation) of\\b", "severity": "info", "advice_zh": "冗余名词化结构，可视语境改为动词表达（如 the implementation of → implementing）。改写前确认不改变主语。" },
+    { "id": "STY_HEDGE_STACK_EN", "lang": "en", "category": "style", "category_zh": "风格/限定词叠加", "pattern": "\\b(may|might|could)\\s+(?:possibly|perhaps|potentially)\\b", "severity": "info", "advice_zh": "限定词叠加（may possibly）会削弱可读性，宜保留一个。" },
+    { "id": "STY_ZH_KOUYU", "lang": "zh", "category": "register", "category_zh": "语域/口语化", "pattern": "(很多|好多|特别|非常|挺|蛮|差不多|什么的|之类)", "severity": "suggest", "advice_zh": "口语化程度词，正式学术文本宜改为\"较多/显著/约\"等可核验表述。" },
+    { "id": "STY_ZH_XUANCHUAN", "lang": "zh", "category": "register", "category_zh": "语域/宣传化", "pattern": "(国际领先|填补空白|重大突破|首次提出|完美解决|极大地)", "severity": "warn", "advice_zh": "宣传化表述需有可核验依据（对比实验、检索证明），否则应降级为客观描述。" },
+    { "id": "STY_ZH_JUEDUI", "lang": "zh", "category": "register", "category_zh": "语域/绝对化", "pattern": "(显然|毫无疑问|必定|一定|完全|彻底|证明了)", "severity": "warn", "advice_zh": "绝对化表述超出数据支持范围；保留限定强度，避免把相关写成因果。" },
+    { "id": "STY_ZH_LAIYUAN", "lang": "zh", "category": "evidence", "category_zh": "证据/来源模糊", "pattern": "(有研究表明|大量研究表明|一般认为|相关研究显示)(?![^。]{0,8}\\[\\d)", "severity": "warn", "advice_zh": "来源模糊，应补具体文献编号，或改成\"本研究数据表明\"。" },
+    { "id": "STY_ZH_MINGCIHUA", "lang": "zh", "category": "style", "category_zh": "风格/名词化", "pattern": "(对[^。，]{2,20}进行了?(?:分析|研究|讨论|验证))", "severity": "info", "advice_zh": "\"对……进行分析\"可改为\"分析了……\"，但需确认不丢失宾语信息。" },
+    { "id": "STY_ZH_LIANJIE", "lang": "zh", "category": "style", "category_zh": "风格/连接词滥用", "pattern": "(首先[，,][^。]{0,60}其次[，,][^。]{0,60}(?:最后|再次)[，,])", "severity": "info", "advice_zh": "连续使用\"首先/其次/最后\"会造成模板感；可用逻辑关系替代序数词，但要保持论证顺序可见。" },
+    { "id": "STY_ZH_LATIN_WORD", "lang": "zh", "category": "language", "category_zh": "语言/中英混用", "pattern": "(?<![A-Za-z])(?:fix|use|show|shows|make|makes|give|try|need|want|get|keep|help|test|check|find|add|run|work|good|bad|very|much|many|important|result|results|method|data|paper)(?![A-Za-z])", "severity": "suggest", "advice_zh": "中文正文中夹用英文常用词，应改为对应中文表述；专有名词、缩写与单位不受影响。" }
+  ]
+}
