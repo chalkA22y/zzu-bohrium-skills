@@ -1,0 +1,13 @@
+{
+  "synthetic_example": true,
+  "note": "Edge-case demo: empty materials and empty reference library, to show graceful degradation.",
+  "case_id": "edge-empty-inputs",
+  "language": "en",
+  "citation_style": "apa",
+  "task": "Write an introduction and related work from the supplied materials.",
+  "materials": [],
+  "references": [],
+  "contributions": [],
+  "gaps": [],
+  "output_contract": {"required": ["case_id", "status", "manuscript", "provenance", "uncertainty"]}
+}
