@@ -1,0 +1,39 @@
+# scaffold run (no translations) — 2026-12-01T06:21:47+00:00
+$ python3 src/reproduce.py --case examples/case.json --out /tmp/.../scaffold.json --batches /tmp/.../batches
+wrote /tmp/opencode/rf/scaffold.json | case_id=example-demo-001 status=needs_translation segments=13
+exit=0
+status: needs_translation
+segments: 13
+segment kinds: {"title": 1, "heading": 3, "paragraph": 2, "caption": 2, "table_header": 1, "table_row": 2, "equation": 1, "reference": 1}
+locked terms: ['glucose uptake', 'cultured cells', 'transporter', 'overexpressed', 'in vitro', 'inhibitor', 'transport']
+candidates: ['Uptake', 'GLUT4']
+batch files: batches=1, effective_chars_per_batch=3000, request_budget_ok=True, model_requests_reserved=63
+
+--- worksheet head ---
+
+# Translation worksheet (scaffold)
+
+Translate the masked text, KEEP every ⟦Txxxx⟧ sentinel unchanged.
+Write results to a JSON file: {"P0001": "...", ...} then run pipeline with --translations.
+
+## Locked glossary (enforce the target for every occurrence)
+- **glucose uptake** → 葡萄糖摄取  _(x2, P0001, P0003)_
+- **cultured cells** → 培养细胞  _(x2, P0001, P0003)_
+- **transporter** → 转运蛋白  _(x1, P0003)_
+- **overexpressed** → 过表达  _(x1, P0003)_
+- **in vitro** → 体外  _(x1, P0003)_
+- **inhibitor** → 抑制剂  _(x2, P0007, P0011)_
+- **transport** → 转运  _(x1, P0011)_
+
+## Candidate terms (confirm a target before locking)
+- Uptake (x4)
+- GLUT4 (x3)
+
+## Segments
+### [P0001] p1 · title
+Glucose Uptake in Cultured Cells: A Synthetic Example
+
+### [P0002] p1 · heading
+Abstract
+
+### [P0003] p1 · paragraph
