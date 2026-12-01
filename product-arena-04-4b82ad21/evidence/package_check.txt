@@ -1,0 +1,9 @@
+package_check
+file_count=50
+total_bytes=578300
+max_bytes=195226
+max_file=evidence/example_run/result.json
+symlinks=0
+pycache_entries=0
+over_500k=0
+under_2mb=True
