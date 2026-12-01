@@ -1,0 +1,85 @@
+{
+  "input_dir": "examples/case_demo",
+  "note": "Baseline is the package's deterministic naive control, not the official base agent. Both pipelines read the same case and are scored by the same scripts/audit.py. Lower is better for all listed defect metrics.",
+  "rows": [
+    {
+      "metric": "duplicate_reference_records",
+      "label": "duplicate reference records",
+      "baseline": 2,
+      "skill": 0,
+      "delta_skill_minus_baseline": -2,
+      "reduction_percent": 100.0
+    },
+    {
+      "metric": "dangling_numeric_citations",
+      "label": "dangling numeric citations",
+      "baseline": 0,
+      "skill": 0,
+      "delta_skill_minus_baseline": 0,
+      "reduction_percent": null
+    },
+    {
+      "metric": "unresolved_placeholders",
+      "label": "unresolved placeholders",
+      "baseline": 0,
+      "skill": 0,
+      "delta_skill_minus_baseline": 0,
+      "reduction_percent": null
+    },
+    {
+      "metric": "raw_placeholders_remaining",
+      "label": "raw placeholder markers left",
+      "baseline": 1,
+      "skill": 0,
+      "delta_skill_minus_baseline": -1,
+      "reduction_percent": 100.0
+    },
+    {
+      "metric": "claims_without_citation",
+      "label": "claim sentences without a citation",
+      "baseline": 1,
+      "skill": 0,
+      "delta_skill_minus_baseline": -1,
+      "reduction_percent": 100.0
+    },
+    {
+      "metric": "entries_with_missing_required_fields",
+      "label": "entries missing required fields",
+      "baseline": 1,
+      "skill": 1,
+      "delta_skill_minus_baseline": 0,
+      "reduction_percent": 0.0
+    },
+    {
+      "metric": "unresolved_cross_references",
+      "label": "unresolved cross-references",
+      "baseline": 2,
+      "skill": 0,
+      "delta_skill_minus_baseline": -2,
+      "reduction_percent": 100.0
+    },
+    {
+      "metric": "manual_fix_estimate",
+      "label": "manual-fix estimate",
+      "baseline": 7,
+      "skill": 1,
+      "delta_skill_minus_baseline": -6,
+      "reduction_percent": 85.7
+    }
+  ],
+  "numbering_continuous": {
+    "baseline": false,
+    "skill": true
+  },
+  "citation_marker_style_consistent": {
+    "baseline": true,
+    "skill": true
+  },
+  "cross_reference_occurrences": {
+    "baseline": 6,
+    "skill": 6
+  },
+  "baseline_manual_fix_estimate": 7,
+  "skill_manual_fix_estimate": 1,
+  "reduction_percent": 85.7
+}
