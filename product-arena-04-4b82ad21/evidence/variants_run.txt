@@ -1,0 +1,173 @@
+Variant runs (real stdout + extracted fields)
+
+=== apa: citation-style APA ===
+[intro-related-work] case_id=variant-apa status=complete
+[intro-related-work] sections=4/4 claims=15 cite_binding=0.6667 provenance=31 ref_coverage=1.0 gap_evidence=0.8333 contrib_aligned=1.0
+[intro-related-work] parse.status=ok case_status=complete missing_information=0
+[intro-related-work] contract=9/9 answers=32/32
+[intro-related-work] check required_fields_nonempty=PASS (missing=[])
+[intro-related-work] check contract_fields_resolved=PASS (9/9 resolved)
+[intro-related-work] check page_range_valid=PASS (pages 1..1)
+[intro-related-work] check quotes_verbatim=PASS (checked=32 verified=32)
+[intro-related-work] check numbers_sourced=PASS (checked=32)
+[intro-related-work] check table_cells_consistent=PASS (table/row/column/value required for table answers)
+[intro-related-work] check reference_metadata_valid=PASS (issues=0)
+[intro-related-work] check missing_information_declared=PASS (0 declaration(s))
+[intro-related-work] result=/tmp/p4w_apa/result.json
+[intro-related-work] qa=10/10 checks passed (0 warning, 0 error)
+EXIT=0
+parse=ok case_status=complete sections=4 claims=15 provenance=31 answers=32 verified=32 missing_info=0
+sample author-year: Scaffold splits expose generalization failures that random splits can hide (Okafor et al., 2022). | words=897
+
+=== zh: Chinese output ===
+[intro-related-work] case_id=variant-zh status=complete
+[intro-related-work] sections=4/4 claims=15 cite_binding=0.6667 provenance=31 ref_coverage=1.0 gap_evidence=0.8333 contrib_aligned=1.0
+[intro-related-work] parse.status=ok case_status=complete missing_information=0
+[intro-related-work] contract=9/9 answers=32/32
+[intro-related-work] check required_fields_nonempty=PASS (missing=[])
+[intro-related-work] check contract_fields_resolved=PASS (9/9 resolved)
+[intro-related-work] check page_range_valid=PASS (pages 1..1)
+[intro-related-work] check quotes_verbatim=PASS (checked=32 verified=32)
+[intro-related-work] check numbers_sourced=PASS (checked=32)
+[intro-related-work] check table_cells_consistent=PASS (table/row/column/value required for table answers)
+[intro-related-work] check reference_metadata_valid=PASS (issues=0)
+[intro-related-work] check missing_information_declared=PASS (0 declaration(s))
+[intro-related-work] result=/tmp/p4w_zh/result.json
+[intro-related-work] qa=10/10 checks passed (0 warning, 0 error)
+EXIT=0
+parse=ok case_status=complete sections=4 claims=15 provenance=31 answers=32 verified=32 missing_info=0
+zh headings: ## 1. 研究背景 | ## 2. 相关工作 | ## 3. 研究空白 | ## 4. 贡献 | ## References
+
+=== badref: bad reference metadata ===
+[intro-related-work] case_id=variant-badref status=incomplete
+[intro-related-work] sections=4/4 claims=15 cite_binding=0.6667 provenance=25 ref_coverage=1.0 gap_evidence=0.8333 contrib_aligned=1.0
+[intro-related-work] parse.status=ok case_status=incomplete missing_information=0
+[intro-related-work] contract=9/9 answers=28/28
+[intro-related-work] check required_fields_nonempty=PASS (missing=[])
+[intro-related-work] check contract_fields_resolved=PASS (9/9 resolved)
+[intro-related-work] check page_range_valid=PASS (pages 1..1)
+[intro-related-work] check quotes_verbatim=PASS (checked=28 verified=28)
+[intro-related-work] check numbers_sourced=PASS (checked=28)
+[intro-related-work] check table_cells_consistent=PASS (table/row/column/value required for table answers)
+[intro-related-work] check reference_metadata_valid=FAIL (issues=2)
+[intro-related-work] check missing_information_declared=PASS (0 declaration(s))
+[intro-related-work] result=/tmp/p4w_badref/result.json
+[intro-related-work] qa=10/10 checks passed (0 warning, 0 error)
+EXIT=0
+parse=ok case_status=incomplete sections=4 claims=15 provenance=25 answers=28 verified=28 missing_info=0
+reference_quality issues: ["invalid_doi_format", "nonnumeric_year"]
+
+=== climate: cross-discipline BibTeX ===
+[intro-related-work] case_id=variant-climate status=complete
+[intro-related-work] sections=4/4 claims=13 cite_binding=0.4615 provenance=19 ref_coverage=1.0 gap_evidence=0.8 contrib_aligned=1.0
+[intro-related-work] parse.status=ok case_status=complete missing_information=0
+[intro-related-work] contract=6/6 answers=14/14
+[intro-related-work] check required_fields_nonempty=PASS (missing=[])
+[intro-related-work] check contract_fields_resolved=PASS (6/6 resolved)
+[intro-related-work] check page_range_valid=PASS (pages 1..1)
+[intro-related-work] check quotes_verbatim=PASS (checked=14 verified=14)
+[intro-related-work] check numbers_sourced=PASS (checked=14)
+[intro-related-work] check table_cells_consistent=PASS (table/row/column/value required for table answers)
+[intro-related-work] check reference_metadata_valid=PASS (issues=0)
+[intro-related-work] check missing_information_declared=PASS (0 declaration(s))
+[intro-related-work] result=/tmp/p4w_climate/result.json
+[intro-related-work] qa=10/10 checks passed (0 warning, 0 error)
+EXIT=0
+parse=ok case_status=complete sections=4 claims=13 provenance=19 answers=14 verified=14 missing_info=0
+routes: [["empirical-benchmark", 3], ["statistical-model", 1]]
+
+=== bind: narrative+dict+string refs ===
+[intro-related-work] case_id=variant-bind status=complete
+[intro-related-work] sections=4/4 claims=7 cite_binding=0.4286 provenance=9 ref_coverage=1.0 gap_evidence=0.0 contrib_aligned=0.0
+[intro-related-work] parse.status=ok case_status=complete missing_information=0
+[intro-related-work] contract=6/6 answers=5/5
+[intro-related-work] check required_fields_nonempty=PASS (missing=[])
+[intro-related-work] check contract_fields_resolved=PASS (6/6 resolved)
+[intro-related-work] check page_range_valid=PASS (pages 1..1)
+[intro-related-work] check quotes_verbatim=PASS (checked=5 verified=5)
+[intro-related-work] check numbers_sourced=PASS (checked=5)
+[intro-related-work] check table_cells_consistent=PASS (table/row/column/value required for table answers)
+[intro-related-work] check reference_metadata_valid=PASS (issues=0)
+[intro-related-work] check missing_information_declared=PASS (0 declaration(s))
+[intro-related-work] result=/tmp/p4w_bind/result.json
+[intro-related-work] qa=10/10 checks passed (0 warning, 0 error)
+EXIT=0
+parse=ok case_status=complete sections=4 claims=7 provenance=9 answers=5 verified=5 missing_info=0
+narrative preserved: YES
+
+=== scan: scanned PDF ===
+[intro-related-work] case_id=variant-scan status=failed
+[intro-related-work] sections=3/4 claims=2 cite_binding=0.0 provenance=3 ref_coverage=0.0 gap_evidence=0.0 contrib_aligned=0.0
+[intro-related-work] parse.status=failed case_status=failed missing_information=5
+[intro-related-work] contract=6/6 answers=0/0
+[intro-related-work] check required_fields_nonempty=PASS (missing=[])
+[intro-related-work] check contract_fields_resolved=PASS (6/6 resolved)
+[intro-related-work] check page_range_valid=PASS (pages 1..1)
+[intro-related-work] check quotes_verbatim=FAIL (checked=0 verified=0)
+[intro-related-work] check numbers_sourced=PASS (checked=0)
+[intro-related-work] check table_cells_consistent=PASS (table/row/column/value required for table answers)
+[intro-related-work] check reference_metadata_valid=PASS (issues=0)
+[intro-related-work] check missing_information_declared=PASS (5 declaration(s))
+[intro-related-work] result=/tmp/p4w_scan/result.json
+[intro-related-work] qa=10/10 checks passed (0 warning, 0 error)
+EXIT=0
+parse=failed case_status=failed sections=3 claims=2 provenance=3 answers=0 verified=0 missing_info=5
+anomalies: ["material_read_error"]
+
+=== docx: DOCX material ===
+[intro-related-work] case_id=variant-docx status=blocked
+[intro-related-work] sections=4/4 claims=4 cite_binding=0.0 provenance=4 ref_coverage=0.0 gap_evidence=0.0 contrib_aligned=1.0
+[intro-related-work] parse.status=ok case_status=blocked missing_information=3
+[intro-related-work] contract=6/6 answers=3/3
+[intro-related-work] check required_fields_nonempty=PASS (missing=[])
+[intro-related-work] check contract_fields_resolved=PASS (6/6 resolved)
+[intro-related-work] check page_range_valid=PASS (pages 1..1)
+[intro-related-work] check quotes_verbatim=PASS (checked=3 verified=3)
+[intro-related-work] check numbers_sourced=PASS (checked=3)
+[intro-related-work] check table_cells_consistent=PASS (table/row/column/value required for table answers)
+[intro-related-work] check reference_metadata_valid=PASS (issues=0)
+[intro-related-work] check missing_information_declared=PASS (3 declaration(s))
+[intro-related-work] result=/tmp/p4w_docx/result.json
+[intro-related-work] qa=10/10 checks passed (0 warning, 0 error)
+EXIT=0
+parse=ok case_status=blocked sections=4 claims=4 provenance=4 answers=3 verified=3 missing_info=3
+materials=1 facts=3
+
+=== contract: custom output_contract ===
+[intro-related-work] case_id=variant-contract status=blocked
+[intro-related-work] sections=4/4 claims=4 cite_binding=0.0 provenance=5 ref_coverage=0.0 gap_evidence=0.0 contrib_aligned=1.0
+[intro-related-work] parse.status=ok case_status=blocked missing_information=3
+[intro-related-work] contract=4/5 answers=4/4
+[intro-related-work] check required_fields_nonempty=FAIL (missing=['custom_note'])
+[intro-related-work] check contract_fields_resolved=FAIL (4/5 resolved)
+[intro-related-work] check page_range_valid=PASS (pages 1..1)
+[intro-related-work] check quotes_verbatim=PASS (checked=4 verified=4)
+[intro-related-work] check numbers_sourced=PASS (checked=4)
+[intro-related-work] check table_cells_consistent=PASS (table/row/column/value required for table answers)
+[intro-related-work] check reference_metadata_valid=PASS (issues=0)
+[intro-related-work] check missing_information_declared=PASS (3 declaration(s))
+[intro-related-work] result=/tmp/p4w_contract/result.json
+[intro-related-work] qa=10/10 checks passed (0 warning, 0 error)
+EXIT=0
+parse=ok case_status=blocked sections=4 claims=4 provenance=5 answers=4 verified=4 missing_info=3
+custom_note_present=True unfilled=['custom_note']
+
+=== maxwords: max_words exceeded ===
+[intro-related-work] case_id=variant-maxwords status=blocked
+[intro-related-work] sections=4/4 claims=4 cite_binding=0.0 provenance=5 ref_coverage=0.0 gap_evidence=0.0 contrib_aligned=1.0
+[intro-related-work] parse.status=ok case_status=blocked missing_information=2
+[intro-related-work] contract=6/6 answers=4/4
+[intro-related-work] check required_fields_nonempty=PASS (missing=[])
+[intro-related-work] check contract_fields_resolved=PASS (6/6 resolved)
+[intro-related-work] check page_range_valid=PASS (pages 1..1)
+[intro-related-work] check quotes_verbatim=PASS (checked=4 verified=4)
+[intro-related-work] check numbers_sourced=PASS (checked=4)
+[intro-related-work] check table_cells_consistent=PASS (table/row/column/value required for table answers)
+[intro-related-work] check reference_metadata_valid=PASS (issues=0)
+[intro-related-work] check missing_information_declared=PASS (2 declaration(s))
+[intro-related-work] result=/tmp/p4w_maxwords/result.json
+[intro-related-work] qa=10/10 checks passed (0 warning, 0 error)
+EXIT=0
+parse=ok case_status=blocked sections=4 claims=4 provenance=5 answers=4 verified=4 missing_info=2
+within_word_limit=False words=163/20
+
