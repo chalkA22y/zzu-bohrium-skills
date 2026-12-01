@@ -1,0 +1,5 @@
+# timing of deterministic pipeline (wall clock) — 2026-12-01T06:21:48+00:00
+scaffold: 0.089 s
+assemble: 0.090 s
+python: 3.10.6
+note: model requests in this layer = 0
