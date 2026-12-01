@@ -1,0 +1,15 @@
+[intro-related-work] case_id=edge-empty-inputs status=failed
+[intro-related-work] sections=3/4 claims=2 cite_binding=0.0 provenance=3 ref_coverage=0.0 gap_evidence=0.0 contrib_aligned=0.0
+[intro-related-work] parse.status=failed case_status=failed missing_information=6
+[intro-related-work] contract=5/5 answers=0/0
+[intro-related-work] check required_fields_nonempty=PASS (missing=[])
+[intro-related-work] check contract_fields_resolved=PASS (5/5 resolved)
+[intro-related-work] check page_range_valid=PASS (pages 1..1)
+[intro-related-work] check quotes_verbatim=FAIL (checked=0 verified=0)
+[intro-related-work] check numbers_sourced=PASS (checked=0)
+[intro-related-work] check table_cells_consistent=PASS (table/row/column/value required for table answers)
+[intro-related-work] check reference_metadata_valid=PASS (issues=0)
+[intro-related-work] check missing_information_declared=PASS (6 declaration(s))
+[intro-related-work] result=/tmp/p4f_edge/result.json
+[intro-related-work] qa=10/10 checks passed (0 warning, 0 error)
+EXIT=0
