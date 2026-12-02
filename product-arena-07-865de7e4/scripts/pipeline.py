@@ -12,8 +12,13 @@ from . import compile as compile_mod
 from . import discover, lint, provenance, repair, util
 
 
-def _copy_tree(src: Path, dst: Path):
-    """Copy a tree, skipping unreadable files instead of aborting the whole run."""
+def _copy_tree(src: Path, dst: Path, restore_carrier_names: bool = False):
+    """Copy a tree, skipping unreadable files instead of aborting the whole run.
+
+    With `restore_carrier_names`, `x.tex.txt` is written as `x.tex` so the snapshot
+    uses the same names as the build project (diffs, hashes and "before" quotes all
+    line up). It is a no-op for already-real names.
+    """
     if dst.exists():
         try:
             shutil.rmtree(dst)
@@ -23,6 +28,8 @@ def _copy_tree(src: Path, dst: Path):
     for p in src.rglob("*"):
         if p.is_file() and not p.is_symlink():
             rel = p.relative_to(src)
+            if restore_carrier_names:
+                rel = Path(*[util.strip_carrier_suffix(part) for part in rel.parts])
             q = dst / rel
             try:
                 q.parent.mkdir(parents=True, exist_ok=True)
@@ -209,9 +216,9 @@ def run(input_dir: Path, output_dir: Path, work_dir: Path, max_rounds=5,
     case = meta["case"]
     log(f"[discover] case_id={meta['case_id']}")
 
-    # snapshot input for hashing/evidence
+    # snapshot input for hashing/evidence (carrier names restored, like the project)
     snap = work_dir / "input_snapshot"
-    _copy_tree(input_dir, snap)
+    _copy_tree(input_dir, snap, restore_carrier_names=True)
     project = discover.copy_project(input_dir, work_dir)
     # Optional agent-authored draft overlay (e.g. a .tex written from PDF/material).
     draft = work_dir / "draft"

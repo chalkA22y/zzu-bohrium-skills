@@ -7,10 +7,14 @@ estimated or copied from memory. Raw sources of truth:
   and edge-case matrix (regenerated for this round)
 - `evidence/<case>/result.json` — full run: `changes` (change ledger),
   `compile.history`, `_meta.log`, `comparison`, `validation`, `deliverable_completeness`
-- `evidence/example_compile/compiled_main.pdf` — the real rendered PDF (34,054 bytes,
-  `%PDF` header)
-- `evidence/example_compile/compile.txt` — raw TeX log from that run
+- `evidence/example_compile/compile.txt` — raw TeX log from that run (renamed from
+  `compile.log`: `.log` is outside the package pre-check whitelist)
 - `evidence/example_compile/result.json` → `_meta.log` — the pipeline log lines from that run
+
+The rendered PDF from that run (34,054 bytes, `%PDF` header) is **deliberately not
+shipped** inside the package, because `.pdf` is outside the pre-check whitelist. It
+can be regenerated with the recorded command `compile.commands[0]` on any image that
+has `tectonic`.
 
 ## Environment of these runs
 

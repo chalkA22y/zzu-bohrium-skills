@@ -149,8 +149,10 @@ PATH=/opt/tectonic:$PATH python3 src/reproduce.py \
 ```
 
 Real measured outputs are in `evidence/` and summarised in `RESULTS.md`; the
-comparison table is `evidence/comparison.txt`. The rendered example PDF is
-`evidence/example_compile/compiled_main.pdf`.
+comparison table is `evidence/comparison.txt`. The rendered example PDF was
+`evidence/example_compile/compiled_main.pdf`; it is **not shipped** in the submission
+package (`.pdf` is outside the pre-check whitelist) and is regenerable from the
+recorded command in `evidence/example_compile/result.json` → `compile.commands[0]`.
 
 ## Results (from the runs above)
 

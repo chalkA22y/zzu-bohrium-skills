@@ -1,5 +1,5 @@
 {
-  "_NOTE": "验收用例：输入能读、但契约里有一项在文档中确实不存在。用来证明「解析成功」与「案例完成」是两个状态——期望 parse.status=ok 且 case_status=blocked（不是 status=ok）。",
+  "_NOTE": "验收用例：输入能读、但契约里有一项在文档中确实不存在。用来证明「解析成功」与「案例完成」是两个状态——期望 parse.status=ok 且 case_status=blocked（不是 status=ok）。paper_path 指向的 demo/cn-sample.pdf 因提交格式预检限制不随包分发，跑的时候请用 --pdf 指定同一份自制中文样本。",
   "_example_only": true,
   "case_id": "blocked-demo-001",
   "title": "验收用例：输入可读但必备项在文档中不存在",

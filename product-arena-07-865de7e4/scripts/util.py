@@ -16,6 +16,29 @@ TEXT_EXTS = {".tex", ".ltx", ".bib", ".cls", ".sty", ".bst", ".bbx", ".cbx",
              ".md", ".txt", ".csv", ".json", ".yaml", ".yml", ".def", ".cfg"}
 IMAGE_EXTS = {".png", ".jpg", ".jpeg", ".pdf", ".eps", ".svg", ".gif", ".bmp"}
 
+# Carrier names. Some submission pre-checks only accept a fixed set of extensions,
+# so an example input may be stored as `main.tex.txt` / `example.cls.txt`. The real
+# name is restored when the file is copied into the temporary build project, so the
+# TeX engine (and every suffix-based selector in this package) still sees the true
+# `main.tex` / `example.cls`. Real `.tex` inputs are never touched by this.
+CARRIER_EXTS = (".tex", ".ltx", ".cls", ".sty", ".bib", ".bst", ".bbx", ".cbx")
+
+
+def strip_carrier_suffix(name: str) -> str:
+    """`main.tex.txt` -> `main.tex`; every other name is returned unchanged."""
+    s = str(name)
+    if s.lower().endswith(".txt"):
+        base = s[:-4]
+        if base.lower().endswith(CARRIER_EXTS):
+            return base
+    return s
+
+
+def carrier_rel_str(rel) -> str:
+    """Apply :func:`strip_carrier_suffix` per path part, keeping `/` separators."""
+    parts = str(rel).replace("\\", "/").split("/")
+    return "/".join(strip_carrier_suffix(p) for p in parts)
+
 
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()

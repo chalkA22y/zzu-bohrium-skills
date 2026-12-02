@@ -13,7 +13,7 @@
 
 | 评分点 | 细则原文要求 | 现状 | 证据（文件:行 或 命令输出） | 判定 |
 |---|---|---|---|---|
-| 任务完成度 15 | 真正交付能在指定模板下编译通过、并可并入稿件的 .tex 成果 | 有可编辑 .tex + 真实编译通过 | `evidence/example_compile/result.json` → `compile.success=true`；`evidence/example_compile/compiled_main.pdf`（`%PDF` 头）；`target_artifact.editable=true` | 满足 |
+| 任务完成度 15 | 真正交付能在指定模板下编译通过、并可并入稿件的 .tex 成果 | 有可编辑 .tex + 真实编译通过 | `evidence/example_compile/result.json` → `compile.success=true`、`compile.pdf_exists=true`（渲染 PDF 未随包发布：`.pdf` 不在预检白名单内，可用 `compile.commands[0]` 复现）；`target_artifact.editable=true` | 满足 |
 | 结果正确性 15 | 公式、表格、引用与版式是否与原文意图及模板要求一致 | 公式补齐多行对齐/编号/单位/定理；表格数值改为**跨文件逐值核验**，列宽诊断（不缩放） | 整改记录①②⑩；`evidence/*/result.json` `validation.table_value_*`（2/6/3 值全匹配）；`evidence/comparison.txt` 公式探针 + 表格探针（99.9% 被标为 `unverified_table_value`） | 部分 → 满足 |
 | 结果完整性 5 | 任务要求的改动点、模板必填项与配套文件逐项覆盖 | 已有 changes/template/artifacts，但缺"逐项完整性清单" | `evidence/example_compile/result.json` → `deliverable_completeness`（12 项，逐项 present/count） | 部分 → 满足 |
 | 结果可核验性 5 | 源码改动、编译过程和产物能否被独立复核 | changes.diff + change_ledger + compile.txt + 命令/轮次齐全 | `evidence/example_compile/{result.json,compile.txt}`；`changes.diff` | 满足 |

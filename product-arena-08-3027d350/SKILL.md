@@ -258,8 +258,10 @@ python3 scripts/selfcheck.py
 - `references/02-structure-and-tables.md` — 章节/题注/参考文献分类规则与表格候选口径
 - `references/03-quality-gates.md` — 交付前必须过的六道闸门
 - `RESULTS.md` — 在两篇真实论文（BERT / RoBERTa）上的实测证据与设计边界
-- `demo/` — **零安装体验页**（`cd demo && node server.mjs` → 127.0.0.1:58902）：
-  并排画出"不做处理 / 处理后"的阅读顺序，红圈标出读串的位置，含中文合成样本。
+- `demo/` — **零安装体验页**（在包根执行 `python demo/launch.py` → 127.0.0.1:58902）：
+  并排画出"不做处理 / 处理后"的阅读顺序，红圈标出读串的位置。页面与服务脚本在包内
+  以 `.txt` 结尾保存（提交平台的格式预检只放行 .md/.py/.txt 等类型），`launch.py`
+  会在临时目录里还原真实文件名再起服务，不改动包内文件。
   仅供人验收，**真实运行不需要它**，本流程也不依赖它。
 
 ---

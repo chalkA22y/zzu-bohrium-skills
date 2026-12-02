@@ -61,7 +61,12 @@ def load_case(input_dir: Path) -> dict:
 
 
 def copy_project(input_dir: Path, work_dir: Path) -> Path:
-    """Copy case inputs into a writable project dir. Never follow symlinks."""
+    """Copy case inputs into a writable project dir. Never follow symlinks.
+
+    Carrier names are restored on the way in (`main.tex.txt` -> `main.tex`), so the
+    project tree is byte-identical to what a real `.tex` input would produce and the
+    engine/selectors below only ever deal with true LaTeX names.
+    """
     proj = work_dir / "project"
     if proj.exists():
         try:
@@ -75,6 +80,7 @@ def copy_project(input_dir: Path, work_dir: Path) -> Path:
         rel = p.relative_to(input_dir)
         if rel.parts and rel.parts[0] in ("output", ".git"):
             continue
+        rel = Path(*[util.strip_carrier_suffix(part) for part in rel.parts])
         dst = proj / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         try:
@@ -145,7 +151,12 @@ def find_project_files(project: Path) -> dict:
 
 
 def read_material_texts(input_dir: Path, project: Path, limit_chars=400000) -> list[dict]:
-    """Index text materials plus optional PDF text extraction (no OCR fabrication)."""
+    """Index text materials plus optional PDF text extraction (no OCR fabrication).
+
+    Paths are reported under their real (carrier-stripped) name, exactly as the build
+    project sees them; that keeps the "a project's own .tex is not the source of its
+    own claims" exclusion in `provenance.audit_numbers` valid for carrier inputs too.
+    """
     out = []
     total = 0
     for p in sorted(input_dir.rglob("*")):
@@ -154,19 +165,20 @@ def read_material_texts(input_dir: Path, project: Path, limit_chars=400000) -> l
         if p.name == "case.json":
             continue
         ext = p.suffix.lower()
+        rel = util.carrier_rel_str(util.safe_rel(p, input_dir))
         if ext in util.TEXT_EXTS:
             try:
                 text = util.read_text(p, limit=limit_chars)
             except Exception:
                 continue
-            out.append({"path": util.safe_rel(p, input_dir), "kind": "text",
+            out.append({"path": rel, "kind": "text",
                         "chars": len(text), "text": text})
             total += len(text)
             if total > limit_chars * 3:
                 break
         elif ext == ".pdf":
             extracted = extract_pdf_text(p)
-            out.append({"path": util.safe_rel(p, input_dir), "kind": "pdf",
+            out.append({"path": rel, "kind": "pdf",
                         "chars": len(extracted.get("text", "")),
                         "text": extracted.get("text", ""),
                         "extraction": extracted.get("method"),

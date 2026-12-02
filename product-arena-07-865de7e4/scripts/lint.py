@@ -742,7 +742,7 @@ def _audit_template(text: str, project: Path) -> dict:
         "author": r"\\author\s*\{",
         "maketitle": r"\\maketitle\b",
         "abstract": r"\\begin\{abstract\}",
-        "keywords": r"\\(keywords|keyword)\b|(?i)keywords\s*:",
+        "keywords": r"(?i)\\(keywords|keyword)\b|keywords\s*:",
         "date": r"\\date\s*\{",
     }
     for name, rx in checks.items():

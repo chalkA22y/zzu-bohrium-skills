@@ -28,7 +28,6 @@ def _find_scripts():
     cands = [
         os.environ.get("SKILL_SCRIPTS"),
         os.path.join(PARENT, "scripts"),                      # 技能包内：demo/ 与 scripts/ 同级
-        os.path.join(PARENT, "build", "product-arena-08-3027d350", "scripts"),  # 开发树
         os.path.join(PARENT, "outputs", "scripts"),           # ARM bundle 布局
         os.path.join(os.path.dirname(PARENT), "scripts"),
     ]
@@ -39,7 +38,7 @@ def _find_scripts():
     probe = HERE
     for _ in range(4):
         probe = os.path.dirname(probe)
-        for sub in ("scripts", os.path.join("build", "product-arena-08-3027d350", "scripts")):
+        for sub in ("scripts",):
             p = os.path.join(probe, sub)
             if os.path.isfile(os.path.join(p, "layout.py")):
                 return os.path.abspath(p)

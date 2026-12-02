@@ -1,5 +1,5 @@
 {
-  "_NOTE": "本文件是 scripts/assemble.py 对 examples/input/local-case.json（demo/cn-sample.pdf）的**真实输出**，由脚本原样写出，只做了两件事：(1) 在开头加了这个 _NOTE 键；(2) 为控制体积截断了样例列表——answer_evidence.items 保留前 6 条、document_structure.references.entries 保留前 5 条、每个表格的 rows/row_texts 保留前 5 行。所有计数（checked/verified/pass_rate/entry_count/entries_stored/row_count 等）与检查结论都保持原值，未作任何改动。要完整复现：python scripts/assemble.py --case examples/input/local-case.json --out result.json",
+  "_NOTE": "本文件是 scripts/assemble.py 对 examples/input/local-case.json（demo/cn-sample.pdf）的**真实输出**，由脚本原样写出，只做了两件事：(1) 在开头加了这个 _NOTE 键；(2) 为控制体积截断了样例列表——answer_evidence.items 保留前 6 条、document_structure.references.entries 保留前 5 条、每个表格的 rows/row_texts 保留前 5 行。所有计数（checked/verified/pass_rate/entry_count/entries_stored/row_count 等）与检查结论都保持原值，未作任何改动。要完整复现：python scripts/assemble.py --case examples/input/local-case.json --pdf <同一份 cn-sample.pdf> --out result.json（demo/cn-sample.pdf 因提交格式预检限制不随包分发，需自备）",
   "_example_only": true,
   "case_id": "local-demo-001",
   "skill": "pdf-layout-parser",

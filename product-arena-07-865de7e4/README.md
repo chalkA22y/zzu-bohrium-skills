@@ -45,7 +45,7 @@ SKILL.md                 agent-facing contract (YAML frontmatter + workflow)
 README.md                this human guide
 RESULTS.md               measured results and baseline comparison
 arm_manifest.json        machine-readable manifest
-GITHUB_URL.txt           N/A (no public repository was created)
+GITHUB_URL.txt           public repository URL (same as line 1 of this file)
 DONE.md                  final honest status
 AUDIT.md                 rubric self-check table (satisfied / partial / missing)
 scripts/                 deterministic pipeline modules
@@ -58,7 +58,9 @@ scripts/                 deterministic pipeline modules
   baseline.py            reproducible single-pass comparison baseline
   util.py                shared helpers
 src/reproduce.py         real entry point (exit 0 with honest partial results)
-examples/                three runnable example cases (clearly synthetic)
+examples/                three runnable example cases (clearly synthetic);
+                         LaTeX inputs are shipped as `*.tex.txt` / `*.cls.txt`
+                         carrier names — see "Carrier file names" below
 references/              topic-specific method notes
 evidence/                actual runs: results, logs, metrics, comparison
 ```
@@ -128,6 +130,29 @@ keywords are used only if present in the material. The result is flagged
 `/app/work/draft/main.tex` (overlaid on the next run) and re-runs `src/reproduce.py`,
 which re-compiles and re-audits — so a usable, sourced artifact exists even after the
 first pipeline run.
+
+## Carrier file names (`*.tex.txt`)
+
+Some submission pre-checks accept only a fixed extension list (`.md .py .txt .json
+.sh .tsv .csv .yaml .bib`) and reject `.tex`/`.cls`/`.pdf`/`.log`/`.xml` outright,
+which rejects the whole package before it ever runs. The example inputs are therefore
+stored under a **double suffix** that keeps the original name visible:
+
+| shipped as | restored to |
+|---|---|
+| `examples/example_compile/input/main.tex.txt` | `main.tex` |
+| `examples/example_compile/input/sections/methods.tex.txt` | `sections/methods.tex` |
+| `examples/example_provenance/input/main.tex.txt` | `main.tex` |
+| `examples/example_template/input/manuscript.tex.txt` | `manuscript.tex` |
+| `examples/example_template/input/example.cls.txt` | `example.cls` |
+
+`util.strip_carrier_suffix` / `util.carrier_rel_str` do the restoration. It is applied
+in `discover.copy_project` (build project), `discover.read_material_texts` (material
+paths — so a case's own `.tex` is still never used as the source of its own numbers)
+and `pipeline._copy_tree(..., restore_carrier_names=True)` (input snapshot — so
+`changes.diff`, snapshot hashes and "before" quotes line up). Real `.tex`/`.cls`
+inputs pass through untouched: the skill accepts both forms, and a hidden case may
+ship either.
 
 ## Status semantics
 

@@ -1,5 +1,5 @@
 {
-  "_NOTE": "本地可跑示例：paper_path 指向包内自带的 demo/cn-sample.pdf，无需任何外部文件。这条契约里的每一项该样本都能答，因此期望跑出 case_status=complete。想验“答不出”的形态请跑 examples/input/blocked-case.json。",
+  "_NOTE": "本地示例：paper_path 指向 demo/cn-sample.pdf。该 PDF 因提交格式预检限制（只放行 .md/.py/.txt 等）不随包分发，请用 --pdf 指定同一份自制中文样本或你自己的 PDF，例如：python src/reproduce.py --case examples/input/local-case.json --pdf <cn-sample.pdf> --out result.json。这条契约里的每一项该样本都能答，在该样本上期望跑出 case_status=complete。想验“答不出”的形态请跑 examples/input/blocked-case.json。",
   "_example_only": true,
   "case_id": "local-demo-001",
   "title": "本地可跑示例：双栏中文三页样本",

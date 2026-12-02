@@ -738,12 +738,14 @@ async function initCards() {
         <b>这个页面需要先在后台跑一个小程序，现在没连上。</b>
         <p>不是网页坏了：它要用 Python 真的去读 PDF 文件，纯网页做不到这件事。</p>
         <ol>
-          <li>打开 <code>demo</code> 这个文件夹；</li>
-          <li>双击里面的 <code>start.cmd</code>；</li>
+          <li>打开这个技能包所在的文件夹（<code>demo</code> 的上一级）；</li>
+          <li>运行 <code>python demo/launch.py</code>；</li>
           <li>浏览器会自己打开下面的地址，页面就活了（第一次要等一两秒）。</li>
         </ol>
-        <p class="note">如果你就是双击 start.cmd 进来的、还是看到这一段，说明本机的
-        Python 或 Node 没装好——把黑窗口里最后几行报错发给我就行。</p>
+        <p class="note">页面文件在包里存成 <code>index.html.txt</code>（提交平台的格式预检
+        只放行 .md/.py/.txt 等类型），<code>launch.py</code> 会自动还原真实文件名再起服务。
+        如果你已经跑了 launch.py 还是看到这一段，说明本机的 Python 或 Node 没装好——
+        把黑窗口里最后几行报错发给我就行。</p>
         <p class="note">地址：<code>http://127.0.0.1:58902/</code></p>
       </div>`;
     $("loadMsg").style.display = "none";

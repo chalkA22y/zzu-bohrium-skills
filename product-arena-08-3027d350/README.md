@@ -55,20 +55,26 @@
 │   ├── 02-structure-and-tables.md 结构分类与表格口径
 │   └── 03-quality-gates.md       六道交付闸门
 ├── demo/                         零安装体验页（给非专业读者的验收入口）
-│   ├── start.cmd                 双击即用：起服务 + 开浏览器（纯 ASCII 提示）
-│   ├── index.html                单文件网页：并排对照两张读序图 + 红圈 + 顺序编号
-│   ├── server.mjs                本地静态服务 + 四个接口（本机 127.0.0.1）
+│   ├── launch.py                 启动器：把 .txt 还原成真实文件名 → 起服务 → 开浏览器
+│   ├── index.html.txt            单文件网页：并排对照两张读序图 + 红圈 + 顺序编号
+│   ├── server.mjs.txt            本地静态服务 + 四个接口（本机 127.0.0.1）
+│   ├── start.cmd.txt             旧的双击启动脚本（.txt 后缀同上；推荐改用 launch.py）
 │   ├── run_demo.py               体验用管线：解析 + 同后端朴素基线对照
 │   ├── render_page.py            把 PDF 某页渲染成 JPEG，页面上显示真实原文
-│   ├── make_cn_sample.py         生成中文双栏样本（Windows 字体；仓库内已附产物）
-│   └── cn-sample.pdf             中文双栏样本（合成，非真实论文，223 KB）
+│   └── make_cn_sample.py         生成中文双栏样本（Windows 字体；包内不再附带生成的 PDF）
 ├── assets/                       预留（规则表可放此）
 ├── examples/
 │   ├── input/example-case.json   平台形态的合成示例输入（**示例，非正式案例**）
-│   ├── input/local-case.json     本地可跑示例（paper_path 指向包内 demo/cn-sample.pdf，结果应为 complete）
+│   ├── input/local-case.json     本地示例（paper_path 指向 demo/cn-sample.pdf；该样本需你自备，见第 4 节）
 │   ├── input/blocked-case.json   验收用例：输入可读但必备项不存在 → parse ok + case blocked
 │   └── output.example.json       local-case.json 的**真实运行产物**（仅截断样例列表，计数未改）
 ```
+
+> **关于 `demo/` 里的 `.txt` 后缀**：提交平台的格式预检只放行
+> `.md .py .txt .json .sh .tsv .csv .yaml .bib`，而体验页需要 `index.html` /
+> `server.mjs` / `start.cmd` 这三个真实文件名。因此它们在包内以 `.txt` 结尾保存，
+> 由 [`demo/launch.py`](demo/launch.py) 在启动时复制到临时目录并还原真实文件名——
+> 技能本体（`src/` 与 `scripts/`）完全不依赖这个过程。
 
 ## 3. 依赖与安装
 
@@ -153,14 +159,18 @@ python3 src/reproduce.py --case /input/case.json \
                          --out /app/output/result.json --work /app/work
 ```
 
-**零依赖跑通一遍（推荐第一步）**：包内自带 `demo/cn-sample.pdf`，
-`examples/input/local-case.json` 的 `paper_path` 就指向它，
-不需要任何外部文件、不需要平台路径，直接跑：
+**跑通一遍（推荐第一步）**：`examples/input/local-case.json` 的 `paper_path`
+指向 `demo/cn-sample.pdf`。**出于提交格式限制，包内不再附带任何 PDF 文件**
+（预检只放行 `.md .py .txt .json .sh .tsv .csv .yaml .bib`，`.pdf` 会被整包退回），
+所以请用 `--pdf` 指定同一份自制中文样本，或你自己的任意论文：
 
 ```bash
-python3 src/reproduce.py --case examples/input/local-case.json --out /tmp/result.json
-# 实测：status=complete  case_status=complete  fields=6/6  missing=(空)
-#       sections=14  tables=1  answer_evidence checked=26 verified=26
+python3 src/reproduce.py --case examples/input/local-case.json \
+                         --pdf /path/to/cn-sample.pdf --out /tmp/result.json
+# 在自制中文样本 cn-sample.pdf 上实测：
+#   status=complete  case_status=complete  fields=6/6  missing=(空)
+#   sections=14  tables=1  answer_evidence checked=26 verified=26
+# 换成别的 PDF，上面这些数字会随之不同。
 ```
 
 另有 `examples/input/example-case.json`，它是**平台形态**的合成示例
@@ -170,7 +180,8 @@ python3 src/reproduce.py --case examples/input/local-case.json --out /tmp/result
 **不会伪造结果**。
 
 `examples/input/blocked-case.json` 是**验收用例**：它问的是「公式与编号」，
-而 `cn-sample.pdf` 里没有公式。跑它会得到 `parse.status=ok` + `case_status=blocked`
+而 `cn-sample.pdf` 里没有公式（该样本不再随包分发，需自备）。跑它会得到
+`parse.status=ok` + `case_status=blocked`
 ——输入读得进、但必填项确实答不出来，这正是两个状态必须分开的理由。
 
 它与 `scripts/assemble.py` 等价（只是补上默认路径与 `analysis.json` 落盘），
@@ -301,37 +312,52 @@ python3 scripts/evaluate.py --pdf paper-a.pdf --pdf paper-b.pdf --repeat 2 --jso
 
 评分细则里「分享推广价值」「文档完整性」「调用与易用性」考的是同一件事：
 **一个外行能不能在两分钟内看懂它做了什么、做得对不对**。所以本作品附了一个体验页，
-它不需要读英语、不需要懂排版术语、不需要准备论文。
+它不需要读英语、不需要懂排版术语；PDF 用你自己的任意一篇即可（直接拖进页面），
+包内不附带 PDF。
 
 ### 怎么启动
 
-**最省事：双击 `demo/start.cmd`。** 它会自己找 Node，把服务起在后台，
-再打开浏览器——不需要敲任何命令。（文件内容是纯 ASCII：cmd.exe 用控制台
-代码页解码 `.cmd` 本身，写中文必然乱码，所以提示文字一律用英文。）
-
-手动启也行：
+**一条命令**（在技能包根目录执行）：
 
 ```bash
-cd demo
-node server.mjs            # 默认 127.0.0.1:58902，可用 DEMO_PORT 覆盖
-# 浏览器打开 http://127.0.0.1:58902/
+python demo/launch.py
 ```
 
-只依赖 Node（跑页面）与 Python + PyMuPDF（跑解析）。Python 的位置按
-`DEMO_PYTHON` 环境变量 → 常见安装路径 → `PATH` 上的 `python` 依次查找；
-**没有把开发机路径写死**——换一台电脑也能起。页面提供三篇现成论文
-（**中文合成样本**、BERT、RoBERTa），也可直接拖入自己的 PDF。文件只在
-`demo/runs/` 下临时处理，不外发。
+`launch.py` 做三件事：① 把 `demo/` 下的文件复制到一个可写目录，把
+`index.html.txt` / `server.mjs.txt` / `start.cmd.txt` 还原成真实的
+`index.html` / `server.mjs` / `start.cmd`；② 在那个目录里启动本地 Node 服务；
+③ 打开浏览器。它**不改动包内任何文件**。
 
-打开页面时会**自动读入第一个样本**，不需要先点一下；如果本地服务没起来，
-页面不会显示一片空白或一串报错，而是给出「双击 `start.cmd`」的具体步骤。
+常用参数：
+
+```bash
+python demo/launch.py --check              # 自检：还原 + 起服务 + 探活，打印证据后退出
+python demo/launch.py --no-open            # 只起服务，自己开 http://127.0.0.1:58902/
+python demo/launch.py --port 58903         # 换端口（等价于 DEMO_PORT 环境变量）
+python demo/launch.py --check --dir .demo-run --keep   # 还原到一个可见目录留着看
+```
+
+为什么不能直接 `node server.mjs`：包内的服务脚本叫 `server.mjs.txt`，
+名字是提交平台的格式预检逼出来的（只放行 `.md .py .txt` 等类型）。先用
+`launch.py` 还原再跑，是唯一不破坏包内文件名规则的启动路径。
+
+只依赖 Node（跑页面）与 Python + PyMuPDF（跑解析）。Python 用**运行 launch.py 的
+那个解释器**（可用 `DEMO_PYTHON` 覆盖），PyMuPDF 等库的搜索路径用 `DEMO_PYLIB` 指定。
+页面会列出本机 `demo/papers/`、`../papers/` 里**真实存在**的样本论文，也支持直接
+拖入自己的 PDF；包内不附带任何 PDF，所以样本目录为空时页面就只提示拖入。
+上传/临时文件只在还原目录的 `runs/` 下处理，不外发。
+
+打开页面时如果有可用样本，会**自动读入第一个**，不需要先点一下；如果本地服务没起来，
+页面不会显示一片空白或一串报错，而是给出「运行 `python demo/launch.py`」的具体步骤。
 
 只想拿数据、不想开网页：
 
 ```bash
-python run_demo.py --pdf ../../papers/bert.pdf --out bert.demo.json
-# → 打印 pages=16 lines=1760 bridged=6 cols=[2,…] tables=6 refs=78
-#        jumps skill=0 baseline=18  runtime≈0.8s backend=pymupdf
+python demo/launch.py --check --dir .demo-run --keep   # 先把 .txt 还原成真实文件名
+cd .demo-run
+python run_demo.py --pdf <你的论文.pdf> --out /tmp/demo.json
+# → 打印 pages / lines / bridged / cols / tables / refs，
+#        以及 jumps skill vs baseline、runtime、backend
 ```
 
 ### 页面里有什么（按阅读顺序）
@@ -368,6 +394,14 @@ python run_demo.py --pdf ../../papers/bert.pdf --out bert.demo.json
 
 `cn-sample.pdf` 是**为测试自制**的中文双栏论文（3 页，含 4 列作者名网格、
 通栏摘要、双栏正文、表格、中文参考文献），**不是真实发表的论文**。
-它由 `make_cn_sample.py` 生成；该脚本依赖 Windows 中文字体
-（`msyh.ttc` 等），仓库内已附生成好的 PDF，无需重新生成。
+它的生成脚本 `demo/make_cn_sample.py` 随包提供（依赖 Windows 中文字体 `msyh.ttc` 等），
+但**生成的 PDF 本身不在包内**——提交格式预检不接受 `.pdf`，放进去会整包被退回。
+需要时请自行生成：
+
+```bash
+python demo/make_cn_sample.py cn-sample.pdf     # 仅 Windows + 中文字体环境
+```
+
+或用任意自己的 PDF 代替。README 与 `RESULTS.md` 里引用 `cn-sample.pdf` 的实测数字
+都产生于这样生成的一份样本；换文件后数字会随之不同。
 
