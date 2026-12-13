@@ -1,0 +1,7 @@
+Interleukin-12-loaded polymeric nanoparticles reprogram the immunosuppressive tumor microenvironment and suppress orthotopic pancreatic tumors
+
+ABSTRACT
+Pancreatic ductal adenocarcinoma remains largely refractory to immunotherapy because of a highly immunosuppressive tumor microenvironment. Interleukin-12 (IL-12) is a potent pro-inflammatory cytokine that can activate cytotoxic T cells, but systemic administration is limited by severe toxicity. Here we developed polymeric nanoparticles that co-deliver IL-12 and a STING agonist and release them intratumorally over 48 hours. In an orthotopic pancreatic tumor model, intratumoral injection of the nanoparticles reduced tumor volume by 68% relative to saline controls and extended median survival from 21 days to 47 days. Treatment increased tumor-infiltrating CD8+ T cells by 3.2-fold and decreased regulatory T cells by 2.1-fold, reversing the CD8+ T cell to regulatory T cell ratio. Depletion of CD8+ T cells abrogated the antitumor effect, confirming that efficacy depends on adaptive immunity. These results support IL-12-loaded nanoparticles as a tumor microenvironment reprogramming strategy for pancreatic cancer.
+
+RESULTS (excerpt)
+Tumor volume (expressed as % of the day-0 baseline) measured at day 21 after a single intratumoral injection: Saline group 100, 96, 102; IL-12-NP group 32, 28, 35. The difference between groups was statistically significant (p < 0.01).

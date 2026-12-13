@@ -1,0 +1,9 @@
+# Runtime dependencies for the graphical-abstract skill.
+# All packages below are already present in the pinned competition image
+# (scientific-python stack); this file declares them explicitly so a reviewer
+# can reproduce the rendering anywhere.
+#
+#   pip install -r requirements.txt
+Pillow>=9.0            # PNG raster preview
+reportlab>=3.6         # PDF export
+# Standard library handles the editable SVG (no NetworkX / no numpy required).

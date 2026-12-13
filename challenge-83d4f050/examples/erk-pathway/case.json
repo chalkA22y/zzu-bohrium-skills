@@ -1,0 +1,23 @@
+{
+  "case_id": "example-erk-pathway",
+  "example_notice": "自造样例，非平台正式案例。用于演示「材料 → 实体/关系抽取 → 可编辑 SVG/PNG/PDF → 可追溯清单」的完整闭环。",
+  "task_type": "biological_mechanism_pathway",
+  "material": "material.txt",
+  "output_contract": {
+    "editable_source_file": "分层、文字可编辑的源图文件（SVG），实体/关系/图例/方向正确。",
+    "rendered_exports": "渲染出的目标格式（PNG/PDF），尺寸、分辨率、字体可用。",
+    "entity_list": "实体清单：每个实体的类型、区室、以及回到来源材料的引用。",
+    "relation_list": "关系清单：每条关系的类型、方向（from→to）、以及回到来源材料的引用。",
+    "legend_mapping": "图例与数据编码说明，须与图形本身一致。",
+    "source_locations": "每个关键元素（实体/关系/数字）回到来源的定位。",
+    "uncertainty_notes": "不确定项、需要人工确认的内容、以及无法判断的部分。",
+    "run_status": "本次运行状态（success/partial/blocked 及原因）。"
+  },
+  "constraints": {
+    "only_entities_in_material": true,
+    "distinguish_activation_from_inhibition": true,
+    "direction_must_be_correct": true,
+    "editable_svg_with_layers": true,
+    "export_png_and_pdf": true
+  }
+}

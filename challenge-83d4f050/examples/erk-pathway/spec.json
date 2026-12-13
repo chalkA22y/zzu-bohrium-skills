@@ -1,0 +1,46 @@
+{
+  "title": "MAPK/ERK signaling cascade",
+  "compartments": [
+    {"id": "extracellular", "label": "Extracellular"},
+    {"id": "membrane", "label": "Plasma membrane"},
+    {"id": "cytoplasm", "label": "Cytoplasm"},
+    {"id": "nucleus", "label": "Nucleus"}
+  ],
+  "sources": [
+    {"id": "S1", "text": "EGF binds to the extracellular domain of its receptor EGFR at the plasma membrane."},
+    {"id": "S2", "text": "Ligand-bound EGFR autophosphorylates and recruits the adaptor complex GRB2:SOS to the membrane."},
+    {"id": "S3", "text": "GRB2:SOS, acting as a guanine-nucleotide-exchange factor, promotes GTP loading and thereby activates the small GTPase RAS."},
+    {"id": "S4", "text": "Active RAS recruits and activates the kinase RAF."},
+    {"id": "S5", "text": "RAF phosphorylates and activates the kinase MEK."},
+    {"id": "S6", "text": "MEK phosphorylates and activates the kinase ERK."},
+    {"id": "S7", "text": "Activated ERK translocates into the nucleus and phosphorylates the transcription factor ELK-1."},
+    {"id": "S8", "text": "Phosphorylated ELK-1 activates transcription of the immediate-early gene c-Fos."},
+    {"id": "S9", "text": "As a negative-feedback loop, ERK phosphorylates SOS within the GRB2:SOS complex, thereby inhibiting RAS activation and dampening the signal."}
+  ],
+  "entities": [
+    {"id": "EGF", "label": "EGF", "type": "ligand", "compartment": "extracellular", "full_name": "Epidermal growth factor", "sources": ["S1"]},
+    {"id": "EGFR", "label": "EGFR", "type": "receptor", "compartment": "membrane", "full_name": "EGF receptor", "sources": ["S1", "S2"]},
+    {"id": "GRB2:SOS", "label": "GRB2:SOS", "type": "complex", "compartment": "cytoplasm", "full_name": "GRB2:SOS adaptor complex", "sources": ["S2", "S3", "S9"]},
+    {"id": "RAS", "label": "RAS", "type": "gtpase", "compartment": "cytoplasm", "full_name": "Small GTPase RAS", "sources": ["S3", "S4", "S9"]},
+    {"id": "RAF", "label": "RAF", "type": "kinase", "compartment": "cytoplasm", "full_name": "Serine/threonine kinase RAF", "sources": ["S4", "S5"]},
+    {"id": "MEK", "label": "MEK", "type": "kinase", "compartment": "cytoplasm", "full_name": "MAPK/ERK kinase", "sources": ["S5", "S6"]},
+    {"id": "ERK", "label": "ERK", "type": "kinase", "compartment": "cytoplasm", "full_name": "Extracellular-signal-regulated kinase", "sources": ["S6", "S7", "S9"]},
+    {"id": "ELK-1", "label": "ELK-1", "type": "transcription_factor", "compartment": "nucleus", "full_name": "ETS-domain transcription factor ELK-1", "sources": ["S7", "S8"]},
+    {"id": "c-Fos", "label": "c-Fos", "type": "gene", "compartment": "nucleus", "full_name": "Immediate-early gene c-Fos", "sources": ["S8"]}
+  ],
+  "relations": [
+    {"id": "R1", "from": "EGF", "to": "EGFR", "type": "binding", "label": "binds", "sources": ["S1"]},
+    {"id": "R2", "from": "EGFR", "to": "GRB2:SOS", "type": "binding", "label": "recruits", "sources": ["S2"]},
+    {"id": "R3", "from": "GRB2:SOS", "to": "RAS", "type": "activation", "label": "activates", "sources": ["S3"]},
+    {"id": "R4", "from": "RAS", "to": "RAF", "type": "activation", "label": "activates", "sources": ["S4"]},
+    {"id": "R5", "from": "RAF", "to": "MEK", "type": "activation", "label": "P", "sources": ["S5"]},
+    {"id": "R6", "from": "MEK", "to": "ERK", "type": "activation", "label": "P", "sources": ["S6"]},
+    {"id": "R7", "from": "ERK", "to": "ELK-1", "type": "modification", "label": "P", "sources": ["S7"], "note": "ERK crosses from cytoplasm into the nucleus (translocation encoded by the compartment span)."},
+    {"id": "R8", "from": "ELK-1", "to": "c-Fos", "type": "activation", "label": "induces", "sources": ["S8"]},
+    {"id": "R9", "from": "ERK", "to": "GRB2:SOS", "type": "inhibition", "label": "feedback", "feedback": true, "sources": ["S9"], "note": "ERK phosphorylates SOS within the complex, inhibiting RAS activation."}
+  ],
+  "notes": [
+    "Entity labels use canonical protein/gene spelling from the material; 'c-Fos' is a gene (italic) while proteins are upright."
+  ],
+  "uncertain": []
+}

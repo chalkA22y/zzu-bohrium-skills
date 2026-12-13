@@ -1,0 +1,63 @@
+# 运行环境声明（environment/resources.yaml）
+#
+# entry / cli 是评测镜像里真正会用到的那两条：镜像把本作品装到 /skills/<name>/，
+# 再按 runtime contract 调 cli 处理 /input/case.json。
+#
+# network: false —— 核心流程全程离线。SVG 纯 stdlib；PNG(Pillow)/PDF(reportlab) 均
+# 按可用性自动降级，不联网安装。唯一需要字体的是 PNG，但找不到时诚实降级而非联网拉字体。
+
+entry: SKILL.md
+cli: python3 src/reproduce.py
+network: false
+budget_seconds: 900
+
+resources:
+  # 文档：给 Agent 读的规则与边界
+  - path: SKILL.md
+    kind: doc
+  - path: README.md
+    kind: doc
+  - path: RESULTS.md
+    kind: doc
+  - path: references/01-scene-schema.md
+    kind: doc
+  - path: references/02-layout-and-export.md
+    kind: doc
+  - path: references/03-quality-gates.md
+    kind: doc
+
+  # 脚本：真正干活的确定性代码
+  - path: src/reproduce.py
+    kind: script
+  - path: scripts/run_case.py
+    kind: script
+  - path: scripts/scene.py
+    kind: script
+  - path: scripts/layout.py
+    kind: script
+  - path: scripts/render.py
+    kind: script
+  - path: scripts/validate.py
+    kind: script
+  - path: scripts/extract.py
+    kind: script
+  - path: scripts/selfcheck.py
+    kind: script
+
+  # 清单与示例
+  - path: requirements.txt
+    kind: schema
+  - path: environment/resources.yaml
+    kind: schema
+  - path: arm_manifest.json
+    kind: schema
+  - path: characterization.json
+    kind: schema
+  - path: examples/case.json
+    kind: schema
+  - path: examples/scene.json
+    kind: schema
+  - path: examples/source-material.txt
+    kind: schema
+  - path: examples/task.md
+    kind: doc

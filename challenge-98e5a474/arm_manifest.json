@@ -1,0 +1,26 @@
+{
+  "name": "scientific-diagram",
+  "version": "1.0.0",
+  "challenge_id": "challenge-98e5a474",
+  "title": "Creating and Editing Scientific Diagrams",
+  "entrypoint": "src/reproduce.py",
+  "cli": "python3 src/reproduce.py",
+  "network": false,
+  "dependencies": {
+    "stdlib": true,
+    "matplotlib": "optional (PNG/PDF rendering; preinstalled in eval image)"
+  },
+  "capabilities": [
+    "entity_relation_extraction",
+    "relationship_schematic_rendering",
+    "editable_layered_svg",
+    "png_pdf_export",
+    "source_traceability",
+    "legend_color_consistency"
+  ],
+  "resources": {
+    "scripts": "scripts/",
+    "references": "references/",
+    "examples": "examples/case.json"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "_note": "可复用的科学实体类型 -> 视觉通道约定的样式参考。布局引擎用确定性的 Okabe-Ito 色环按类型分配颜色，本表是给 Agent 在标注实体 type 时的领域词表与建议视觉语义，便于不同作者产出的图保持一致的视觉语言。颜色为十六进制；shape 仅作建议（当前布局统一用圆角矩形 + 类型色）。",
+  "entity_types": [
+    {
+      "type": "molecule",
+      "aliases": ["小分子", "化合物", "drug", "ligand", "chemical"],
+      "color": "#0072B2",
+      "shape": "rounded-rect",
+      "note": "研究对象的小分子/药物/配体"
+    },
+    {
+      "type": "protein",
+      "aliases": ["protein", "kinase", "enzyme", "蛋白", "酶", "受体", "receptor"],
+      "color": "#E69F00",
+      "shape": "rounded-rect",
+      "note": "蛋白质/激酶/酶/受体"
+    },
+    {
+      "type": "cytokine",
+      "aliases": ["cytokine", "interleukin", "细胞因子", "interferon", "chemokine"],
+      "color": "#009E73",
+      "shape": "rounded-rect",
+      "note": "细胞因子/白介素/趋化因子"
+    },
+    {
+      "type": "cell",
+      "aliases": ["细胞", "cell type", "immune_cell", "immune cell", "T cell", "macrophage"],
+      "color": "#D55E00",
+      "shape": "ellipse",
+      "note": "细胞（免疫细胞/肿瘤细胞等）"
+    },
+    {
+      "type": "treatment",
+      "aliases": ["treatment", "处理", "干预", "group", "condition", "arm"],
+      "color": "#CC79A7",
+      "shape": "rounded-rect",
+      "note": "实验处理/干预/分组条件"
+    },
+    {
+      "type": "material",
+      "aliases": ["材料", "nanoparticle", "材料", "device", "器件", "sample", "样本"],
+      "color": "#56B4E9",
+      "shape": "rounded-rect",
+      "note": "材料/纳米颗粒/器件/样本"
+    },
+    {
+      "type": "organ",
+      "aliases": ["organ", "tissue", "器官", "组织", "tumor", "肿瘤"],
+      "color": "#7570B3",
+      "shape": "rounded-rect",
+      "note": "器官/组织/病灶"
+    },
+    {
+      "type": "method",
+      "aliases": ["assay", "实验", "assay", "technique", "技术", "pipeline", "流程"],
+      "color": "#1B9E77",
+      "shape": "rounded-rect",
+      "note": "方法/实验步骤/技术路线"
+    }
+  ],
+  "relation_types": [
+    {"type": "activates", "aliases": ["激活", "上调", "upregulate", "increase", "promote", "induce"], "sense": "positive"},
+    {"type": "inhibits", "aliases": ["抑制", "下调", "downregulate", "decrease", "block", "suppress", "reduce"], "sense": "negative"},
+    {"type": "binds", "aliases": ["结合", "bind", "interact", "相互作用"], "sense": "neutral"},
+    {"type": "converts", "aliases": ["转化", "convert", "transform", "produce", "生成"], "sense": "neutral"},
+    {"type": "transports", "aliases": ["转运", "transport", "deliver", "递送"], "sense": "neutral"}
+  ]
+}

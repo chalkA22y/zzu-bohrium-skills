@@ -1,0 +1,26 @@
+{
+  "skill": "apparatus-route-diagram",
+  "challenge_id": "challenge-9034312d",
+  "summary": "从科研材料抽取「实体—连接—步骤/阶段—流向」，确定性地生成可编辑分层 SVG 装置图/技术路线图，渲染 PNG/PDF，逐字溯源到原文。",
+  "capabilities": [
+    {"id": "entity-extraction", "name": "实体抽取", "desc": "部件/单元/步骤/阶段/仪表抽成节点，同类分开编号，名称用材料原词"},
+    {"id": "connection-extraction", "name": "连接抽取", "desc": "管路/信号/物料/能量/先后/依赖/回流/装配关系抽成有向边"},
+    {"id": "verbatim-traceability", "name": "逐字溯源", "desc": "每个元素 source.quote 在材料里逐字核验，编造必被抓（fuzzy 警告/unverified 失败）"},
+    {"id": "layered-svg", "name": "分层可编辑 SVG", "desc": "<g id=layer-*> 分层 + <text> 可编辑 + data-source 属性 + metadata 追溯"},
+    {"id": "png-pdf-export", "name": "PNG/PDF 导出", "desc": "PNG 用系统 CJK 字体；PDF 用 reportlab 内置 CID 字体，中文不会方框"},
+    {"id": "contract-routing", "name": "契约字段路由", "desc": "运行时读 output_contract，按关键词路由到生产者，不预设字段名"}
+  ],
+  "deterministic_layers": [
+    "layout.py 分层布局（Kahn + 动态层间距 + barycenter）",
+    "render.py 三后端（SVG/Pillow/reportlab）共享同一画图路径",
+    "validate.py 五道闸门 + 逐字核验",
+    "extract.py 材料落 source.txt"
+  ],
+  "llm_responsibility": "只负责从材料抽语义写 scene.json（读原文、判谁是实体谁是连接、抄逐字引文、定走向）；其余全部确定性脚本承载。",
+  "non_goals": [
+    "不做数据分析与数值拟合",
+    "不判断实验方案科学合理性",
+    "不做论文排版/投稿适配",
+    "不自带正式案例或白板答案"
+  ]
+}

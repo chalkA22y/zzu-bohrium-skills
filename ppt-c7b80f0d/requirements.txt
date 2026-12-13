@@ -1,0 +1,3 @@
+# paper2ppt 依赖（平台镜像已预装 python-pptx / Pillow，此处声明以便离线复现）
+python-pptx>=0.6.21
+Pillow>=8.0

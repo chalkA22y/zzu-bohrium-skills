@@ -1,0 +1,90 @@
+{
+  "schema": "paper2ppt/output-contract-map/v1",
+  "notes": "运行时动态匹配 /input/case.json 的 output_contract 字段名。绝不硬编码字段名：把每个字段 name+description 与下表 keywords 做加权模糊匹配（name×3 + description×1，最长关键词优先），命中即用对应 producer 产出的真实值；未命中则写 {\"status\":\"not_found\",\"reason\":...} 而不是空串/空列表。",
+  "producers": [
+    {
+      "id": "deck",
+      "value_kind": "object",
+      "keywords": ["deck", "pptx", "ppt", "presentation", "slides", "slide_deck", "deck_file", "editable_deck", "editable_presentation", "powerpoint"],
+      "keywords_zh": ["演示文稿", "幻灯片", "课件", "PPT", "可编辑演示", "演示文件", "讲稿文件"],
+      "description_zh": "可编辑演示文件：页级结构、主张、图表、讲稿/备注和模板结果；完成标准=能围绕论文主线讲清楚。"
+    },
+    {
+      "id": "evidence_map",
+      "value_kind": "list",
+      "keywords": ["evidence_map", "evidence", "page_evidence", "page_evidence_map", "source_map", "evidence_mapping", "traceability", "per_page_evidence", "page_source"],
+      "keywords_zh": ["页级证据", "证据映射", "溯源映射", "每页证据", "证据", "页面对应", "来源映射", "可回溯"],
+      "description_zh": "页级证据映射：每页内容对应论文图、表、章节或数据；完成标准=引用准确、未改写事实。"
+    },
+    {
+      "id": "sources",
+      "value_kind": "list",
+      "keywords": ["sources", "source", "source_locations", "provenance", "references", "locations", "anchors", "fact_map", "citations"],
+      "keywords_zh": ["来源", "来源定位", "原文定位", "引用", "证据", "可回溯", "事实映射", "出处"],
+      "description_zh": "事实与来源定位：每个数字/图表/论断对应的原文位置（章节、段落、图/表编号、字符区间）。"
+    },
+    {
+      "id": "uncertainty",
+      "value_kind": "list",
+      "keywords": ["uncertainty", "uncertainties", "limitations", "limitation", "caveats", "manual_review", "review_required", "open_questions", "risks", "gaps", "flags", "pending", "to_confirm", "human_review"],
+      "keywords_zh": ["不确定", "不确定项", "局限", "限制", "待确认", "人工确认", "人工复核", "风险", "缺口", "无法判断", "材料不足"],
+      "description_zh": "不确定性、材料缺口、冲突与需要人工确认的条目，与\"完全失败\"区分。"
+    },
+    {
+      "id": "status",
+      "value_kind": "object",
+      "keywords": ["status", "state", "run_status", "execution_status", "result_status"],
+      "keywords_zh": ["状态", "运行状态"],
+      "description_zh": "本次运行状态：ok/partial/error，覆盖范围与失败原因。"
+    },
+    {
+      "id": "summary",
+      "value_kind": "string",
+      "keywords": ["summary", "overview", "abstract", "brief", "notes", "comment", "description", "explanation"],
+      "keywords_zh": ["概述", "说明", "摘要", "总述", "简述", "方法说明"],
+      "description_zh": "本次处理的一句话概述与可选方法说明。"
+    },
+    {
+      "id": "artifacts",
+      "value_kind": "list",
+      "keywords": ["artifacts", "artifact", "files", "file", "deliverables", "attachments", "paths", "outputs", "output_files"],
+      "keywords_zh": ["产物", "文件", "交付文件", "输出文件", "附件", "路径"],
+      "description_zh": "落盘产物清单（文件名、用途、字节数、sha256）。"
+    },
+    {
+      "id": "change_records",
+      "value_kind": "list",
+      "keywords": ["change_records", "changes", "change_log", "changelog", "edit_log", "revisions", "modifications", "version_records", "change_history"],
+      "keywords_zh": ["修改记录", "变更记录", "改动记录", "版本记录", "修订记录", "修改历史"],
+      "description_zh": "修改/生成记录：页级改动与修版说明（旧错→改对成对记录）。"
+    },
+    {
+      "id": "outline",
+      "value_kind": "object",
+      "keywords": ["outline", "paper_outline", "mainline", "narrative", "skeleton", "structure", "key_points", "main_points", "storyline"],
+      "keywords_zh": ["主线", "论文要点", "叙事结构", "提纲", "要点", "骨架", "结构"],
+      "description_zh": "论文主线：研究问题、方法、关键结果、结论与限制的页序化骨架。"
+    },
+    {
+      "id": "verification",
+      "value_kind": "object",
+      "keywords": ["verification", "verify", "checks", "validation", "audit", "fidelity", "consistency", "integrity", "guards"],
+      "keywords_zh": ["核验", "校验", "检查", "验证", "审计", "保真", "一致性", "守恒"],
+      "description_zh": "反编造/证据核验报告：每个数字/单位/图表引用是否逐项有据。"
+    },
+    {
+      "id": "speaker_notes",
+      "value_kind": "list",
+      "keywords": ["speaker_notes", "notes", "speaker", "talking_points", "script", "narration", "presenter_notes", "备注", "讲稿"],
+      "keywords_zh": ["讲稿", "备注", "演讲", "口播", "讲解", "提示词备注"],
+      "description_zh": "每页讲稿/备注：与页面内容互补（过渡、强调点、被问时的补充证据），不重复页面文字。"
+    }
+  ],
+  "match_policy": {
+    "name_weight": 3,
+    "description_weight": 1,
+    "min_score": 2,
+    "tie_break": "先 score，再 keywords 匹配长度，最后表中顺序",
+    "no_match_value": { "status": "not_found", "reason": "declared field name/description matches no producer; see output_contract_resolution" }
+  }
+}

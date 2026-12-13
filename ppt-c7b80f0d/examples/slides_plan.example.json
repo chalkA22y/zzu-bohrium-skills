@@ -1,0 +1,105 @@
+{
+  "deck_title": "GridFormer: 长程气象预报的网格注意力 Transformer",
+  "slides": [
+    {
+      "kind": "title",
+      "title": "GridFormer: 长程气象预报的网格注意力 Transformer",
+      "bullets": [{ "text": "Jian Li, Ming Chen, Wei Zhang", "source": null }],
+      "notes": "开场自报题目与作者，点明本汇报沿「问题→方法→结果→结论」主线。",
+      "transition": "先看这项研究要解决什么问题。"
+    },
+    {
+      "kind": "section",
+      "title": "问题：全注意力代价高、7 天后退化",
+      "bullets": [],
+      "notes": "用一句话把背景收敛到缺口：数值模式太慢，学习式模型 7 天后失效、全注意力平方代价。",
+      "transition": "本文针对这个缺口提出 GridFormer。"
+    },
+    {
+      "kind": "content",
+      "title": "背景与问题",
+      "claim": "气象预报需要又快又准的长期模型，但现有方案在计算代价与 7 天后精度上都有缺口。",
+      "bullets": [
+        { "text": "数值预报（NWP）求解偏微分方程，单次 10 天预报在超算上需数小时", "source": { "kind": "section", "heading": "1 Introduction" } },
+        { "text": "多数学习式模型用全自注意力，代价随网格数平方增长，精细全球预报不可行", "source": { "kind": "section", "heading": "1 Introduction" } },
+        { "text": "现有模型 7 天后精度快速退化，因大气与初值 decorrelate [2]", "source": { "kind": "section", "heading": "1 Introduction" } }
+      ],
+      "notes": "先把「难」讲清楚：平方代价 + 7 天后失效两点。",
+      "transition": "对策是：把大气看成三维张量、沿三条轴分解注意力。"
+    },
+    {
+      "kind": "content",
+      "title": "方法：三条分解注意力路径",
+      "claim": "GridFormer 用时间、纬度、经度三条轴向注意力替代全自注意力，把内存从平方降到线性。",
+      "bullets": [
+        { "text": "时间块混合 4 个输入时间步；纬度块混合 32 条纬带；经度块混合 64 条经带", "source": { "kind": "section", "heading": "2.2 GridFormer architecture" } },
+        { "text": "每条块只沿单轴注意，内存 O(B) 替代 O(B^2)", "source": { "kind": "section", "heading": "2.2 GridFormer architecture" } },
+        { "text": "见 Figure 1（结构总览）与 Table 1（超参：18 层、隐维 512、8 头）", "source": { "kind": "table", "number": 1 } }
+      ],
+      "notes": "指着 Figure 1 讲三条分解路径；Table 1 补充超参。",
+      "transition": "这个方法在 WeatherBench 上表现如何？"
+    },
+    {
+      "kind": "figure",
+      "title": "Figure 1",
+      "figure": "Figure 1",
+      "bullets": [{ "text": "Overview of the GridFormer architecture: three stacked factorized attention blocks (time, latitude, longitude) followed by a prediction head.", "source": { "kind": "figure", "number": 1 } }],
+      "notes": "讲图先讲结构与三条路径（图内容以论文原图为准）。",
+      "transition": "关键结果看 Table 2。"
+    },
+    {
+      "kind": "content",
+      "title": "结果：10 天 RMSE 降低 17.3%",
+      "claim": "在 500 hPa 位势高度的 10 天预报上，GridFormer 的 RMSE 比 IFS 低 17.3%、比 FourCastNet 低 8.2%。",
+      "bullets": [
+        { "text": "10 天 RMSE 421.7（10-day），对比 IFS 509.8、FourCastNet 459.4", "source": { "kind": "section", "heading": "3.1 Main comparison" } },
+        { "text": "比 IFS 降低 17.3%，比 FourCastNet 降低 8.2%", "source": { "kind": "table", "number": 2 } },
+        { "text": "推理：单卡 12 分钟出 10 天预报，约为 IFS 的 1/20", "source": { "kind": "section", "heading": "3.3 Inference cost" } }
+      ],
+      "notes": "逐条报数：三个数字都直引论文，单位与口径未改写。",
+      "transition": "趋势图见 Figure 2。"
+    },
+    {
+      "kind": "figure",
+      "title": "Figure 2",
+      "figure": "Figure 2",
+      "bullets": [{ "text": "RMSE of 500 hPa geopotential versus lead time (1-14 days) for IFS, FourCastNet and GridFormer on the WeatherBench test set.", "source": { "kind": "figure", "number": 2 } }],
+      "notes": "讲趋势：1–14 天全时段 GridFormer 都在基线之下。",
+      "transition": "但方法不是万能的，看局限。"
+    },
+    {
+      "kind": "content",
+      "title": "局限与讨论",
+      "claim": "对极端降水事件，GridFormer 的技能下降。",
+      "bullets": [
+        { "text": "极端降水（前 1% 雨强）RMSE 比 IFS 高 6.4%", "source": { "kind": "section", "heading": "4 Discussion" } },
+        { "text": "归因于 5.625° 粗分辨率平滑了对流事件；未做降水专用损失", "source": { "kind": "section", "heading": "4 Discussion" } }
+      ],
+      "notes": "诚实交代适用边界，避免把方法吹成全场景通吃。",
+      "transition": "总结三点贡献。"
+    },
+    {
+      "kind": "conclusion",
+      "title": "结论",
+      "claim": "GridFormer 以 1/20 推理代价与线性内存，取得比 IFS、FourCastNet 更低的 10 天 RMSE。",
+      "bullets": [
+        { "text": "10 天 RMSE 比 IFS 降 17.3%、比 FourCastNet 降 8.2%", "source": { "kind": "section", "heading": "5 Conclusion" } },
+        { "text": "未来工作：更高分辨率 + 降水感知损失，弥合极端事件差距", "source": { "kind": "section", "heading": "5 Conclusion" } }
+      ],
+      "notes": "一句话收束三个贡献，并点出未来方向。",
+      "transition": "谢谢，欢迎提问。"
+    },
+    {
+      "kind": "references",
+      "title": "参考文献",
+      "bullets": [
+        { "text": "[1] Pathak, J. et al. FourCastNet: A global data-driven weather model. arXiv 2022.", "source": null },
+        { "text": "[2] Rasp, S. et al. WeatherBench: A benchmark for data-driven weather forecasting. JAMES 2020.", "source": null },
+        { "text": "[3] Keisler, R. Forecasting global weather with graph neural networks. arXiv 2022.", "source": null },
+        { "text": "[4] Bi, K. et al. Accurate medium-range global weather forecasting with 3D neural networks. Nature 2023.", "source": null },
+        { "text": "[5] Lam, R. et al. Learning skillful medium-range global weather forecasting. Science 2023.", "source": null }
+      ],
+      "notes": ""
+    }
+  ]
+}

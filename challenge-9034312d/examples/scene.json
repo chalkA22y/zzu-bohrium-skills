@@ -1,0 +1,85 @@
+{
+  "title": "连续气液反应装置示意图 与 研究技术路线图",
+  "figures": [
+    {
+      "diagram_type": "apparatus",
+      "orientation": "lr",
+      "title": "连续气液反应装置示意图",
+      "notes": "温度信号来自预热器与反应釜各一支温度传感器，反馈给控制系统用于调节夹套加热功率。",
+      "nodes": [
+        {"id": "E1", "label": "原料储罐（20 L）", "kind": "tank",
+         "source": {"locator": "§2 第2句", "quote": "原料储罐（20 L）储存苯与氢气的液气混合原料"}},
+        {"id": "E2", "label": "计量泵", "kind": "pump",
+         "source": {"locator": "§2 第3句", "quote": "原料经计量泵送入预热器"}},
+        {"id": "E3", "label": "预热器（120 ℃）", "kind": "heater",
+         "source": {"locator": "§2 第3句", "quote": "预热至 120 ℃ 后进入反应釜"}},
+        {"id": "E4", "label": "反应釜（催化剂 A 床层）", "kind": "reactor",
+         "source": {"locator": "§2 第4句", "quote": "反应釜内装填催化剂 A 床层，由夹套加热并保持搅拌"}},
+        {"id": "E5", "label": "冷凝器", "kind": "cooler",
+         "source": {"locator": "§2 第5句", "quote": "反应釜出口气体经冷凝器冷凝"}},
+        {"id": "E6", "label": "气液分离器", "kind": "vessel",
+         "source": {"locator": "§2 第5句", "quote": "冷凝液与未凝气体进入气液分离器"}},
+        {"id": "E7", "label": "收集罐", "kind": "tank",
+         "source": {"locator": "§2 第6句", "quote": "液相产物进入收集罐"}},
+        {"id": "E8", "label": "温度传感器", "kind": "sensor",
+         "source": {"locator": "§2 第7句", "quote": "预热器与反应釜各设一支温度传感器"}},
+        {"id": "E9", "label": "温度传感器", "kind": "sensor",
+         "source": {"locator": "§2 第7句", "quote": "预热器与反应釜各设一支温度传感器"}},
+        {"id": "E10", "label": "控制系统", "kind": "instrument",
+         "source": {"locator": "§2 第7句", "quote": "将温度信号反馈给控制系统"}}
+      ],
+      "edges": [
+        {"id": "F1", "from": "E1", "to": "E2", "kind": "pipe", "direction": "forward", "label": "原料",
+         "source": {"locator": "§2 第3句", "quote": "原料经计量泵送入预热器"}},
+        {"id": "F2", "from": "E2", "to": "E3", "kind": "pipe", "direction": "forward", "label": "原料",
+         "source": {"locator": "§2 第3句", "quote": "原料经计量泵送入预热器"}},
+        {"id": "F3", "from": "E3", "to": "E4", "kind": "pipe", "direction": "forward", "label": "",
+         "source": {"locator": "§2 第3句", "quote": "预热至 120 ℃ 后进入反应釜"}},
+        {"id": "F4", "from": "E4", "to": "E5", "kind": "pipe", "direction": "forward", "label": "出口气体",
+         "source": {"locator": "§2 第5句", "quote": "反应釜出口气体经冷凝器冷凝"}},
+        {"id": "F5", "from": "E5", "to": "E6", "kind": "pipe", "direction": "forward", "label": "冷凝液/未凝气体",
+         "source": {"locator": "§2 第5句", "quote": "冷凝液与未凝气体进入气液分离器"}},
+        {"id": "F6", "from": "E6", "to": "E7", "kind": "pipe", "direction": "forward", "label": "液相产物",
+         "source": {"locator": "§2 第6句", "quote": "液相产物进入收集罐"}},
+        {"id": "F7", "from": "E6", "to": "E1", "kind": "recycle", "direction": "backward", "label": "未反应气体回流",
+         "source": {"locator": "§2 第6句", "quote": "未反应气体经回流管线返回原料储罐循环利用"}},
+        {"id": "F8", "from": "E3", "to": "E8", "kind": "attach", "direction": "forward", "label": "",
+         "source": {"locator": "§2 第7句", "quote": "预热器与反应釜各设一支温度传感器"}},
+        {"id": "F9", "from": "E4", "to": "E9", "kind": "attach", "direction": "forward", "label": "",
+         "source": {"locator": "§2 第7句", "quote": "预热器与反应釜各设一支温度传感器"}},
+        {"id": "F10", "from": "E8", "to": "E10", "kind": "signal", "direction": "forward", "label": "温度信号",
+         "source": {"locator": "§2 第7句", "quote": "将温度信号反馈给控制系统"}},
+        {"id": "F11", "from": "E9", "to": "E10", "kind": "signal", "direction": "forward", "label": "温度信号",
+         "source": {"locator": "§2 第7句", "quote": "将温度信号反馈给控制系统"}}
+      ],
+      "legend": {"pipe": "管线", "signal": "信号", "recycle": "回流", "attach": "装配"}
+    },
+    {
+      "diagram_type": "route",
+      "orientation": "tb",
+      "title": "研究技术路线图（四阶段）",
+      "notes": "第二阶段与第三阶段的部分工作可并行开展；若第三阶段选择性未达标，则返回第二阶段重新优化。",
+      "nodes": [
+        {"id": "S1", "label": "阶段一：搭建装置与气密性检测", "kind": "stage",
+         "source": {"locator": "§3 第1句", "quote": "第一阶段：搭建连续气液反应装置并完成气密性检测"}},
+        {"id": "S2", "label": "阶段二：优化工况", "kind": "stage",
+         "source": {"locator": "§3 第2句", "quote": "第二阶段：优化反应温度与氢气分压，确定最优工况"}},
+        {"id": "S3", "label": "阶段三：产物表征", "kind": "stage",
+         "source": {"locator": "§3 第3句", "quote": "第三阶段：对液相产物进行气相色谱表征，计算环己烷收率与选择性"}},
+        {"id": "S4", "label": "阶段四：机理验证", "kind": "milestone",
+         "source": {"locator": "§3 第4句", "quote": "第四阶段：结合表观动力学实验，验证反应机理模型"}}
+      ],
+      "edges": [
+        {"id": "R1", "from": "S1", "to": "S2", "kind": "sequence", "direction": "forward", "label": "",
+         "source": {"locator": "§3 第2句", "quote": "第二阶段：优化反应温度与氢气分压，确定最优工况"}},
+        {"id": "R2", "from": "S2", "to": "S3", "kind": "sequence", "direction": "forward", "label": "",
+         "source": {"locator": "§3 第3句", "quote": "第三阶段：对液相产物进行气相色谱表征，计算环己烷收率与选择性"}},
+        {"id": "R3", "from": "S3", "to": "S4", "kind": "sequence", "direction": "forward", "label": "",
+         "source": {"locator": "§3 第4句", "quote": "第四阶段：结合表观动力学实验，验证反应机理模型"}},
+        {"id": "R4", "from": "S3", "to": "S2", "kind": "recycle", "direction": "backward", "label": "选择性未达标则返回优化",
+         "source": {"locator": "§3 第5句", "quote": "若第三阶段选择性未达标，则返回第二阶段重新优化"}}
+      ],
+      "legend": {"sequence": "先后", "recycle": "回流/返回"}
+    }
+  ]
+}

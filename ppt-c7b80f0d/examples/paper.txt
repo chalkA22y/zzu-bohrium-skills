@@ -1,0 +1,119 @@
+# GRIDFORMER: A Grid-Attention Transformer for Long-Range Weather Forecasting
+# (SELF-MADE EXAMPLE PAPER — synthetic content for skill demonstration only)
+
+## Authors
+Jian Li, Ming Chen, Wei Zhang
+
+## Abstract
+Accurate long-range weather forecasting is critical for agriculture and energy planning,
+yet existing numerical models remain computationally expensive and deep learning methods
+lose performance beyond 7 days. We propose GridFormer, a transformer with grid-structured
+axial attention that decouples latitude, longitude and time into three factorized attention
+paths. GridFormer is trained on 38 years of ERA5 reanalysis data at 5.625 degree resolution
+and evaluated on the WeatherBench benchmark. Compared with the IFS numerical baseline,
+GridFormer reduces the root-mean-square error (RMSE) of 500 hPa geopotential by 17.3%
+at the 10-day lead time, and outperforms the strongest learned baseline (FourCastNet) by
+8.2% in RMSE at the same horizon. The model achieves this at 1/20 of the inference cost.
+We further show that the grid attention reduces memory from quadratic to linear complexity.
+Limitations include degraded skill for extreme precipitation events, which we quantify as
+a 6.4% higher RMSE than IFS for the top 1% rainfall intensity.
+
+## 1 Introduction
+Weather forecasting is a key application of deep learning. Traditional numerical weather
+prediction (NWP) solves partial differential equations at high resolution, but a single 10-day
+forecast can take hours on a supercomputer. Data-driven approaches aim to learn the mapping
+from initial atmospheric states to future states directly from reanalysis data [1].
+
+Despite recent progress, two gaps remain. First, most learned models use full self-attention,
+whose cost grows quadratically with the number of grid cells, making fine-grained global
+forecasting infeasible. Second, existing models degrade rapidly beyond the 7-day horizon,
+when the atmosphere decorrelates from its initial condition [2].
+
+In this paper we ask: can a factorized attention structure preserve the multi-scale
+correlations of the atmosphere while keeping memory cost linear in the number of grid cells?
+Our key idea is to treat the atmosphere as a three-dimensional tensor with time, latitude
+and longitude axes, and to apply axial attention along each axis in turn (Figure 1).
+
+Our contributions are threefold. (1) We design GridFormer, a grid-structured transformer
+with three factorized attention paths. (2) We show it reduces RMSE by 17.3% over IFS at the
+10-day lead time on WeatherBench. (3) We demonstrate linear memory scaling, allowing a
+10-day forecast on a single GPU in 12 minutes.
+
+## 2 Method
+### 2.1 Problem formulation
+We forecast a sequence of atmospheric states X_t over a horizon H = 320 hours (about 13
+days). The atmosphere is discretized on a regular grid of 32 latitude bands by 64 longitude
+bands, with 5 atmospheric variables per cell: geopotential, temperature, humidity, zonal
+wind and meridional wind.
+
+### 2.2 GridFormer architecture
+GridFormer replaces full self-attention with three stacked axial attention blocks. A
+time-attention block mixes information across a stack of 4 input time steps; a latitude
+block mixes the 32 latitude bands; a longitude block mixes the 64 longitude bands. Because
+each block attends along a single axis, the memory cost is O(B) where B is the number of
+grid cells, instead of O(B^2) for full attention.
+
+Figure 1 shows the overall architecture. Table 1 lists the hyperparameters. The model has
+18 layers, a hidden dimension of 512, and 8 attention heads. We use AdamW with a learning
+rate of 5e-4 and a cosine schedule over 100 epochs.
+
+### 2.3 Training data
+We train on ERA5 reanalysis from 1979 to 2017 (38 years), holding out 2018 for validation
+and 2019 to 2020 for testing, following the WeatherBench protocol [3]. Inputs are
+normalized to zero mean and unit variance per variable.
+
+## 3 Results
+### 3.1 Main comparison
+Table 2 reports RMSE at 3-day, 7-day and 10-day lead times on the test set. At the 10-day
+lead time, GridFormer achieves an RMSE of 421.7 m^2/s^2 for the 500 hPa geopotential,
+compared with 509.8 for IFS and 459.4 for FourCastNet. This corresponds to a 17.3%
+reduction over IFS and an 8.2% reduction over FourCastNet.
+
+Figure 2 plots RMSE as a function of lead time for all baselines. GridFormer stays below
+the baselines at every lead time from 1 to 14 days.
+
+### 3.2 Ablation study
+Ablating the time-attention block degrades the 10-day RMSE by 9.1%, ablating the latitude
+block by 4.3%, and ablating the longitude block by 3.8%. Full attention (no factorization)
+runs out of memory on our 24 GB GPU at this resolution, confirming the practical need for
+factorization.
+
+### 3.3 Inference cost
+GridFormer produces a 10-day forecast in 12 minutes on a single NVIDIA V100 GPU, which is
+about 1/20 of the wall-clock time of the IFS ensemble used in the comparison. The peak GPU
+memory is 9.4 GB, versus an estimated 188 GB for full attention.
+
+## 4 Discussion
+Our results show that factorized attention is sufficient to capture the multi-scale
+correlations needed for medium-range forecasting. A limitation is degraded skill for
+extreme precipitation: for the top 1% rainfall intensity, GridFormer achieves an RMSE that
+is 6.4% higher than IFS. We attribute this to the coarse 5.625 degree resolution, which
+smooths localized convective events. We did not tune for precipitation-specific losses.
+
+## 5 Conclusion
+We presented GridFormer, a grid-structured transformer for long-range weather forecasting.
+GridFormer reduces the 10-day RMSE of 500 hPa geopotential by 17.3% over IFS and by 8.2%
+over FourCastNet, at 1/20 of the inference cost and with linear memory scaling. Future work
+will explore higher resolutions and precipitation-aware losses to close the gap on extreme
+events.
+
+## Figures
+Figure 1. Overview of the GridFormer architecture: three stacked factorized attention
+blocks (time, latitude, longitude) followed by a prediction head.
+
+Figure 2. RMSE of 500 hPa geopotential versus lead time (1-14 days) for IFS, FourCastNet
+and GridFormer on the WeatherBench test set.
+
+## Tables
+Table 1. Hyperparameters of GridFormer: 18 layers, hidden dimension 512, 8 heads, learning
+rate 5e-4, 100 epochs, batch size 32.
+
+Table 2. RMSE (m^2/s^2) of 500 hPa geopotential at 3-, 7- and 10-day lead times for IFS,
+FourCastNet and GridFormer.
+
+## References
+[1] Pathak, J. et al. FourCastNet: A global data-driven weather model. arXiv 2022.
+[2] Rasp, S. et al. WeatherBench: A benchmark for data-driven weather forecasting. JAMES 2020.
+[3] Keisler, R. Forecasting global weather with graph neural networks. arXiv 2022.
+[4] Bi, K. et al. Accurate medium-range global weather forecasting with 3D neural networks. Nature 2023.
+[5] Lam, R. et al. Learning skillful medium-range global weather forecasting. Science 2023.

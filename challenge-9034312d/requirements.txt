@@ -1,0 +1,4 @@
+# 依赖全部可选：SVG（主交付）纯标准库即可产出；PNG/PDF 按可用性自动降级。
+# 平台镜像（scientific-python / svglib）通常已带 Pillow 与 reportlab。
+Pillow>=9.0
+reportlab>=3.6

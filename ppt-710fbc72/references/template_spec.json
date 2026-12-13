@@ -1,0 +1,30 @@
+{
+  "name": "Academic Deep-Blue (16:9)",
+  "slide_size_in": { "width": 13.333, "height": 7.5 },
+  "theme": {
+    "fonts": {
+      "major": { "latin": "Arial", "ea": "Microsoft YaHei" },
+      "minor": { "latin": "Arial", "ea": "Microsoft YaHei" }
+    },
+    "colors": {
+      "dk1": "1F2A44", "lt1": "FFFFFF", "dk2": "1F4E79", "lt2": "EEF2F8",
+      "accent1": "1F4E79", "accent2": "2E74B5", "accent3": "C00000",
+      "accent4": "548235", "accent5": "BF8F00", "accent6": "7030A0",
+      "hlink": "0563C1", "folHlink": "954F72"
+    }
+  },
+  "font_hierarchy": {
+    "title": 28.0, "section": 24.0, "claim": 16.0, "body": 15.0,
+    "body_large": 18.0, "caption": 12.0, "footnote": 10.0
+  },
+  "margins_in": { "left": 0.5, "right": 0.5, "top": 0.4, "bottom": 0.35 },
+  "color_roles": {
+    "title": "accent1", "claim": "accent2", "body": "dk1",
+    "footnote": "dk2", "kicker": "accent1", "accent": "accent3"
+  },
+  "layout_roles": {
+    "title": 0, "section": 2, "content": 1, "two_content": 3,
+    "title_only": 5, "blank": 6
+  },
+  "overflow": { "min_font_pt": 12.0, "max_bullets_per_slide": 6 }
+}

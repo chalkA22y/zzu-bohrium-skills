@@ -1,0 +1,52 @@
+# 运行环境声明（environment/resources.yaml）
+#
+# entry / cli 是评测镜像里真正会用到的那两条：镜像把本作品装到 /skills/<name>/，
+# 再按 runtime contract 调 cli 处理 /input/case.json。
+#
+# network: false —— 核心流程全程离线。pptx 生成用 python-pptx（镜像已装）；
+# 预览用 matplotlib 文本版式图（无 LibreOffice 时的诚实降级），不联网装任何东西。
+
+entry: SKILL.md
+cli: python3 src/reproduce.py
+network: false
+budget_seconds: 900
+
+resources:
+  - path: SKILL.md
+    kind: doc
+  - path: README.md
+    kind: doc
+  - path: references/format_rules.md
+    kind: doc
+  - path: references/method.md
+    kind: doc
+  - path: references/template_spec.json
+    kind: schema
+
+  - path: src/reproduce.py
+    kind: script
+  - path: scripts/template.py
+    kind: script
+  - path: scripts/ingest.py
+    kind: script
+  - path: scripts/plan.py
+    kind: script
+  - path: scripts/adapt.py
+    kind: script
+  - path: scripts/format_check.py
+    kind: script
+  - path: scripts/preview.py
+    kind: script
+  - path: scripts/result.py
+    kind: script
+  - path: scripts/pipeline.py
+    kind: script
+  - path: scripts/selftest.py
+    kind: script
+
+  - path: requirements.txt
+    kind: schema
+  - path: examples/demo-case/case.json
+    kind: schema
+  - path: examples/demo-case/task.md
+    kind: doc

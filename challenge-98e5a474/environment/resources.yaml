@@ -1,0 +1,57 @@
+# 运行环境声明（environment/resources.yaml）
+#
+# entry / cli 是评测镜像里真正会用到的那两条路径：镜像把本作品安装到
+# /skills/<name>/ 下，再按 runtime contract 用 cli 处理 /input/case.json。
+#
+# network: false —— 核心产物（SVG+校验+追溯）全程离线、纯标准库；
+# PNG/PDF 用 matplotlib，评估镜像已预装，不需要网络。
+
+entry: SKILL.md
+cli: python3 src/reproduce.py
+network: false
+budget_seconds: 900
+
+resources:
+  # 文档：给 Agent 读的规则与边界
+  - path: SKILL.md
+    kind: doc
+  - path: README.md
+    kind: doc
+  - path: references/01-extraction-rules.md
+    kind: doc
+  - path: references/02-relation-and-direction.md
+    kind: doc
+  - path: references/03-legend-and-color.md
+    kind: doc
+  - path: references/04-export-and-editable.md
+    kind: doc
+
+  # 脚本：确定性代码（单一真相源在 vocab.py）
+  - path: src/reproduce.py
+    kind: script
+  - path: scripts/vocab.py
+    kind: script
+  - path: scripts/model.py
+    kind: script
+  - path: scripts/layout.py
+    kind: script
+  - path: scripts/svg_emit.py
+    kind: script
+  - path: scripts/render.py
+    kind: script
+  - path: scripts/traceability.py
+    kind: script
+  - path: scripts/assemble.py
+    kind: script
+  - path: scripts/selfcheck.py
+    kind: script
+
+  # 清单与示例
+  - path: requirements.txt
+    kind: schema
+  - path: environment/resources.yaml
+    kind: schema
+  - path: arm_manifest.json
+    kind: schema
+  - path: examples/case.json
+    kind: schema

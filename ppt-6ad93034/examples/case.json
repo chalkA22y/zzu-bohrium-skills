@@ -1,0 +1,16 @@
+{
+  "case_id": "demo-01",
+  "title": "Kernelized Attention with Adaptive Sparsity for Long-Context Sequence Modeling",
+  "paper_title": "Kernelized Attention with Adaptive Sparsity for Long-Context Sequence Modeling",
+  "text": "Kernelized Attention with Adaptive Sparsity for Long-Context Sequence Modeling\n\nAbstract\nWe address the question of whether transformer attention can scale to very long sequences while preserving accuracy. We study a class of kernelized attention mechanisms and investigate how adaptive sparsity affects both speed and quality. We ask whether the quadratic cost of standard attention is necessary, and we target a 16x reduction in memory while retaining at least 98% of full-attention accuracy.\n\n1 Introduction\nLong-context sequence modeling is limited by the quadratic cost of attention. We aim to reduce this cost without retraining. We propose SoftGate, a kernelized attention mechanism with adaptive sparsity.\n\n2 Methods\nWe use a random Fourier feature approximation of the softmax kernel with 256 features. We train a gating network that selects the top-k features per query. We evaluate on long-document retrieval and language modeling benchmarks.\n\n3 Results\nOur results show that SoftGate achieves 101.2 F1 on the retrieval benchmark. We observe that SoftGate reduces memory by 16.4x. We show that SoftGate retains 99.1 percent of full-attention accuracy.\n\nTable 1. End-to-end latency and memory of attention variants on 8192-token sequences.\nMethod | Latency_ms | Memory_GB | F1\nFullAttention | 84.3 | 12.1 | 100.0\nLinformer | 45.8 | 6.8 | 97.2\nSoftGate | 21.9 | 0.74 | 99.1\n\n4 Discussion\nSoftGate outperforms Linformer by 4.2 F1 points. We confirm this gain holds across three seeds.\n\n5 Limitations\nOur method is limited to tasks where the gating network can be trained. We did not evaluate very large models beyond 1B parameters. Future work should test effectiveness on streaming decoding.\n\nReferences\n1. Katharopoulos et al. Transformers are RNNs. ICML 2020.\n2. Choromanski et al. Rethinking attention with performers. ICLR 2021.\n3. Wang et al. Linformer. arXiv 2020.\n",
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "editable_pptx": {"type": "string"},
+      "page_evidence_map": {"type": "array"},
+      "render_preview": {"type": "string"},
+      "status": {"type": "string"}
+    },
+    "required": ["editable_pptx", "page_evidence_map", "status"]
+  }
+}

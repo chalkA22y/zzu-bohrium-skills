@@ -1,0 +1,24 @@
+{
+  "case_id": "demo-case-1",
+  "figure_spec": {
+    "chart_type": "bar",
+    "x_column": "group",
+    "x_label": "Group",
+    "y_label": "Concentration",
+    "y_unit": "mg/mL",
+    "title": "Demo bar chart (mean +/- SEM)",
+    "series": [
+      {"column": "control_mean", "label": "Control",
+       "error_column": "control_sem", "error_kind": "sem"},
+      {"column": "treatment_mean", "label": "Treatment",
+       "error_column": "treatment_sem", "error_kind": "sem"}
+    ]
+  },
+  "output_contract": {
+    "figure_svg": "editable vector figure source",
+    "figure_png": "300 dpi raster preview",
+    "figure_pdf": "vector pdf for the journal",
+    "data_mapping": "trace each figure element to a source table cell",
+    "verification": "consistency check between drawn geometry and source data"
+  }
+}

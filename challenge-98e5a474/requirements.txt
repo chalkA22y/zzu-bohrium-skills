@@ -1,0 +1,7 @@
+# 依赖说明
+# 核心链路（SVG + 校验 + 追溯 + 布局）只依赖 Python 标准库，无需安装任何东西。
+# PNG/PDF 渲染依赖 matplotlib（评估镜像已预装；本地可通过 --dpi 控制分辨率）。
+#
+# 评估镜像已预装：matplotlib / python-pptx / Pillow / svglib / numpy / pandas / scipy
+# （见题面 environment 声明；本包用到的只有 matplotlib，其余为标准库）。
+matplotlib>=3.5

@@ -1,0 +1,8 @@
+# Runtime dependencies for academic-ppt-template-adaptation.
+# All are pre-installed in the evaluation sandbox image (scientific-python +
+# office tooling). Listed here for reproducibility and `src/reproduce.py --check`.
+python-pptx>=0.6.21
+Pillow>=9.0
+matplotlib>=3.5
+# Optional, only used for PDF material parsing:
+PyMuPDF>=1.20

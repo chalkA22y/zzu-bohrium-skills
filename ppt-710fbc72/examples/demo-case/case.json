@@ -1,0 +1,35 @@
+{
+  "case_id": "demo-ppt-template-001",
+  "task": {
+    "summary": "Turn this short research note into an 8-slide academic talk for a lab meeting, adapted to the provided academic template.",
+    "audience": "graduate students and faculty in machine learning",
+    "time_minutes": 8,
+    "target_slides": 8
+  },
+  "material": {
+    "title": "Reducing Overfitting in Vision Transformers with Structured Dropout",
+    "authors": "A. Researcher, B. Colleague",
+    "venue_year": "NeurIPS 2026 (demonstration)",
+    "text": "Abstract\nVision Transformers (ViTs) overfit on small datasets. We propose structured dropout that drops entire attention heads during training. On three benchmarks the method improves accuracy by 2.1 points on average. This note reports the method and its main results.\n\nIntroduction\n\nTransformers have become the default backbone for vision. However, they require large datasets to generalize. Overfitting remains a key challenge for small and medium datasets. Why does overfitting persist despite existing regularization? This work proposes a structured dropout tailored to the attention mechanism.\n\nMethod\n\nWe drop a random subset of attention heads at each training step. The head mask is sampled from a Bernoulli distribution with probability p. No heads are dropped at inference time. This keeps the inference cost identical to the baseline while regularizing training strongly.\n\nResults\n\nOn ImageNet-1k, the method reaches 83.4% top-1 accuracy versus 81.3% for the baseline. Figure 1 shows the accuracy curve across epochs. On CIFAR-100 the gain is 2.9 points. Table 1 lists per-benchmark accuracy with and without structured dropout.\n\nDiscussion\n\nThe gain is largest on the smallest datasets. The method adds no inference cost and one hyperparameter p. A limitation is that p must be tuned per dataset. We did not evaluate on video or segmentation tasks.\n\nConclusion\n\nStructured head dropout is a simple, low-cost regularizer for vision transformers. Future work will extend it to other attention-based architectures."
+  },
+  "constraints": {
+    "audience": "lab meeting",
+    "time_minutes": 8,
+    "target_slides": 8
+  },
+  "template": {
+    "name": "Academic Deep-Blue (16:9) demo override",
+    "theme": {
+      "colors": {
+        "accent1": "1F4E79",
+        "accent2": "2E74B5"
+      }
+    }
+  },
+  "output_contract": {
+    "presentation_pptx": "editable pptx adapted to the template",
+    "format_check_report": "per-item font/size/color/alignment audit",
+    "page_evidence_map": "per-page source locators with verification",
+    "export_previews": "rendered preview images"
+  }
+}

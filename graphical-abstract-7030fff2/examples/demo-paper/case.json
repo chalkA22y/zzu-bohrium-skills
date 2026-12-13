@@ -1,0 +1,24 @@
+{
+  "_NOTE": "合成示例：仅用于说明图形摘要题 case.json 的结构与 output_contract 形态，不是正式测试案例，不对应真实论文。",
+  "case_id": "demo-ga-001",
+  "title": "从一篇论文摘要生成可编辑图形摘要",
+  "instructions": "阅读 source.txt 中的论文摘要，提炼研究问题、方法、核心结果与结论，生成一张可编辑的图形摘要（分层 SVG），并导出 PNG/PDF，同时给出每个图面元素回原文的追溯记录。",
+  "constraints": {
+    "traceable_elements": true,
+    "editable_source": true,
+    "export_png_pdf": true
+  },
+  "output_contract": {
+    "editable_svg_source": "分层可编辑的 SVG 源文件（文字可编辑、含图层命名与每元素来源标注）",
+    "rendered_png": "渲染 PNG 预览件路径",
+    "rendered_pdf": "渲染 PDF 导出件路径",
+    "element_provenance": "每个图面元素（实体/关系/数值/图例）回到论文原文的追溯记录",
+    "figure_summary": "图形摘要的四要素概括（研究问题/方法/结果/结论）",
+    "entities": "关键科学实体清单及其来源",
+    "relations": "实体间关系、通路方向与来源",
+    "data_mapping": "数据编码与图例映射（含单位）",
+    "uncertainty": "不确定性、未核验项与需人工确认的部分",
+    "change_records": "来源、版本与修改记录",
+    "export_report": "导出格式、尺寸、字体与检查结果"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "case_id": "example-signaling-01",
+  "__note": "这是本 Skill 的最小调用示例（自造科研材料），不是任何正式测评案例，也未经平台评测。",
+  "task": "根据下方材料，抽取科研实体、关系、类型与方向，生成一张可编辑的关系示意图：实体按类别着色并配图例，抑制关系用端头横杠、激活关系用箭头，上下游方向与材料一致。",
+  "output_contract": {
+    "editable_svg_source": "可编辑的分层 SVG 源文件（文字可编辑、字体可替换）",
+    "raster_preview_png": "渲染的 PNG 预览图",
+    "vector_pdf_export": "矢量 PDF 导出件",
+    "entity_list": "实体清单，每个实体带来源定位",
+    "relation_list": "关系清单，每个关系带类型、方向、来源定位",
+    "legend_color_mapping": "图例与颜色映射（与实体类别逐项一致）",
+    "sources_provenance": "来源追溯记录",
+    "uncertainty_notes": "不确定性与待人工确认项",
+    "change_log": "修改/变更记录",
+    "summary": "结果摘要"
+  },
+  "material": "Figure 3. The XR-1 regulatory circuitry.\n\nIn response to extracellular ligand L, the transmembrane receptor R1 becomes active. Active R1 (R1*) phosphorylates and activates the cytoplasmic kinase K1. K1 phosphorylates the transcription factor TF1, which translocates into the nucleus. In the nucleus, TF1 activates transcription of gene G1 and gene G2. The microRNA miR-7 inhibits translation of both G1 and G2. The small-molecule drug D1 blocks the kinase activity of K1 (used as a negative control). K1 also phosphorylates R1 at a proximal site, a negative feedback that inhibits R1.\n\nEntity table (class column drives the figure legend; each row is one node's category and its source sentence):\n| id | class | location |\n|---|---|---|\n| L | ligand | extracellular |\n| R1 | receptor | membrane |\n| K1 | kinase | cytoplasm |\n| TF1 | transcription_factor | nucleus |\n| G1 | gene | nucleus |\n| G2 | gene | nucleus |\n| miR-7 | mirna | cytoplasm |\n| D1 | drug | (treatment) |\n",
+  "diagram_spec": {
+    "diagram_type": "relationship_schematic",
+    "orientation": "left-right",
+    "title": "XR-1 regulatory circuitry (schematic)",
+    "entities": [
+      {"id": "L", "label": "Ligand L", "type": "ligand", "source": {"locator": "material sentence 1", "quote": "In response to extracellular ligand L"}},
+      {"id": "R1", "label": "Receptor R1", "type": "receptor", "source": {"locator": "material sentence 1", "quote": "the transmembrane receptor R1 becomes active"}},
+      {"id": "K1", "label": "Kinase K1", "type": "kinase", "container": "cytoplasm", "source": {"locator": "material sentence 1", "quote": "activates the cytoplasmic kinase K1"}},
+      {"id": "TF1", "label": "TF1", "type": "transcription_factor", "container": "nucleus", "source": {"locator": "material sentence 3", "quote": "translocates into the nucleus"}},
+      {"id": "G1", "label": "Gene G1", "type": "gene", "container": "nucleus", "source": {"locator": "material sentence 4", "quote": "TF1 activates transcription of gene G1"}},
+      {"id": "G2", "label": "Gene G2", "type": "gene", "container": "nucleus", "source": {"locator": "material sentence 4", "quote": "and gene G2"}},
+      {"id": "miR7", "label": "miR-7", "type": "mirna", "container": "cytoplasm", "source": {"locator": "material sentence 5", "quote": "The microRNA miR-7 inhibits translation"}},
+      {"id": "D1", "label": "Drug D1", "type": "drug", "source": {"locator": "material sentence 6", "quote": "The small-molecule drug D1 blocks"}}
+    ],
+    "relations": [
+      {"id": "r01", "from": "L", "to": "R1", "type": "activates", "source": {"locator": "material sentence 1", "quote": "ligand L ... R1 becomes active"}},
+      {"id": "r02", "from": "R1", "to": "K1", "type": "activates", "source": {"locator": "material sentence 2", "quote": "Active R1 ... activates the cytoplasmic kinase K1"}},
+      {"id": "r03", "from": "K1", "to": "TF1", "type": "phosphorylates", "source": {"locator": "material sentence 3", "quote": "K1 phosphorylates the transcription factor TF1"}},
+      {"id": "r04", "from": "TF1", "to": "G1", "type": "activates", "source": {"locator": "material sentence 4", "quote": "TF1 activates transcription of gene G1"}},
+      {"id": "r05", "from": "TF1", "to": "G2", "type": "activates", "source": {"locator": "material sentence 4", "quote": "and gene G2"}},
+      {"id": "r06", "from": "miR7", "to": "G1", "type": "inhibits", "source": {"locator": "material sentence 5", "quote": "miR-7 inhibits translation of both G1"}},
+      {"id": "r07", "from": "miR7", "to": "G2", "type": "inhibits", "source": {"locator": "material sentence 5", "quote": "miR-7 inhibits translation of both G1 and G2"}},
+      {"id": "r08", "from": "D1", "to": "K1", "type": "inhibits", "source": {"locator": "material sentence 6", "quote": "drug D1 blocks the kinase activity of K1"}},
+      {"id": "r09", "from": "K1", "to": "R1", "type": "inhibits", "source": {"locator": "material sentence 7", "quote": "a negative feedback that inhibits R1"}}
+    ],
+    "containers": [
+      {"id": "cytoplasm", "label": "Cytoplasm"},
+      {"id": "nucleus", "label": "Nucleus"}
+    ]
+  },
+  "gold": {
+    "expected_entity_count": 8,
+    "expected_relation_count": 9,
+    "expected_container_count": 2,
+    "inhibition_relation_ids": ["r06", "r07", "r08", "r09"],
+    "activation_relation_ids": ["r01", "r02", "r04", "r05"],
+    "distinct_types": ["ligand", "receptor", "kinase", "transcription_factor", "gene", "mirna", "drug"]
+  }
+}

@@ -1,0 +1,7 @@
+# Runtime dependencies for academic-ppt-authoring skill.
+# All are pre-installed in the evaluation sandbox image (scientific-python +
+# office tooling). Listed here for reproducibility and for `src/reproduce.py --check`.
+python-pptx>=0.6.21
+Pillow>=9.0
+# Optional, used only when present (PDF material + real render preview):
+PyMuPDF>=1.20

@@ -1,0 +1,18 @@
+{
+  "case_id": "example-apparatus-route-001",
+  "title": "连续气液反应装置与技术路线（示例，非正式案例）",
+  "instructions": "依据材料，绘制 (1) 连续气液反应装置示意图（含回流与温度信号），(2) 研究技术路线图（四阶段，含并行与回流）。交付可编辑 SVG、渲染 PNG/PDF，并给出元素-来源追溯。",
+  "material": "examples/source-material.txt",
+  "output_contract": {
+    "editable_source_file": "可编辑的分层 SVG 源文件路径",
+    "png_preview": "渲染 PNG 预览路径",
+    "pdf_export": "渲染 PDF 路径",
+    "entities": "图中全部科学实体（部件/阶段）列表，含来源定位",
+    "connections": "实体间的连接（管路/信号/顺序/回流）列表，含方向与来源",
+    "steps": "工艺/技术路线步骤列表，按顺序编号",
+    "phases": "技术路线阶段划分",
+    "material_flows": "物料/能量/信息流向列表",
+    "legend": "图例映射",
+    "traceability": "元素-来源逐字追溯记录"
+  }
+}

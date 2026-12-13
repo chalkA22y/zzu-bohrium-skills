@@ -1,0 +1,106 @@
+{
+  "_NOTE": "自造合成示例，仅用于演示 spec 结构与完整 example 流程，不对应任何真实发表论文。所有数值都能在 source.txt 原文中找到（见每个元素的 source 字段）。",
+  "title": "IL-12-loaded nanoparticles reprogram the pancreatic tumor microenvironment",
+  "research_question": {
+    "text": "Can intratumoral co-delivery of IL-12 and a STING agonist reverse the immunosuppressive microenvironment of pancreatic cancer?",
+    "source": "Pancreatic ductal adenocarcinoma remains largely refractory to immunotherapy because of a highly immunosuppressive tumor microenvironment."
+  },
+  "methods": [
+    {
+      "id": "m1",
+      "label": "Polymeric NPs co-deliver IL-12 + STING agonist, 48 h release",
+      "source": "we developed polymeric nanoparticles that co-deliver IL-12 and a STING agonist and release them intratumorally over 48 hours"
+    },
+    {
+      "id": "m2",
+      "label": "Orthotopic pancreatic tumor model, intratumoral injection",
+      "source": "In an orthotopic pancreatic tumor model, intratumoral injection of the nanoparticles"
+    }
+  ],
+  "entities": [
+    {
+      "id": "e1",
+      "name": "IL-12-loaded NP",
+      "type": "treatment",
+      "source": "IL-12-loaded nanoparticles"
+    },
+    {
+      "id": "e2",
+      "name": "CD8+ T cells",
+      "type": "cell",
+      "source": "tumor-infiltrating CD8+ T cells"
+    },
+    {
+      "id": "e3",
+      "name": "Regulatory T cells",
+      "type": "cell",
+      "source": "regulatory T cells"
+    }
+  ],
+  "relations": [
+    {
+      "id": "r1",
+      "from": "e1",
+      "to": "e2",
+      "rel_type": "activates (+3.2x)",
+      "source": "Treatment increased tumor-infiltrating CD8+ T cells by 3.2-fold"
+    },
+    {
+      "id": "r2",
+      "from": "e1",
+      "to": "e3",
+      "rel_type": "reduces (-2.1x)",
+      "source": "decreased regulatory T cells by 2.1-fold"
+    }
+  ],
+  "findings": [
+    {
+      "id": "f1",
+      "label": "Tumor volume reduction",
+      "value": "68",
+      "unit": "%",
+      "source": "reduced tumor volume by 68% relative to saline controls"
+    },
+    {
+      "id": "f2",
+      "label": "Median survival",
+      "value": "21 to 47 days",
+      "unit": "",
+      "source": "extended median survival from 21 days to 47 days"
+    },
+    {
+      "id": "f3",
+      "label": "CD8+ T cell increase",
+      "value": "3.2",
+      "unit": "-fold",
+      "source": "increased tumor-infiltrating CD8+ T cells by 3.2-fold"
+    },
+    {
+      "id": "f4",
+      "label": "Regulatory T cell decrease",
+      "value": "2.1",
+      "unit": "-fold",
+      "source": "decreased regulatory T cells by 2.1-fold"
+    }
+  ],
+  "data_series": [
+    {
+      "id": "ds1",
+      "name": "Saline",
+      "values": [100, 96, 102],
+      "unit": "% day-0",
+      "source": "Saline group 100, 96, 102"
+    },
+    {
+      "id": "ds2",
+      "name": "IL-12-NP",
+      "values": [32, 28, 35],
+      "unit": "% day-0",
+      "source": "IL-12-NP group 32, 28, 35"
+    }
+  ],
+  "conclusion": {
+    "text": "IL-12-loaded nanoparticles are a tumor-microenvironment reprogramming strategy for pancreatic cancer; efficacy depends on adaptive immunity.",
+    "source": "These results support IL-12-loaded nanoparticles as a tumor microenvironment reprogramming strategy for pancreatic cancer."
+  }
+}

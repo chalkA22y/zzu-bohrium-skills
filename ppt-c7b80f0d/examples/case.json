@@ -1,0 +1,16 @@
+{
+  "id": "example-gridformer",
+  "title": "GridFormer 论文转学术PPT 示例",
+  "material": { "file": "paper.txt" },
+  "audience": "组会汇报（同方向研究生与导师）",
+  "duration_minutes": 10,
+  "max_slides": 14,
+  "output_contract": {
+    "presentation_file": "可编辑的 PowerPoint 演示文件（页级结构、主张、图表引用、讲稿备注与模板结果）",
+    "page_evidence_map": "每页内容对应的论文图、表、章节或数据定位（证据映射）",
+    "source_locations": "事实与来源定位（数字/图表/论断 -> 原文位置）",
+    "uncertainty_notes": "不确定性、材料缺口与需要人工确认的条目",
+    "change_log": "生成与修改记录（旧错->改对成对证据）",
+    "run_status": "本次运行状态与覆盖范围"
+  }
+}

@@ -1,0 +1,5 @@
+# Runtime dependencies for the biological-mechanism/pathway drawing skill.
+# The SVG source + TSV traceability + validation work with the standard library
+# alone; matplotlib is only needed for the raster/vector exports (PNG + PDF).
+# The official evaluator image already ships matplotlib, Pillow, numpy.
+matplotlib>=3.5

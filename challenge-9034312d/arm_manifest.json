@@ -1,0 +1,73 @@
+{
+  "arm_version": "1.1",
+  "skill": "apparatus-route-diagram",
+  "paper": {
+    "title": "实验装置与技术路线图：抽取「实体—连接—步骤/阶段—流向」结构，布局并逐字溯源",
+    "challenge_id": "challenge-9034312d",
+    "challenge_name": "实验装置图与技术路线图（绘图组：apparatus_and_technical_route）"
+  },
+  "entrypoint": "src/reproduce.py",
+  "environment": {
+    "python_version": "3.8+",
+    "dependencies": "requirements.txt",
+    "runtime_dependencies": "无第三方硬依赖（SVG 纯 stdlib）；Pillow 用于 PNG、reportlab 用于 PDF，均按可用性自动降级",
+    "gpu_required": false,
+    "network_required": false,
+    "estimated_runtime_minutes": 0.1
+  },
+  "execution": {
+    "_note": "下面是在开发机上真实跑过的一次验证运行（不是正式评测）。命令与结论可复核。",
+    "command": "python3 scripts/selfcheck.py",
+    "exit_code": 0,
+    "ran_at": "2026-12-12T18:00:00+08:00",
+    "wall_time_s": 2.0,
+    "headline": "SELFCHECK PASS: 12 passed, 0 failed"
+  },
+  "expected_outputs": [
+    {
+      "name": "result.json",
+      "type": "json",
+      "produced_by": "scripts/run_case.py --assemble",
+      "reference": "契约字段由运行时 /input/case.json 的 output_contract 决定；根上另有 figures/artifacts/export_checks/traceability/verification/sources/uncertainty/change_records/output_contract_resolution"
+    },
+    {
+      "name": "diagram.svg（或 figure-N.svg）",
+      "type": "svg",
+      "produced_by": "scripts/render.py",
+      "reference": "分层 <g> + 可编辑 <text> + data-source 追溯；这是主交付物"
+    },
+    {
+      "name": "diagram.png / diagram.pdf",
+      "type": "png/pdf",
+      "produced_by": "scripts/render.py",
+      "reference": "渲染预览；PDF 用 reportlab 内置 STSong-Light CID 字体，中文不会方框"
+    },
+    {
+      "name": "source.txt",
+      "type": "text",
+      "produced_by": "scripts/extract.py",
+      "reference": "材料落成的纯文本，逐字核验的比对语料"
+    }
+  ],
+  "characterization": {
+    "path": "characterization.json"
+  },
+  "evidence": {
+    "path": "RESULTS.md",
+    "headline": {
+      "example_figures": 2,
+      "example_verified_nodes": 14,
+      "example_verified_edges": 15,
+      "selfcheck": "12/12",
+      "deterministic": true
+    }
+  },
+  "trace": "trace/trace.jsonl",
+  "handoff": {
+    "status": "ready",
+    "blocked_by": [],
+    "next_suggestion": "若评测要求 P&ID 级精确管道走向或局部放大图，可在自动布局之上增加锚点/局部放大标记；当前拓扑驱动的自动布局是刻意选择。",
+    "hypothesis": "基础 Agent 画图常见"像却不对"（部件名对不上、管路凭空补齐、箭头反向、编号错位），本作品把增量投在结构化中间表示 + 逐字溯源核验上，不重复做渲染本身。"
+  },
+  "skills_used": []
+}

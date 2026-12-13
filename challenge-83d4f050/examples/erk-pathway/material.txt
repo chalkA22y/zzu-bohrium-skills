@@ -1,0 +1,11 @@
+MAPK/ERK signaling cascade (simplified, illustrative material)
+
+S1: EGF binds to the extracellular domain of its receptor EGFR at the plasma membrane.
+S2: Ligand-bound EGFR autophosphorylates and recruits the adaptor complex GRB2:SOS to the membrane.
+S3: GRB2:SOS, acting as a guanine-nucleotide-exchange factor, promotes GTP loading and thereby activates the small GTPase RAS.
+S4: Active RAS recruits and activates the kinase RAF.
+S5: RAF phosphorylates and activates the kinase MEK.
+S6: MEK phosphorylates and activates the kinase ERK.
+S7: Activated ERK translocates into the nucleus and phosphorylates the transcription factor ELK-1.
+S8: Phosphorylated ELK-1 activates transcription of the immediate-early gene c-Fos.
+S9: As a negative-feedback loop, ERK phosphorylates SOS within the GRB2:SOS complex, thereby inhibiting RAS activation and dampening the signal.

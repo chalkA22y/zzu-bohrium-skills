@@ -1,0 +1,1 @@
+# evidence-deck: deterministic academic PPT generation with page-level evidence mapping.

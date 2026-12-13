@@ -1,0 +1,1 @@
+"""academic-ppt-template-adaptation — scripts package."""

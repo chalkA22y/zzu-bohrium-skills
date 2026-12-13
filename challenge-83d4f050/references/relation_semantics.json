@@ -1,0 +1,23 @@
+{
+  "_note": "Canonical verb -> relation-type map used when classifying interactions. The LLM holds final authority for ambiguous sentences, but every relation type it emits must be one of the keys below. Any relation whose direction or type cannot be determined from the material MUST be typed 'unknown' (dotted, '?'), never guessed as activation.",
+  "activation": {
+    "verbs_en": ["activates", "activate", "stimulates", "stimulate", "promotes", "promote", "induces", "induce", "triggers", "trigger", "increases", "increase", "upregulates", "upregulate", "recruits", "recruit", "leads to", "drives", "drive", "enhances", "enhance", "phosphorylates and activates"],
+    "verbs_zh": ["激活", "促进", "增强", "上调", "诱导", "触发", "募集", "启动", "驱动", "导致", "使...增加"]
+  },
+  "inhibition": {
+    "verbs_en": ["inhibits", "inhibit", "suppresses", "suppress", "represses", "repress", "blocks", "block", "downregulates", "downregulate", "decreases", "decrease", "dampens", "dampen", "antagonizes", "antagonize", "negatively regulates", "reduces", "reduce"],
+    "verbs_zh": ["抑制", "阻断", "下调", "减弱", "拮抗", "负调控", "使...降低", "削弱"]
+  },
+  "binding": {
+    "verbs_en": ["binds", "bind", "interacts with", "associates with", "associate with", "dimerizes", "dimerize", "forms a complex with", "recruits (physical interaction)", "attaches to"],
+    "verbs_zh": ["结合", "相互作用", "结合于", "形成复合物", "二聚", "附着", "招募(物理结合)"]
+  },
+  "modification": {
+    "verbs_en": ["phosphorylates", "phosphorylate", "ubiquitinates", "ubiquitinate", "acetylates", "acetylate", "methylates", "methylate", "sumoylates", "sumoylate", "glycosylates", "glycosylate", "cleaves", "cleave", "hydrolyzes"],
+    "verbs_zh": ["磷酸化", "泛素化", "乙酰化", "甲基化", "苏木化", "糖基化", "切割", "水解"]
+  },
+  "transport": {
+    "verbs_en": ["translocates", "translocate", "transported", "transport", "imports into", "exported", "enters the nucleus", "shuttles", "shuttle", "moves to"],
+    "verbs_zh": ["转运", "易位", "入核", "出核", "穿梭", "进入核", "转移到"]
+  }
+}

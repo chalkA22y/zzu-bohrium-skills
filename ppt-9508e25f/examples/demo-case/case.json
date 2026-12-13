@@ -1,0 +1,21 @@
+{
+  "case_id": "demo-wake-word",
+  "task": "把这段关于「量化感知训练」的零散研究材料整理成一份逻辑清晰、有证据支撑的学术汇报演示稿。要求：提炼研究问题、方法、结果与局限形成主线；设计页级主张并引用图表；生成可编辑演示文件与讲稿/备注；每一页内容都能追溯到材料的图表、章节或原句。",
+  "material": [
+    "material.txt"
+  ],
+  "constraints": {
+    "audience": "研究生答辩 / 组会同行",
+    "time_minutes": 8,
+    "slides": 6,
+    "language": "mixed"
+  },
+  "output_contract": {
+    "outline": "the structured outline (sections and slides) of the talk",
+    "key_points": "the page-level key claims, each traceable to a source",
+    "evidence_map": "per-page mapping from claim to source figure/table/section/quote",
+    "pptx": "a path to the editable presentation file",
+    "speaker_notes": "per-slide narration notes",
+    "uncertainty": "material that is missing, conflicting, or impossible to judge"
+  }
+}
