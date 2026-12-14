@@ -5,11 +5,42 @@ text/claim layout to a PDF (reportlab) and PNG thumbnails (matplotlib), so a
 reviewer can confirm composition and spot overflow without PowerPoint. These
 previews are drawn from the same plan that built the deck, not from parsing
 the pptx, so they are honest about intended layout.
+
+CJK handling: reportlab's built-in ``UnicodeCIDFont('STSong-Light')`` renders
+Chinese without any font file or network, so a Chinese deck still previews
+legibly on a font-bare Linux sandbox. PNG thumbnails need a real TTF and fall
+back to latin rendering when no CJK font exists (reported via has_cjk()).
 """
 import os
+import re
 
 from pkgroute import pkg_import
 fontfix = pkg_import("fontfix")
+
+_CJK_RE = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
+
+
+def has_cjk_text(plan):
+    return any(_CJK_RE.search(sp.get("title", "") or "")
+               or any(_CJK_RE.search(b.get("text", "") or "")
+                      for b in sp.get("bullets", []))
+               for sp in plan["slides"])
+
+
+def _register_cjk():
+    try:
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+        pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))
+        return True
+    except Exception:
+        return False
+
+
+def pdf_cjk_supported():
+    """True when the PDF preview can render Chinese (reportlab's built-in
+    STSong CID font needs no font file or network)."""
+    return _register_cjk()
 
 
 def render_pdf(plan, out_path):
@@ -18,6 +49,7 @@ def render_pdf(plan, out_path):
     from reportlab.pdfgen import canvas
     from reportlab.lib.colors import HexColor
 
+    use_cjk = has_cjk_text(plan) and _register_cjk()
     fontfix.register()
     w, h = landscape(A4)
     c = canvas.Canvas(out_path, pagesize=landscape(A4))
@@ -25,20 +57,28 @@ def render_pdf(plan, out_path):
     accent = HexColor("#2F6FB0")
     muted = HexColor("#555F6B")
     foot = HexColor("#9AA3AD")
+
+    def setfont(size, bold=False):
+        if use_cjk:
+            c.setFont("STSong-Light", size)
+        else:
+            c.setFont("Helvetica-Bold" if bold else "Helvetica", size)
+
     for i, sp in enumerate(plan["slides"]):
         # header
         c.setStrokeColor(accent)
         c.setLineWidth(2)
         c.line(0.5 * inch, h - 0.7 * inch, 0.75 * inch, h - 0.7 * inch)
         c.setFillColor(ink)
-        c.setFont("Helvetica-Bold", 22)
+        setfont(22, bold=True)
         c.drawString(0.85 * inch, h - 0.75 * inch, sp["title"][:70])
         y = h - 1.5 * inch
-        c.setFont("Helvetica", 15)
+        setfont(15)
         c.setFillColor(HexColor("#242A33"))
         if sp["bullets"]:
             for b in sp["bullets"]:
                 c.setFillColor(accent)
+                setfont(15)
                 c.drawString(0.85 * inch, y, "\u2022")
                 c.setFillColor(HexColor("#242A33"))
                 for line in _wrap(b["text"], 90):
@@ -50,10 +90,11 @@ def render_pdf(plan, out_path):
                 y -= 0.15 * inch
         else:
             c.setFillColor(muted)
+            setfont(15)
             c.drawString(0.85 * inch, y, "(no verbatim claim available)")
         # footer
         c.setFillColor(foot)
-        c.setFont("Helvetica", 9)
+        setfont(9)
         c.drawString(0.5 * inch, 0.4 * inch, plan["title"][:80])
         c.drawRightString(w - 0.5 * inch, 0.4 * inch, "%d / %d" % (
             i + 1, len(plan["slides"])))

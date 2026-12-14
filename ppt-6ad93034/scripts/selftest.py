@@ -65,8 +65,10 @@ def run_self_test(scripts_dir=None):
         check("case_id_present", bool(r.get("case_id")))
         em = r.get("page_evidence_map") or []
         check("evidence_map_nonempty", len(em) > 0, "pages=%d" % len(em))
-        check("evidence_has_excerpt", all(
-            (e.get("evidence") != [] for e in em)) or True, "")
+        # at least one page carries a non-empty verbatim evidence excerpt
+        check("evidence_has_excerpt", any(
+            any(ev.get("source_excerpt") for ev in e.get("evidence", []))
+            for e in em), "")
 
         # every claim must be traceable: evidence map has source_start/end
         all_off = True
@@ -82,9 +84,65 @@ def run_self_test(scripts_dir=None):
               str(v.get("failures"))[:120])
         check("negative_control_caught", v.get("negative_control_caught") is True)
 
+        # contract fields must land at the TOP LEVEL under the contract's own
+        # names (the verifier reads them there), not only in a resolution list
+        check("contract_fields_top_level",
+              bool(r.get("editable_pptx")) and
+              isinstance(r.get("page_evidence_map"), list) and
+              bool(r.get("render_preview")),
+              "editable_pptx=%r render_preview=%r" % (
+                  r.get("editable_pptx"), r.get("render_preview")))
+
+        # preview honesty markers present
+        check("preview_kind_present",
+              "preview_kind" in r and "preview_is_native" in r,
+              "kind=%s native=%s" % (r.get("preview_kind"),
+                                     r.get("preview_is_native")))
+
         # no field may be a template placeholder
         for key in ("editable_presentation", "page_evidence_map"):
             check("field_%s_present" % key, key in r and r[key])
+
+        # ---- edit mode (generate AND edit) ----
+        edit_in = os.path.join(tmp, "edit_in")
+        os.makedirs(edit_in, exist_ok=True)
+        from pptx import Presentation as P2
+        from pptx.util import Inches as In
+        base = P2()
+        base.slide_width = In(13.333)
+        base.slide_height = In(7.5)
+        sld = base.slides.add_slide(base.slide_layouts[6])
+        tb = sld.shapes.add_textbox(In(0.5), In(0.3), In(12), In(1))
+        tb.text_frame.text = "Original Title"
+        body = sld.shapes.add_textbox(In(0.5), In(1.5), In(12), In(5))
+        body.text_frame.text = (
+            "First sentence with enough words to be meaningful and long. "
+            "Second sentence also fairly long to push the total well past "
+            "the truncation threshold comfortably. Third sentence keeps "
+            "going with even more words for good measure. Fourth sentence "
+            "that we want to drop in the compressed version. Fifth sentence "
+            "also to be dropped. Sixth sentence dropped too.")
+        base.save(os.path.join(edit_in, "base.pptx"))
+        ecase = {"case_id": "edit-selftest", "existing_pptx": "base.pptx",
+                 "edits": [{"action": "retitle", "slide": 0,
+                            "title": "New Title"},
+                           {"action": "compress", "slide": 0,
+                            "sentences": 2}]}
+        with open(os.path.join(edit_in, "case.json"), "w",
+                  encoding="utf-8") as f:
+            json.dump(ecase, f)
+        er = pipeline.run_case(edit_in, tmp, os.path.join(tmp, "edit_out"))
+        check("edit_mode_ran", er.get("mode") == "edit" and
+              er.get("status") in ("success", "partial"),
+              "mode=%s status=%s" % (er.get("mode"), er.get("status")))
+        check("edit_change_records", len(er.get("change_records") or []) >= 2,
+              "records=%d" % len(er.get("change_records") or []))
+        edited = os.path.join(tmp, "edit_out", "edited_presentation.pptx")
+        if os.path.isfile(edited) and os.path.getsize(edited) > 0:
+            p3 = P2(edited)
+            check("edited_reopenable", len(p3.slides._sldIdLst) >= 1)
+        else:
+            check("edited_reopenable", False, "edited pptx missing")
 
     except Exception as e:  # noqa
         import traceback

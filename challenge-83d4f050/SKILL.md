@@ -43,97 +43,80 @@ description: 依据科研材料把生物通路/分子机制文字变成可编辑
 
 ## 执行步骤（照做，顺序固定）
 
-### 第 1 步：读输入并定位材料
+### 第 0 步（S0 兜底，必做、最先做）
+
+**先跑一遍端到端管线，把「可交付的结果」立刻落地**——这一步即使后续全部失败，也能保证
+`/app/output/result.json` + SVG 已经存在，绝不会 0 交付：
 
 ```bash
-cat /input/case.json        # 记下 case_id 与 output_contract 的完整字段列表
+python /skills/weekly-skill/scripts/pipeline.py \
+  --case /input/case.json --task /input/task.md --out /app/output
+```
+
+`pipeline.py` 会：定位材料 → 若无 spec 就用 `extract.py` 确定性抽一份草稿 spec（标签逐字来自材料，
+不会编）→ 渲染 SVG/PNG/PDF → 跑校验 → 用 `contract.py` 把 `output_contract` **每个字段**填上非空值
+→ 写 `result.json`。**它任何情况下都以退出码 0 结束**（blocked/partial 也是合法交付，不是崩溃）。
+
+### 第 1 步：读输入、核对材料
+
+```bash
+cat /input/case.json   # 记 case_id + output_contract 字段列表
 cat /input/task.md
 ls -la /input
 ```
 
-确定材料文本：若 `case.json` 内嵌文本 → 原样写入 `/app/work/material.txt`；若是文件名 → 读该文件后
-写入 `/app/work/material.txt`；若是 PDF → 用 pdf-text-tool 抽取正文后写入。**材料是唯一事实来源。**
+`pipeline.py` 已经自动定位并落盘 `/app/output/material.txt`；这里只需核对它抓到的材料是否完整。
+若材料是 PDF 而 `pipeline.py` 没读到，用 pdf-text-tool 抽取后写到 `/app/work/material.txt` 再继续。
+**材料是唯一事实来源。不凭领域常识补实体。**
 
-### 第 2 步：抽取实体、关系、区室，写出 /app/work/spec.json
+### 第 2 步（提升质量，可选但建议）：抽取/精修实体、关系、区室
 
-严格按 `references/entity_rules.md` 与 `references/relation_semantics.json` 抽取。铁律：
+按 `references/entity_rules.md` 与 `references/relation_semantics.json` 抽取，把精修结果写
+`/app/work/spec.json`，再跑一次：
 
-1. **只抽取材料里逐字出现过的实体**。写进 `entities[].label` 的每个名，必须能在 `material.txt` 里
-   找到（脚本会再校验一次，找不到的会进 warnings）。
-2. **方向要写对**：`relations[].from` = 上游/作用者，`to` = 下游/被作用者。激活指向下游，
-   抑制的 T 杠也指向被抑制者。**把抑制写成激活箭头是零分错误。**
-3. **不混「包含」与「并列」**：并列的下游靶标是多个平行节点；复合物含亚基用 `complex` 节点，
-   不要用方向箭头表示「包含」。
+```bash
+python /skills/weekly-skill/scripts/pipeline.py \
+  --case /input/case.json --task /input/task.md \
+  --spec /app/work/spec.json --out /app/output
+```
+
+铁律（与草稿抽取同源，只是这里由你精修）：
+
+1. **只保留材料里逐字出现过的实体**。`entities[].label` 每个名都要能在 material 里找到。
+2. **方向写对**：`from`=上游/作用者，`to`=下游/被作用者；激活指向下游，抑制的 T 杠也指向被抑制者。
+   **把抑制写成激活箭头是零分错误。**
+3. **不混「包含」与「并列」**：并列靶标=多个平行节点；复合物含亚基用 `complex` 节点，不用方向箭头表「包含」。
 4. **类型用固定集合**：实体 `type` ∈ {ligand, receptor, protein, kinase, phosphatase, gtpase,
    transcription_factor, complex, gene, small_molecule, cell, process, unknown}；关系 `type` ∈
    {activation, inhibition, binding, modification, transport, unknown}。拿不准 → `unknown`，绝不猜 activation。
-5. **负反馈**标 `"feedback": true`（会画成绕左侧的回环）+ `type:"inhibition"`。
-6. **转运/入核**：实体归在正确区室（受体在 membrane、转录因子/基因在 nucleus），跨区室的动作可由
-   关系的 note 说明「该边跨过 XX 膜，编码转运」。
-7. 每个实体/关系都要带 `sources: [来源id]`，来源句子原样放进顶层 `sources` 数组（`text` = 材料原句）。
-8. **不画材料里没有的数字/浓度/时间点/单位**——脚本会把图面里「材料没有的数字 token」列为 warning。
+5. **负反馈**标 `"feedback": true` + `type:"inhibition"`（画成绕左侧回环）。
+6. **基因/蛋白书写区分（英文优先）**：节点 `label` 用标准拉丁符号（蛋白大写正体 `EGFR`、基因斜体 `c-Fos`），
+   中文描述放进 `full_name`；这样生成图在无中文字体的 Linux 上也不会豆腐块。
+7. 每个实体/关系带 `sources:[来源id]`，来源句子原样放进顶层 `sources[].text`。
+8. **不画材料里没有的数字/浓度/时间点/单位**——脚本会把「材料没有的数字 token」列为 warning。
 
 `spec.json` 结构示例见 `examples/erk-pathway/spec.json`。
 
-### 第 3 步：渲染 + 校验
+### 第 3 步：核对结果
 
-```bash
-python /skills/weekly-skill/scripts/pathway.py \
-  --spec /app/work/spec.json \
-  --material /app/work/material.txt \
-  --out /app/output \
-  --case-id "$CASE_ID"
-```
+读 `/app/output/result.json`：`status` 应为 success；逐条看 `output_contract_resolution` 里每个字段
+是否都匹配到非 `not_applicable` 的产出；有 `validation.json` 的 warnings 就补来源或删错实体后再跑第 2 步。
 
-脚本确定性产出全部产物，stdout 打印实体数/关系数/errors/warnings。**先读 `/app/output/validation.json`：**
+### 状态判定（脚本内置）
 
-- 有 `errors`（结构级，如关系引用了不存在的实体）→ 修 spec 重跑，直到 0 个 error。
-- 有 `warnings`（追溯级，如「标签没在材料里」「数字不在材料里」）→ 逐个处理：能补来源就补，
-  不能补就删该实体/数字，确属材料歧义的写进 `uncertain` 并在 note 说明。
+- 0 error + 用精修 spec → `success`；用草稿抽取 → `partial`（未确认的方向/类型，诚实标注）。
+- 有 error 无法修 → `partial` 并点名哪条 error；材料缺失/读不出 → `blocked` 并说明。
 
-### 第 4 步：写 /app/output/result.json
-
-必须包含 `case_id` 与 **`output_contract` 里声明的每一个字段**（字段名只有运行时才知道，要按字段名
-+描述做模糊匹配填值），另加诚实的状态。结构：
-
-```json
-{
-  "case_id": "<来自 case.json>",
-  "title": "<图标题>",
-  "status": "success | partial | blocked",
-  "artifacts": {"svg": "mechanism.svg", "png": "mechanism.png", "pdf": "mechanism.pdf"},
-  "entity_list": [ { ...来自 entities.tsv... } ],
-  "relation_list": [ { ...来自 relations.tsv... } ],
-  "legend_mapping": [ { ...来自 legend.tsv... } ],
-  "source_locations": [ { "id": "S1", "text": "原句", "ref": "定位" } ],
-  "uncertainty_notes": [ "不确定/需人工确认项" ],
-  "change_records": [ {"field": "...", "action": "...", "reason": "..."} ],
-  "run_status": "说明",
-  "<output_contract 的每个字段>" : "<对应值>"
-}
-```
-
-填 `output_contract` 字段的映射（按字段名/描述含关键词匹配，填非空值，不要空字符串/空列表占位）：
-
-| 关键词 | 填什么 |
-|---|---|
-| editable/source/svg/源图/源文件 | SVG 文件路径 + 「分层、文字可编辑」说明 |
-| render/export/png/pdf/导出/渲染 | PNG、PDF 路径（缺 matplotlib 时如实写 skipped+原因） |
-| entity/实体 | `entity_list` 内容 |
-| relation/edge/interaction/关系/边 | `relation_list` 内容 |
-| legend/encoding/color/图例/配色/编码 | `legend_mapping` 内容 |
-| source/trace/location/来源/追溯/定位 | `source_locations` 内容 |
-| uncertain/confirm/human/不确定/确认 | `uncertainty_notes` 内容 |
-| status/run/状态 | `status` + `run_status` |
-| 匹配不上 | 诚实的 `{"status":"not_applicable","reason":"该字段与机制图产物无直接对应；相关实体/关系已在 entity_list/relation_list 给出"}` |
-
-**状态判定**：脚本 0 error → `success`；有 warning 但可解释 → `success`（warning 写进 uncertainty）；
-有 error 且无法修 → `partial` 并点名哪条 error；材料缺失/读不出 → `blocked` 并说明。
+**不要手写 result.json**——`pipeline.py` 用 `contract.py` 确定性填好所有契约字段，你手写反而可能漏字段
+导致「结果完整性」丢分。你只负责在 spec 质量上迭代。
 
 ## 异常处理
 
-- 材料缺失/读不出 → `status:"blocked"`，不编材料。
-- 缺 matplotlib → SVG/TSV/校验正常产出，PNG/PDF 记 skipped+原因（脚本不静默成功）。
+- 材料缺失/读不出 → 管线仍产出 result.json，`status:"blocked"`，不编材料。
+- 缺 matplotlib → SVG/TSV/校验正常产出，PNG 记 skipped+原因；缺 reportlab → PDF 回退 matplotlib。
+- **中文标签**：SVG 文本永远可编辑且含正确中文字；PDF 用 reportlab `STSong-Light`（免字体的 Adobe CJK）
+  保证中文正常显示；PNG 若无中文字体可能豆腐块，但核心实体标签已按「英文优先」用拉丁符号，受影响的是
+  title/区室/全称的说明性文字。脚本会在 validation.json 里如实标注。
 - 实体标签在材料里找不到 → 脚本 warning，人工补来源或删除。
 - 方向/类型拿不准 → `type:"unknown"` + 写 `uncertain`，绝不猜 activation。
 - 同名为基因与蛋白（书写冲突）→ 按 `entity_rules.md` 第 3 节消歧（蛋白大写正体/基因斜体），
@@ -142,17 +125,23 @@ python /skills/weekly-skill/scripts/pathway.py \
 ## 自查（交付前必跑）
 
 ```bash
-python /skills/weekly-skill/src/reproduce.py            # 跑自带示例 + 负样本，全断言通过
+python /skills/weekly-skill/src/reproduce.py              # 跑示例 + 负样本 + 管线 + CJK + S0，全断言通过
 python /skills/weekly-skill/src/reproduce.py --outdir /tmp/check   # 落盘产物供肉眼核验
 ```
 
 判定成功：示例 9 实体/9 关系、validation 0 error 0 warning、SVG 含全部分层、PNG/PDF 产出、
-负样本（错误类型/缺失实体/伪造数字/伪造标签）全部被 validator 抓住。
+负样本（错误类型/缺失实体/伪造数字/伪造标签）全部被 validator 抓住、管线（refined spec）8 个契约字段
+全匹配、S0 空材料仍产出 result.json、CJK 案例 PDF 走 reportlab 或如实告警。
 
 ## 复用性说明
 
+- `scripts/pathway.py`：渲染 + 布局 + 校验 + 图例（确定性，唯一真相）。
+- `scripts/extract.py`：材料 → 草稿 spec 的确定性候选抽取（S0 兜底）。
+- `scripts/contract.py`：output_contract 解析 + result.json 构建（逐字段非空）。
+- `scripts/pipeline.py`：端到端入口（case → material → spec → render → result.json），退出码恒 0。
 - 关系动词→类型映射在 `references/relation_semantics.json`（可增词）。
 - 实体分类与命名规范在 `references/entity_rules.md`。
 - 颜色/箭头/形状的唯一真相在 `scripts/pathway.py` 顶部的 `ENTITY_STYLES` / `RELATION_STYLES`，
   图例由它自动生成，改这里图例跟着变，不会「图例与图不符」。
-- 换一个通路只要按 `examples/erk-pathway/spec.json` 的格式写 spec，脚本即可出图，无需改代码。
+- 换一个通路只要按 `examples/erk-pathway/spec.json` 的格式写 spec（或直接给 pipeline 材料让它草稿抽取），
+  脚本即可出图，无需改代码。

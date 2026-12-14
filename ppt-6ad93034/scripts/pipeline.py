@@ -1,42 +1,58 @@
 """End-to-end pipeline: case/task in -> editable pptx + previews + result.json
 with per-page evidence mapping and honest status.
+
+Modes:
+  generate — build a fresh deck from source material (default)
+  edit     — apply deterministic text edits to an existing .pptx, keeping its
+             master/theme/footer intact (the "改一页不改坏母版" failure mode)
+
+Preview honesty: the editable pp tx is the source of truth. When LibreOffice is
+present we render the ACTUAL .pptx to PDF (native_office); otherwise we draw a
+fallback PDF/PNG from the plan and label preview_kind honestly.
 """
 import os
+import re
 import json
-import sys
 import time
+import shutil
+import subprocess
 
 from pkgroute import pkg_import
-ingest, claims, plan_mod, build, verify, render, chart = pkg_import(
-    "ingest", "claims", "plan", "build", "verify", "render", "chart")
+ingest, claims, plan_mod, build, verify, render, chart, editdeck = pkg_import(
+    "ingest", "claims", "plan", "build", "verify", "render", "chart",
+    "editdeck")
 
 
 def run_case(input_dir, workdir, output_dir):
-    """Run one case. input_dir contains case.json (+ optional task.md).
-    Returns a result dict (also written to output_dir/result.json)."""
+    """Run one case. Returns a result dict (also written to result.json)."""
     t0 = time.time()
     case_path = os.path.join(input_dir, "case.json")
     task_path = os.path.join(input_dir, "task.md")
 
-    status = "success"
-    warnings = []
-
     if not os.path.isfile(case_path):
-        # degrade: no case -> honest partial
-        res = {
-            "case_id": None,
-            "status": "blocked",
-            "sources": [],
-            "uncertainty": ["case.json not found at %s" % input_dir],
-            "change_records": [],
-            "output_contract_resolution": [],
-        }
+        res = {"case_id": None, "status": "blocked", "sources": [],
+               "uncertainty": ["case.json not found at %s" % input_dir],
+               "change_records": [], "output_contract_resolution": []}
         _write(res, output_dir)
         return res
 
     case = _read_json(case_path)
     meta = ingest.normalize_case(case)
     case_id = meta["case_id"] or os.path.basename(os.path.abspath(input_dir))
+
+    edit_req = editdeck.detect_edit_request(case, input_dir)
+    if edit_req and edit_req[1]:
+        return _run_edit(edit_req, case_id, case, output_dir, t0)
+
+    return _run_generate(input_dir, workdir, output_dir, case, meta,
+                         case_id, task_path, t0)
+
+
+# ------------------------------------------------------------------ generate
+
+def _run_generate(input_dir, workdir, output_dir, case, meta, case_id,
+                  task_path, t0):
+    warnings = []
     doc = ingest.load_document_from_case(case, input_dir, workdir)
     warnings += doc.warnings
     task_text, constraints = ingest.load_task(task_path, input_dir)
@@ -48,7 +64,6 @@ def run_case(input_dir, workdir, output_dir):
     warnings += plan["warnings"]
     _attach_speaker_notes(plan, language=constraints.get("language", "en"))
 
-    # charts for result/figure slides
     os.makedirs(output_dir, exist_ok=True)
     charts = []
     for t in tables:
@@ -62,19 +77,13 @@ def run_case(input_dir, workdir, output_dir):
         if len(charts) >= 3:
             break
 
-    # build pptx
     pptx_path = os.path.join(output_dir, "presentation.pptx")
     build.build_pptx(plan, pptx_path, charts=list(charts), tables=tables,
                      workdir=workdir)
 
-    # previews
-    pdf_path = os.path.join(output_dir, "presentation.preview.pdf")
-    try:
-        render.render_pdf(plan, pdf_path)
-        pdf_ok = os.path.isfile(pdf_path) and os.path.getsize(pdf_path) > 0
-    except Exception as e:  # noqa
-        warnings.append("pdf preview failed: %s" % e)
-        pdf_ok = False
+    pdf_path, preview_kind = _render_with_preview(pptx_path, plan, output_dir,
+                                                  warnings)
+
     png_dir = os.path.join(output_dir, "previews")
     os.makedirs(png_dir, exist_ok=True)
     try:
@@ -83,49 +92,33 @@ def run_case(input_dir, workdir, output_dir):
         warnings.append("png preview failed: %s" % e)
         pngs = []
 
-    # verification (positive + negative)
     v = verify.verify_plan(plan, doc)
     neg = verify.verify_negative(plan, doc)
+    status = "success"
     if not v["pass"]:
         status = "partial"
         warnings.append("verification failures: %s" % v["failures"][:3])
     if not neg:
         warnings.append("negative control did not trip the verifier")
 
-    # assemble result.json
-    evidence_map = []
-    for i, sp in enumerate(plan["slides"]):
-        evs = []
-        for e in sp.get("evidence", []):
-            evs.append({
-                "source_start": e.get("start"),
-                "source_end": e.get("end"),
-                "section": e.get("section"),
-                "source_excerpt": (doc.text[e["start"]:e["end"]]
-                                   if isinstance(e.get("start"), int)
-                                   and isinstance(e.get("end"), int) else None),
-                "ref_kind": e.get("ref_kind"),
-                "ref_number": e.get("ref_number"),
-            })
-        evidence_map.append({
-            "slide_index": i,
-            "role": sp["role"],
-            "title": sp["title"],
-            "claims": [b.get("text") if isinstance(b, dict) else b
-                       for b in sp.get("bullets", [])],
-            "evidence": evs,
-        })
+    evidence_map = _evidence_map(plan, doc)
 
-    result = {
+    cjk = font_cjk_flag()
+    pdf_cjk = render.pdf_cjk_supported()
+    canonical = {
         "case_id": case_id,
+        "mode": "generate",
         "status": status,
-        "output_contract": _resolve_contract(meta["schema"], result_products(
-            pptx_path, pdf_path, pngs, evidence_map)),
         "editable_presentation": os.path.basename(pptx_path),
         "page_evidence_map": evidence_map,
-        "preview_pdf": os.path.basename(pdf_path) if pdf_ok else None,
+        "preview_pdf": (os.path.basename(pdf_path)
+                        if pdf_path and os.path.isfile(pdf_path) else None),
         "preview_pngs": [os.path.join("previews", os.path.basename(p))
                          for p in pngs],
+        "preview_kind": preview_kind,
+        "preview_is_native": preview_kind == "native_office",
+        "pdf_preview_cjk_ok": pdf_cjk,
+        "png_preview_cjk_ok": cjk,
         "sources": _sources(doc, case_id),
         "uncertainty": list(dict.fromkeys(warnings)),
         "change_records": [],
@@ -143,20 +136,213 @@ def run_case(input_dir, workdir, output_dir):
             "runtime_s": round(time.time() - t0, 2),
         },
     }
+    products = {
+        "pptx": canonical["editable_presentation"],
+        "evidence": evidence_map,
+        "preview_pdf": canonical["preview_pdf"],
+        "preview_pngs": canonical["preview_pngs"],
+        "status": status,
+    }
+    fields, resolution = fill_contract_fields(meta["schema"], products, status)
+    result = _merge_contract(canonical, fields)
+    result["output_contract_resolution"] = resolution
     _write(result, output_dir)
     return result
 
 
-def result_products(pptx, pdf, pngs, evidence_map):
-    return {
-        "pptx": pptx, "pdf": pdf, "pngs": pngs,
-        "evidence_map": evidence_map,
-    }
+def _evidence_map(plan, doc):
+    out = []
+    for i, sp in enumerate(plan["slides"]):
+        evs = []
+        for e in sp.get("evidence", []):
+            s, e2 = e.get("start"), e.get("end")
+            evs.append({
+                "source_start": s,
+                "source_end": e2,
+                "section": e.get("section"),
+                "source_excerpt": (doc.text[s:e2]
+                                   if isinstance(s, int)
+                                   and isinstance(e2, int) else None),
+                "ref_kind": e.get("ref_kind"),
+                "ref_number": e.get("ref_number"),
+            })
+        out.append({
+            "slide_index": i,
+            "role": sp["role"],
+            "title": sp["title"],
+            "claims": [b.get("text") if isinstance(b, dict) else b
+                       for b in sp.get("bullets", [])],
+            "evidence": evs,
+        })
+    return out
 
+
+def font_cjk_flag():
+    try:
+        return pkg_import("fontfix").has_cjk()
+    except Exception:
+        return False
+
+
+# -------------------------------------------------------------------- render
+
+def _render_with_preview(pptx_path, plan, output_dir, warnings):
+    """Native office render when available, else honest fallback."""
+    native = _render_native_pptx(pptx_path, output_dir)
+    if native:
+        return native, "native_office"
+    pdf_path = os.path.join(output_dir, "presentation.preview.pdf")
+    try:
+        render.render_pdf(plan, pdf_path)
+        if os.path.isfile(pdf_path) and os.path.getsize(pdf_path) > 0:
+            return pdf_path, "fallback_reportlab"
+    except Exception as e:  # noqa
+        warnings.append("pdf preview failed: %s" % e)
+    return None, "none"
+
+
+def _render_native_pptx(pptx_path, output_dir):
+    exe = shutil.which("soffice") or shutil.which("libreoffice")
+    if not exe:
+        return None
+    try:
+        subprocess.run(
+            [exe, "--headless", "--convert-to", "pdf",
+             "--outdir", output_dir, pptx_path],
+            timeout=180, stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL, check=False)
+        out = os.path.join(output_dir, "presentation.pdf")
+        if os.path.isfile(out) and os.path.getsize(out) > 0:
+            return out
+    except Exception:
+        return None
+    return None
+
+
+# ---------------------------------------------------------------------- edit
+
+def _run_edit(edit_req, case_id, case, output_dir, t0):
+    pptx_path, edits = edit_req
+    os.makedirs(output_dir, exist_ok=True)
+    out_path = os.path.join(output_dir, "edited_presentation.pptx")
+    records = editdeck.edit_existing(pptx_path, edits, out_path)
+    ok = any(r.get("status") == "ok" for r in records)
+    status = "success" if ok else "partial"
+
+    # native preview of the edited deck (no plan available)
+    pdf_path, preview_kind = _render_native_pptx(out_path, output_dir), "none"
+    if not pdf_path:
+        pdf_path, preview_kind = None, "none"
+
+    canonical = {
+        "case_id": case_id,
+        "mode": "edit",
+        "status": status,
+        "editable_presentation": os.path.basename(out_path),
+        "original_pptx": os.path.basename(pptx_path),
+        "preview_pdf": (os.path.basename(pdf_path) if pdf_path else None),
+        "preview_kind": preview_kind,
+        "preview_is_native": preview_kind == "native_office",
+        "change_records": records,
+        "uncertainty": ([] if status == "success" else
+                        ["some edit actions were unsupported or found no "
+                         "target shape"]),
+        "sources": [{"id": case_id or "edit", "kind": "pptx",
+                     "source_label": os.path.basename(pptx_path)}],
+        "stats": {"records": len(records),
+                  "runtime_s": round(time.time() - t0, 2)},
+    }
+    products = {
+        "pptx": canonical["editable_presentation"],
+        "evidence": records,
+        "preview_pdf": canonical["preview_pdf"],
+        "preview_pngs": None,
+        "status": status,
+    }
+    fields, resolution = fill_contract_fields(
+        ingest.normalize_case(case)["schema"], products, status)
+    result = _merge_contract(canonical, fields)
+    result["output_contract_resolution"] = resolution
+    _write(result, output_dir)
+    return result
+
+
+# ------------------------------------------------------------- contract fill
+
+_PRODUCERS = [
+    ("pptx", ["pptx", "ppt", "slide", "deck", "present", "powerpoint"]),
+    ("evidence", ["evidence", "map", "trace", "source", "origin",
+                  "provenance", "mapping", "citation", "annotat"]),
+    ("preview_pdf", ["pdf", "render", "export"]),
+    ("preview_pngs", ["png", "image", "img", "thumbnail", "screenshot"]),
+    ("status", ["status", "state", "outcome"]),
+]
+
+
+def _tokens(s):
+    """Word set keeps both the raw token and its de-pluralised stem, so
+    'status' still matches 'status' and 'slides' matches 'slide'."""
+    out = set()
+    for w in re.findall(r"[a-z0-9]+", (s or "").lower()):
+        out.add(w)
+        if w.endswith("s") and len(w) > 2:
+            out.add(w[:-1])
+    return out
+
+
+def _match_field(field, desc):
+    ft = _tokens(field)
+    dt = _tokens(desc)
+    best, best_score = None, 0
+    for producer, stems in _PRODUCERS:
+        score = sum(3 for s in stems if s in ft) + \
+                sum(1 for s in stems if s in dt)
+        if score > best_score:
+            best_score, best = score, producer
+    if best_score >= 2:
+        return best, best_score
+    return None, best_score
+
+
+def fill_contract_fields(schema, products, status):
+    """Map JSON-schema output_contract properties onto produced VALUES by
+    keyword. The produced fields are then merged into result.json under the
+    CONTRACT'S OWN field names (what the verifier reads), while the honest
+    match record is kept separately."""
+    resolution = []
+    if not schema or not isinstance(schema.get("properties"), dict):
+        return {}, resolution
+    props = schema["properties"]
+    fields = {}
+    for field, spec in sorted(props.items()):
+        desc = spec.get("description", "") if isinstance(spec, dict) else ""
+        producer, score = _match_field(field, desc)
+        if producer is None:
+            fields[field] = None
+            resolution.append({"field": field, "producer": None,
+                               "score": score, "matched": False})
+            continue
+        val = status if producer == "status" else products.get(producer)
+        fields[field] = val
+        resolution.append({"field": field, "producer": producer,
+                           "score": score,
+                           "matched": val not in (None, "", [], {})})
+    return fields, resolution
+
+
+def _merge_contract(canonical, fields):
+    """Contract field names fill the top level unless a canonical field of the
+    same name already exists (canonical carries the explicit, verified value)."""
+    out = dict(canonical)
+    for k, v in fields.items():
+        if k not in out:
+            out[k] = v
+    return out
+
+
+# -------------------------------------------------------------------- shared
 
 def _attach_speaker_notes(plan, language="en"):
-    """Speaker notes are verbatim claim re-statements plus a fixed scaffolding
-    phrase — no invented numbers, no paraphrase of facts."""
     for sp in plan["slides"]:
         notes = []
         if language == "zh":
@@ -170,41 +356,19 @@ def _attach_speaker_notes(plan, language="en"):
         sp["notes"] = notes
 
 
+def result_products(pptx, pdf, pngs, evidence_map):
+    return {"pptx": pptx, "pdf": pdf, "pngs": pngs,
+            "evidence_map": evidence_map}
+
+
 def _resolve_contract(schema, products):
-    """Map JSON-schema output_contract properties onto produced fields by
-    keyword; fields we cannot map are reported as missing (honest)."""
-    resolution = []
-    if not schema:
-        return resolution
-    props = schema.get("properties") or {}
-    for field in sorted(props.keys()):
-        low = field.lower()
-        matched = None
-        if any(k in low for k in ("slide", "page", "deck", "ppt")):
-            matched = products["pptx"]
-            producer = "pptx"
-        elif "pdf" in low or "preview" in low or "render" in low:
-            matched = products["pdf"] or products["pngs"]
-            producer = "preview"
-        elif any(k in low for k in ("evidence", "mapping", "source", "trace",
-                                    "map")):
-            matched = products["evidence_map"]
-            producer = "evidence_map"
-        elif any(k in low for k in ("status", "result", "summary")):
-            matched = products["pptx"]
-            producer = "pptx"
-        resolution.append({
-            "field": field,
-            "matched_producer": producer,
-            "matched": matched is not None,
-        })
-    return resolution
+    # kept for backward compatibility in any external callers
+    return fill_contract_fields(schema, products, "success")[1]
 
 
 def _sources(doc, case_id):
     src = [{"id": case_id or "case", "kind": "case.json",
-            "source_label": doc.source_label,
-            "char_length": len(doc.text)}]
+            "source_label": doc.source_label, "char_length": len(doc.text)}]
     for s in doc.sections:
         src.append({"id": "sec:%s" % s["title"], "kind": "section",
                     "section": s["title"], "start": s["start"],

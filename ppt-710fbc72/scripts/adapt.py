@@ -125,12 +125,46 @@ def _add_textbox(slide, spec, x_in, y_in, w_in, h_in, text, size, color_role,
     return tb
 
 
-def _footer(slide, spec, locators):
-    """Set the genuine FOOTER placeholder (inherited from layout) to the source
-    locators line."""
+def _clone_footer_placeholders(slide, layout):
+    """Clone footer / slide-number / date placeholders from the layout onto the
+    slide. python-pptx's add_slide() does NOT inherit these by default (only
+    title/body), so without this the 'Sources' footer and page number would be
+    silently missing — a real defect for 页脚/页码一致性 and 占位符继承."""
+    from copy import deepcopy
+    from pptx.oxml.ns import qn
+    try:
+        spTree = slide.shapes._spTree
+        lay_tree = layout._element.find(qn('p:cSld') + '/' + qn('p:spTree'))
+        ids = [int(c.get('id')) for c in spTree.iter(qn('p:cNvPr')) if c.get('id')]
+        nid = (max(ids) + 1) if ids else 100
+        want = ('ftr', 'sldNum')  # NOT 'dt': the date placeholder carries a stale fixed date
+        count = 0
+        for sp in lay_tree.findall(qn('p:sp')):
+            ph = sp.find(qn('p:nvSpPr') + '/' + qn('p:nvPr') + '/' + qn('p:ph'))
+            if ph is None or ph.get('type') not in want:
+                continue
+            new = deepcopy(sp)
+            cnv = new.find(qn('p:nvSpPr') + '/' + qn('p:cNvPr'))
+            if cnv is not None:
+                cnv.set('id', str(nid)); nid += 1
+            spTree.append(new)
+            count += 1
+        return count
+    except Exception:
+        return 0
+
+
+def _footer(slide, spec, locators, page_idx=None):
+    """Set the genuine FOOTER placeholder (cloned from layout) to the source
+    locators line, and the SLIDE_NUMBER placeholder to the page number."""
+    out = {"footer_set": False, "page_number_set": False}
     for ph in slide.placeholders:
         try:
-            if ph.placeholder_format.type == 15:  # FOOTER
+            pt = ph.placeholder_format.type
+        except Exception:
+            continue
+        if pt == 15:  # FOOTER
+            try:
                 _clear(ph.text_frame)
                 latin = template.latin_font(spec, "minor")
                 ea = template.ea_font(spec, "minor")
@@ -143,10 +177,27 @@ def _footer(slide, spec, locators):
                 run.font.size = Pt(template.font_size(spec, "footnote"))
                 run.font.color.rgb = color
                 common.set_run_ea(run, ea)
-                return True
-        except Exception:
-            continue
-    return False
+                out["footer_set"] = True
+            except Exception:
+                pass
+        elif pt == 13 and page_idx is not None:  # SLIDE_NUMBER
+            try:
+                _clear(ph.text_frame)
+                latin = template.latin_font(spec, "minor")
+                ea = template.ea_font(spec, "minor")
+                color = template.color_rgb(spec, "footnote")
+                p = ph.text_frame.paragraphs[0]
+                p.alignment = PP_ALIGN.RIGHT
+                run = p.add_run()
+                run.text = str(page_idx)
+                run.font.name = latin
+                run.font.size = Pt(template.font_size(spec, "footnote"))
+                run.font.color.rgb = color
+                common.set_run_ea(run, ea)
+                out["page_number_set"] = True
+            except Exception:
+                pass
+    return out
 
 
 def _insert_figure(slide, spec, image_path, x_in, y_in, w_in, h_in, mode="contain"):
@@ -173,20 +224,23 @@ def _insert_figure(slide, spec, image_path, x_in, y_in, w_in, h_in, mode="contai
             "w_in": round(pw, 2), "h_in": round(ph, 2)}
 
 
-def add_slide(prs, spec, slide_data, figures_by_ref):
+def add_slide(prs, spec, slide_data, figures_by_ref, page_idx):
     """Create one slide from slide_data using a real layout. Returns a record."""
     role = slide_data.get("role", "content")
     rec = {"role": role, "title": slide_data.get("title", ""),
            "layout_role": role, "placed": {}, "notes_added": False,
-           "overflow": [], "figures": []}
+           "overflow": [], "figures": [], "slide_index": page_idx}
+
+    # choose layout + add slide ONCE, then clone footer/slide-number placeholders
+    role_layout = {"title": "title", "section": "section",
+                   "two_content": "two_content"}.get(role, "content")
+    layout = prs.slide_layouts[template.layout_index(spec, role_layout)]
+    s = prs.slides.add_slide(layout)
 
     if role == "title":
-        layout = prs.slide_layouts[template.layout_index(spec, "title")]
-        s = prs.slides.add_slide(layout)
         t = _fill_title(s, spec, slide_data.get("title", ""))
         if t:
             rec["placed"]["title"] = t
-        # subtitle placeholder idx 1
         subs = common.as_list(slide_data.get("bullets", []))
         if subs:
             try:
@@ -209,8 +263,6 @@ def add_slide(prs, spec, slide_data, figures_by_ref):
             except Exception:
                 pass
     elif role == "section":
-        layout = prs.slide_layouts[template.layout_index(spec, "section")]
-        s = prs.slides.add_slide(layout)
         rec["placed"]["title"] = _fill_title(s, spec, slide_data.get("title", ""))
         bl = common.as_list(slide_data.get("bullets", []))
         try:
@@ -224,11 +276,7 @@ def add_slide(prs, spec, slide_data, figures_by_ref):
             pass
     else:
         # content / two_content / conclusion
-        role_layout = "two_content" if role == "two_content" else "content"
-        layout = prs.slide_layouts[template.layout_index(spec, role_layout)]
-        s = prs.slides.add_slide(layout)
         rec["placed"]["title"] = _fill_title(s, spec, slide_data.get("title", ""))
-        # key-message claim line (extra textbox inside 版心)
         claim = slide_data.get("claim", "")
         m = spec["margins_in"]
         if claim:
@@ -249,7 +297,6 @@ def add_slide(prs, spec, slide_data, figures_by_ref):
             r = _fill_body(s, spec, bullets, 1)
             if r:
                 rec["placed"]["body"] = r
-        # figures
         freqs = common.as_list(slide_data.get("figure_refs", []))
         for fr in freqs:
             img = figures_by_ref.get(fr)
@@ -264,12 +311,23 @@ def add_slide(prs, spec, slide_data, figures_by_ref):
                          italic=True)
             rec["figures"].append({"ref": ",".join(freqs), "placeholder": True})
 
-    # footer + evidence locators
+    # footer + evidence locators + page number (skip on the cover slide)
     locators = []
     for ev in common.as_list(slide_data.get("evidence", [])):
         if isinstance(ev, dict) and ev.get("source_id"):
             locators.append(str(ev["source_id"]))
-    rec["footer_set"] = _footer(s, spec, locators)
+    # de-dupe, preserve order
+    seen = set()
+    uniq = []
+    for x in locators:
+        if x not in seen:
+            seen.add(x)
+            uniq.append(x)
+    locators = uniq
+    if role != "title":
+        rec["footer_placeholders_cloned"] = _clone_footer_placeholders(s, layout)
+        f = _footer(s, spec, locators, page_idx=page_idx)
+        rec.update(f)
     rec["locators"] = locators
 
     # speaker notes
@@ -316,6 +374,6 @@ def build_deck(prs, spec, plan):
             expanded.append(sd)
 
     records = []
-    for sd in expanded:
-        records.append(add_slide(prs, spec, sd, figures_by_ref))
+    for i, sd in enumerate(expanded, 1):
+        records.append(add_slide(prs, spec, sd, figures_by_ref, page_idx=i))
     return records

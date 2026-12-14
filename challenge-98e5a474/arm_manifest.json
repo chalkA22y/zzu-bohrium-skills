@@ -8,7 +8,8 @@
   "network": false,
   "dependencies": {
     "stdlib": true,
-    "matplotlib": "optional (PNG/PDF rendering; preinstalled in eval image)"
+    "matplotlib": "optional (PNG rendering; preinstalled in eval image)",
+    "reportlab": "optional (CJK PDF fallback via built-in STSong-Light CID font; preinstalled via svglib)"
   },
   "capabilities": [
     "entity_relation_extraction",

@@ -92,6 +92,17 @@ _RE_TOKEN = re.compile(r"[A-Za-z0-9.\-]+")
 def _tokens(text: str):
     return set(_RE_TOKEN.findall(text.lower()))
 
+
+def has_cjk(text: str) -> bool:
+    if not text:
+        return False
+    return any("\u4e00" <= c <= "\u9fff" for c in text)
+
+
+def _hex_rgb(h: str):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4))
+
 def shape_radius(style: dict, ux: float, uy: float, hw: float, hh: float) -> float:
     """Distance from node centre to its boundary along unit vector (ux, uy)."""
     shape = style.get("shape", "roundrect")
@@ -968,8 +979,278 @@ def _cell(v):
 
 
 # --------------------------------------------------------------------------- #
-# main                                                                         #
+# reportlab PDF (handles CJK via STSong-Light when matplotlib has no CJK font) #
 # --------------------------------------------------------------------------- #
+
+def _scene_text(scene: Scene) -> str:
+    parts = [scene.title]
+    for c in scene.comps:
+        parts.append(c.label)
+    for n in scene.nodes:
+        parts.append(n.label)
+        parts.append(n.full_name)
+    for r in scene.rels:
+        parts.append(r.label)
+    return " ".join(parts)
+
+
+def render_pdf_reportlab(scene: Scene, pdf_path: Path) -> bool:
+    """Render the PDF via reportlab.  STSong-Light is an Adobe CJK CID font that
+    needs no font file and no network, so Chinese labels render correctly on a
+    CJK-less Linux image (unlike matplotlib, which needs a real CJK TTF)."""
+    try:
+        from reportlab.pdfgen import canvas as _canvas
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+    except Exception:
+        return False
+    try:
+        pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))
+    except Exception:
+        pass
+
+    W, H = CANVAS_W, scene.height
+    c = _canvas.Canvas(str(pdf_path), pagesize=(W, H))
+    FONT = "STSong-Light"
+
+    def set_color(h, stroke=False):
+        rgb = _hex_rgb(h)
+        (c.setStrokeColorRGB if stroke else c.setFillColorRGB)(*rgb)
+
+    def txt(x, y, s, size, color="#111111", anchor="middle"):
+        if not s:
+            return
+        set_color(color)
+        c.setFont(FONT, size)
+        yy = H - y
+        if anchor == "middle":
+            c.drawCentredString(x, yy - size / 3.0, s)
+        else:
+            c.drawString(x, yy - size / 3.0, s)
+
+    # title
+    txt(W / 2, 26, scene.title, 16)
+
+    # compartments
+    for (top, bottom, comp) in scene.bands:
+        if comp.kind == "membrane":
+            y = (top + bottom) / 2
+            set_color("#37474F", stroke=True)
+            c.setLineWidth(2.2)
+            c.line(40, H - y, W - 40, H - y)
+            set_color("#90A4AE", stroke=True)
+            c.setLineWidth(1)
+            c.line(40, H - y - 7, W - 40, H - y - 7)
+        elif comp.kind == "nucleus":
+            set_color("#5C6BC0", stroke=True)
+            c.setLineWidth(1.2)
+            c.roundRect(140, H - bottom, W - 280, bottom - top, 90)
+        else:
+            set_color("#CFD8DC", stroke=True)
+            c.setLineWidth(0.8)
+            fill = "#F7FBFF" if comp.kind == "extracellular" else "#FAFAFA"
+            set_color(fill)
+            c.rect(30, H - bottom, W - 60, bottom - top, stroke=0, fill=1)
+            set_color("#CFD8DC", stroke=True)
+            c.rect(30, H - bottom, W - 60, bottom - top, stroke=1, fill=0)
+        txt(46, top + 18, comp.label, 8)
+
+    # edges
+    for r in scene.rels:
+        a = scene.node_map.get(r.frm)
+        b = scene.node_map.get(r.to)
+        if not a or not b:
+            continue
+        st = RELATION_STYLES.get(r.type, RELATION_STYLES["unknown"])
+        color = st["color"]
+        set_color(color, stroke=True)
+        c.setLineWidth(1.6)
+        for g in _edge_geometry(scene, r, a, b):
+            if g["kind"] == "bez":
+                # sample the quadratic bezier
+                n = 24
+                pts = []
+                for i in range(n + 1):
+                    t = i / n
+                    x = (1 - t) ** 2 * g["sx"] + 2 * (1 - t) * t * g["cx"] + t ** 2 * g["ex"]
+                    y = (1 - t) ** 2 * g["sy"] + 2 * (1 - t) * t * g["cy"] + t ** 2 * g["ey"]
+                    pts.extend([x, H - y])
+                c.lines(pts)
+                _rl_arrowhead(c, g, st["arrow"], color, H)
+            else:
+                c.line(g["sx"], H - g["sy"], g["ex"], H - g["ey"])
+                _rl_arrowhead(c, g, st["arrow"], color, H)
+        if r.label:
+            lx, ly = _edge_label_pos(scene, r, a, b)
+            txt(lx, ly, r.label, 7, color="#37474F")
+
+    # nodes
+    for n in scene.nodes:
+        st = n.style
+        fill, stroke = st["color"], st["stroke"]
+        set_color(stroke, stroke=True)
+        c.setLineWidth(1.4)
+        shape = st["shape"]
+        if shape in ("ellipse", "circle"):
+            set_color(fill)
+            c.ellipse(n.cx - n.hw, H - (n.cy + n.hh), n.cx + n.hw, H - (n.cy - n.hh), stroke=0, fill=1)
+            set_color(stroke, stroke=True)
+            c.ellipse(n.cx - n.hw, H - (n.cy + n.hh), n.cx + n.hw, H - (n.cy - n.hh), stroke=1, fill=0)
+        elif shape == "hexagon":
+            pts = []
+            for k in range(6):
+                ang = math.pi / 3 * k - math.pi / 6
+                x = n.cx + n.hw * math.cos(ang)
+                y = n.cy + n.hh * math.sin(ang)
+                pts.extend([x, H - y])
+            set_color(fill)
+            c.drawPath(_rl_polygon(pts), stroke=0, fill=1)
+            set_color(stroke, stroke=True)
+            c.drawPath(_rl_polygon(pts), stroke=1, fill=0)
+        else:
+            set_color(fill)
+            if shape == "roundrect":
+                c.roundRect(n.cx - n.hw, H - (n.cy + n.hh), 2 * n.hw, 2 * n.hh, 10, stroke=0, fill=1)
+            else:
+                c.rect(n.cx - n.hw, H - (n.cy + n.hh), 2 * n.hw, 2 * n.hh, stroke=0, fill=1)
+            set_color(stroke, stroke=True)
+            if shape == "roundrect":
+                c.roundRect(n.cx - n.hw, H - (n.cy + n.hh), 2 * n.hw, 2 * n.hh, 10, stroke=1, fill=0)
+            else:
+                c.rect(n.cx - n.hw, H - (n.cy + n.hh), 2 * n.hw, 2 * n.hh, stroke=1, fill=0)
+        txt(n.cx, n.cy, n.label, 8.5)
+        if n.full_name:
+            txt(n.cx, n.cy + n.hh - 7, n.full_name, 6, color="#455A64")
+
+    # legend
+    used = sorted({r.type for r in scene.rels})
+    lx, ly = W - 250, 44
+    set_color("#B0BEC5", stroke=True)
+    c.setLineWidth(0.8)
+    c.rect(lx - 12, H - (ly + 10 + len(used) * 20), 248, len(used) * 20 + 26, stroke=1, fill=0)
+    txt(lx, ly + 2, "Legend", 8.5)
+    for i, t in enumerate(used):
+        yy = ly + 22 + i * 20
+        st = RELATION_STYLES[t]
+        set_color(st["color"], stroke=True)
+        c.setLineWidth(1.6)
+        c.line(lx, H - (yy + 4), lx + 28, H - (yy + 4))
+        _rl_legend_arrow(c, lx + 28, yy + 4, st, H)
+        txt(lx + 34, yy + 4, st["meaning"], 7.5, color="#333333", anchor="left")
+
+    c.showPage()
+    c.save()
+    return True
+
+
+def _rl_polygon(pts):
+    from reportlab.pdfgen.pathobject import PDFPathObject
+    p = PDFPathObject()
+    p.moveTo(pts[0], pts[1])
+    for i in range(2, len(pts), 2):
+        p.lineTo(pts[i], pts[i + 1])
+    p.close()
+    return p
+
+
+def _rl_arrowhead(c, g, arrow, color, H):
+    ex, ey = g["ex"], g["ey"]
+    ux, uy = _seg_end_tangent(g)
+    if arrow in ("->", "?->"):
+        size = 9.0
+        ang = math.atan2(uy, ux)
+        p1 = (ex - size * math.cos(ang - 0.5), ey - size * math.sin(ang - 0.5))
+        p2 = (ex - size * math.cos(ang + 0.5), ey - size * math.sin(ang + 0.5))
+        c.setFillColorRGB(*_hex_rgb(color))
+        c.drawPath(_rl_polygon([ex, H - ey, p1[0], H - p1[1], p2[0], H - p2[1]]), stroke=0, fill=1)
+    elif arrow == "-|":
+        ang = math.atan2(uy, ux)
+        n = 9.0
+        p1 = (ex - math.sin(ang) * n, ey + math.cos(ang) * n)
+        p2 = (ex + math.sin(ang) * n, ey - math.cos(ang) * n)
+        c.setLineWidth(2.2)
+        c.line(p1[0], H - p1[1], p2[0], H - p2[1])
+
+
+def _rl_legend_arrow(c, x, y, st, H):
+    arrow = st["arrow"]
+    color = st["color"]
+    c.setFillColorRGB(*_hex_rgb(color))
+    if arrow in ("->", "?->"):
+        c.drawPath(_rl_polygon([x, H - y, x - 8, H - (y - 3), x - 8, H - (y + 3)]), stroke=0, fill=1)
+    elif arrow == "-|":
+        c.setLineWidth(2.2)
+        c.line(x, H - (y - 3), x, H - (y + 3))
+
+
+# --------------------------------------------------------------------------- #
+# main / reusable runner                                                        #
+# --------------------------------------------------------------------------- #
+
+def run(spec: dict, material: str, outdir: Path, case_id=None):
+    """Render + validate a spec, write all artifacts, return (summary, report, scene).
+    Never raises for missing/empty spec: an empty spec yields a minimal but valid
+    diagram and an honest validation report (see S0 fallback in pipeline.py)."""
+    scene = build_scene(spec)
+    report = validate(spec, material)
+
+    outdir.mkdir(parents=True, exist_ok=True)
+    svg = render_svg(scene, spec)
+    (outdir / "mechanism.svg").write_text(svg, encoding="utf-8", newline="\n")
+
+    render_info = render_raster_pdf(scene, outdir / "mechanism.png", outdir / "mechanism.pdf")
+
+    # CJK degradation: if any visible string is Chinese, regenerate the PDF with
+    # reportlab/STSong-Light so it is not tofu; else note the limitation honestly.
+    cjk = has_cjk(_scene_text(scene))
+    if cjk:
+        if render_pdf_reportlab(scene, outdir / "mechanism.pdf"):
+            render_info["pdf_backend"] = "reportlab-cjk"
+        else:
+            report["warnings"].append(
+                "CJK text present but reportlab unavailable: CJK glyphs may be placeholder "
+                "boxes in PNG/PDF (the SVG keeps the correct editable text)")
+
+    write_artifacts(scene, spec, outdir)
+    (outdir / "validation.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
+
+    summary = {
+        "case_id": case_id,
+        "title": scene.title,
+        "entity_count": len(scene.nodes),
+        "relation_count": len(scene.rels),
+        "compartments": [c.label for c in scene.comps],
+        "errors": report["errors"],
+        "warnings": report["warnings"],
+        "checks": report["checks"],
+        "has_cjk": cjk,
+        "svg": str(outdir / "mechanism.svg"),
+        "png": str(outdir / "mechanism.png") if render_info.get("png") else None,
+        "pdf": str(outdir / "mechanism.pdf") if render_info.get("pdf") else None,
+        "render_skipped": render_info.get("skipped", False),
+        "render_note": render_info.get("reason") or render_info.get("pdf_error") or "",
+        "pdf_backend": render_info.get("pdf_backend", "matplotlib"),
+        "entities_tsv": str(outdir / "entities.tsv"),
+        "relations_tsv": str(outdir / "relations.tsv"),
+        "legend_tsv": str(outdir / "legend.tsv"),
+    }
+    (outdir / "summary.json").write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
+
+    print("pathway.py: entities=%d relations=%d compartments=%d cjk=%s" % (
+        len(scene.nodes), len(scene.rels), len(scene.comps), cjk))
+    print("  svg  : %s" % (outdir / "mechanism.svg"))
+    print("  png  : %s %s" % (
+        outdir / "mechanism.png", "(skipped: %s)" % render_info.get("reason") if render_info.get("skipped") else ""))
+    print("  pdf  : %s (%s)" % (outdir / "mechanism.pdf", render_info.get("pdf_backend", "matplotlib")))
+    print("  errors=%d warnings=%d" % (len(report["errors"]), len(report["warnings"])))
+    for e in report["errors"]:
+        print("    [ERROR] " + e)
+    for w in report["warnings"]:
+        print("    [WARN ] " + w)
+    return summary, report, scene
+
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Render + validate a biological pathway spec.")
@@ -984,54 +1265,7 @@ def main(argv=None) -> int:
     if args.material and Path(args.material).is_file():
         material = Path(args.material).read_text(encoding="utf-8", errors="replace")
 
-    scene = build_scene(spec)
-    report = validate(spec, material)
-
-    outdir = Path(args.out)
-    outdir.mkdir(parents=True, exist_ok=True)
-
-    svg = render_svg(scene, spec)
-    (outdir / "mechanism.svg").write_text(svg, encoding="utf-8", newline="\n")
-
-    render_info = render_raster_pdf(scene, outdir / "mechanism.png", outdir / "mechanism.pdf")
-
-    write_artifacts(scene, spec, outdir)
-    (outdir / "validation.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
-
-    summary = {
-        "case_id": args.case_id,
-        "title": scene.title,
-        "entity_count": len(scene.nodes),
-        "relation_count": len(scene.rels),
-        "compartments": [c.label for c in scene.comps],
-        "errors": report["errors"],
-        "warnings": report["warnings"],
-        "checks": report["checks"],
-        "svg": str(outdir / "mechanism.svg"),
-        "png": str(outdir / "mechanism.png") if render_info.get("png") else None,
-        "pdf": str(outdir / "mechanism.pdf") if render_info.get("pdf") else None,
-        "render_skipped": render_info.get("skipped", False),
-        "render_note": render_info.get("reason") or render_info.get("pdf_error") or "",
-        "entities_tsv": str(outdir / "entities.tsv"),
-        "relations_tsv": str(outdir / "relations.tsv"),
-        "legend_tsv": str(outdir / "legend.tsv"),
-    }
-    (outdir / "summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
-
-    # human-readable console log (UTF-8, so the harness/agent sees real counts)
-    print("pathway.py: entities=%d relations=%d compartments=%d" % (
-        len(scene.nodes), len(scene.rels), len(scene.comps)))
-    print("  svg  : %s" % (outdir / "mechanism.svg"))
-    print("  png  : %s %s" % (
-        outdir / "mechanism.png", "(skipped: %s)" % render_info.get("reason") if render_info.get("skipped") else ""))
-    print("  pdf  : %s" % (outdir / "mechanism.pdf"))
-    print("  errors=%d warnings=%d" % (len(report["errors"]), len(report["warnings"])))
-    for e in report["errors"]:
-        print("    [ERROR] " + e)
-    for w in report["warnings"]:
-        print("    [WARN ] " + w)
+    summary, report, scene = run(spec, material, Path(args.out), args.case_id)
     return 0 if not report["errors"] else 1
 
 

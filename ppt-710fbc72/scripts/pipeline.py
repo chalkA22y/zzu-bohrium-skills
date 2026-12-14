@@ -82,7 +82,7 @@ def run(case_path, plan_path=None, work_dir="/app/work", out_dir="/app/output"):
                                                                case["material_text"])
     rpath = result.emit_result(out_dir, case, plan_obj, placement_records, audit,
                                preview_meta, evidence_slides, evidence_stat,
-                               template_report, notes)
+                               template_report, notes, spec=spec)
 
     print("DONE case=%s status=see-result.json slides=%d" %
           (case["case_id"], len(placement_records)))

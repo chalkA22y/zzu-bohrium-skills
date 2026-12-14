@@ -1,7 +1,10 @@
 # 依赖说明
 # 核心链路（SVG + 校验 + 追溯 + 布局）只依赖 Python 标准库，无需安装任何东西。
-# PNG/PDF 渲染依赖 matplotlib（评估镜像已预装；本地可通过 --dpi 控制分辨率）。
+# PNG 渲染用 matplotlib（评估镜像已预装）。
+# PDF 两种路径：默认 matplotlib；含中文且本机无 CJK 字体时，走 reportlab 内置
+# UnicodeCIDFont('STSong-Light')（纯 Python，无需字体文件/联网，中文由查看器兜底）。
 #
-# 评估镜像已预装：matplotlib / python-pptx / Pillow / svglib / numpy / pandas / scipy
-# （见题面 environment 声明；本包用到的只有 matplotlib，其余为标准库）。
+# 评估镜像已预装（题面 environment 声明）：matplotlib / python-pptx / Pillow /
+# svglib / numpy / pandas / scipy；reportlab 也被 svglib 间接引入（实测 5.1）。
 matplotlib>=3.5
+reportlab>=4.0

@@ -39,14 +39,14 @@ challenge: `challenge-98e5a474`
 ### 第 0 步：先落骨架，别让超时变成 0 交付
 
 ```bash
+# 1) 看一眼 output_contract 要哪些字段（键名/嵌套形态都可能不同，脚本会自动发现）
 python3 src/reproduce.py --case /input/case.json --list-contract
+# 2) 立刻写一份 status=partial 的骨架 result.json（哪怕后面没跑完，也已有合法交付物）
+python3 src/reproduce.py --case /input/case.json --scaffold --out /app/output
 ```
 
-先看一眼 `output_contract` 要哪些字段。然后**立刻**写一份空 spec 到工作目录：
-
-```bash
-# 即便还没抽取完，也先写一个只有标题的 spec，再逐步填充（见下方 spec schema）
-```
+`--scaffold` 会写 /app/output/result.json（status=partial、所有契约字段填 unavailable/占位、change_records 记「先落骨架」）。
+**任何时候都不要用「空 result.json」或「直接退出」代替这条骨架。**
 
 ### 第 1 步：读材料，定位「材料在哪儿」
 
@@ -156,19 +156,25 @@ python3 src/reproduce.py --self-test --work /app/work
 
 - SVG：矢量、分层 `<g id="layer-...">`、文字走 `<text>/<tspan>` **不转路径**、字体由 `<style>:root{--diagram-font}` 一处替换。
 - PNG：300 dpi（`--dpi` 可调），白底。
-- PDF：矢量文字（非位图）。
+- PDF：矢量文字（非位图）；含中文且本机无 CJK 字体时，自动改走 reportlab 内置 `STSong-Light` CID 字体（免嵌入，Acrobat/Chrome/macOS 预览等查看器内置，中文可正常显示）。
 - 若要换字体：`--font-family "Noto Serif CJK SC"` 重新导出；或直接编辑 SVG 里 `:root` 的 `--diagram-font`。
+
+## 实体标签的语文优先
+
+- 科研示意图通常用**英文**命名实体（蛋白/基因/通路的规范名多是英文），材料是英文就照抄英文。
+- 材料是中文且必须保留中文时：SVG（可编辑源，字体族栈兜底）与 PDF（STSong-Light CID 字体）都能正常显示中文；PNG 光栅在**无中文字体的评测镜像里会显示方框**——脚本会写入 `uncertainty` 诚实标注，不隐瞒不假装。宁可标「PNG 豆腐块、以 SVG/PDF 为准」，也不要假装渲染成功。
 
 ## 异常与诚实处置
 
 | 情况 | 处置 |
 |---|---|
-| 找不到 spec / 无材料实体 | `status=blocked`，`uncertainty` 写明原因 |
+| 找不到 spec / 无材料实体 | `status=blocked`，`uncertainty` 写明原因（且 result.json 一定落盘） |
 | 关系引用了不存在的实体 / 用了词表外动词 | 校验报 `error`，`status=partial`，坏边跳过并标注 |
 | 图例与实体类别不符 | 报 `legend_*` 错误，不静默 |
 | 材料自相矛盾 / 难以判断方向 | 写进 `uncertainty`（被动语态会触发 `relation_passive_dir` 警告，提醒复核方向） |
-| CJK 标签但环境无中文字体 | PNG/PDF 汉字可能显示方框，SVG 不受影响；已在 `uncertainty` 标注 |
+| CJK 标签但环境无中文字体 | SVG 正常；PDF 自动转 STSong-Light（可显示中文）；PNG 可能方框，已 `uncertainty` 诚实标注 |
 | matplotlib 缺失 | 只出 SVG，PNG/PDF 如实记为「未渲染」，不假装成功 |
+| spec/entities/relations 字段形态畸形 | 归一化层防御，降级为空并 `status=blocked/partial`，绝不崩溃 |
 
 ## 限制与边界
 
@@ -182,7 +188,9 @@ python3 src/reproduce.py --self-test --work /app/work
 ```bash
 # 1) 看这个案例（自造材料）的契约字段
 python3 src/reproduce.py --case examples/case.json --list-contract
-# 2) 直接用它内嵌的 diagram_spec 出图（证明链路可用）
+# 2) 落骨架（S0 兜底，防超时 0 交付）
+python3 src/reproduce.py --case examples/case.json --scaffold --out /tmp/out
+# 3) 直接用它内嵌的 diagram_spec 出图（证明链路可用）
 python3 src/reproduce.py --case examples/case.json --out /tmp/out --work /tmp/work
 # 产物：/tmp/out/diagram.svg|png|pdf + diagram.manifest.json + result.json
 ```

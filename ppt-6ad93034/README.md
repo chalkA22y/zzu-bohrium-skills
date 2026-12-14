@@ -14,13 +14,15 @@ scripts/                 确定性 Python 核心
   claims.py                句子切分 + 角色主张抽取 + 数据表/图注识别
   plan.py                  页级叙事规划
   build.py                 python-pptx 可编辑成稿
+  editdeck.py              编辑已有 .pptx（retitle/compress，保留母版）
   chart.py                 matplotlib 重绘图 + python-pptx 原生可编辑条形图
-  render.py                reportlab PDF 预览 + matplotlib 逐页 PNG
+  render.py                reportlab PDF 预览（STSong 中文）+ matplotlib 逐页 PNG
   verify.py                正/负样本核验
-  pipeline.py              端到端编排 + result.json
+  pipeline.py              端到端编排 + result.json（契约字段顶层落盘）
   selftest.py              --self-test
   fontfix.py               matplotlib 中文字体解析
 examples/case.json        最小学术材料示例（自造，非正式案例）
+examples/cn-case.json     中文材料示例（验证 STSong 中文预览）
 examples/task.md          该示例的任务约束
 ```
 

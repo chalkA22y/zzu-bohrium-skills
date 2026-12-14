@@ -121,6 +121,13 @@ def audit(pptx_path, spec):
 
     sld_layouts = prs.slide_masters[0].slide_layouts
 
+    allowed_fonts = set()
+    for wh in ("major", "minor"):
+        f = spec.get("theme", {}).get("fonts", {}).get(wh, {})
+        for k in ("latin", "ea"):
+            if f.get(k):
+                allowed_fonts.add(f[k])
+
     title_positions = []
     title_sizes = []
     for si, slide in enumerate(prs.slides):
@@ -130,27 +137,28 @@ def audit(pptx_path, spec):
         master_name = None
         try:
             layout_name = layout.name
-            # layout belongs to the master iff it is one of the master's layouts
-            layout_from_master = any(layout is ly or (ly.name == layout.name)
-                                     for ly in sld_layouts)
-            master_name = prs.slide_masters[0].name if prs.slide_masters else None
+            master = prs.slide_masters[0]
+            master_name = master.name if prs.slide_masters else None
+            # STRONG inheritance: the slide's layout's master IS our master.
+            try:
+                layout_from_master = (layout.slide_master is master)
+            except Exception:
+                # fall-back to identity/name within the master's layout list
+                layout_from_master = any(layout is ly for ly in sld_layouts)
         except Exception:
             pass
 
         row = {"slide": si + 1, "layout": layout_name,
                "layout_from_master": layout_from_master,
-               "master": master_name, "elements": []}
+               "master": master_name, "elements": [],
+               "title_present": False, "body_present": False,
+               "fonts": set(), "title_size": None}
         if not layout_from_master:
             issues.append({"slide": si + 1, "element": "layout",
                            "check": "layout_from_master", "expected": True,
                            "actual": layout_name, "severity": "error"})
 
         for ph in slide.placeholders:
-            ptype = None
-            try:
-                ptype = str(ph.placeholder_format.type)
-            except Exception:
-                pass
             detected = "other"
             if ph.is_placeholder:
                 try:
@@ -168,20 +176,28 @@ def audit(pptx_path, spec):
             tf = ph.text_frame
             text = tf.text if tf is not None else ""
             if not text.strip():
-                row["elements"].append({"type": detected, "placeholder": True})
+                row["elements"].append({"type": detected, "placeholder": True,
+                                        "empty": True})
                 continue
+            if detected == "title":
+                row["title_present"] = True
+            elif detected == "body":
+                row["body_present"] = True
             for para in tf.paragraphs:
                 runs = [r for r in para.runs if r.text and r.text.strip()]
                 for run in runs:
                     latin = run.font.name
                     ea = _run_ea(run)
                     if latin:
-                        fonts_used.add(latin)
+                        fonts_used.add(latin); row["fonts"].add(latin)
                     if ea:
-                        fonts_used.add(ea)
+                        fonts_used.add(ea); row["fonts"].add(ea)
                     size = _pt(run.font.size)
-                    if detected == "title" and size is not None:
-                        title_sizes.append(size)
+                    if detected == "title":
+                        if size is not None:
+                            title_sizes.append(size)
+                            if row["title_size"] is None:
+                                row["title_size"] = size
                         title_positions.append(
                             (ph.left / 914400 if ph.left is not None else None,
                              ph.top / 914400 if ph.top is not None else None))
@@ -193,32 +209,55 @@ def audit(pptx_path, spec):
                     })
         per_slide.append(row)
 
-    # hierarchy checks (offline, on collected sizes)
+    # ---- placeholder coverage (占位符零残留) + per-slide 'styled' verdict ----
+    # A slide is 'styled' iff: title placeholder filled, no font outside the
+    # theme set, and the title font size matches the hierarchy. This directly
+    # proves the deck is fully templated (not just 封面 + 前几页).
+    slides_styled = 0
+    slides_unstyled = []
+    for si, row in enumerate(per_slide, 1):
+        is_cover = (row.get("layout") == "Title Slide")
+        off = sorted(row["fonts"] - allowed_fonts)
+        want_title = hierarchy.get("title")
+        title_ok = (want_title is None or row.get("title_size") is None or
+                    abs(row["title_size"] - want_title) <= 0.6)
+        # empty title placeholder on a non-blank slide is a residual defect
+        if not row["title_present"] and not is_cover and row.get("layout") != "Blank":
+            issues.append({"slide": si, "element": "title",
+                           "check": "empty_title_placeholder", "expected": "filled",
+                           "actual": "empty", "severity": "error"})
+        if not row["body_present"] and row.get("layout") not in ("Title Slide", "Blank", "Title Only"):
+            issues.append({"slide": si, "element": "body",
+                           "check": "empty_body_placeholder", "expected": "filled",
+                           "actual": "empty", "severity": "warn"})
+        styled = bool(row["title_present"]) and (not off) and title_ok
+        row["styled"] = styled
+        row["fonts"] = sorted(row["fonts"])
+        if styled:
+            slides_styled += 1
+        else:
+            slides_unstyled.append({"slide": si, "off_fonts": off,
+                                    "title_present": row["title_present"],
+                                    "title_size": row["title_size"]})
     for si, row in enumerate(per_slide):
         for el in row["elements"]:
             if el["type"] == "title":
                 want = hierarchy.get("title")
-                if el["size_pt"] is not None and want is not None and \
-                        abs(el["size_pt"] - want) > 0.6:
+                if el.get("size_pt") is not None and want is not None and \
+                        abs(el.get("size_pt") - want) > 0.6:
                     issues.append({"slide": si + 1, "element": "title",
                                    "check": "font_size", "expected": want,
                                    "actual": el["size_pt"], "severity": "warn"})
             elif el["type"] == "body":
                 want_lo = hierarchy.get("footnote", 10)
                 want_hi = hierarchy.get("body_large", 18)
-                if el["size_pt"] is not None and not (want_lo - 0.6 <= el["size_pt"] <= want_hi + 0.6):
+                if el.get("size_pt") is not None and not (want_lo - 0.6 <= el.get("size_pt") <= want_hi + 0.6):
                     issues.append({"slide": si + 1, "element": "body",
                                    "check": "font_size_out_of_range",
                                    "expected": "[%s,%s]" % (want_lo, want_hi),
                                    "actual": el["size_pt"], "severity": "warn"})
 
     # font inventory: flag fonts outside the theme set
-    allowed_fonts = set()
-    for wh in ("major", "minor"):
-        f = spec.get("theme", {}).get("fonts", {}).get(wh, {})
-        for k in ("latin", "ea"):
-            if f.get(k):
-                allowed_fonts.add(f[k])
     off_spec_fonts = sorted(fonts_used - allowed_fonts)
 
     # overflow estimate on body frames
@@ -282,6 +321,11 @@ def audit(pptx_path, spec):
         "overflow_estimate": overflows,
         "overflow_count": len(overflows),
         "consistency": consistency,
+        "placeholder_coverage": {
+            "slides_styled": slides_styled,
+            "slides_unstyled": slides_unstyled,
+            "managed_slides": len(per_slide),
+        },
         "per_slide": per_slide,
         "checks": {"elements_audited": len(
             [e for r in per_slide for e in r["elements"]]), "slides": len(per_slide)},
@@ -299,6 +343,9 @@ def markdown(audit):
     L.append("- fonts_off_spec: %s" % (", ".join(audit["fonts_off_spec"]) or "(none)"))
     L.append("- overflow_estimate: %d" % audit["overflow_count"])
     L.append("- consistency: %s" % audit["consistency"])
+    L.append("- slides_styled: %d / %d" % (
+        audit["placeholder_coverage"]["slides_styled"],
+        audit["placeholder_coverage"]["managed_slides"]))
     L.append("")
     if audit["issue_count"]["total"]:
         L.append("## Issues (%d error / %d warn)" % (

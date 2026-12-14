@@ -220,6 +220,79 @@ def test_svg_escaping_and_cjk():
     check("原始 < 已转义（无裸 '<增强子>'）", "<增强子>" not in svg)
 
 
+def test_blocked_and_malformed():
+    print("[4] 坏输入 / 空输入 / 超限输入（不过拟合，只测理想输入）")
+    import tempfile as _tf
+
+    # a) 无 spec：必须落盘 result.json（status=blocked），契约字段填 unavailable 而非丢/空
+    d = _tf.mkdtemp()
+    case_path = os.path.join(d, "nospec.json")
+    json.dump({"case_id": "NOSPEC",
+               "output_contract": {"editable_svg_source": "x", "entity_list": "y"}},
+              open(case_path, "w", encoding="utf-8"))
+    assemble.run(case_path, None, d, d)
+    check("无 spec → result.json 落盘", os.path.exists(os.path.join(d, "result.json")))
+    rj = json.load(open(os.path.join(d, "result.json"), encoding="utf-8"))
+    check("无 spec → status=blocked", rj["status"] == "blocked", rj.get("status"))
+    check("无 spec → 契约字段填 unavailable（不丢不空）",
+          rj.get("editable_svg_source", {}).get("status") == "unavailable")
+
+    # b) 空实体 → blocked 且落盘
+    d2 = _tf.mkdtemp()
+    spec0 = {"diagram_type": "relationship_schematic", "title": "empty", "entities": [], "relations": []}
+    r2 = assemble.run(None, spec0, d2, d2)
+    check("空实体 → status=blocked", r2["status"] == "blocked", r2.get("status"))
+
+    # c) 畸形 spec（entities 是字符串、relations 是 dict）→ 不崩溃、优雅降级
+    d3 = _tf.mkdtemp()
+    spec2 = {"title": "malformed", "entities": "not-a-list", "relations": {"bad": 1}}
+    r3 = assemble.run(None, spec2, d3, d3)
+    check("畸形 spec → 不崩溃且落 result.json",
+          os.path.exists(os.path.join(d3, "result.json")) and r3["status"] in ("blocked", "partial", "success"),
+          r3.get("status"))
+
+    # d) 超限：40 实体链 → 校验 0 错误 + 不崩溃出 SVG
+    d4 = _tf.mkdtemp()
+    ents = [{"id": "E%d" % i, "label": "Entity %d" % i, "type": "t%d" % (i % 5)} for i in range(40)]
+    rels = [{"id": "r%d" % i, "from": "E%d" % i, "to": "E%d" % (i + 1), "type": "activates"}
+            for i in range(39)]
+    spec3 = {"diagram_type": "relationship_schematic", "orientation": "left-right",
+             "title": "chain", "entities": ents, "relations": rels}
+    v3 = _validate(spec3)
+    check("40 实体链 → 校验 0 错误", v3["ok"], "errors=%d" % len(v3["errors"]))
+    r4 = assemble.run(None, spec3, d4, d4)
+    check("40 实体链 → 不崩溃且出 SVG",
+          os.path.isfile(os.path.join(d4, "diagram.svg")) and r4["status"] in ("success", "partial"),
+          r4.get("status"))
+
+
+def test_cjk_pdf_fallback():
+    print("[5] 中文字体兜底：无 CJK 字体时 PDF 走 reportlab STSong-Light")
+    import layout as _layout
+    try:
+        import render as _render
+        if not _render._reportlab_cjk_available():
+            print("  skip  本机无 reportlab，CJK PDF 兜底需在云端复验")
+            return
+    except Exception as e:  # noqa: BLE001
+        print("  skip  reportlab 不可用（%s）" % e)
+        return
+    spec = {"diagram_type": "relationship_schematic", "orientation": "left-right",
+            "title": "中文信号通路",
+            "entities": [{"id": "A", "label": "受体", "type": "receptor"},
+                         {"id": "B", "label": "激酶B", "type": "kinase"}],
+            "relations": [{"id": "r1", "from": "A", "to": "B", "type": "activates"}]}
+    v = _validate(spec)
+    g = _layout.compute_layout(v)
+    import tempfile as _tf
+    d = _tf.mkdtemp()
+    out_pdf = os.path.join(d, "zh.pdf")
+    _render._render_pdf_reportlab(g, out_pdf)
+    raw = open(out_pdf, "rb").read()
+    check("CJK PDF → 生成且为有效 %PDF", raw[:4] == b"%PDF")
+    check("CJK PDF → 引用 STSong-Light CID 字体（查看器可显示中文）", b"STSong" in raw)
+
+
 def main(argv=None):
     import argparse
     ap = argparse.ArgumentParser()
@@ -234,6 +307,8 @@ def main(argv=None):
     test_example_end_to_end(args.examples, out_dir)
     test_negative_cases()
     test_svg_escaping_and_cjk()
+    test_blocked_and_malformed()
+    test_cjk_pdf_fallback()
 
     print("\nSELF-TEST %s %d/%d" % ("OK" if _FAIL == 0 else "FAIL", _PASS, _PASS + _FAIL))
     if _FAILURES:

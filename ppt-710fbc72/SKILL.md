@@ -63,7 +63,7 @@ python src/reproduce.py --case /input/case.json --plan /app/work/content_plan.js
 脚本会：
 
 1. **套模板**：设置幻灯片尺寸；把主题字体（中英搭配：latin 字体 + east-asian 字体）与主题色写入 theme1.xml；把所用版式（标题/章节/正文/双栏）的占位符重排到统一版心；命名母版。
-2. **真实继承**：用 `add_slide(layout)` 建页，通过**占位符**填标题/正文/页脚，而不是在空白页上堆文本框。
+2. **真实继承**：用 `add_slide(layout)` 建页，通过**占位符**填标题/正文；并把版式里的**页脚(footer)/页码(slide-number)占位符显式克隆到每页**（python-pptx 的 add_slide 默认只继承 title/body，页脚页码会静默缺失），页脚写 "Sources: …"、页码写页号——占位符继承从"只有标题正文"补齐到"页眉页脚页码全链路"。
 3. **字号/字体/配色/对齐规则**：见 `references/format_rules.md`。每个 run 显式写入 latin 字体 + a:ea（CJK）字体 + 字号 + 主题色；标题左对齐、正文左对齐、页脚统一。
 4. **溢出处理**：标题/主张超长 → 在可读下限内收缩（绝不下压到不可读）；正文 bullet 超过每页上限 → **拆页**（保留全部内容，不丢字）。
 5. **图表适配**：case 提供真实图片文件时按**等比缩放（contain）**插入，不变形；只有引用无图片时留"Figure fig:N [insert panel]"占位并记录。
@@ -72,13 +72,14 @@ python src/reproduce.py --case /input/case.json --plan /app/work/content_plan.js
 
 脚本**重开生成的 pptx**做逐项审计（`format_check.json` + `.md`）：
 
-- **母版/版式继承**：每页 `slide_layout` 属于母版的 `slide_layouts`。
+- **母版/版式真实继承**：每页用 `slide_layout.slide_master is master`（强引用比较）证明版式确属本母版，并记录母版名。
+- **占位符零残留**：每页的标题/正文/页脚占位符必须非空（空标题占位符= error，空正文= warn），并给每页 `styled` 判定 + `slides_styled/slides_unstyled` 计数——直接证明不是"只修封面+前三页"。
 - **主题字体/主题色回读**：从 theme1.xml 读回，比对规格，证明"主题字体/主题色保留"。
 - **逐元素字号/字体/配色/对齐**：标题字号=层级表、正文字号在可读区间、中英字体均在主题集内、颜色=角色色。
 - **溢出估计**：按字符宽度估计换行，标记可能溢出的文本框（诚实标注为估计）。
-- **批量一致性**：跨页标题位置/字号一致。
+- **批量一致性**：跨页标题位置/字号一致 + 页脚/页码在位。
 
-再生成 `previews/*.png` + 组合 PDF（matplotlib 文本版式预览，**诚实标注** `preview_kind`：评测镜像无 LibreOffice，故不是原生 Office 渲染），最后写 `result.json`。
+再生成 `previews/*.png` + 组合 PDF，最后写 `result.json`。**导出渲染的优先级**：① 若你在宿主里能用平台的 **office-renderer** 工具（或本机 LibreOffice），**用它把 `presentation.pptx` 渲染成真 PDF/PNG**（这才是"真实渲染"，能暴露字体替换/图片丢失）；② 脚本本身也会探测 `soffice`，有则自动产出原生 PDF（`preview_kind=native-office-pdf`）；③ 都没有才降级到 matplotlib 文本版式图，并把 `preview_kind` 与 `uncertainty` 如实标注为"非原生渲染"。
 
 ## 4. 输出（`/app/output/`）
 
@@ -98,7 +99,8 @@ python src/reproduce.py --case /input/case.json --plan /app/work/content_plan.js
 - **材料缺失/打不开**：`ingest` 把错误放进 `errors`，`status` 至少 `partial`，绝不编造。
 - **PDF 解析失败**：记录 `PyMuPDF unavailable` / `pdf parse error`，用预抽取文本兜底，否则如实降级。
 - **模板 .pptx 打不开**：记录并**回退到内置默认模板**（见 change_records），不崩溃。
-- **output_contract 字段无法匹配**：填 `{"status":"not_found","reason":"..."}`，**不填空串假装完成**。
+- **字体缺失回退（诚实）**：`result.json.font_env` 报告每个主题字体在当前环境是否真实安装；缺失字体会导致真实渲染被替换（pptx 本体仍存正确字体名），绝不谎称"字体 OK"。
+- **output_contract 字段无法匹配**：填 `{"status":"not_found","reason":"..."}`，**不填空串假装完成**。匹配用加权关键词（字段名权重 3 + 需求描述权重 1，词干匹配），最具体生产者优先。
 - **中文乱码**：所有 Python 输出强制 UTF-8；`GB18030` 兜底解码。
 - **超预算**：`pipeline.run` 一进去就先写 `result.json` 的 `in_progress` 骨架，失败也有诚实的部分产物。
 
@@ -107,7 +109,7 @@ python src/reproduce.py --case /input/case.json --plan /app/work/content_plan.js
 1. **套模板 = 主题 + 版式 + 占位符三段**：主题写 theme1.xml（fontScheme/colrScheme），版式重排占位符到统一版心，页面用 `add_slide(layout)` 填占位符。继承关系可用 `format_check` 回读证明。
 2. **中英字体搭配 = latin + a:ea**：`run.font.name` 设西文，`rPr/a:ea` 设中文（python-pptx 不直接暴露 CJK typeface）。
 3. **反破坏 = 逐字溯源 + 数字核对**：evidence quote 子串匹配 + 度量数字核对，见 `evidence_map`。
-4. **格式检查 = 回读比对**：重开 pptx，逐元素读回字号/字体/颜色/对齐 与规格比对，而不是"生成时我设过所以肯定对"。
+4. **格式检查 = 回读比对**：重开 pptx，逐元素读回字号/字体/颜色/对齐 与规格比对，而不是"生成时我设过所以肯定对"；并校验占位符零残留 + 强母版继承 + 每页 styled。
 
 详见 `references/format_rules.md` 与 `references/method.md`。
 
@@ -115,7 +117,7 @@ python src/reproduce.py --case /input/case.json --plan /app/work/content_plan.js
 
 - **不做科学正误判定**：验证的是"内容与原文逐字一致、模板真实套用、格式规范一致"，不是"结论对不对"。
 - **溢出是估计**：python-pptx 无法度量真实字形，溢出检查是字符宽度启发式，已明确标注。
-- **预览非原生渲染**：评测镜像无 LibreOffice，预览是 matplotlib 文本版式图；Linux 无 CJK 字体时预览中文可能缺字（pptx 本体不受影响，字体名照常写入）。
+- **预览可能是非原生渲染**：脚本在评测镜像无 LibreOffice 时降级 matplotlib 文本版式图，`preview_kind`/`uncertainty` 如实标注；有 office-renderer 工具或 soffice 时优先真渲染。Linux 无 CJK 字体时预览中文可能缺字（pptx 本体不受影响，字体名照常写入）。
 - **外置模板按名发现版式**：`.pptx` 模板路径的版式索引按 layout name 启发式匹配，与其版式命名约定强相关。
 - **骨架 = 无语义组织**：不写 plan 时是确定性摘录骨架，不是语义最优组织。
 
@@ -127,7 +129,7 @@ python src/reproduce.py --case /input/case.json --plan /app/work/content_plan.js
 PYTHONDONTWRITEBYTECODE=1 python scripts/selftest.py
 ```
 
-断言：流水线产出真实 pptx（母版/版式/占位符继承成立）+ 主题字体回读一致 + 无格式 error + 证据逐字 verified + output_contract 字段被 lift 到 result.json 顶层；**并注入一条捏造 quote（必须标 unverified）与一处字体/字号偏差（必须被格式检查标记）**，证明两个核验器都不是空转。空断言集合 = 失败。
+断言：流水线产出真实 pptx（母版/版式/占位符继承成立，含页脚+页码）+ 主题字体回读一致 + 无格式 error + 证据逐字 verified + output_contract 字段被 lift 到 result.json 顶层；**并注入负样本**：一处捏造 quote（必标 unverified）、一处字体/字号偏差（必被格式检查标记）、一个空标题占位符（必被占位符残留标记且不计入 styled）、以及 output_contract 加权匹配路由，证明各核验器都不是空转。空断言集合 = 失败。
 
 ## 9. 最小调用示例
 

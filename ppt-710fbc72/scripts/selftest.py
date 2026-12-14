@@ -148,6 +148,38 @@ def test_falsification():
         assert (audit["issue_count"]["warn"] + audit["issue_count"]["error"]) >= 1, \
             "size/color deviation flagged as issue"
         print("[ok] font/size deviation -> flagged (audit not a no-op)")
+
+        # --- empty title placeholder (占位符残留) must be flagged ---
+        prs2 = Presentation()
+        prs2.slide_width = Inches(13.333)
+        prs2.slide_height = Inches(7.5)
+        s2 = prs2.slides.add_slide(prs2.slide_layouts[1])
+        # leave the title placeholder empty; only fill the body (simulates the
+        # 'textbox dumped, title placeholder left as残留' failure mode)
+        s2.placeholders[1].text_frame.text = "body only"
+        empty_path = os.path.join(tmp, "empty.pptx")
+        prs2.save(empty_path)
+        audit2 = format_check.audit(empty_path, spec)
+        errs2 = [i for i in audit2["issues_errors"]
+                 if i.get("check") == "empty_title_placeholder"]
+        assert len(errs2) >= 1, "empty title placeholder flagged"
+        assert audit2["placeholder_coverage"]["slides_styled"] == 0, \
+            "empty-title slide is NOT counted as styled"
+        print("[ok] empty title placeholder -> flagged (残留 check not a no-op)")
+
+        # --- output_contract weighted matching: a field naming the deck must
+        # route to 'presentation' (not 'outline'), leveraging word stems ---
+        res = result_mod.resolve_contract(
+            {"editable_deck_pptx": "the editable deck"},
+            {"presentation": "presentation.pptx", "outline": []})
+        assert res[0]["matched_slot"] == "presentation", \
+            "editable_deck_pptx -> presentation"
+        res2 = result_mod.resolve_contract(
+            {"rendered_previews": "PNG previews of each page"},
+            {"previews": {}, "format_check": "f"})
+        assert res2[0]["matched_slot"] == "previews", \
+            "rendered_previews -> previews (stem + description weight)"
+        print("[ok] output_contract weighted matching routes correctly")
         return True
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

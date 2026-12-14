@@ -8,8 +8,40 @@ recorded, and PNG/PDF come from one drawing function so they are consistent
 with each other.
 """
 import os
+import shutil
+import subprocess
 
 from . import common, template
+
+
+def _find_soffice():
+    for name in ("soffice", "libreoffice"):
+        p = shutil.which(name)
+        if p:
+            return p
+    return None
+
+
+def _native_pdf(pptx_path, out_dir):
+    """Try a REAL Office render (LibreOffice) pptx->PDF. Returns (pdf_path, kind)
+    or (None, reason). This is the only honest 'native' render available in a
+    generic Linux sandbox; the platform harness's office-renderer is the
+    alternative when the Agent has that tool."""
+    soffice = _find_soffice()
+    nav = os.path.join(out_dir, "previews")
+    os.makedirs(nav, exist_ok=True)
+    if not soffice:
+        return None, "no soffice/libreoffice on PATH"
+    try:
+        proc = subprocess.run(
+            [soffice, "--headless", "--convert-to", "pdf", "--outdir", nav,
+             pptx_path], capture_output=True, text=True, timeout=300)
+        pdf = os.path.join(nav, os.path.splitext(os.path.basename(pptx_path))[0] + ".pdf")
+        if proc.returncode == 0 and os.path.isfile(pdf):
+            return pdf, "soffice-native-pdf"
+        return None, "soffice exit=%s: %s" % (proc.returncode, proc.stderr[:200])
+    except Exception as e:
+        return None, "soffice error: %s" % e
 
 
 def _read_slide_text(slide):
@@ -84,9 +116,9 @@ def render_deck(pptx_path, out_dir, spec):
                 ax.text(0.6, y, line, fontsize=12, color=dark_c, va="top", ha="left",
                         fontproperties=fp, wrap=True)
                 y -= 0.42
-            ax.text(0.5, 0.25, footer, fontsize=8, color=grey_c, va="bottom",
+            ax.text(0.5, 0.25, footer, fontsize=7, color=grey_c, va="bottom",
                     ha="left", fontproperties=fp, wrap=True)
-            ax.text(W - 0.5, 0.25, str(si + 1), fontsize=9, color=grey_c,
+            ax.text(W - 0.5, 0.25, str(si + 1), fontsize=8, color=grey_c,
                     va="bottom", ha="right")
             png = os.path.join(out_dir, "slide-%02d.png" % (si + 1))
             fig.savefig(png, dpi=90, facecolor="white")
@@ -94,11 +126,26 @@ def render_deck(pptx_path, out_dir, spec):
             plt.close(fig)
             pngs.append(os.path.basename(png))
 
+    # try a REAL native render (LibreOffice) — highest-fidelity fallback chain:
+    # office-renderer (harness tool, used by Agent per SKILL.md) > soffice > matplotlib
+    native_pdf, native_note = _native_pdf(pptx_path, out_dir)
+    if native_pdf:
+        kind = "native-office-pdf + matplotlib-png"
+        note = ("Native PDF produced by LibreOffice (real render); PNG still "
+                "matplotlib text-layout. " + native_note)
+        native_rel = "previews/" + os.path.basename(native_pdf)
+    else:
+        kind = "matplotlib-text-layout"
+        note = ("Not a native Office render (%s). If you have the platform "
+                "office-renderer tool or LibreOffice, render presentation.pptx "
+                "to PDF/PNG with it for a true render; set preview_kind "
+                "accordingly." % native_note)
+        native_rel = None
+
     return {
-        "preview_kind": "matplotlib-text-layout",
-        "note": "Not a native Office render (LibreOffice unavailable on the eval "
-                "image); text layout + theme colors only; CJK glyphs may be "
-                "missing on Linux if no CJK font is installed.",
+        "preview_kind": kind,
+        "note": note,
         "png": pngs, "pdf": "previews/deck_preview.pdf",
+        "native_pdf": native_rel,
         "cjk_font_found": cjk_found, "font_path": font_path,
     }

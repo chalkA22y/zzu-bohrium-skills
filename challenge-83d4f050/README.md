@@ -13,13 +13,16 @@
 
 ```
 SKILL.md                       # 主说明（frontmatter: name + description）
-src/reproduce.py               # ARM 入口：重跑示例+负样本自检，布局无关
+src/reproduce.py               # ARM 入口：重跑全套自检，布局无关
+scripts/pipeline.py            # 端到端入口：case→material→spec→render→result.json（S0 兜底，退出码恒 0）
 scripts/pathway.py             # 确定性核心：布局 + 渲染 + 图例 + 校验 + TSV 追溯
-scripts/run_examples.py        # 自检：示例 + 负样本，全程断言
+scripts/contract.py            # output_contract 解析 + result.json 构建（逐字段非空）
+scripts/extract.py             # 材料 → 草稿 spec 的确定性候选抽取
+scripts/run_examples.py        # 自检：示例 + 负样本 + 管线 + CJK + S0，全程断言
 references/relation_semantics.json  # 关系动词 -> 类型映射（中英）
 references/entity_rules.md     # 实体分类 + 命名规范
 examples/erk-pathway/          # 一个完整示例（task.md / case.json / material.txt / spec.json）
-requirements.txt               # matplotlib（仅 PNG/PDF 需要）
+requirements.txt               # matplotlib（PNG）、reportlab（PDF/CJK）
 GITHUB_URL.txt                 # 公开仓库链接占位（如实写 N/A）
 ```
 
@@ -27,21 +30,22 @@ GITHUB_URL.txt                 # 公开仓库链接占位（如实写 N/A）
 
 ### 在评测器里（保证按 /skills/weekly-skill 安装时的调用）
 
+**第 0 步（必做，S0 兜底）：先跑端到端管线**，它保证 result.json + SVG 立刻落地，后续精修再跑一次：
+
 ```bash
-# 1. 读 /input/case.json 与 /input/task.md，定位材料写入 /app/work/material.txt
-# 2. 按 references/ 抽取实体/关系/区室，写 /app/work/spec.json
-# 3. 渲染 + 校验
-python /skills/weekly-skill/scripts/pathway.py \
-    --spec /app/work/spec.json --material /app/work/material.txt \
-    --out /app/output --case-id "$CASE_ID"
-# 4. 读 /app/output/{summary,validation}.json + *_tsv，写 /app/output/result.json
+python /skills/weekly-skill/scripts/pipeline.py \
+    --case /input/case.json --task /input/task.md --out /app/output
+# （可选精修）写好 /app/work/spec.json 后带上 --spec 重跑，即得 success 级结果
 ```
+
+管线会：自动定位材料 → 无 spec 则确定性抽取草稿 → 渲染 SVG/PNG/PDF → 校验 → 用 contract.py 填满
+output_contract 每个字段 → 写 result.json。**任何情况下退出码 0**（blocked/partial 也是合法交付）。
 
 ### 本地 / 云端自检
 
 ```bash
-python scripts/run_examples.py                    # 跑示例+负样本，打印逐条断言
-python src/reproduce.py                           # 等价入口（bundle 布局也能定位到 run_examples）
+python scripts/run_examples.py                    # 示例+负样本+管线+CJK+S0，逐条断言
+python src/reproduce.py                           # 等价入口（bundle 布局也能定位）
 python src/reproduce.py --outdir /tmp/check       # 落盘产物供肉眼核验
 ```
 

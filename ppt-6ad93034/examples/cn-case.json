@@ -1,0 +1,15 @@
+{
+  "case_id": "cn-demo-01",
+  "title": "自适应稀疏核化注意力用于长序列建模",
+  "text": "自适应稀疏核化注意力用于长序列建模\n\n摘要\n我们研究自适应稀疏性如何影响长序列注意力的速度与质量。我们提出 SoftGate，一种带自适应稀疏性的核化注意力机制，目标是在保持至少 98% 全注意力精度的同时，将显存降低 16 倍。\n\n1 引言\n长序列建模受注意力二次方成本限制。我们旨在不重训练的情况下降低该成本。\n\n2 方法\n我们使用 softmax 核的随机傅里叶特征近似，共 256 个特征。我们训练一个门控网络为每个查询选择 top-k 特征。我们在长文档检索与语言建模基准上评估。\n\n3 结果\n结果表明 SoftGate 在检索基准上达到 101.2 F1。我们观察到 SoftGate 将显存降低 16.4 倍。我们表明 SoftGate 保留了 99.1% 的全注意力精度。\n\n表 1. 8192 token 序列上各注意力变体的端到端延迟与显存。\n方法 | 延迟毫秒 | 显存GB | F1\n全注意力 | 84.3 | 12.1 | 100.0\nLinformer | 45.8 | 6.8 | 97.2\nSoftGate | 21.9 | 0.74 | 99.1\n\n5 局限\n我们的方法受限于门控网络可训练的任务。我们未评估超过 10 亿参数的大模型。未来工作应检验流式解码上的效果。\n",
+  "output_contract": {
+    "type": "object",
+    "properties": {
+      "editable_pptx": {"type": "string"},
+      "page_evidence_map": {"type": "array"},
+      "render_preview": {"type": "string"},
+      "status": {"type": "string"}
+    },
+    "required": ["editable_pptx", "page_evidence_map", "status"]
+  }
+}

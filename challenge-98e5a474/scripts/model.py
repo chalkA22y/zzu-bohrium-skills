@@ -60,8 +60,15 @@ def _source_of(ent) -> Optional[Dict]:
     return s if isinstance(s, dict) else None
 
 
-def normalize_spec(spec: Dict[str, Any]) -> Dict[str, Any]:
-    """浅归一化：补默认键、整理 entities/relations 字段形态。不改变语义。"""
+def normalize_spec(spec: Any) -> Dict[str, Any]:
+    """浅归一化：补默认键、整理 entities/relations 字段形态。不改变语义。
+
+    对畸形输入（entities 是字符串 / relations 是 dict / spec 整体非 dict）做防御，
+    绝不因语言模型的抽取瑕疵崩溃——坏形态一律降级成空或单项列表。
+    """
+    if not isinstance(spec, dict):
+        return {"diagram_type": "relationship_schematic", "orientation": "top-down",
+                "title": "", "entities": [], "relations": [], "containers": [], "legend": []}
     out = dict(spec)
     out.setdefault("diagram_type", "relationship_schematic")
     out.setdefault("orientation", "top-down")
@@ -70,12 +77,12 @@ def normalize_spec(spec: Dict[str, Any]) -> Dict[str, Any]:
     out.setdefault("relations", [])
     out.setdefault("containers", [])
     out.setdefault("legend", [])
-    # 保证是 list
+    # 保证是 list（dict → 单元素；None/字符串/其他杂型 → 空列表）
     for k in ("entities", "relations", "containers", "legend"):
-        if out[k] is None:
-            out[k] = []
         if isinstance(out[k], dict):
             out[k] = [out[k]]
+        elif not isinstance(out[k], (list, tuple)):
+            out[k] = []
     ents = []
     for i, e in enumerate(out["entities"]):
         if isinstance(e, str):

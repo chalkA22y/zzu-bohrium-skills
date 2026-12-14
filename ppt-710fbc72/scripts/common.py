@@ -227,3 +227,33 @@ def set_run_ea(run, ea_typeface):
         ea.set('typeface', ea_typeface)
     except Exception:
         pass
+
+
+def font_env_report(spec):
+    """Honest '字体缺失回退' check: for each font named in the template spec,
+    report whether it is actually installed in THIS render environment. The pptx
+    stores the correct font names either way; only a real render would substitute
+    a missing one."""
+    names = set()
+    for wh in ("major", "minor"):
+        f = (spec.get("theme", {}) or {}).get("fonts", {}).get(wh, {})
+        for k in ("latin", "ea"):
+            if f.get(k):
+                names.add(f[k])
+    avail = {}
+    try:
+        from matplotlib import font_manager
+        installed = {fm.name for fm in font_manager.fontManager.ttflist}
+        for n in sorted(names):
+            avail[n] = (n in installed)
+    except Exception:
+        avail = {n: None for n in sorted(names)}  # unknown (no matplotlib)
+    missing = [n for n, v in avail.items() if v is False]
+    cjk_path = find_font()
+    cjk = bool(cjk_path) and any(
+        k in (cjk_path or "").lower() for k in
+        ("msyh", "simhei", "simsun", "cjk", "wqy", "noto"))
+    note = ("fonts %s are NOT installed in this environment -> a real render "
+            "would substitute them (the .pptx keeps the correct names)") % \
+            (", ".join(missing)) if missing else "all theme fonts present in env"
+    return {"fonts": avail, "cjk_font_found": cjk, "note": note}

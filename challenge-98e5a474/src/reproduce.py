@@ -73,6 +73,7 @@ def main(argv=None) -> int:
     ap.add_argument("--font-family", default="")
     ap.add_argument("--list-contract", action="store_true")
     ap.add_argument("--self-test", action="store_true")
+    ap.add_argument("--scaffold", action="store_true")
     args = ap.parse_args(argv)
 
     scripts = _find_scripts()
@@ -110,6 +111,8 @@ def main(argv=None) -> int:
         passthrough += ["--spec", args.spec]
     if args.list_contract:
         passthrough += ["--list-contract"]
+    if args.scaffold:
+        passthrough += ["--scaffold"]
     return assemble.main(passthrough)
 
 

@@ -30,6 +30,8 @@ SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 
 import pathway  # noqa: E402  (the deterministic renderer + validator)
+import contract  # noqa: E402  (output_contract resolver)
+import pipeline  # noqa: E402  (end-to-end S0 fail-safe pipeline)
 
 EXAMPLE_DIR = SCRIPTS.parent / "examples" / "erk-pathway"
 
@@ -100,6 +102,72 @@ def run_example(outdir: Path) -> int:
     return rc
 
 
+def run_pipeline_tests(outdir: Path) -> int:
+    """End-to-end pipeline + contract resolution + S0 fallback + CJK degradation."""
+    global PASS, FAIL
+    case = json.loads((EXAMPLE_DIR / "case.json").read_text(encoding="utf-8"))
+    task_md = (EXAMPLE_DIR / "task.md").read_text(encoding="utf-8")
+    spec = EXAMPLE_DIR / "spec.json"
+
+    # (a) full pipeline with the refined spec -> success, all contract fields filled
+    o = outdir / "pipeline-refined"
+    res = pipeline.run(case, task_md, EXAMPLE_DIR, o, spec, None)
+    check(res["status"] == "success",
+          "pipeline(refined spec) status=success (got %s)" % res["status"])
+    check(len(res["entity_list"]) == 9, "pipeline entity_list has 9 entities")
+    check(len(res["relation_list"]) == 9, "pipeline relation_list has 9 relations")
+    reso = {(x["field"], x["matched_producer"]) for x in res["output_contract_resolution"]}
+    check(("editable_source_file", "editable_source") in reso,
+          "contract[editable_source_file] -> editable_source (not sources)")
+    check(("entity_list", "entity_list") in reso,
+          "contract[entity_list] -> entity_list")
+    n_not_applicable = sum(1 for x in res["output_contract_resolution"]
+                           if x["matched_producer"] == "not_applicable")
+    check(n_not_applicable == 0,
+          "all 8 example contract fields matched (0 not_applicable, got %d)" % n_not_applicable)
+    check((o / "result.json").is_file(), "pipeline writes result.json")
+
+    # (b) S0 fallback: empty case, no material -> still exit-worthy result (blocked)
+    o2 = outdir / "pipeline-s0"
+    res2 = pipeline.run({"case_id": "empty", "output_contract": {"foo": "bar"}},
+                        "", Path(tempfile.mkdtemp()), o2, None, None)
+    check(res2["status"] in ("blocked", "partial"),
+          "S0 empty case status is blocked/partial (got %s)" % res2["status"])
+    check((o2 / "result.json").is_file(), "S0 writes result.json even with no material")
+    check((o2 / "mechanism.svg").is_file(), "S0 writes a (minimal) SVG")
+    check("foo" in res2, "S0 fills a declared (unmatched) contract field non-empty")
+
+    # (c) CJK degradation: Chinese labels must not crash, SVG keeps editable CJK
+    o3 = outdir / "cjk"
+    cjk_spec = {
+        "title": "MAPK/ERK 信号通路",
+        "compartments": [
+            {"id": "extracellular", "label": "细胞外"},
+            {"id": "membrane", "label": "质膜"},
+            {"id": "cytoplasm", "label": "细胞质"},
+            {"id": "nucleus", "label": "细胞核"},
+        ],
+        "entities": [
+            {"id": "E", "label": "EGF", "type": "ligand", "compartment": "extracellular", "sources": []},
+            {"id": "R", "label": "EGFR", "type": "receptor", "compartment": "membrane", "full_name": "表皮生长因子受体", "sources": []},
+        ],
+        "relations": [{"id": "R1", "from": "E", "to": "R", "type": "binding", "sources": []}],
+        "sources": [],
+        "uncertain": [],
+    }
+    cjk_mat = "EGF 结合 EGFR 于质膜。"
+    summ, rep, _sc = pathway.run(cjk_spec, cjk_mat, o3, "cjk-case")
+    check(summ.get("has_cjk") is True, "CJK detected in rendered text")
+    svg = (o3 / "mechanism.svg").read_text(encoding="utf-8")
+    check("细胞核" in svg, "SVG keeps editable CJK compartment text")
+    # no crash + honest note: reportlab-backed PDF (cloud) OR a warning (no reportlab)
+    backend = summ.get("pdf_backend")
+    has_cjk_warn = any("CJK" in w for w in rep["warnings"])
+    check(backend == "reportlab-cjk" or has_cjk_warn,
+          "CJK PDF handled honestly (backend=%s, warned=%s)" % (backend, has_cjk_warn))
+    return 0
+
+
 def run_negative(outdir: Path) -> int:
     global PASS, FAIL
     neg = {
@@ -146,6 +214,7 @@ def main(argv=None) -> int:
     print("example dir: %s" % EXAMPLE_DIR)
     run_example(outdir)
     run_negative(outdir)
+    run_pipeline_tests(outdir)
 
     print("\nSELF-TEST: %d passed, %d failed" % (PASS, FAIL))
     total = PASS + FAIL
