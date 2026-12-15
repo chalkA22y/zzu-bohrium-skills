@@ -65,6 +65,7 @@ def _run_generate(input_dir, workdir, output_dir, case, meta, case_id,
     _attach_speaker_notes(plan, language=constraints.get("language", "en"))
 
     os.makedirs(output_dir, exist_ok=True)
+    chart_type = _chart_type(case)
     charts = []
     for t in tables:
         header, rows = claims.parse_table_rows(t)
@@ -72,8 +73,9 @@ def _run_generate(input_dir, workdir, output_dir, case, meta, case_id,
         if spec is None:
             continue
         png = os.path.join(output_dir, "chart_%02d.png" % (len(charts) + 1))
-        if chart.draw_figure(t, png):
-            charts.append({"png": png, "spec": spec, "table": t})
+        if chart.draw_figure(t, png, chart_type=chart_type):
+            charts.append({"png": png, "spec": spec, "table": t,
+                           "chart_type": chart_type})
         if len(charts) >= 3:
             break
 
@@ -182,6 +184,28 @@ def font_cjk_flag():
         return pkg_import("fontfix").has_cjk()
     except Exception:
         return False
+
+
+def _chart_type(case):
+    """Resolve the requested chart type from the case: explicit 'chart_type'
+    string, or figures[0].type, or figure_spec.type. Default 'bar'. Only
+    'bar' and 'line' are supported; anything else falls back to 'bar'."""
+    val = case.get("chart_type")
+    if not isinstance(val, str):
+        for key in ("figures", "figure_spec", "figure"):
+            v = case.get(key)
+            if isinstance(v, list) and v and isinstance(v[0], dict):
+                val = v[0].get("type") or v[0].get("chart_type")
+                if val:
+                    break
+            elif isinstance(v, dict):
+                val = v.get("type") or v.get("chart_type")
+                if val:
+                    break
+    if not isinstance(val, str):
+        return "bar"
+    val = val.strip().lower()
+    return "line" if val in ("line", "line_chart", "linechart") else "bar"
 
 
 # -------------------------------------------------------------------- render

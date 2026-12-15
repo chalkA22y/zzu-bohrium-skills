@@ -87,7 +87,20 @@ def test_pipeline():
 
         em = common.load_json(os.path.join(out, "evidence_map.json"))
         assert em["stat"]["verified"] >= 1, "some evidence verified"
-        print("[ok] pipeline: slides=%d verified=%d" %
+        # figure_check + reproducibility (逐页核对载体) present and consistent
+        assert os.path.isfile(os.path.join(out, "figure_check.json")), "figure_check exists"
+        fc = common.load_json(os.path.join(out, "figure_check.json"))
+        assert fc["stat"]["unverified"] == 0, "no unverified figure refs in synth"
+        assert len(res["reproducibility"]["page_inventory"]) == ac["slide_count"], \
+            "page_inventory covers every slide"
+        # determinism: re-run must produce identical page_inventory + fingerprints
+        out2 = _run_pipeline(_SYNTH, tempfile.mkdtemp(prefix="ppt_rerun_"))
+        res2 = common.load_json(os.path.join(out2, "result.json"))
+        assert res["reproducibility"]["page_inventory"] == \
+            res2["reproducibility"]["page_inventory"], "page_inventory deterministic"
+        assert res["reproducibility"]["input_fingerprint"] == \
+            res2["reproducibility"]["input_fingerprint"], "input fingerprint deterministic"
+        print("[ok] pipeline: slides=%d verified=%d + figure_check + reproducible page_inventory" %
               (ac["slide_count"], em["stat"]["verified"]))
         return True
     finally:
@@ -180,6 +193,18 @@ def test_falsification():
         assert res2[0]["matched_slot"] == "previews", \
             "rendered_previews -> previews (stem + description weight)"
         print("[ok] output_contract weighted matching routes correctly")
+
+        # --- 图号与正文引用错位 must be caught by figure_check ---
+        _, fstat, fextra = result_mod.build_figure_check(
+            {"slides": [{"title": "x", "role": "content",
+                         "figure_refs": ["fig:1", "fig:99"], "bullets": [],
+                         "evidence": []}]},
+            _SYNTH["material"]["text"] + "\nFigure 1 shows the curve.")
+        assert fstat["verified"] >= 1 and fstat["unverified"] >= 1, \
+            "fig:1 verified AND fig:99 unverified (校验器非空转)"
+        assert "99" not in fextra["material_figures"], \
+            "material has no Figure/Table 99"
+        print("[ok] fig ref mismatch (fig:99 not in material) -> unverified")
         return True
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

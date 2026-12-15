@@ -140,7 +140,8 @@ def build_pptx(plan, out_path, charts=None, tables=None, workdir=None):
                         chartmod = pkg_import("chart")
                         chartmod.add_native_chart(
                             slide, chart["spec"], _In(7.0), _In(3.0),
-                            _In(5.3), _In(3.4))
+                            _In(5.3), _In(3.4),
+                            chart_type=chart.get("chart_type", "bar"))
                     except Exception:
                         # picture missing: leave bullets, no chart
                         pass

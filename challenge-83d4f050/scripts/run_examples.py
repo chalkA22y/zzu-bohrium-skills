@@ -32,6 +32,7 @@ sys.path.insert(0, str(SCRIPTS))
 import pathway  # noqa: E402  (the deterministic renderer + validator)
 import contract  # noqa: E402  (output_contract resolver)
 import pipeline  # noqa: E402  (end-to-end S0 fail-safe pipeline)
+import extract   # noqa: E402  (deterministic draft extraction)
 
 EXAMPLE_DIR = SCRIPTS.parent / "examples" / "erk-pathway"
 
@@ -126,6 +127,15 @@ def run_pipeline_tests(outdir: Path) -> int:
     check(n_not_applicable == 0,
           "all 8 example contract fields matched (0 not_applicable, got %d)" % n_not_applicable)
     check((o / "result.json").is_file(), "pipeline writes result.json")
+
+    # (a2) draft extraction must NOT produce a spurious forward cycle
+    draft = extract.draft_spec((EXAMPLE_DIR / "material.txt").read_text(encoding="utf-8"), "x")
+    draft_rep = pathway.validate(draft, (EXAMPLE_DIR / "material.txt").read_text(encoding="utf-8"))
+    cyc = [w for w in draft_rep["warnings"] if "cycle" in w.lower()]
+    check(not cyc, "draft extraction produces no fake forward cycle (cycle warnings: %s)" % cyc)
+    fb = [r for r in draft["relations"] if r.get("feedback")]
+    check(any(r["type"] == "modification" for r in fb),
+          "draft feedback edge is the weakest type (modification), not a forward activation")
 
     # (b) S0 fallback: empty case, no material -> still exit-worthy result (blocked)
     o2 = outdir / "pipeline-s0"

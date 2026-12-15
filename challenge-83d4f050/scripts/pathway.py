@@ -90,7 +90,25 @@ _RE_TOKEN = re.compile(r"[A-Za-z0-9.\-]+")
 
 
 def _tokens(text: str):
-    return set(_RE_TOKEN.findall(text.lower()))
+    return {t.strip(".,;:!?()[]{}'\"") for t in _RE_TOKEN.findall(text.lower())
+            if t.strip(".,;:!?()[]{}'\"")}
+
+
+_NUM_WORDS = {
+    "zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5",
+    "six": "6", "seven": "7", "eight": "8", "nine": "9", "ten": "10",
+    "eleven": "11", "twelve": "12", "twenty": "20", "thirty": "30",
+    "forty": "40", "fifty": "50", "sixty": "60", "hundred": "100",
+}
+
+
+def _norm_nums(text: str) -> str:
+    """Fold spelled-out number words to digits so 'two-fold' == '2-fold' (the
+    number check compares digits, not notation)."""
+    out = text.lower()
+    for w, d in _NUM_WORDS.items():
+        out = re.sub(r"\b" + w + r"\b", d, out)
+    return out
 
 
 def has_cjk(text: str) -> bool:
@@ -393,8 +411,9 @@ def validate(spec: dict, material: str) -> dict:
     # 4. number traceability: any digit-bearing token visible in the figure must
     #    appear in the material (heuristic to catch fabricated concentrations /
     #    time points / fold changes; gene names like GRB2/ELK-1 survive because the
-    #    whole token is matched against the material).
-    mtok = _tokens(material)
+    #    whole token is matched against the material; spelled-out numbers are
+    #    folded to digits so "two-fold" == "2-fold").
+    mtok = _tokens(_norm_nums(material))
     graph_text = [str(spec.get("title", ""))]
     for e in spec.get("entities") or []:
         graph_text += [str(e.get("label", "")), str(e.get("full_name", ""))]
@@ -404,8 +423,9 @@ def validate(spec: dict, material: str) -> dict:
         graph_text.append(str(n))
     fabricated_nums = []
     for txt in graph_text:
-        for tok in _RE_TOKEN.findall(txt.lower()):
-            if any(ch.isdigit() for ch in tok) and tok not in mtok:
+        for tok in _RE_TOKEN.findall(_norm_nums(txt)):
+            tok = tok.strip(".,;:!?()[]{}'\"")
+            if tok and any(ch.isdigit() for ch in tok) and tok not in mtok:
                 fabricated_nums.append((tok, txt))
     checks.append({"check": "no_fabricated_numbers", "ok": not fabricated_nums})
     if fabricated_nums:

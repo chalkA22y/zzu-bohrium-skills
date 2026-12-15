@@ -72,15 +72,19 @@ _ROLE_MAP = [
 ]
 
 
+def _label_re(label: str):
+    """Match a label only as a whole token (so 'EGF' does not match inside
+    'EGFR', and 'SOS' does not match inside 'SOS1').  Uses lookarounds instead of
+    \\b so hyphenated labels like 'ELK-1' behave."""
+    return re.compile(r"(?<![A-Za-z0-9])" + re.escape(label) + r"(?![A-Za-z0-9])")
+
+
 def _role_types(material: str, labels):
     """Infer a type for each label from 'roleword LABEL' context in the material."""
     out = {}
-    low = material.lower()
     for lab in labels:
-        ll = lab.lower()
-        # find occurrences of the label and look backwards for a role word
         best = None
-        for m in re.finditer(re.escape(lab), material):
+        for m in _label_re(lab).finditer(material):
             pre = material[max(0, m.start() - 42):m.start()].lower()
             for word, t in _ROLE_MAP:
                 if word in pre:
@@ -155,10 +159,10 @@ def extract_relations(material: str, entities):
                 hit_verbs.append((m.start(), m.end(), verb, rtype))
         if not hit_verbs:
             continue
-        # find entities in this sentence with their start positions
+        # find entities in this sentence with their start positions (whole-token)
         ent_pos = []
         for lab in labels:
-            for m in re.finditer(re.escape(lab), sent):
+            for m in _label_re(lab).finditer(sent):
                 ent_pos.append((m.start(), m.end(), lab))
         ent_pos.sort()
         for (vs, ve, verb, rtype) in hit_verbs:
@@ -178,16 +182,88 @@ def extract_relations(material: str, entities):
     return rels
 
 
+# priority when the same (from,to) pair matches several verbs in one sentence:
+# keep the strongest semantic ("activates" over "phosphorylates", etc.)
+_REL_PRIORITY = {"activation": 6, "inhibition": 5, "binding": 4,
+                 "modification": 3, "transport": 2, "unknown": 1}
+
+
+def _break_cycles(rels, entity_ids):
+    """Mark the *weakest* edge of each directed cycle as a feedback loop, so a
+    conservative draft never draws a spurious forward cycle.  The weakest edge is
+    the one with the lowest semantic priority (modification/transport are weaker
+    than activation/inhibition), which is where a feedback (e.g. "ERK
+    phosphorylates SOS … inhibiting RAS") actually closes the loop.  The edge is
+    still shown, just routed as a left-hand feedback arc."""
+    def find_cycle(start, adj):
+        color = {}
+        stack = []
+
+        def dfs(u):
+            color[u] = 1
+            stack.append(u)
+            for v in adj.get(u, []):
+                if color.get(v, 0) == 0:
+                    res = dfs(v)
+                    if res:
+                        return res
+                elif color.get(v, 0) == 1:
+                    return stack[stack.index(v):] + [v]
+            stack.pop()
+            color[u] = 2
+            return None
+
+        return dfs(start)
+
+    for _ in range(len(rels) + 1):
+        # rebuild the non-feedback adjacency after every marked edge
+        adj = {}
+        edge_by_key = {}
+        for r in rels:
+            f, t = r["from"], r["to"]
+            if r.get("feedback"):
+                continue
+            adj.setdefault(f, []).append(t)
+            edge_by_key.setdefault((f, t), r)
+        cyc = None
+        for e in entity_ids:
+            cyc = find_cycle(e, adj)
+            if cyc:
+                break
+        if not cyc:
+            break
+        edges = [(cyc[i], cyc[i + 1]) for i in range(len(cyc) - 1)]
+        worst = None
+        worst_pri = 10 ** 9
+        for (f, t) in edges:
+            r = edge_by_key.get((f, t))
+            if r is None or r.get("feedback"):
+                continue
+            p = _REL_PRIORITY.get(r["type"], 0)
+            if p < worst_pri:
+                worst_pri = p
+                worst = r
+        if worst is not None:
+            worst["feedback"] = True
+        else:
+            break
+    return rels
+
+
 def draft_spec(material: str, title="") -> dict:
     m = (material or "").strip()
     ents = extract_entities(m)
     rels = extract_relations(m, ents)
-    # dedupe relations (same from/to/type)
-    dedup = {}
+    # dedupe by (from,to): keep the strongest semantic for the pair
+    by_pair = {}
     for r in rels:
-        key = (r["from"], r["to"], r["type"])
-        dedup.setdefault(key, r)
-    rels = list(dedup.values())
+        key = (r["from"], r["to"])
+        cur = by_pair.get(key)
+        if cur is None or _REL_PRIORITY.get(r["type"], 0) > _REL_PRIORITY.get(cur["type"], 0):
+            by_pair[key] = r
+    rels = list(by_pair.values())
+    # break spurious directed cycles (route closing edges as feedback)
+    rels = _break_cycles(rels, [e["label"] for e in ents])
 
     title = title or (m.split("\n")[0].strip()[:80] if m else "Biological pathway (draft)")
     sources = []

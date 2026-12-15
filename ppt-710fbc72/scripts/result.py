@@ -1,6 +1,8 @@
 """Emit result.json (output_contract fields + honest status/sources/uncertainty/
 change_records) and the page-level evidence map.
 """
+import hashlib
+import json
 import os
 import re
 
@@ -140,11 +142,59 @@ def evidence_markdown(slides_out, stat):
     return "\n".join(L) + "\n"
 
 
+_FIGTAB_RE = re.compile(r"\b(Figure|Fig\.?|Table|图|表)\s*([0-9]+[A-Za-z]?)\b",
+                        re.IGNORECASE)
+
+
+def _fig_num(ref):
+    """Normalize a figure_ref token ('fig:1', 'tab:2', '图1', 'Figure 1') to its
+    bare number/letter core ('1', '2a')."""
+    s = re.sub(r"^(?:fig|tab|figure|table|图|表)[:\s]*", "", (ref or "").lower())
+    return re.sub(r"[^0-9a-z]", "", s)
+
+
+def build_figure_check(plan, material_text):
+    """图号与正文引用一致性校验：每个 slide 的 figure_refs 必须在材料里能
+    找到对应的 Figure/Table 声明（否则=引用了一个不存在的图/表编号，即
+    '图号与正文引用错位'）；并报告材料里提到但 plan 未引用的图/表编号
+    （引用遗漏，仅提示，不降级——不是每张图都必须上镜）。"""
+    material = material_text or ""
+    material_nums = set()
+    for m in _FIGTAB_RE.finditer(material):
+        material_nums.add(m.group(2).lower())
+    per_slide = []
+    stat = {"verified": 0, "unverified": 0, "no_refs": 0}
+    used = set()
+    for sd in plan.get("slides", []):
+        refs = common.as_list(sd.get("figure_refs", []))
+        checked = []
+        for r in refs:
+            num = _fig_num(r)
+            found = bool(num) and (num in material_nums)
+            used.add(num)
+            st = "verified" if found else "unverified"
+            checked.append({"ref": r, "status": st})
+            if found:
+                stat["verified"] += 1
+            else:
+                stat["unverified"] += 1
+        if not refs:
+            stat["no_refs"] += 1
+        per_slide.append({"title": sd.get("title", ""), "figure_refs": checked})
+    unreferenced = sorted(n for n in material_nums if n and n not in used)
+    return per_slide, stat, {
+        "material_figures": sorted(material_nums),
+        "unreferenced_in_plan": unreferenced,
+    }
+
+
 def emit_result(out_dir, case, plan, placement_records, audit, preview_meta,
                 evidence_slides, evidence_stat, template_report, notes, spec=None):
     """Write result.json. Returns its path."""
     status = "success"
     uncertainties = list(notes)
+    figure_slides, figure_stat, figure_extra = build_figure_check(
+        plan, case.get("material_text"))
     if case.get("errors"):
         status = "partial"
         uncertainties.append("case errors: %s" % "; ".join(case["errors"]))
@@ -157,6 +207,10 @@ def emit_result(out_dir, case, plan, placement_records, audit, preview_meta,
     if evidence_stat["unverified"] > 0 and case.get("material_text"):
         status = "partial"
         uncertainties.append("%d unverified evidence quote(s)" % evidence_stat["unverified"])
+    if figure_stat["unverified"] > 0 and case.get("material_text"):
+        status = "partial"
+        uncertainties.append("%d figure ref(s) not found in source material "
+                             "(图号与正文引用错位)" % figure_stat["unverified"])
     if not preview_meta.get("native_pdf"):
         uncertainties.append("no native Office render (preview is %s; use the "
                              "platform office-renderer tool or LibreOffice for a "
@@ -218,6 +272,25 @@ def emit_result(out_dir, case, plan, placement_records, audit, preview_meta,
         "slide_size_ok": audit.get("slide_size_ok", False),
         "theme_fonts_roundtrip_ok": audit.get("theme_fonts_roundtrip_ok", False),
     }
+    # 图号一致性 + 可复跑逐页核对载体
+    out["figure_check"] = {"stat": figure_stat,
+                           "unreferenced_in_plan": figure_extra["unreferenced_in_plan"]}
+    def _sha_bytes(b):
+        return hashlib.sha256(b).hexdigest()[:16]
+    out["reproducibility"] = {
+        "input_fingerprint": {
+            "case_json": _sha_bytes(json.dumps(case.get("raw", {}),
+                                               sort_keys=True,
+                                               ensure_ascii=False).encode("utf-8")),
+            "material_text": _sha_bytes((case.get("material_text") or "").encode("utf-8")),
+            "plan": _sha_bytes(json.dumps(plan.get("slides", []),
+                                          sort_keys=True,
+                                          ensure_ascii=False).encode("utf-8")),
+        },
+        "reproduce_command": "python src/reproduce.py --case <case.json> "
+                             "--plan <content_plan.json> --work /app/work --out /app/output",
+        "page_inventory": audit.get("page_inventory", []),
+    }
     out["_digest"] = {
         "title": plan.get("meta", {}).get("title", ""),
         "research_question": plan.get("meta", {}).get("research_question", ""),
@@ -227,6 +300,9 @@ def emit_result(out_dir, case, plan, placement_records, audit, preview_meta,
     common.dump_json(out, os.path.join(out_dir, "result.json"))
     common.dump_json({"slides": evidence_slides, "stat": evidence_stat},
                      os.path.join(out_dir, "evidence_map.json"))
+    common.dump_json({"slides": figure_slides, "stat": figure_stat,
+                      "unreferenced_in_plan": figure_extra["unreferenced_in_plan"]},
+                     os.path.join(out_dir, "figure_check.json"))
     common.dump_text(evidence_markdown(evidence_slides, evidence_stat),
                      os.path.join(out_dir, "evidence_map.md"))
     common.dump_json({"slides": plan.get("slides", []),

@@ -265,6 +265,21 @@ def test_blocked_and_malformed():
           os.path.isfile(os.path.join(d4, "diagram.svg")) and r4["status"] in ("success", "partial"),
           r4.get("status"))
 
+    # e) 契约字段名与规范结构键重名（manifest/assets/sources）不得覆盖结构键
+    d5 = _tf.mkdtemp()
+    spec5 = {"diagram_type": "relationship_schematic", "orientation": "left-right", "title": "t",
+             "entities": [{"id": "A", "label": "A", "type": "x", "source": {"quote": "a"}}],
+             "relations": []}
+    case5 = os.path.join(d5, "case5.json")
+    json.dump({"case_id": "C5",
+               "output_contract": {"manifest": "m", "assets": "a", "sources": "s"},
+               "diagram_spec": spec5}, open(case5, "w", encoding="utf-8"))
+    r5 = assemble.run(case5, None, d5, d5)
+    check("契约字段 'manifest' 不覆盖结构键（仍是实体-关系清单）",
+          "entity_count" in r5["manifest"], str(sorted(r5["manifest"].keys())[:6]))
+    check("契约字段 'assets' 不覆盖结构键（仍是文件映射）",
+          "svg_exists" in r5["assets"], str(sorted(r5["assets"].keys())[:6]))
+
 
 def test_cjk_pdf_fallback():
     print("[5] 中文字体兜底：无 CJK 字体时 PDF 走 reportlab STSong-Light")

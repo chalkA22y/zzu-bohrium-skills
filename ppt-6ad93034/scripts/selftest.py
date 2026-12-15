@@ -144,6 +144,36 @@ def run_self_test(scripts_dir=None):
         else:
             check("edited_reopenable", False, "edited pptx missing")
 
+        # ---- chart type: line (explicit figure_spec) ----
+        from pptx.enum.chart import XL_CHART_TYPE
+        line_in = os.path.join(tmp, "line_in")
+        os.makedirs(line_in, exist_ok=True)
+        line_case = {
+            "case_id": "line-selftest", "title": "Latency Study",
+            "text": ("Latency Study\n\n3 Results\n"
+                     "Table 1. Latency and memory.\n"
+                     "Method | Latency_ms | Memory_GB | F1\n"
+                     "FullAttention | 84.3 | 12.1 | 100.0\n"
+                     "Linformer | 45.8 | 6.8 | 97.2\n"
+                     "SoftGate | 21.9 | 0.74 | 99.1\n"),
+            "chart_type": "line",
+        }
+        with open(os.path.join(line_in, "case.json"), "w",
+                  encoding="utf-8") as f:
+            json.dump(line_case, f)
+        lr = pipeline.run_case(line_in, tmp, os.path.join(tmp, "line_out"))
+        check("line_chart_drawn",
+              lr.get("stats", {}).get("charts_drawn") == 1,
+              "charts=%d" % lr.get("stats", {}).get("charts_drawn", 0))
+        line_ok = False
+        lprs = P2(os.path.join(tmp, "line_out", "presentation.pptx"))
+        for sl in lprs.slides:
+            for shp in sl.shapes:
+                if shp.has_chart and \
+                        shp.chart.chart_type == XL_CHART_TYPE.LINE_MARKERS:
+                    line_ok = True
+        check("line_native_chart_type", line_ok)
+
     except Exception as e:  # noqa
         import traceback
         traceback.print_exc()

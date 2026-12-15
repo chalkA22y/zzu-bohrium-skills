@@ -249,11 +249,18 @@ def font_env_report(spec):
     except Exception:
         avail = {n: None for n in sorted(names)}  # unknown (no matplotlib)
     missing = [n for n, v in avail.items() if v is False]
+    unknown = [n for n, v in avail.items() if v is None]
     cjk_path = find_font()
     cjk = bool(cjk_path) and any(
         k in (cjk_path or "").lower() for k in
         ("msyh", "simhei", "simsun", "cjk", "wqy", "noto"))
-    note = ("fonts %s are NOT installed in this environment -> a real render "
-            "would substitute them (the .pptx keeps the correct names)") % \
-            (", ".join(missing)) if missing else "all theme fonts present in env"
+    if missing:
+        note = ("fonts %s are NOT installed in this environment -> a real render "
+                "would substitute them (the .pptx keeps the correct names)") % \
+                (", ".join(missing))
+    elif unknown:
+        note = ("font availability unknown for %s (matplotlib unavailable, "
+                "cannot probe installed fonts)") % (", ".join(unknown))
+    else:
+        note = "all theme fonts present in env"
     return {"fonts": avail, "cjk_font_found": cjk, "note": note}

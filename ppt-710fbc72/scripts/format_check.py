@@ -152,7 +152,8 @@ def audit(pptx_path, spec):
                "layout_from_master": layout_from_master,
                "master": master_name, "elements": [],
                "title_present": False, "body_present": False,
-               "fonts": set(), "title_size": None}
+               "fonts": set(), "title_size": None,
+               "title_text": "", "footer_text": "", "page_number": None}
         if not layout_from_master:
             issues.append({"slide": si + 1, "element": "layout",
                            "check": "layout_from_master", "expected": True,
@@ -181,8 +182,13 @@ def audit(pptx_path, spec):
                 continue
             if detected == "title":
                 row["title_present"] = True
+                row["title_text"] = text.strip()
             elif detected == "body":
                 row["body_present"] = True
+            elif detected == "footer":
+                row["footer_text"] = text.strip()
+            elif detected == "slide_number":
+                row["page_number"] = text.strip()
             for para in tf.paragraphs:
                 runs = [r for r in para.runs if r.text and r.text.strip()]
                 for run in runs:
@@ -327,6 +333,15 @@ def audit(pptx_path, spec):
             "managed_slides": len(per_slide),
         },
         "per_slide": per_slide,
+        "page_inventory": [
+            {"slide": r["slide"], "layout": r["layout"],
+             "from_master": r["layout_from_master"],
+             "title": r.get("title_text", ""),
+             "footer": r.get("footer_text", ""),
+             "page_number": r.get("page_number"),
+             "styled": r.get("styled", False)}
+            for r in per_slide
+        ],
         "checks": {"elements_audited": len(
             [e for r in per_slide for e in r["elements"]]), "slides": len(per_slide)},
     }

@@ -35,7 +35,9 @@ PRODUCER_KEYWORDS: Dict[str, List[str]] = {
     "entities": ["entit", "node", "vertex", "实体", "节点", "顶点"],
     "relations": ["relation", "edge", "interaction", "link", "connection", "关系", "交互", "连接", "边"],
     "legend": ["legend", "color mapping", "data mapping", "palette", "symbol", "图例", "颜色映射", "色板"],
-    "sources": ["source", "provenance", "traceab", "manifest", "evidence", "来源", "追溯", "出处"],
+    "sources": ["source", "provenance", "traceab", "evidence", "来源", "追溯", "出处"],
+    "manifest": ["manifest", "entity-relation", "entity relation", "entity_relation", "rollup", "清单"],
+    "assets": ["asset", "artifact", "产出", "输出物", "产物", "交付物", "file list"],
     "change_records": ["change", "edit", "history", "revision", "修改", "变更", "编辑记录"],
     "uncertainty": ["uncertain", "caveat", "limitation", "warning", "note", "不确定", "限制", "保留"],
     "summary": ["summary", "overview", "摘要", "概述", "说明"],
@@ -133,6 +135,8 @@ def _producers(result: Dict[str, Any]) -> Dict[str, Any]:
         "relations": manifest.get("relations", []),
         "legend": manifest.get("legend", []),
         "sources": result.get("sources", {}),
+        "manifest": manifest,
+        "assets": assets,
         "change_records": result.get("change_records", []),
         "uncertainty": result.get("uncertainty", []),
         "summary": result.get("summary", ""),
@@ -149,20 +153,28 @@ def _fill_contract(result: Dict[str, Any], output_contract: Dict[str, str]) -> D
     resolution: List[Dict[str, Any]] = []
     producers = _producers(result)
     blocked = result.get("status") in ("blocked", "failed")
+    # 结构键不外泄：case_id/output_contract_resolution 是 result 自身结构，绝不能被契约字段名覆盖
+    _RESERVED = {"case_id", "output_contract_resolution"}
     for field, desc in output_contract.items():
-        m = _match_contract_field(str(field), _describe(desc))
+        fname = str(field)
+        m = _match_contract_field(fname, _describe(desc))
+        if fname in _RESERVED:
+            m["filled"] = False
+            m["reserved"] = True
+            resolution.append(m)
+            continue
         if blocked:
-            result[str(field)] = {"status": "unavailable",
-                                  "reason": "case 被阻断，无法产出该字段（详见 uncertainty）"}
+            result[fname] = {"status": "unavailable",
+                             "reason": "case 被阻断，无法产出该字段（详见 uncertainty）"}
             m["filled"] = False
         else:
             val = producers.get(m["matched_producer"])
             m["filled"] = (m["matched_producer"] is not None and val is not None)
             if m["filled"]:
-                result[str(field)] = val
+                result[fname] = val
             else:
-                result[str(field)] = {"status": "not_applicable",
-                                      "reason": "未匹配到可产出的字段（字段名：%s）" % field}
+                result[fname] = {"status": "not_applicable",
+                                 "reason": "未匹配到可产出的字段（字段名：%s）" % field}
         resolution.append(m)
     result["output_contract_resolution"] = resolution
     return result
